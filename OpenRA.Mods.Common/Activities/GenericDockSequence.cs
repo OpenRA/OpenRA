@@ -158,7 +158,7 @@ namespace OpenRA.Mods.Common.Activities
 
 		public virtual void PlayDockCientAnimation(Actor self, Action after)
 		{
-			if (DockClientBodys != null)
+			if (DockClientBodys.Length != 0)
 			{
 				dockingState = DockingState.Wait;
 				foreach (var dockingClient in DockClientBodys)
@@ -189,7 +189,7 @@ namespace OpenRA.Mods.Common.Activities
 
 		public virtual void PlayUndockClientAnimation(Actor self, Action after)
 		{
-			if (DockClientBodys != null)
+			if (DockClientBodys.Length != 0)
 			{
 				dockingState = DockingState.Wait;
 				foreach (var dockingClient in DockClientBodys)
