@@ -367,9 +367,9 @@ refinery:
 		TickRate: 20
 	DockHost:
 		Type: Unload
+		DockWait: 150
 		DockAngle: 640
 		DockOffset: 1c0,512,0
-		DockedClientCondition: docked_se
 	StoresPlayerResources:
 		Capacity: 2000
 	CustomSellValue:
