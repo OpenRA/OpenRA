@@ -237,7 +237,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (World.OrderGenerator is not UnitOrderGenerator uog)
 				return false;
 
-			if (uog.HasIssuedQueuedCommand && e.Event == KeyInputEvent.Up && (e.Key == Keycode.LSHIFT || e.Key == Keycode.RSHIFT))
+			if (uog.HasIssuedQueuedCommand && e.Event == KeyInputEvent.Up && (e.Key == Scancode.LSHIFT || e.Key == Scancode.RSHIFT))
 			{
 				World.CancelInputMode();
 				uog.HasIssuedQueuedCommand = false;

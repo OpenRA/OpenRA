@@ -36,7 +36,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override bool HandleKeyPress(KeyInput e)
 		{
-			if (HasKeyboardFocus && e.Event == KeyInputEvent.Down && e.Key == Keycode.ESCAPE)
+			if (HasKeyboardFocus && e.Event == KeyInputEvent.Down && e.Key == Scancode.ESCAPE)
 			{
 				RemovePanel();
 				return true;
