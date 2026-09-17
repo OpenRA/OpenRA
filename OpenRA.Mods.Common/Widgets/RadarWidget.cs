@@ -112,7 +112,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			// Cells outside the projected map bounds never receive shroud updates.
 			// Cover the sheet before revealing the playable cells.
-			MemoryMarshal.Cast<byte, uint>(radarData).Fill(ColorShroud);
+			MemoryMarshal.Cast<byte, uint>(radarData.AsSpan()).Fill(ColorShroud);
 
 			MapBoundsChanged();
 
@@ -146,8 +146,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if (newShroud != shroud)
 			{
-				if (shroud != null)
-					shroud.OnShroudChanged -= UpdateShroudCell;
+				shroud?.OnShroudChanged -= UpdateShroudCell;
 
 				if (newShroud != null)
 				{
@@ -527,8 +526,7 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			base.Removed();
 
-			if (playerRadarTerrain != null)
-				playerRadarTerrain.CellTerrainColorChanged -= CellTerrainColorChanged;
+			playerRadarTerrain?.CellTerrainColorChanged -= CellTerrainColorChanged;
 
 			world.RenderPlayerChanged -= WorldOnRenderPlayerChanged;
 			Dispose();
