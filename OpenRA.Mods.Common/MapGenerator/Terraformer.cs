@@ -108,6 +108,7 @@ namespace OpenRA.Mods.Common.MapGenerator
 		}
 
 		public static (T[] Types, U[] Weights) SplitDictionary<T, U>(IReadOnlyDictionary<T, U> typeWeights)
+			where T : IComparable<T>
 		{
 			var types = typeWeights
 				.Select(kv => kv.Key)
