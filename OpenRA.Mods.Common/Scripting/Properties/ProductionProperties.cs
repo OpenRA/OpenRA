@@ -124,7 +124,8 @@ namespace OpenRA.Mods.Common.Scripting
 		public ProductionQueueProperties(ScriptContext context, Actor self)
 			: base(context, self)
 		{
-			queues = self.TraitsImplementing<ProductionQueue>().Where(q => q.Enabled).ToArray();
+			// Queues can be enabled and disabled by conditions later, so check Enabled when used.
+			queues = self.TraitsImplementing<ProductionQueue>().ToArray();
 			triggers = TriggerGlobal.GetScriptTriggers(self);
 		}
 
@@ -138,7 +139,7 @@ namespace OpenRA.Mods.Common.Scripting
 			if (triggers.HasAnyCallbacksFor(Trigger.OnProduction))
 				return false;
 
-			var queue = queues.Where(q => actorTypes.All(t => GetBuildableInfo(t).Queue.Contains(q.Info.Type)))
+			var queue = queues.Where(q => q.Enabled && actorTypes.All(t => GetBuildableInfo(t).Queue.Contains(q.Info.Type)))
 				.FirstOrDefault(q => !q.AllQueued().Any());
 
 			if (queue == null)
@@ -187,7 +188,7 @@ namespace OpenRA.Mods.Common.Scripting
 			if (triggers.HasAnyCallbacksFor(Trigger.OnProduction))
 				return true;
 
-			return queues.Any(q => GetBuildableInfo(actorType).Queue.Contains(q.Info.Type) && q.AllQueued().Any());
+			return queues.Any(q => q.Enabled && GetBuildableInfo(actorType).Queue.Contains(q.Info.Type) && q.AllQueued().Any());
 		}
 
 		BuildableInfo GetBuildableInfo(string actorType)
@@ -206,23 +207,22 @@ namespace OpenRA.Mods.Common.Scripting
 	public class ClassicProductionQueueProperties : ScriptPlayerProperties, Requires<ClassicProductionQueueInfo>, Requires<ScriptTriggersInfo>
 	{
 		readonly Dictionary<string, Action<Actor, Actor>> productionHandlers;
-		readonly Dictionary<string, ClassicProductionQueue> queues;
+		readonly ClassicProductionQueue[] queues;
 
 		public ClassicProductionQueueProperties(ScriptContext context, Player player)
 			: base(context, player)
 		{
 			productionHandlers = [];
 
-			queues = [];
-			foreach (var q in player.PlayerActor.TraitsImplementing<ClassicProductionQueue>().Where(q => q.Enabled))
-				queues.Add(q.Info.Type, q);
+			// Queues can be enabled and disabled by conditions later, so check Enabled when used.
+			queues = player.PlayerActor.TraitsImplementing<ClassicProductionQueue>().ToArray();
 
 			void GlobalProductionHandler(Actor factory, Actor unit)
 			{
 				if (factory.Owner != player)
 					return;
 
-				var queue = GetBuildableInfo(unit.Info.Name).Queue.First();
+				var queue = QueueTypeFor(unit.Info.Name);
 
 				if (productionHandlers.TryGetValue(queue, out var productionHandler))
 					productionHandler(factory, unit);
@@ -242,14 +242,14 @@ namespace OpenRA.Mods.Common.Scripting
 		{
 			var typeToQueueMap = new Dictionary<string, string>();
 			foreach (var actorType in actorTypes.Distinct())
-				typeToQueueMap.Add(actorType, GetBuildableInfo(actorType).Queue.First());
+				typeToQueueMap.Add(actorType, QueueTypeFor(actorType));
 
 			// PERF: queues tend to live for a long time so cast to array.
 			var queueTypes = typeToQueueMap.Values.Distinct().ToArray();
-			if (queueTypes.Any(t => !queues.ContainsKey(t) || productionHandlers.ContainsKey(t)))
+			if (queueTypes.Any(t => EnabledQueue(t) == null || productionHandlers.ContainsKey(t)))
 				return false;
 
-			if (queueTypes.Any(t => queues[t].AllQueued().Any()))
+			if (queueTypes.Any(t => EnabledQueue(t).AllQueued().Any()))
 				return false;
 
 			if (actionFunc != null)
@@ -278,7 +278,7 @@ namespace OpenRA.Mods.Common.Scripting
 
 			foreach (var actorType in actorTypes)
 			{
-				var queue = queues[typeToQueueMap[actorType]];
+				var queue = EnabledQueue(typeToQueueMap[actorType]);
 				queue.ResolveOrder(queue.Actor, Order.StartProduction(queue.Actor, actorType, 1));
 			}
 
@@ -289,12 +289,23 @@ namespace OpenRA.Mods.Common.Scripting
 			"Note: it does not check whether this particular type of actor is being produced.")]
 		public bool IsProducing(string actorType)
 		{
-			var queue = GetBuildableInfo(actorType).Queue.First();
-
-			if (!queues.TryGetValue(queue, out var cpq))
+			var queue = QueueTypeFor(actorType);
+			var cpq = EnabledQueue(queue);
+			if (cpq == null)
 				return true;
 
 			return productionHandlers.ContainsKey(queue) || cpq.AllQueued().Any();
+		}
+
+		ClassicProductionQueue EnabledQueue(string type)
+		{
+			return queues.FirstOrDefault(q => q.Enabled && q.Info.Type == type);
+		}
+
+		string QueueTypeFor(string actorType)
+		{
+			var queueTypes = GetBuildableInfo(actorType).Queue;
+			return queueTypes.FirstOrDefault(t => EnabledQueue(t) != null) ?? queueTypes.First();
 		}
 
 		BuildableInfo GetBuildableInfo(string actorType)
