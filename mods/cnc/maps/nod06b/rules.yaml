@@ -32,6 +32,20 @@ Player:
 		PlayerIndex:
 			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
 
+# Issue #8346: mark the unit that picked up the detonator and only allow that
+# unit to be evacuated.
+^GainsExperience:
+	ExternalCondition@DETONATOR:
+		Condition: detonator-carrier
+	WithDecoration@DETONATOR:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		RequiresCondition: detonator-carrier
+
 # SCB06EB BuildLevel=6. E3 is buildable at this level; everything above
 # BuildLevel 6 stays hidden. MTNK is BuildLevel 7 but GDI-only and the GDI
 # production teams here only use JEEPs. HARV stays hidden (BuildLevel 7).
@@ -154,6 +168,9 @@ FLARE:
 	Tooltip:
 		ShowOwnerRow: false
 
+# The extraction chopper stays at the landing zone; it is not a required unit
+# and must not act as a hidden mission timer.
 TRAN:
 	-Selectable:
+	-MustBeDestroyed:
 	Interactable:

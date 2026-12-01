@@ -131,16 +131,6 @@ local function PrepareNodUnit(actor)
 	end
 end
 
----@param actor actor
----@param seconds integer
-local function DestroyLater(actor, seconds)
-	Trigger.AfterDelay(DateTime.Seconds(seconds), function()
-		if IsLive(actor) then
-			actor.Destroy()
-		end
-	end)
-end
-
 -- Guard towers reveal themselves (2.5-cell enemy shroud, as in nod11a/nod11b)
 -- when a Nod mobile unit approaches within 9 cells.
 ---@param tower actor
@@ -279,27 +269,64 @@ end
 
 -- The primary objective is completed only when a Nod unit touches the
 -- detonator crate at the original cell (not merely by entering a nearby cell).
+-- Issue #8346: the unit that picks up the detonator is the only one allowed to
+-- reach the evacuation cells; it is marked with a decoration while carrying.
 local CrateTouchedDone = false
+---@type actor|nil
+local DetonatorCarrier = nil
 
-local function CrateTouched()
+local function CarrierLost()
+	if MissionFinished then
+		return
+	end
+
+	MissionFinished = true
+	Nod.MarkFailedObjective(StealDetonator)
+	if EvacuateObjective ~= nil then
+		Nod.MarkFailedObjective(EvacuateObjective)
+	end
+	GDI.MarkCompletedObjective(GDIObjective)
+end
+
+---@param actor actor|nil
+---@return actor|nil
+local function FindDetonatorCarrier(actor)
+	if actor ~= nil and actor.Owner == Nod and IsLive(actor)
+		and actor.HasProperty("Location") and not actor.HasProperty("Land") then
+		return actor
+	end
+
+	for _, candidate in ipairs(Nod.GetActors()) do
+		if IsLive(candidate) and candidate.HasProperty("Location")
+			and not candidate.HasProperty("Land")
+			and candidate.Location.X == DetonatorCell.X
+			and candidate.Location.Y == DetonatorCell.Y then
+			return candidate
+		end
+	end
+
+	return nil
+end
+
+---@param actor actor|nil
+local function CrateTouched(actor)
 	if MissionFinished or CrateTouchedDone then
 		return
 	end
 
-	local touched = false
-	for _, actor in ipairs(Nod.GetActors()) do
-		if IsLive(actor) and actor.HasProperty("Location")
-			and actor.Location.X == DetonatorCell.X
-			and actor.Location.Y == DetonatorCell.Y then
-			touched = true
-			break
-		end
-	end
-	if not touched then
+	local carrier = FindDetonatorCarrier(actor)
+	if carrier == nil then
 		return
 	end
 
 	CrateTouchedDone = true
+	DetonatorCarrier = carrier
+	carrier.GrantCondition("detonator-carrier")
+	carrier.Flash(HSLColor.FromHex("FFD700"), 3, 4, 0)
+	Trigger.OnKilled(carrier, CarrierLost)
+	if IsLive(Detonator) then
+		Detonator.Destroy()
+	end
 
 	if EvacuateObjective == nil then
 		EvacuateObjective = AddPrimaryObjective(Nod, "move-to-evacuation-point")
@@ -338,11 +365,12 @@ WorldLoaded = function()
 			return
 		end
 		Trigger.RemoveFootprintTrigger(id)
-		CrateTouched()
+		CrateTouched(a)
 	end)
 
 	Trigger.OnEnteredFootprint(Win2Cells, function(a, id)
-		if MissionFinished or a.Owner ~= Nod or EvacuateObjective == nil then
+		if MissionFinished or a.Owner ~= Nod or a ~= DetonatorCarrier
+			or EvacuateObjective == nil then
 			return
 		end
 		Trigger.RemoveFootprintTrigger(id)
@@ -356,11 +384,8 @@ WorldLoaded = function()
 		end
 		Trigger.RemoveFootprintTrigger(id)
 		Media.PlaySpeechNotification(Nod, "Reinforce")
-		local deployed = Reinforcements.ReinforceWithTransport(Nod, "tran", nil,
+		Reinforcements.ReinforceWithTransport(Nod, "tran", nil,
 			{ CPos.New(61, 53), waypoint17.Location }, nil, nil, nil)
-		if deployed ~= nil then
-			DestroyLater(deployed[1], 60)
-		end
 	end)
 
 	Utils.Do(GDI.GetActorsByType("gtwr"), RevealTowerOnApproach)

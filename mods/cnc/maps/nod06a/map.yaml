@@ -41,7 +41,7 @@ Players:
 		Color: FE1100
 		LockSpawn: True
 		LockTeam: True
-		Enemies: GDI
+		Enemies: GDI, Neutral
 
 Actors:
 	Actor0: sbag

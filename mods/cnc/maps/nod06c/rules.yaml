@@ -45,6 +45,20 @@ Player:
 	DamageMultiplier@INVULNERABLE:
 		Modifier: 0
 
+# Issue #8346: mark the unit that picked up the detonator and only allow that
+# unit to be evacuated.
+^GainsExperience:
+	ExternalCondition@DETONATOR:
+		Condition: detonator-carrier
+	WithDecoration@DETONATOR:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		RequiresCondition: detonator-carrier
+
 # SCB06EC BuildLevel=6. E3 is buildable at this level (the earlier port hid it
 # by mistake) and E2 keeps its normal prerequisites. Everything above
 # BuildLevel 6 stays hidden; MTNK is GDI-only and not produced by this mission.
@@ -150,8 +164,11 @@ HTNK:
 	Buildable:
 		Prerequisites: ~disabled
 
+# The extraction chopper stays at the landing zone; it is not a required unit
+# and must not act as a hidden mission timer.
 TRAN:
 	-Selectable:
+	-MustBeDestroyed:
 	Buildable:
 		Prerequisites: ~disabled
 	Interactable:
