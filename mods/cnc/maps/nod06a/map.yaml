@@ -88,22 +88,22 @@ Actors:
 		Owner: GDI
 	Actor14: cycl
 		Location: 60,44
-		Owner: Neutral
+		Owner: GDI
 	Actor15: cycl
 		Location: 59,44
-		Owner: Neutral
+		Owner: GDI
 	Actor16: cycl
 		Location: 58,44
-		Owner: Neutral
+		Owner: GDI
 	Actor17: sbag
 		Location: 61,43
 		Owner: Neutral
 	Actor18: cycl
 		Location: 60,43
-		Owner: Neutral
+		Owner: GDI
 	Actor19: cycl
 		Location: 58,43
-		Owner: Neutral
+		Owner: GDI
 	Actor20: sbag
 		Location: 50,43
 		Owner: GDI
@@ -115,13 +115,13 @@ Actors:
 		Owner: GDI
 	Actor23: cycl
 		Location: 60,42
-		Owner: Neutral
+		Owner: GDI
 	Actor24: cycl
 		Location: 59,42
-		Owner: Neutral
+		Owner: GDI
 	Actor25: cycl
 		Location: 58,42
-		Owner: Neutral
+		Owner: GDI
 	Actor26: sbag
 		Location: 49,42
 		Owner: GDI
@@ -578,9 +578,6 @@ Actors:
 	ChnEntry: waypoint
 		Location: 32,61
 		Owner: Neutral
-	Obj2UnitsEntry: waypoint
-		Location: 48,17
-		Owner: Neutral
 	Guard1: e2
 		Location: 18,31
 		Owner: GDI
@@ -611,62 +608,40 @@ Actors:
 		SubCell: 4
 	Atk3Activator: v25
 		Location: 41,19
-		Owner: GDI
+		Owner: Neutral
 	Chn1Activator1: v29
 		Location: 42,22
-		Owner: GDI
+		Owner: Neutral
 	Chn1Activator2: v27
 		Location: 35,23
-		Owner: GDI
+		Owner: Neutral
 	Chn1Activator3: v26
 		Location: 37,20
-		Owner: GDI
+		Owner: Neutral
 	Chn1Activator4: v24
 		Location: 41,23
-		Owner: GDI
+		Owner: Neutral
 	Chn1Activator5: v22
 		Location: 41,21
-		Owner: GDI
+		Owner: Neutral
 	Chn2Activator1: v27
 		Location: 34,23
-		Owner: GDI
+		Owner: Neutral
 	Chn2Activator2: v30
 		Location: 35,22
-		Owner: GDI
+		Owner: Neutral
 	Chn2Activator3: v27
 		Location: 36,23
-		Owner: GDI
+		Owner: Neutral
 	Detonator: CRATE.plain
 		Location: 59,43
 		Owner: GDI
 	CommCenter: hq
 		Location: 57,32
 		Owner: GDI
-	Actor187: jeep
-		Owner: GDI
-		Location: 40,21
-		Facing: 368
-	Actor188: e1
-		Owner: GDI
-		Location: 41,22
-		SubCell: 3
-		Facing: 368
-	Actor189: e1
-		Owner: GDI
-		Location: 39,20
-		SubCell: 3
-		Facing: 368
-	Actor190: e3
-		Owner: GDI
-		Location: 40,20
-		SubCell: 3
-		Facing: 368
-	Actor191: e3
-		Owner: GDI
-		Location: 40,20
-		SubCell: 1
-		Facing: 368
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+
+Weapons: weapons.yaml
 
 FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl
