@@ -1944,13 +1944,48 @@ function CA.LiveHarvesterCount(base)
 	return count
 end
 
-function CA.RestartIdleHarvesters(base)
+-- Start a harvester on its mission-specific field first (if configured) and
+-- then search. FindResources() itself takes no destination in the engine, so
+-- the Move is needed to bias the search; a blocked path falls back to the
+-- normal free search.
+function CA.StartHarvester(harv, base, config)
+	if harv == nil or not CA.IsLive(harv) then return end
+	local destination = config ~= nil and config.harvesterDestination or nil
+	if destination == nil and base ~= nil then
+		destination = base.harvesterDestination
+	end
+	if destination ~= nil and harv.HasProperty("Move") then
+		harv.Move(destination)
+	end
+	if harv.HasProperty("FindResources") then
+		harv.FindResources()
+	end
+end
+
+function CA.RestartIdleHarvesters(base, config)
 	if base == nil or base.harvesters == nil then return end
 	for key, harv in pairs(base.harvesters) do
 		if CA.IsLive(harv) and harv.Owner == base.player
 			and harv.IsIdle and harv.HasProperty("FindResources") then
-			harv.FindResources()
+			CA.StartHarvester(harv, base, config)
 		elseif not CA.IsLive(harv) then
+			base.harvesters[key] = nil
+		end
+	end
+end
+
+-- A harvester that was docking or delivering when the last refinery died can
+-- stay in a wait loop that never re-targets the rebuilt refinery (the engine
+-- keeps the dead refinery as LastReservedHost and the queued FindAndDeliver-
+-- Resources/MoveToDock activity is not idle). Stop() and re-issue the search
+-- for every tracked collector after a total refinery loss.
+function CA.RestartHarvesters(base, config)
+	if base == nil or base.harvesters == nil then return end
+	for key, harv in pairs(base.harvesters) do
+		if CA.IsLive(harv) and harv.Owner == base.player then
+			if harv.HasProperty("Stop") then harv.Stop() end
+			CA.StartHarvester(harv, base, config)
+		else
 			base.harvesters[key] = nil
 		end
 	end
@@ -1963,14 +1998,20 @@ function CA.MaintainHarvesters(base, config)
 	if base == nil or base.player == nil then return false end
 	config = config or {}
 	local refineryKind = config.refineryKind or base.refineryKind or "proc"
-	if #CA.GetActorsByType(base.player, refineryKind) == 0 then
+	local refineryCount = #CA.GetActorsByType(base.player, refineryKind)
+	local rebuiltFromZero = base.lastRefineryCount == 0 and refineryCount > 0
+	base.lastRefineryCount = refineryCount
+	if refineryCount == 0 then
 		return false
 	end
 
 	CA.AdoptFreeHarvesters(base)
+	if rebuiltFromZero then
+		CA.RestartHarvesters(base, config)
+	end
 	CA.RefreshHarvesterClaims(base, config)
-	CA.RestartIdleHarvesters(base)
-	CA.UpdateIncomeWatchdog(base)
+	CA.RestartIdleHarvesters(base, config)
+	CA.UpdateIncomeWatchdog(base, config)
 	return true
 end
 
@@ -2110,7 +2151,7 @@ end
 -- Detect an economy that is not producing income despite live harvesters and
 -- refineries. The watchdog only re-tasks idle harvesters; it does not sell or
 -- rebuild anything, so it is safe to use as a low-frequency maintenance step.
-function CA.UpdateIncomeWatchdog(base)
+function CA.UpdateIncomeWatchdog(base, config)
 	if base == nil or base.player == nil then return false end
 	base.harvesters = base.harvesters or {}
 	local funds = CA.Funds(base.player)
@@ -2153,7 +2194,7 @@ function CA.UpdateIncomeWatchdog(base)
 
 		if idle then
 			base.incomeSuspect = true
-			CA.RestartIdleHarvesters(base)
+			CA.RestartIdleHarvesters(base, config)
 		end
 	end
 	return base.incomeSuspect
