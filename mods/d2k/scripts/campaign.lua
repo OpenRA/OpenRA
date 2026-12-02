@@ -23,7 +23,7 @@ CrushChance =
 	hard = 60
 }
 
-CrusherTypes = { "combat_tank_a", "combat_tank_a.starport", "combat_tank_h", "combat_tank_h.starport, combat_tank_o, combat_tank_o.starport"}
+CrusherTypes = { "combat_tank_a", "combat_tank_a.starport", "combat_tank_h", "combat_tank_h.starport", "combat_tank_o", "combat_tank_o.starport" }
 
 ActivateCrushLogic = function ()
 	Trigger.OnAnyProduction( function(producer, produced)
@@ -70,7 +70,7 @@ Mentat = UserInterface.GetFluentMessage("mentat")
 ---@param pathFunction fun():cpos[] Returns a path for each Carryall's entry flight.
 ---@param unitTypes table<integer, string[]> Collection of unit types that will be reinforced. Each group within this collection is keyed to a different wave number.
 ---@param haltCondition? fun():boolean Returns true if reinforcements should stop. If this function is absent, assume false.
----@param customHuntFunction? fun(actors: actor[]) Function called by each unit within a group upon creation. This defaults to IdleHunt. Note that reinforced units will not be in the world until unloaded.
+---@param customHuntFunction? fun(actor: actor) Function called by each unit within a group upon creation. This defaults to IdleHunt. Note that reinforced units will not be in the world until unloaded.
 ---@param announcementFunction? fun(currentWave: integer) Function called when a new Carryall is created.
 SendCarryallReinforcements = function(player, currentWave, totalWaves, delay, pathFunction, unitTypes, haltCondition, customHuntFunction, announcementFunction)
 	Trigger.AfterDelay(delay, function()
@@ -140,40 +140,42 @@ IdlingUnits = { }
 ---@type table<player, boolean>
 Attacking = { }
 
---- return true if actor is already defended
+--- Collection of AI units (as keys) that have requested help once damaged.
+--- If true, a unit is not yet able to make another request.
 ---@type table<player, boolean[]>
 Defending = { }
 
---- Collection of cells around player base
+--- Collection of cells around each AI player's base.
 --- @type table<player, cpos[]>
 DefencePerimeter = {}
 
---- Collection of patrol point where player should patrol
+--- Collection of cells where each AI player should patrol. These cells will be
+--- be on the edge of bot territory and fewer in number than DefencePerimeters.
 ---@type table<player, cpos[]>
 PatrolPoints = {}
 
---- Time in ticks for next attack. AI cant attack until AttackDelay < GameTime
---- Serve also as initial attack delay.
+--- Time in ticks until each AI's next attack. An AI can't attack until its
+--- AttackDelay is < GameTime. This also serves as a delay for initial attacks.
 --- @type table<player, integer>
 AttackDelay = {}
 
---- Minimum delays between attacks
+--- Minimum delays between attacks.
 --- @type table<player, integer>
 TimeBetweenAttacks = {}
 
---- How much harvesters AI should maintain
+--- How many harvesters each AI should maintain.
 --- @type table<player, integer>
 HarvesterCount = {}
 
 --- List of all unit combat types.
 AllAttackUnitTypes = { "light_inf", "trooper", "trike", "quad", "siege_tank", "missile_tank", "sonic_tank", "devastator", "raider", "stealth_raider", "deviator", "combat_tank_a", "combat_tank_h", "combat_tank_o" }
 
---- When true ProductionDelays is 1 and HoldProduction is always false
+--- When true, ProductionDelays is 1 and HoldProduction is always false.
 ---@type table<player, boolean>
 EmergencyBuildRate = {}
 
 --- Activates when EmergencyBuildRate is True.
---- Override this function for mission specific behaviour
+--- Override this function for mission specific behaviour.
 ---@param player player
 ---@param target cpos -- position where emergency event take place
 EmergencyBehaviour = function(player, target)
@@ -242,8 +244,8 @@ SendAttack = function(owner, size)
 	end)
 end
 
---- Order patrol routine along side predefined patrol points. When Patrol routine ends, squad return into IdlingUnits pool.
---- If no patrol points set - ignore request
+--- Order a patrol routine through predefined points. Afterward, return the
+--- squad to the IdlingUnits pool. If no points are set, ignore this request.
 ---@param owner player
 ---@param size integer
 SendPatrol = function(owner, size)
@@ -258,8 +260,8 @@ SendPatrol = function(owner, size)
 			if unit.IsDead then return end
 			unit.Patrol(cells, false, 1000)
 			unit.CallFunc(function()
-					table.insert(IdlingUnits[owner], unit)
-					SelectRoutine(owner, unit)
+				table.insert(IdlingUnits[owner], unit)
+				SelectRoutine(owner, unit)
 			end)
 			Trigger.OnDamaged(unit, function(self,  attacker)
 				if Defending[owner][self] or owner.IsAlliedWith(attacker.Owner)  then
@@ -297,7 +299,7 @@ DefendActor = function(unit, defendingPlayer, defenderCount)
 			return
 		end
 
-		-- Don't try to attack spiceblooms, debris, etc
+		-- Don't try to attack spiceblooms, debris, etc.
 		if Utils.Any(IgnoreDamageFromTypes,
 			function(a) return a == attacker.Type end) then
 			return
@@ -309,7 +311,7 @@ DefendActor = function(unit, defendingPlayer, defenderCount)
 			Defending[defendingPlayer][unit] = false
 		end)
 
-		-- if all units are busy or dead, activate emergency mode
+		-- If all units are busy or dead, activate emergency mode.
 		if #IdlingUnits[defendingPlayer] == 0 then
 			if EmergencyBuildRate[defendingPlayer] then return end
 			EmergencyBuildRate[defendingPlayer] = true
@@ -458,6 +460,9 @@ function AICrushLogic(unit, bot)
 	end
 end
 
+--- Prepare this bot's remaining army to hunt once their base is taken down.
+---@param player player
+---@param base actor[]
 function IdleHuntOnBaseDestroyed(player, base)
 	local checkedBase  = Utils.Where(base, function(building) return not building.IsDead and building.Owner == player end)
 	Trigger.OnAllKilledOrCaptured(checkedBase , function()
@@ -472,11 +477,11 @@ function IdleHuntOnBaseDestroyed(player, base)
 	end)
 end
 
---- Take  number of units from IdlingUnits pool and check target area for enemy activity
---- When nothing found return to base and IdlingUnits pool/
+--- With a number of units from the IdlingUnits pool, check a target area
+--- for enemy activity. If nothing is found, return to base and IdlingUnits.
 --- @param owner player
 --- @param targetArea cpos
---- @param size? integer (optional). When nil random integer is selected
+--- @param size? integer (optional). When nil, a random integer is selected.
 CheckArea = function(owner, targetArea, size)
 	if #IdlingUnits[owner] == 0 then return end
 
@@ -495,6 +500,8 @@ CheckArea = function(owner, targetArea, size)
 	end)
 end
 
+---@param owner player
+---@param unit actor
 FindTargetsInArea = function(owner, unit)
 	if unit.IsDead then return end
 
@@ -527,13 +534,16 @@ FindTargetsInArea = function(owner, unit)
 	end)
 end
 
+--- Assign patrol duty to a unit that is newly built or returned from a task.
+---@param owner player
+---@param unit actor
 SelectRoutine = function(owner, unit)
 	Trigger.ClearAll(unit)
 	Trigger.AfterDelay(1, function()
 		if unit.IsDead then return end
 		if DefencePerimeter[owner] == nil then return end
 
-		-- ensure unit return into defence perimeter before apply new triggers
+		-- Ensure this unit enters the perimeter before we apply new triggers.
 		unit.Move(Utils.Random(DefencePerimeter[owner]))
 		unit.CallFunc(function()
 			PatrolPerimeter(owner, unit)
@@ -545,6 +555,8 @@ SelectRoutine = function(owner, unit)
 	end)
 end
 
+---@param owner player
+---@param unit actor
 PatrolPerimeter = function(owner, unit)
 	if unit.IsDead then return end
 
@@ -553,11 +565,15 @@ PatrolPerimeter = function(owner, unit)
 	unit.CallFunc(function ()
 		Trigger.AfterDelay(Utils.RandomInteger(300, 500), function()
 			if unit.IsDead then return end
-				PatrolPerimeter(owner, unit)
+			PatrolPerimeter(owner, unit)
 		end)
 	end)
 end
 
+--- Return cells between two points that can be traveled by all ground units.
+---@param topLeft cpos
+---@param bottomRight cpos
+---@return cpos[]
 GetCellsInRectangle = function (topLeft, bottomRight)
 	local cells = {}
 	local index = 1
@@ -573,6 +589,8 @@ GetCellsInRectangle = function (topLeft, bottomRight)
 	return cells
 end
 
+--- Trim dead actors from a group.
+---@param actors actor[]
 RemoveDeadActors = function (actors)
 	for i = #actors, 1, -1 do
 		if actors[i].IsDead or not actors[i].IsInWorld then
@@ -581,6 +599,9 @@ RemoveDeadActors = function (actors)
 	end
 end
 
+--- Remove a specific actor from a group.
+---@param actors actor[]
+---@param actor actor
 RemoveActor = function (actors, actor)
 	for i = #actors, 1, -1 do
 		if actors[i] == actor then
