@@ -521,6 +521,7 @@ local function CrateTouched(actor)
 	CrateTouchedDone = true
 	DetonatorCarrier = carrier
 	carrier.GrantCondition("detonator-carrier")
+	carrier.GrantCondition("detonator-pickup", DateTime.Seconds(5))
 	carrier.Flash(HSLColor.FromHex("FFD700"), 3, 4, 0)
 	Trigger.OnKilled(carrier, CarrierLost)
 	if IsLive(Detonator) then

@@ -50,6 +50,18 @@ Player:
 ^GainsExperience:
 	ExternalCondition@DETONATOR:
 		Condition: detonator-carrier
+	ExternalCondition@DETONATOR-PICKUP:
+		Condition: detonator-pickup
+	WithDecoration@DETONATOR-PICKUP:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		BlinkInterval: 5
+		BlinkPattern: On, On, On, Off
+		RequiresCondition: detonator-pickup
 	WithDecoration@DETONATOR:
 		Image: scrate
 		Sequence: idle
@@ -57,7 +69,7 @@ Player:
 		Position: TopRight
 		Margin: 5, 10
 		ValidRelationships: Ally, Enemy, Neutral
-		RequiresCondition: detonator-carrier
+		RequiresCondition: detonator-carrier && !detonator-pickup
 
 # SCB06EC BuildLevel=6. E3 is buildable at this level (the earlier port hid it
 # by mistake) and E2 keeps its normal prerequisites. Everything above
