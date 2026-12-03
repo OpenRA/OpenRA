@@ -1,14 +1,24 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod06c.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod06c.lua, nod06c-AI.lua
 	MusicPlaylist:
-		StartingMusic: rout
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BriefingVideo: nod6.vqa
 		StartVideo: sundial.vqa
 		LossVideo: banner.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			41,40: sc2,0
@@ -25,16 +35,45 @@ World:
 
 Player:
 	PlayerResources:
-		DefaultCash: 4000
+		DefaultCash: 0
+
+^BaseBuilding:
+	Capturable:
+		Types: building
 
 ^Bridge:
 	DamageMultiplier@INVULNERABLE:
 		Modifier: 0
 
-E2:
-	Buildable:
-		Prerequisites: ~pyle
+# Issue #8346: mark the unit that picked up the detonator and only allow that
+# unit to be evacuated.
+^GainsExperience:
+	ExternalCondition@DETONATOR:
+		Condition: detonator-carrier
+	ExternalCondition@DETONATOR-PICKUP:
+		Condition: detonator-pickup
+	WithDecoration@DETONATOR-PICKUP:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		BlinkInterval: 5
+		BlinkPattern: On, On, On, Off
+		RequiresCondition: detonator-pickup
+	WithDecoration@DETONATOR:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		RequiresCondition: detonator-carrier && !detonator-pickup
 
+# SCB06EC BuildLevel=6. E3 is buildable at this level (the earlier port hid it
+# by mistake) and E2 keeps its normal prerequisites. Everything above
+# BuildLevel 6 stays hidden; MTNK is GDI-only and not produced by this mission.
 NUK2:
 	Buildable:
 		Prerequisites: ~disabled
@@ -98,6 +137,18 @@ MCV:
 GTWR:
 	Buildable:
 		Prerequisites: ~disabled
+	Armament:
+		Weapon: HighV.in
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy
 
 ATWR:
 	Buildable:
@@ -111,13 +162,11 @@ EYE:
 	Buildable:
 		Prerequisites: ~disabled
 
-E3:
-	Buildable:
-		Prerequisites: ~disabled
-
 HARV:
 	Buildable:
 		Prerequisites: ~disabled
+	Harvester:
+		SearchFromProcRadius: 64
 
 MTNK:
 	Buildable:
@@ -127,8 +176,11 @@ HTNK:
 	Buildable:
 		Prerequisites: ~disabled
 
+# The extraction chopper stays at the landing zone; it is not a required unit
+# and must not act as a hidden mission timer.
 TRAN:
 	-Selectable:
+	-MustBeDestroyed:
 	Buildable:
 		Prerequisites: ~disabled
 	Interactable:
@@ -143,6 +195,11 @@ MSAM:
 
 HELI:
 	Buildable:
+		Prerequisites: ~disabled
+
+# SCB06EC has no A10 trigger in the original.
+HQ:
+	AirstrikePower:
 		Prerequisites: ~disabled
 
 FLARE:

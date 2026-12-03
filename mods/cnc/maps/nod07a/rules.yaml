@@ -1,44 +1,56 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod07a.lua, nod07a-AI.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod07a.lua, nod07a-AI.lua
 	MusicPlaylist:
-		StartingMusic: justdoit
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BriefingVideo: nod7a.vqa
 		StartVideo: tankgo.vqa
 		LossVideo: visor.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 Player:
+	EnemyWatcher:
 	PlayerResources:
-		DefaultCash: 1000
+		DefaultCash: 0
+
+^CivBuilding:
+	Tooltip:
+		GenericVisibility: Enemy
+		ShowOwnerRow: false
+
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+
+HOSP:
+	-SpawnActorOnDeath:
+
+^BaseBuilding:
+	AnnounceOnSeen:
+	Capturable:
+		Types: building
 
 ^Bridge:
 	DamageMultiplier@INVULNERABLE:
 		Modifier: 0
 
-^CivBuilding:
-	Targetable:
-		TargetTypes: Ground, C4, Structure, NoAutoTarget
-
-CYCL:
-	Buildable:
-		Prerequisites: ~disabled
-
+# SCB07EA BuildLevel=7. Everything above BuildLevel 7 stays hidden. WEAP,
+# HARV, MTNK and E2 are available at this level; ORCA/TRAN/HPAD and the GDI
+# high-tech buildings remain hidden.
 NUK2:
-	Buildable:
-		Prerequisites: ~disabled
-
-HPAD:
-	Buildable:
-		Prerequisites: ~disabled
-
-BRIK:
-	Buildable:
-		Prerequisites: ~disabled
-
-EYE:
 	Buildable:
 		Prerequisites: ~disabled
 
@@ -46,7 +58,23 @@ GUN:
 	Buildable:
 		Prerequisites: ~disabled
 
+CYCL:
+	Buildable:
+		Prerequisites: ~disabled
+
+FIX:
+	Buildable:
+		Prerequisites: ~disabled
+
+HPAD:
+	Buildable:
+		Prerequisites: ~disabled
+
 OBLI:
+	Buildable:
+		Prerequisites: ~disabled
+
+BRIK:
 	Buildable:
 		Prerequisites: ~disabled
 
@@ -54,23 +82,7 @@ TMPL:
 	Buildable:
 		Prerequisites: ~disabled
 
-E2:
-	Buildable:
-		Prerequisites: ~pyle
-
 E5:
-	Buildable:
-		Prerequisites: ~disabled
-
-E6:
-	-RepairsBridges:
-
-HARV:
-	Harvester:
-		SearchFromProcRadius: 45
-		SearchFromHarvesterRadius: 45
-
-HTNK:
 	Buildable:
 		Prerequisites: ~disabled
 
@@ -78,31 +90,15 @@ RMBO:
 	Buildable:
 		Prerequisites: ~disabled
 
-MCV:
-	Buildable:
-		Prerequisites: ~disabled
-
-MTNK:
-	Buildable:
-		Prerequisites: ~weap
-
-FTNK:
-	Buildable:
-		Prerequisites: ~disabled
-
 MLRS:
 	Buildable:
 		Prerequisites: ~disabled
 
-MSAM:
+MCV:
 	Buildable:
 		Prerequisites: ~disabled
 
-ATWR:
-	Buildable:
-		Prerequisites: ~disabled
-
-HELI:
+FTNK:
 	Buildable:
 		Prerequisites: ~disabled
 
@@ -114,9 +110,43 @@ ARTY:
 	Buildable:
 		Prerequisites: ~disabled
 
-FIX:
+HTNK:
 	Buildable:
 		Prerequisites: ~disabled
+
+EYE:
+	Buildable:
+		Prerequisites: ~disabled
+
+ATWR:
+	Buildable:
+		Prerequisites: ~disabled
+
+HELI:
+	Buildable:
+		Prerequisites: ~disabled
+
+ORCA:
+	Buildable:
+		Prerequisites: ~disabled
+
+TRAN:
+	-MustBeDestroyed:
+	Buildable:
+		Prerequisites: ~disabled
+
+E2:
+	Buildable:
+		Prerequisites: ~pyle
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 45
+		SearchFromHarvesterRadius: 45
+
+MTNK:
+	Buildable:
+		Prerequisites: ~weap
 
 SBAG:
 	Buildable:
@@ -128,10 +158,20 @@ GTWR:
 	Armament:
 		Weapon: HighV.in
 
+# xxxx is the original a10s reinforcement: exactly one A10, not the default
+# three-plane HQ strike.
 HQ:
 	AirstrikePower:
 		Prerequisites: gdi
 		SquadSize: 1
+
+A10:
+	Targetable:
+		TargetTypes: Air
+
+FLARE:
+	Tooltip:
+		ShowOwnerRow: false
 
 TRAN.IN:
 	Inherits: TRAN
