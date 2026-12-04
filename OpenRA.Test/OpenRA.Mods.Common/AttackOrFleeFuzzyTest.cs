@@ -9,9 +9,6 @@
  */
 #endregion
 
-using System;
-using System.Collections.Generic;
-using AI.Fuzzy.Library;
 using NUnit.Framework;
 using OpenRA.Mods.Common.Traits.BotModules.Squads;
 
@@ -35,8 +32,7 @@ namespace OpenRA.Test
 		public void DefaultMatchesCharacterization(
 			double ownHealth, double enemyHealth, double relativeAttackPower, double relativeSpeed, double expected)
 		{
-			var actual = CalculateAttackOrFlee(AttackOrFleeFuzzy.Default,
-				ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
+			var actual = SquadInference.Score(false, ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
 
 			if (double.IsNaN(expected))
 				Assert.That(actual, Is.NaN);
@@ -53,8 +49,7 @@ namespace OpenRA.Test
 		public void RushMatchesCharacterization(
 			double ownHealth, double enemyHealth, double relativeAttackPower, double relativeSpeed, double expected)
 		{
-			var actual = CalculateAttackOrFlee(AttackOrFleeFuzzy.Rush,
-				ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
+			var actual = SquadInference.Score(true, ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
 
 			Assert.That(actual, Is.EqualTo(expected).Within(0.000001));
 		}
@@ -65,28 +60,9 @@ namespace OpenRA.Test
 		public void CanAttackMatchesCharacterization(
 			double ownHealth, double enemyHealth, double relativeAttackPower, double relativeSpeed, bool expected)
 		{
-			var attackChance = CalculateAttackOrFlee(AttackOrFleeFuzzy.Default,
-				ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
+			var attackChance = SquadInference.Score(false, ownHealth, enemyHealth, relativeAttackPower, relativeSpeed);
 
 			Assert.That(!double.IsNaN(attackChance) && attackChance < 30, Is.EqualTo(expected));
-		}
-
-		static double CalculateAttackOrFlee(
-			AttackOrFleeFuzzy fuzzy, double ownHealth, double enemyHealth, double relativeAttackPower, double relativeSpeed)
-		{
-			lock (fuzzy.fuzzyEngineLock)
-			{
-				var inputs = new Dictionary<FuzzyVariable, double>
-				{
-					{ fuzzy.fuzzyEngine.InputByName("OwnHealth"), ownHealth },
-					{ fuzzy.fuzzyEngine.InputByName("EnemyHealth"), enemyHealth },
-					{ fuzzy.fuzzyEngine.InputByName("RelativeAttackPower"), relativeAttackPower },
-					{ fuzzy.fuzzyEngine.InputByName("RelativeSpeed"), relativeSpeed }
-				};
-
-				var result = fuzzy.fuzzyEngine.Calculate(inputs);
-				return result[fuzzy.fuzzyEngine.OutputByName("AttackOrFlee")];
-			}
 		}
 	}
 }
