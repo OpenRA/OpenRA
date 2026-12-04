@@ -18,7 +18,7 @@ using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits.BotModules.Squads
 {
-	sealed class AttackOrFleeFuzzy
+	public sealed class AttackOrFleeFuzzy
 	{
 		static readonly string[] DefaultRulesNormalOwnHealth =
 		[
@@ -111,8 +111,8 @@ namespace OpenRA.Mods.Common.Traits.BotModules.Squads
 			"then AttackOrFlee is Flee"
 		], null, null);
 
-		readonly Lock fuzzyEngineLock = new();
-		readonly MamdaniFuzzySystem fuzzyEngine = new();
+		public readonly Lock fuzzyEngineLock = new();
+		public readonly MamdaniFuzzySystem fuzzyEngine = new();
 
 		public AttackOrFleeFuzzy(
 			IEnumerable<string> rulesForNormalOwnHealth,
