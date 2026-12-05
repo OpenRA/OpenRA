@@ -440,6 +440,15 @@ function CA.SiteFree(entry, options)
 	local size = CA.Footprint(kind, options)
 	if size == nil then return false end
 
+	-- Never relocate a rebuild site outside the playable land. FindFreeSite
+	-- scans a ring around the planned cell and used to accept off-map cells
+	-- because Map.TerrainType still answers there; the result was an
+	-- unreachable building that blocked the "all GDI destroyed" win.
+	if x < Land.minX or x + size[1] - 1 > Land.maxX
+		or y < Land.minY or y + size[2] - 1 > Land.maxY then
+		return false
+	end
+
 	for cx = x, x + size[1] - 1 do
 		for cy = y, y + size[2] - 1 do
 			if CA.OccupiesFootprint(kind, cx - x, cy - y, options) then
@@ -1032,6 +1041,27 @@ function CA.SendTeam(team, owner, route, attack, baseAttack, context)
 	if attack and #team > 0 then
 		CA.WatchAttackers(team, owner, baseAttack, context)
 	end
+end
+
+-- Scripted reinforcement transport with a separate, non-playable owner.
+-- `Reinforcements.ReinforceWithTransport` gives the transport and its cargo
+-- the same owner, which makes the helicopter selectable/commandable by the
+-- mission player. This wrapper creates the whole flight under
+-- `transportPlayer` and then hands only the passengers to `player`.
+--
+-- Maps that use it need a non-playable transport player reference (for
+-- example `NodTransport`), allied with the mission player.
+function CA.ReinforceWithTransport(player, transportPlayer, actorType, cargoTypes,
+	entryPath, exitPath, actionFunc, exitFunc, dropRange)
+	transportPlayer = transportPlayer or player
+	local result = Reinforcements.ReinforceWithTransport(transportPlayer, actorType, cargoTypes,
+		entryPath, exitPath, actionFunc, exitFunc, dropRange)
+	for _, passenger in ipairs(result[2] or {}) do
+		if passenger.Owner ~= player then
+			passenger.Owner = player
+		end
+	end
+	return result
 end
 
 -- Recruit an existing group by exact unit type. The original "Create Team"
@@ -1810,6 +1840,13 @@ function CA.DefendAgainst(actor, attacker, damage, context)
 		CA.SelfDefend(actor, attacker, context)
 	end
 
+	-- Optional mission opt-out: units still return fire from their current
+	-- position (AutoTarget/Defend), but nearby units are not pulled toward the
+	-- attacker. Used by missions where scripted pickets must stay on post.
+	if context.noResponse then
+		return
+	end
+
 	-- Ground units cannot engage an aircraft by walking to its cell. Leave
 	-- air attackers to the Orcas and anti-air towers instead of pulling the
 	-- garrison underneath them.
@@ -1844,6 +1881,9 @@ end
 -- the attack are not pulled back.
 function CA.IdleDefense(context, interval)
 	if context == nil or context.enemy == nil then return end
+	-- Same mission opt-out as DefendAgainst: keep pickets on post instead of
+	-- proactively walking toward nearby enemies.
+	if context.noResponse then return end
 	interval = interval or 3
 
 	local function tick()
