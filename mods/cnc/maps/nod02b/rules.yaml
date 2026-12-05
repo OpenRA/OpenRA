@@ -2,11 +2,14 @@ Player:
 	PlayerResources:
 		DefaultCash: 4000
 
+^BaseBuilding:
+	Capturable:
+		Types: building
+
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod02b.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod02b.lua, nod02b-AI.lua
 	MusicPlaylist:
-		StartingMusic: ind2
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
@@ -14,6 +17,17 @@ World:
 		StartVideo: seige.vqa
 		WinVideo: airstrk.vqa
 		LossVideo: deskill.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 ^Vehicle:
 	Tooltip:

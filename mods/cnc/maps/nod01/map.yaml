@@ -50,51 +50,66 @@ Players:
 		Enemies: GDI, Villagers
 
 Actors:
-	Actor46: e1
+	Atk1GuardA: e1
 		Location: 28,28
 		Owner: GDI
-	Actor47: e1
+		Stance: Defend
+	Atk1GuardB: e1
 		Location: 29,28
 		Owner: GDI
+		Stance: Defend
 	Actor48: e1
 		Location: 29,30
 		Owner: GDI
+		Stance: Defend
 	Actor49: e1
 		Location: 33,35
 		Owner: GDI
+		Stance: Defend
 	Actor50: e1
 		Location: 34,36
 		Owner: GDI
-	Actor51: e1
+		Stance: Defend
+	HuntGuardA: e1
 		Location: 41,19
 		Owner: GDI
-	Actor52: e1
+		Stance: AttackAnything
+	HuntGuardB: e1
 		Location: 40,19
 		Owner: GDI
-	Actor53: e1
+		Stance: AttackAnything
+	HuntGuardC: e1
 		Location: 40,18
 		Owner: GDI
+		Stance: AttackAnything
 	Actor54: e1
 		Location: 40,31
 		Owner: GDI
+		Stance: Defend
 	Actor55: e1
-		Location: 43,34
+		Location: 43,33
 		Owner: GDI
+		Stance: Defend
 	Actor56: e1
 		Location: 46,22
 		Owner: GDI
-	Actor57: e1
-		Location: 51,25
+		Stance: Defend
+	HuntGuardD: e1
+		Location: 50,25
 		Owner: GDI
-	Actor58: e1
+		Stance: AttackAnything
+	Atk2Guard: e1
 		Location: 51,30
 		Owner: GDI
+		Stance: Defend
 	Actor59: e1
 		Location: 55,33
 		Owner: GDI
+		Stance: Defend
 	Actor60: e1
 		Location: 56,32
 		Owner: GDI
+		Stance: Defend
 	Actor0: rock2
 		Location: 54,14
 		Owner: Neutral
@@ -146,12 +161,10 @@ Actors:
 	Actor16: t08
 		Location: 55,37
 		Owner: Neutral
-	Actor27: jeep
-		Location: 31,28
+	GDIJeep: jeep
+		Location: 24,17
 		Owner: GDI
-	Actor28: jeep
-		Location: 28,29
-		Owner: GDI
+		Stance: Defend
 	Vil01: v21
 		Location: 29,23
 		Owner: Villagers
@@ -161,7 +174,7 @@ Actors:
 	Vil03: v24
 		Location: 21,16
 		Owner: Villagers
-	Vil04: v32
+	Vil04: v26
 		Location: 21,20
 		Owner: Villagers
 	Vil05: v27
@@ -195,7 +208,7 @@ Actors:
 		Location: 28,20
 		Owner: Villagers
 	Civ02: c6
-		Location: 28,19
+		Location: 28,18
 		Owner: Villagers
 	Civ03: c8
 		Location: 27,19
@@ -204,13 +217,16 @@ Actors:
 		Location: 29,20
 		Owner: Villagers
 	Civ05: c4
-		Location: 31,19
-		Owner: Villagers
-	Civ06: c2
 		Location: 30,19
 		Owner: Villagers
 	Civ07: c5
 		Location: 29,19
+		Owner: Villagers
+	Civ08: c1
+		Location: 25,26
+		Owner: Villagers
+	Civ09: c3
+		Location: 26,19
 		Owner: Villagers
 	Nikoomba: c10
 		Location: 29,16
@@ -224,11 +240,29 @@ Actors:
 	StartRallyPoint: waypoint
 		Location: 53,17
 		Owner: Neutral
+	FirstReinforcementRally: waypoint
+		Location: 52,18
+		Owner: Neutral
+	SecondReinforcementSpawnPoint: waypoint
+		Location: 55,14
+		Owner: Neutral
+	SecondReinforcementRally: waypoint
+		Location: 55,18
+		Owner: Neutral
 	VillageSpawnPoint: waypoint
 		Location: 24,14
 		Owner: Neutral
 	VillageRallyPoint: waypoint
 		Location: 24,17
+		Owner: Neutral
+	GDIEntry: waypoint
+		Location: 48,14
+		Owner: Neutral
+	GDIEntryGG: waypoint
+		Location: 52,14
+		Owner: Neutral
+	GDIWaypoint6: waypoint
+		Location: 50,32
 		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
