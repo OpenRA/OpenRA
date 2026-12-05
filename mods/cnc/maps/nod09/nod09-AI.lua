@@ -60,8 +60,8 @@ local PRODUCTION = {
 	reserve = 1000,
 }
 
--- Hard-only idle defence delay. Easy/Normal do not run it.
-local IDLE_DEFENSE_DELAY = { easy = 150, normal = 90, hard = 45 }
+-- Hard-only main-base idle defence. Easy/Normal do not run it.
+local HARD_IDLE_DEFENSE_DELAY = 45
 
 ---@type table
 local GDIHome
@@ -88,6 +88,8 @@ local AllHunting = false
 local BaseOrcas = {}
 ---@type table
 local AllOutContext
+---@type table
+local IdleDefenseContext
 
 local MaintenanceTick
 
@@ -416,6 +418,18 @@ function InitAI()
 		return unit == NodApproachTank or not AI.IsLocal(GDIHome, unit, GDIHome.baseRadius)
 	end
 
+	-- Hard-only proactive defence of the main base. It deliberately uses a
+	-- context without the noResponse opt-out, but excludes every unit/target
+	-- outside the GDIHome radius so the remote pickets stay on their posts.
+	IdleDefenseContext = {}
+	for key, value in pairs(GIContext) do
+		IdleDefenseContext[key] = value
+	end
+	IdleDefenseContext.noResponse = false
+	IdleDefenseContext.exclude = function(unit)
+		return unit == NodApproachTank or not AI.IsLocal(GDIHome, unit, GDIHome.baseRadius)
+	end
+
 	GIUnitContext = AI.UnitContext(GDIHome, Nod, {
 		noResponse = true,
 		selfDefend = false,
@@ -488,9 +502,9 @@ function InitAI()
 	end)
 
 	if Difficulty == "hard" then
-		Trigger.AfterDelay(DateTime.Seconds(IDLE_DEFENSE_DELAY[Difficulty] or IDLE_DEFENSE_DELAY.normal), function()
+		Trigger.AfterDelay(DateTime.Seconds(HARD_IDLE_DEFENSE_DELAY), function()
 			if not MissionFinished then
-				AI.StartIdleDefense(GIContext, 3)
+				AI.StartIdleDefense(IdleDefenseContext, 3)
 			end
 		end)
 	end
