@@ -48,133 +48,133 @@ Players:
 Actors:
 	Actor0: brik
 		Location: 31,33
-		Owner: Neutral
+		Owner: GDI
 	Actor1: brik
 		Location: 30,33
-		Owner: Neutral
+		Owner: GDI
 	Actor2: brik
 		Location: 29,33
-		Owner: Neutral
+		Owner: GDI
 	Actor3: brik
 		Location: 28,33
-		Owner: Neutral
+		Owner: GDI
 	Actor4: brik
 		Location: 27,33
-		Owner: Neutral
+		Owner: GDI
 	Actor5: brik
 		Location: 26,33
-		Owner: Neutral
+		Owner: GDI
 	Actor6: brik
 		Location: 25,33
-		Owner: Neutral
+		Owner: GDI
 	Actor7: brik
 		Location: 21,33
-		Owner: Neutral
+		Owner: GDI
 	Actor8: brik
 		Location: 20,33
-		Owner: Neutral
+		Owner: GDI
 	Actor9: brik
 		Location: 19,33
-		Owner: Neutral
+		Owner: GDI
 	Actor10: brik
 		Location: 18,33
-		Owner: Neutral
+		Owner: GDI
 	Actor11: brik
 		Location: 17,33
-		Owner: Neutral
+		Owner: GDI
 	Actor12: brik
 		Location: 31,32
-		Owner: Neutral
+		Owner: GDI
 	Actor13: brik
 		Location: 26,32
-		Owner: Neutral
+		Owner: GDI
 	Actor14: brik
 		Location: 25,32
-		Owner: Neutral
+		Owner: GDI
 	Actor15: brik
 		Location: 21,32
-		Owner: Neutral
+		Owner: GDI
 	Actor16: brik
 		Location: 20,32
-		Owner: Neutral
+		Owner: GDI
 	Actor17: brik
 		Location: 17,32
-		Owner: Neutral
+		Owner: GDI
 	Actor18: brik
 		Location: 31,31
-		Owner: Neutral
+		Owner: GDI
 	Actor19: brik
 		Location: 18,31
-		Owner: Neutral
+		Owner: GDI
 	Actor20: brik
 		Location: 17,31
-		Owner: Neutral
+		Owner: GDI
 	Actor21: brik
 		Location: 31,30
-		Owner: Neutral
+		Owner: GDI
 	Actor22: brik
 		Location: 30,30
-		Owner: Neutral
+		Owner: GDI
 	Actor23: brik
 		Location: 18,30
-		Owner: Neutral
+		Owner: GDI
 	Actor24: brik
 		Location: 17,30
-		Owner: Neutral
+		Owner: GDI
 	Actor25: brik
 		Location: 31,29
-		Owner: Neutral
+		Owner: GDI
 	Actor26: brik
 		Location: 30,29
-		Owner: Neutral
+		Owner: GDI
 	Actor27: brik
 		Location: 31,24
-		Owner: Neutral
+		Owner: GDI
 	Actor28: brik
 		Location: 30,24
-		Owner: Neutral
+		Owner: GDI
 	Actor29: brik
 		Location: 31,23
-		Owner: Neutral
+		Owner: GDI
 	Actor30: brik
 		Location: 30,23
-		Owner: Neutral
+		Owner: GDI
 	Actor31: cycl
 		Location: 25,23
-		Owner: Neutral
+		Owner: GDI
 	Actor32: cycl
 		Location: 23,23
-		Owner: Neutral
+		Owner: GDI
 	Actor33: brik
 		Location: 31,22
-		Owner: Neutral
+		Owner: GDI
 	Actor34: cycl
 		Location: 25,22
-		Owner: Neutral
+		Owner: GDI
 	Actor35: cycl
 		Location: 23,22
-		Owner: Neutral
+		Owner: GDI
 	Actor36: brik
 		Location: 31,21
-		Owner: Neutral
+		Owner: GDI
 	Actor37: brik
 		Location: 30,21
-		Owner: Neutral
+		Owner: GDI
 	Actor38: cycl
 		Location: 25,21
-		Owner: Neutral
+		Owner: GDI
 	Actor39: cycl
 		Location: 24,21
-		Owner: Neutral
+		Owner: GDI
 	Actor40: cycl
 		Location: 23,21
-		Owner: Neutral
+		Owner: GDI
 	Actor41: brik
 		Location: 31,20
-		Owner: Neutral
+		Owner: GDI
 	Actor42: brik
 		Location: 30,20
-		Owner: Neutral
+		Owner: GDI
 	Actor43: t18
 		Location: 19,56
 		Owner: Neutral
@@ -456,7 +456,7 @@ Actors:
 		Location: 24, 22
 		Owner: GDI
 	Factory: weap
-		Location: 20,24
+		Location: 20,23
 		Owner: GDI
 	Barracks: pyle
 		Location: 26,20
@@ -464,7 +464,12 @@ Actors:
 	Yard: fact
 		Location: 20,21
 		Owner: GDI
+	Harvester: harv
+		Location: 26,27
+		Owner: GDI
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+
+Weapons: weapons.yaml
 
 FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl

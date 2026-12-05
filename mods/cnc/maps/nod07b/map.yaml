@@ -34,6 +34,8 @@ Players:
 	PlayerReference@Civilians:
 		Name: Civilians
 		NonCombatant: True
+		LockColor: True
+		Color: F5D378
 		Faction: gdi
 		Allies: GDI
 		Enemies: Nod
@@ -682,22 +684,22 @@ Actors:
 		Location: 7,30
 		Owner: GDI
 		SubCell: 2
-	Actor221: c1
+	WinVillager1: c1
 		Location: 35,24
 		Owner: Civilians
 		Health: 19
 		SubCell: 0
-	Actor222: c2
+	WinVillager2: c2
 		Location: 40,24
 		Owner: Civilians
 		Facing: 640
 		SubCell: 2
-	Actor223: c3
+	WinVillager3: c3
 		Location: 36,25
 		Owner: Civilians
 		Facing: 896
 		SubCell: 2
-	Actor224: c4
+	WinVillager4: c4
 		Location: 41,26
 		Owner: Civilians
 		Facing: 256
@@ -706,23 +708,23 @@ Actors:
 		Location: 44,25
 		Owner: Civilians
 		SubCell: 1
-	Actor226: c6
+	WinVillager5: c6
 		Location: 42,28
 		Owner: Civilians
 		Facing: 256
 		SubCell: 2
-	Actor227: c7
+	WinVillager6: c7
 		Location: 38,26
 		Owner: Civilians
 		Health: 19
 		Facing: 896
 		SubCell: 0
-	Actor228: c8
+	WinVillager7: c8
 		Location: 40,26
 		Owner: Civilians
 		Facing: 128
 		SubCell: 3
-	Actor229: c9
+	WinVillager8: c9
 		Location: 36,22
 		Owner: Civilians
 		Facing: 256
@@ -733,32 +735,32 @@ Actors:
 		Health: 19
 		Facing: 256
 		SubCell: 2
-	Actor231: c2
+	WinVillager9: c2
 		Location: 36,26
 		Owner: Civilians
 		Facing: 256
 		SubCell: 1
-	Actor232: c3
+	WinVillager10: c3
 		Location: 51,26
 		Owner: Civilians
 		Facing: 512
 		SubCell: 2
-	Actor233: c4
+	WinVillager11: c4
 		Location: 55,23
 		Owner: Civilians
 		Facing: 128
 		SubCell: 3
-	Actor234: c5
+	WinVillager12: c5
 		Location: 57,26
 		Owner: Civilians
 		Facing: 640
 		SubCell: 1
-	Actor235: c6
+	WinVillager13: c6
 		Location: 48,26
 		Owner: Civilians
 		Facing: 256
 		SubCell: 3
-	Actor236: c7
+	WinVillager14: c7
 		Location: 42,22
 		Owner: Civilians
 		Facing: 640
@@ -769,7 +771,7 @@ Actors:
 		Health: 19
 		Facing: 512
 		SubCell: 1
-	Actor238: c9
+	WinVillager15: c9
 		Location: 39,29
 		Owner: Civilians
 		Health: 19
@@ -922,7 +924,7 @@ Actors:
 		Location: 52,39
 		Owner: GDI
 	GDIWeap: weap
-		Location: 55,39
+		Location: 55,38
 		Owner: GDI
 	ReinforcementsBikesRally: waypoint
 		Owner: Neutral
@@ -954,6 +956,13 @@ Actors:
 	ReinforcementsSpawnRight: waypoint
 		Owner: Neutral
 		Location: 12,5
+
+	NorthTiberium: waypoint
+		Owner: Neutral
+		Location: 39,9
+	SouthTibTree: SPLIT2
+		Location: 8,55
+		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 
