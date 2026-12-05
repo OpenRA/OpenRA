@@ -134,12 +134,11 @@ secure-second-landing-zone = Secure the second landing zone.
 
 ## nod10a
 kill-gdi-scientist = Kill the GDI scientist.
-destroy-tech-center = Destroy the GDI Research Base.
+cross-river = Cross the river with the Chinook to Dr. Wong.
 
 ## nod10b
 destroy-capture-warfactory = Destroy or capture the Weapons Factory.
 destroy-mammoth-tanks = Destroy the Mammoth tanks in the Research Base.
-keep-commando-alive = Keep your Commando alive.
 
 ## eviction-notice, the-tiberium-strain
 nod-soldier = Nod Soldier
