@@ -7,182 +7,722 @@
    information, see COPYING.
 ]]
 
-RepairThreshold = { easy = 0.3, normal = 0.6, hard = 0.9 }
+-- GDI mission 05a: Repair the GDI base (SCG05EA).
+--
+-- Original trigger times are in tenths of a minute (TD's Time unit is
+-- 6 seconds: HouseClass::AI / TriggerTime = TICKS_PER_MINUTE/10):
+--   prod  Time 2 (12 s)   -> BadGuy production starts.
+--   grd1  Time 5 (30 s)   -> Create Team grd1 (BGGY patrol).
+--   atk1  Time 8 (48 s)   -> Create Team atk11 (LTNK, Move 4-5-9-7).
+--   atk2  Time 30 (180 s) -> Create Team atk1 (E1:3 + E3:2, Move 0-3).
+--   grd2  Time 40 (240 s) -> Create Team grd2 (BGGY, Move 0-1-2, guard).
+--   atk3  Time 50 (300 s) -> Create Team atk2 (E1:2 + E3:3, Move 4-5-9-7-8).
+--   atk4  Time 90 (540 s) -> Create Team atk3 (BGGY:2, Move 4-5-9-7-8).
+--   atk5  Time 100 (600 s)-> Create Team atk4 (LTNK, Move 0-3).
+--   auto  Time 140 (840 s)-> Autocreate: Nod alert, two autocreate teams now
+--                            and more every 5-20 minutes (difficulty range).
+--   grd3  Destroyed (volatile on both grd3 LTNKs) -> Create Team grd3.
+--   hunt  Destroyed (semipersistent on the four tagged Nod buildings)
+--         -> all Nod ground attackers hunt.
+--   air1  Destroyed (semipersistent on the four SAMs) -> GDI airstrike.
+--   xxxx/yyyy Destroyed (semipersistent on the GDI start units / GDI base)
+--         -> lose until delx/dely are triggered by a GDI unit entering
+--         the original cell sets.
+--
+-- Nod production only fills the prebuilt atk1/atk2 infantry quota
+-- (E1:3 + E3:3, reduced by unassigned Guard units); it never runs a
+-- generic E1 loop. Nod start credits: 30 x 100 = 3000.
 
-ActorRemovals =
-{
-	easy = { Actor167, Actor168, Actor190, Actor191, Actor193, Actor194, Actor196, Actor198, Actor200 },
-	normal = { Actor167, Actor194, Actor196, Actor197 },
-	hard = { },
+---@type player
+local GDI
+---@type player
+local Nod
+---@type player
+local AbandonedBase
+
+---@type integer
+local FindBase
+---@type integer
+local EliminateNod
+---@type integer
+local DestroySams
+
+---@type boolean
+local BaseDiscovered = false
+---@type boolean
+local MissionFinished = false
+---@type boolean
+local ProductionStarted = false
+---@type boolean
+local ProductionRunning = false
+---@type boolean
+local AutoTriggered = false
+---@type boolean
+local Grd3Triggered = false
+---@type boolean
+local XXXXActive = true
+---@type boolean
+local YYYYActive = true
+
+-- Keys are ActorID values: actor userdata is not stable across
+-- GetActorsByType calls, and dead actors cannot expose ActorID later.
+---@type table<integer, table>
+local Claims = {}
+---@type table<integer, boolean>
+local Recruitable = {}
+---@type table<string, boolean>
+local AutoCreated = {}
+
+-- Assigned after ProductionTick; teams and kill hooks only call it at runtime.
+local RequestProduction
+
+local TeamDefs = {
+	atk11 = { attackUnits = true, units = { ltnk = 1 }, route = { waypoint4, waypoint5, waypoint9, waypoint7 } },
+	atk1 = { units = { e1 = 3, e3 = 2 }, route = { waypoint0, waypoint1, waypoint2, waypoint3 } },
+	atk2 = { attackUnits = true, units = { e1 = 2, e3 = 3 }, route = { waypoint4, waypoint5, waypoint9, waypoint7, waypoint8 } },
+	atk3 = { units = { bggy = 2 }, route = { waypoint4, waypoint5, waypoint9, waypoint7, waypoint8 } },
+	atk4 = { units = { ltnk = 1 }, route = { waypoint0, waypoint1, waypoint2, waypoint3 } },
+	grd1 = { units = { bggy = 1 }, patrol = true, route = { waypoint4, waypoint5, waypoint10, waypoint5 }, loop = true, wait = 12 },
+	grd2 = { units = { bggy = 1 }, patrol = true, route = { waypoint0, waypoint1, waypoint2 }, loop = false, wait = 30 },
+	grd3 = { units = { ltnk = 1 }, patrol = true, stealFromAny = true, route = { waypoint4, waypoint5, waypoint9 }, loop = false, wait = 30 },
 }
 
-GdiTanks = { "mtnk", "mtnk" }
-GdiApc = { "apc" }
-GdiInfantry = { "e1", "e1", "e1", "e1", "e1", "e2", "e2", "e2", "e2", "e2" }
-GDIBase = { GdiNuke1, GdiNuke2, GdiProc, GdiSilo1, GdiSilo2, GdiPyle, GdiWeap, GdiHarv }
-NodSams = { Sam1, Sam2, Sam3, Sam4 }
-CoreNodBase = { NodConYard, NodRefinery, HandOfNod, Airfield }
-
-Guard1UnitTypes = { "bggy" }
-Guard1Path = { waypoint4.Location, waypoint5.Location, waypoint10.Location }
-Guard1Delay = { easy = DateTime.Minutes(2), normal = DateTime.Minutes(1), hard = DateTime.Seconds(30) }
-Guard2UnitTypes = { "bggy" }
-Guard2Path = { waypoint0.Location, waypoint1.Location, waypoint2.Location }
-Guard3Path = { waypoint4.Location, waypoint5.Location, waypoint9.Location }
-
-AttackDelayMin = { easy = DateTime.Minutes(1), normal = DateTime.Seconds(45), hard = DateTime.Seconds(30) }
-AttackDelayMax = { easy = DateTime.Minutes(2), normal = DateTime.Seconds(90), hard = DateTime.Minutes(1) }
-AttackUnitTypes =
-{
-	easy =
-	{
-		{ factory = HandOfNod, types = { "e1", "e1" } },
-		{ factory = HandOfNod, types = { "e1", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e1", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e3", "e3" } },
-	},
-	normal =
-	{
-		{ factory = HandOfNod, types = { "e1", "e1", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e3", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e1", "e3", "e3" } },
-		{ factory = Airfield, types = { "bggy" } },
-	},
-	hard =
-	{
-		{ factory = HandOfNod, types = { "e1", "e1", "e3", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e1", "e1", "e3", "e3" } },
-		{ factory = HandOfNod, types = { "e1", "e1", "e3", "e3", "e3" } },
-		{ factory = Airfield, types = { "bggy" } },
-		{ factory = Airfield, types = { "ltnk" } },
-	}
+-- TeamTypes with MaxAllowed >= 1 and IsAutocreate=1. Their order is the
+-- original TeamTypes order (atk10, atk9, atk8, atk6, atk5).
+local AutoTeams = {
+	{ name = "atk10", units = { e3 = 2, bggy = 1 }, route = { waypoint0, waypoint1, waypoint2, waypoint3 } },
+	{ name = "atk9", attackUnits = true, units = { e1 = 2, bggy = 1 }, route = { waypoint4, waypoint5, waypoint9, waypoint7 } },
+	{ name = "atk8", attackUnits = true, units = { ltnk = 1 }, route = { waypoint4, waypoint5, waypoint9, waypoint7, waypoint8 } },
+	{ name = "atk6", attackUnits = true, units = { e1 = 2, e3 = 3 }, route = { } },
+	{ name = "atk5", units = { e1 = 4 }, route = { } },
 }
 
-AttackPaths =
-{
-	{ waypoint0.Location, waypoint1.Location, waypoint2.Location, waypoint3.Location },
-	{ waypoint4.Location, waypoint9.Location, waypoint7.Location, waypoint8.Location },
+local ProductionQuota = { e1 = 3, e3 = 3 }
+local ProductionKinds = { "e1", "e3" }
+
+local GDIStartUnits = {
+	GdiStartE1_1, GdiStartE1_2, GdiStartE1_3, GdiStartE1_4,
+	GdiStartE2_1, GdiStartE2_2, GdiStartE2_3, GdiStartE2_4,
+	GdiStartMtnk1, GdiStartMtnk2, GdiStartApc,
 }
 
-Attack = function()
-	local production = Utils.Random(AttackUnitTypes[Difficulty])
-	local path = Utils.Random(AttackPaths)
-	local toBuild = function() return production.types end
-	ProduceUnits(Nod, production.factory, nil, toBuild, function(units)
-		Utils.Do(units, function(unit)
-			unit.Patrol(path, false)
-			IdleHunt(unit)
-		end)
-	end)
+local GDIBaseBuildings = { GdiNuke1, GdiNuke2, GdiProc, GdiSilo1, GdiSilo2, GdiPyle, GdiWeap }
 
-	Trigger.AfterDelay(Utils.RandomInteger(AttackDelayMin[Difficulty], AttackDelayMax[Difficulty]), Attack)
+local NodHuntBuildings = { Airfield, NodConYard, NodRefinery, HandOfNod }
+local NodSams = { Sam1, Sam2, Sam3, Sam4 }
+
+local DelyCells = {
+	CPos.New(40, 56), CPos.New(39, 56), CPos.New(41, 55), CPos.New(40, 55), CPos.New(39, 55),
+	CPos.New(41, 54), CPos.New(40, 54), CPos.New(39, 54), CPos.New(40, 53), CPos.New(39, 53),
+	CPos.New(50, 51), CPos.New(49, 51), CPos.New(48, 51), CPos.New(47, 51), CPos.New(46, 51),
+	CPos.New(55, 50), CPos.New(54, 50), CPos.New(53, 50), CPos.New(52, 50), CPos.New(51, 50),
+	CPos.New(50, 50), CPos.New(49, 50), CPos.New(48, 50), CPos.New(47, 50), CPos.New(46, 50),
+}
+
+local DelxCells = {
+	CPos.New(38, 56), CPos.New(37, 56), CPos.New(38, 55), CPos.New(37, 55), CPos.New(38, 54),
+	CPos.New(37, 54), CPos.New(38, 53), CPos.New(37, 53), CPos.New(55, 49), CPos.New(54, 49),
+	CPos.New(53, 49), CPos.New(52, 49), CPos.New(51, 49), CPos.New(50, 49), CPos.New(49, 49),
+	CPos.New(48, 49), CPos.New(47, 49), CPos.New(55, 48), CPos.New(54, 48), CPos.New(53, 48),
+	CPos.New(52, 48), CPos.New(51, 48), CPos.New(50, 48), CPos.New(49, 48), CPos.New(48, 48),
+	CPos.New(47, 48),
+}
+
+local AlertDelay = {
+	easy = { DateTime.Minutes(16), DateTime.Minutes(40) },
+	normal = { DateTime.Minutes(5), DateTime.Minutes(20) },
+	hard = { DateTime.Minutes(4), DateTime.Minutes(10) },
+}
+
+local function TriggerTime(tenths)
+	return DateTime.Seconds(tenths * 6)
 end
 
-Guard1Action = function()
-	ProduceUnits(Nod, Airfield, nil, function() return Guard1UnitTypes end, function(units)
-		Trigger.OnAllKilled(units, function()
-			Trigger.AfterDelay(Guard1Delay[Difficulty], Guard1Action)
-		end)
-
-		Utils.Do(units, function(unit)
-			unit.Patrol(Guard1Path, true, DateTime.Seconds(7))
-		end)
-	end)
+---@param actor actor
+local function SetDefendStance(actor)
+	if not actor.IsDead and actor.HasProperty("Stance") then
+		actor.Stance = "Defend"
+	end
 end
 
-Guard2Action = function()
-	ProduceUnits(Nod, Airfield, nil, function() return Guard2UnitTypes end, function(units)
-		Utils.Do(units, function(unit)
-			unit.Patrol(Guard2Path, true, DateTime.Seconds(5))
-		end)
-	end)
-end
+-- Forward declarations: HuntUnit uses the unit-only helper defined below.
+local NearestGDIUnit
+local HuntGDIUnits
+local HuntCallbackRegistered = {}
 
-DiscoverGDIBase = function(actor, discoverer)
-	if BaseDiscovered or not discoverer == GDI then
+---@param actor actor
+local function HuntUnit(actor)
+	if actor.IsDead or not actor.HasProperty("Hunt") then
 		return
 	end
 
-	Utils.Do(GDIBase, function(actor)
-		actor.Owner = GDI
-	end)
+	if actor.HasProperty("Stance") then
+		actor.Stance = "AttackAnything"
+	end
 
-	BaseDiscovered = true
+	local key = actor.ActorID
+	if not HuntCallbackRegistered[key] then
+		Trigger.Clear(actor, "OnIdle")
+		HuntCallbackRegistered[key] = true
+		Trigger.OnIdle(actor, function() HuntUnit(actor) end)
+	end
 
-	EliminateNod = AddPrimaryObjective(GDI, "eliminate-nod")
-	GDI.MarkCompletedObjective(FindBase)
-
-	Attack()
+	HuntGDIUnits(actor)
 end
 
-SetupWorld = function()
-	Utils.Do(ActorRemovals[Difficulty], function(unit)
-		unit.Destroy()
+local function AllToHunt()
+	if MissionFinished then
+		return
+	end
+
+	-- TD's Do_All_To_Hunt detaches the units from their teams and sets the
+	-- Hunt mission, so later team orders must not reclaim them.
+	for key in pairs(Claims) do
+		Claims[key] = nil
+	end
+	Utils.Do(Nod.GetGroundAttackers(), function(actor)
+		Recruitable[actor.ActorID] = false
+		HuntUnit(actor)
 	end)
+	RequestProduction()
+end
 
-	Media.PlaySpeechNotification(GDI, "Reinforce")
-	Reinforcements.Reinforce(GDI, GdiTanks, { GdiTankEntry.Location, GdiTankRallyPoint.Location }, DateTime.Seconds(1), function(actor) actor.Stance = "Defend" end)
-	Reinforcements.Reinforce(GDI, GdiApc, { GdiApcEntry.Location, GdiApcRallyPoint.Location }, DateTime.Seconds(1), function(actor) actor.Stance = "Defend" end)
-	Reinforcements.Reinforce(GDI, GdiInfantry, { GdiInfantryEntry.Location, GdiInfantryRallyPoint.Location }, 15, function(actor) actor.Stance = "Defend" end)
+---Recruit a Create Team / Autocreate team from existing units. The original
+---team waits until it has its full composition before starting its mission.
+---Later teams may take members from an active patrol team, matching TD's
+---TeamClass::Add behaviour for non-defensive Guard units.
+---@param composition table<string, integer>
+---@param kind string
+---@param allowSteal boolean
+---@param stealFromAny boolean
+---@param onReady fun(team: table)
+local function FormTeam(composition, kind, allowSteal, stealFromAny, onReady)
+	local remaining = {}
+	local order = {}
+	local wanted = 0
+	for actorType, count in pairs(composition) do
+		remaining[actorType] = count
+		order[#order + 1] = actorType
+		wanted = wanted + count
+	end
+	table.sort(order)
 
-	Trigger.OnPlayerDiscovered(AbandonedBase, DiscoverGDIBase)
+	local team = {}
+	local teamObject = { kind = kind, members = team, keys = {}, active = false }
 
-	RepairNamedActors(Nod, RepairThreshold[Difficulty])
+	local function Take(actor)
+		local key = actor.ActorID
+		Claims[key] = teamObject
+		team[#team + 1] = actor
+		teamObject.keys[#teamObject.keys + 1] = key
+		RequestProduction()
+	end
 
-	Trigger.OnAllKilled(NodSams, function()
-		GDI.MarkCompletedObjective(DestroySAMs)
-		Actor.Create("airstrike.proxy", true, { Owner = GDI })
-	end)
+	local function Try()
+		if MissionFinished then
+			return
+		end
 
-	Trigger.AfterDelay(0, function()
-		GdiHarv.Stop()
-	end)
+		for index = #team, 1, -1 do
+			local actor = team[index]
+			if actor.IsDead then
+				local key = teamObject.keys[index]
+				remaining[actor.Type] = (remaining[actor.Type] or 0) + 1
+				if Claims[key] == teamObject then
+					Claims[key] = nil
+				end
+				table.remove(team, index)
+				table.remove(teamObject.keys, index)
+			end
+		end
 
-	if Difficulty ~= "easy" then
-		Trigger.OnDamaged(NodHarv, function()
-			Utils.Do(Nod.GetGroundAttackers(), function(unit)
-				unit.AttackMove(NodHarv.Location)
-				if Difficulty == "hard" then
-					IdleHunt(unit)
+		for _, actorType in ipairs(order) do
+			local needed = remaining[actorType] or 0
+			if needed > 0 then
+				for _, actor in ipairs(Nod.GetActorsByType(actorType)) do
+					if needed <= 0 then
+						break
+					end
+					local key = actor.ActorID
+					if Recruitable[key] and not Claims[key] and not actor.IsDead then
+						Take(actor)
+						needed = needed - 1
+						remaining[actorType] = needed
+					end
+				end
+
+				if needed > 0 and allowSteal then
+					for _, actor in ipairs(Nod.GetActorsByType(actorType)) do
+						if needed <= 0 then
+							break
+						end
+						local claim = Claims[actor.ActorID]
+						if claim and claim.active and (stealFromAny or claim.kind == "patrol") and not actor.IsDead then
+							Take(actor)
+							needed = needed - 1
+							remaining[actorType] = needed
+						end
+					end
+				end
+			end
+		end
+
+		if #team >= wanted then
+			onReady(teamObject)
+			return
+		end
+
+		Trigger.AfterDelay(DateTime.Seconds(3), Try)
+	end
+
+	Try()
+end
+
+---@param actor actor
+---@return actor|nil
+NearestGDIUnit = function(actor)
+	local best
+	local bestDistance
+	for _, unit in ipairs(GDI.GetActors()) do
+		if not unit.IsDead and unit.IsInWorld and unit.HasProperty("Move") then
+			local distance = math.abs(unit.Location.X - actor.Location.X)
+				+ math.abs(unit.Location.Y - actor.Location.Y)
+			if bestDistance == nil or distance < bestDistance then
+				best = unit
+				bestDistance = distance
+			end
+		end
+	end
+	return best
+end
+
+---Attack Units teams must not target the abandoned GDI base (only mobile GDI units).
+---@param actor actor
+HuntGDIUnits = function(actor)
+	if actor.IsDead then
+		return
+	end
+
+	local target = NearestGDIUnit(actor)
+	if target ~= nil then
+		actor.Attack(target)
+	elseif actor.HasProperty("Stop") then
+		actor.Stop()
+	end
+end
+
+---@param team table
+---@param route actor[]
+---@param attackUnits boolean
+local function OrderTeam(team, route, attackUnits)
+	team.active = true
+	for index, actor in ipairs(team.members) do
+		if not actor.IsDead and Claims[team.keys[index]] == team then
+			if actor.HasProperty("Stance") then
+				actor.Stance = "AttackAnything"
+			end
+			Utils.Do(route, function(point)
+				if not point.IsDead then
+					actor.AttackMove(point.Location, 2)
 				end
 			end)
+			if attackUnits or not BaseDiscovered then
+				HuntGDIUnits(actor)
+				Trigger.OnIdle(actor, function() HuntGDIUnits(actor) end)
+			else
+				if actor.HasProperty("Hunt") then
+					actor.Hunt()
+				end
+				IdleHunt(actor)
+			end
+		end
+	end
+end
+
+---@param team table
+---@param route actor[]
+---@param loop boolean
+---@param wait integer
+local function PatrolTeam(team, route, loop, wait)
+	team.active = true
+	local cells = {}
+	Utils.Do(route, function(point)
+		if not point.IsDead then
+			cells[#cells + 1] = point.Location
+		end
+	end)
+	for index, actor in ipairs(team.members) do
+		if not actor.IsDead and Claims[team.keys[index]] == team then
+			if actor.HasProperty("Stance") then
+				actor.Stance = "Defend"
+			end
+			if #cells > 0 then
+				if loop then
+					actor.Patrol(cells, true, DateTime.Seconds(wait))
+				else
+					Utils.Do(cells, function(cell)
+						actor.AttackMove(cell, 2)
+					end)
+				end
+			end
+		end
+	end
+end
+
+---@param name string
+local function CreateTeam(name)
+	local def = TeamDefs[name]
+	if not def then
+		return
+	end
+
+	FormTeam(def.units, def.patrol and "patrol" or "attack", not def.patrol or def.stealFromAny == true, def.stealFromAny == true, function(team)
+		if def.patrol then
+			PatrolTeam(team, def.route, def.loop, def.wait)
+		else
+			OrderTeam(team, def.route, def.attackUnits == true)
+		end
+	end)
+end
+
+---@param count integer
+local function CreateAutoTeams(count)
+	for _ = 1, count do
+		local nextTeam
+		for _, def in ipairs(AutoTeams) do
+			if not AutoCreated[def.name] then
+				nextTeam = def
+				break
+			end
+		end
+
+		if not nextTeam then
+			return false
+		end
+
+		AutoCreated[nextTeam.name] = true
+		FormTeam(nextTeam.units, "attack", true, true, function(team)
+			OrderTeam(team, nextTeam.route, nextTeam.attackUnits == true)
 		end)
 	end
 
-	Trigger.AfterDelay(DateTime.Seconds(45), Guard1Action)
-	Trigger.AfterDelay(DateTime.Minutes(3), Guard2Action)
+	return true
+end
 
-	Trigger.OnKilled(GuardTank1, function()
-		if not GuardTank2.IsDead then
-			GuardTank2.Patrol(Guard3Path, true, DateTime.Seconds(11))
+local function HasAutoTeams()
+	for _, def in ipairs(AutoTeams) do
+		if not AutoCreated[def.name] then
+			return true
+		end
+	end
+	return false
+end
+
+local function ScheduleAutoTeams()
+	if MissionFinished or not HasAutoTeams() then
+		return
+	end
+
+	local range = AlertDelay[Difficulty] or AlertDelay.normal
+	local delay = Utils.RandomInteger(range[1], range[2])
+	Trigger.AfterDelay(delay, function()
+		if MissionFinished then
+			return
+		end
+		CreateAutoTeams(2)
+		ScheduleAutoTeams()
+	end)
+end
+
+local function ActivateAuto()
+	if AutoTriggered or MissionFinished then
+		return
+	end
+
+	AutoTriggered = true
+	CreateAutoTeams(2)
+	ScheduleAutoTeams()
+end
+
+local function CountRecruitable(actorType)
+	local count = 0
+	for _, actor in ipairs(Nod.GetActorsByType(actorType)) do
+		if Recruitable[actor.ActorID] and not Claims[actor.ActorID] and not actor.IsDead then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+local function ProductionTick()
+	ProductionRunning = true
+	if MissionFinished or not ProductionStarted then
+		ProductionRunning = false
+		return
+	end
+
+	if HandOfNod.IsDead or HandOfNod.Owner ~= Nod then
+		ProductionRunning = false
+		return
+	end
+
+	local bestType
+	local bestNeed = 0
+	for _, actorType in ipairs(ProductionKinds) do
+		local need = ProductionQuota[actorType] - CountRecruitable(actorType)
+		if need > bestNeed then
+			bestType = actorType
+			bestNeed = need
+		end
+	end
+
+	if not bestType then
+		ProductionRunning = false
+		return
+	end
+
+	if Nod.Cash < Actor.Cost(bestType) then
+		Trigger.AfterDelay(DateTime.Seconds(10), ProductionTick)
+		return
+	end
+
+	local function Next()
+		Trigger.AfterDelay(DateTime.Seconds(2), ProductionTick)
+	end
+
+	if not HandOfNod.Build({ bestType }, function(units)
+		Utils.Do(units, function(actor)
+			Recruitable[actor.ActorID] = true
+			SetDefendStance(actor)
+		end)
+		Next()
+	end) then
+		Trigger.AfterDelay(DateTime.Seconds(3), ProductionTick)
+	end
+end
+
+RequestProduction = function()
+	if ProductionRunning or not ProductionStarted or MissionFinished then
+		return
+	end
+
+	ProductionRunning = true
+	ProductionTick()
+end
+
+local function StartNodProduction()
+	if ProductionStarted or MissionFinished then
+		return
+	end
+
+	ProductionStarted = true
+	RequestProduction()
+end
+
+local function SpawnGDIHarv()
+	if GdiProc.IsDead or GdiProc.Owner ~= GDI then
+		return
+	end
+
+	if GdiHarv ~= nil and not GdiHarv.IsDead and GdiHarv.Owner ~= Nod then
+		if GdiHarv.Owner ~= GDI then
+			GdiHarv.Owner = GDI
+		end
+		return
+	end
+
+	if #GDI.GetActorsByType("harv") > 0 then
+		return
+	end
+
+	Actor.Create("harv", true, {
+		Owner = GDI,
+		Location = CPos.New(GdiProc.Location.X - 2, GdiProc.Location.Y + 2),
+		Facing = Angle.SouthWest,
+	})
+end
+
+local function StartGDIHarv()
+	local harv = GDI.GetActorsByType("harv")[1]
+	if harv ~= nil and harv.HasProperty("FindResources") then
+		harv.FindResources()
+	end
+end
+
+local function DiscoverGDIBase(_, discoverer)
+	if BaseDiscovered or MissionFinished or discoverer ~= GDI then
+		return
+	end
+
+	Utils.Do(AbandonedBase.GetActors(), function(actor)
+		if actor.HasProperty("Health") then
+			actor.Owner = GDI
+			SetDefendStance(actor)
 		end
 	end)
 
-	GuardTank1.Patrol(Guard3Path, true, DateTime.Seconds(11))
+	BaseDiscovered = true
+	EliminateNod = AddPrimaryObjective(GDI, "eliminate-nod")
+	GDI.MarkCompletedObjective(FindBase)
+
+	SpawnGDIHarv()
+	StartGDIHarv()
+end
+
+local function MissionLost()
+	if MissionFinished then
+		return
+	end
+
+	MissionFinished = true
+	if BaseDiscovered and EliminateNod then
+		GDI.MarkFailedObjective(EliminateNod)
+	else
+		GDI.MarkFailedObjective(FindBase)
+	end
+end
+
+local function MissionWon()
+	if MissionFinished then
+		return
+	end
+
+	MissionFinished = true
+	if not BaseDiscovered then
+		GDI.MarkCompletedObjective(FindBase)
+	end
+	if EliminateNod then
+		GDI.MarkCompletedObjective(EliminateNod)
+	end
+end
+
+local function GDIHasNoRequiredUnits()
+	if not GDI.HasNoRequiredUnits() then
+		return false
+	end
+
+	if not BaseDiscovered then
+		for _, building in ipairs(GDIBaseBuildings) do
+			-- Original GDI base buildings are GoodGuy-owned from the start;
+			-- a Nod capture removes them from All Destroyed.
+			if not building.IsDead and building.Owner == AbandonedBase then
+				return false
+			end
+		end
+	end
+
+	return true
+end
+
+local function SetupWorld()
+	Utils.Do(GDI.GetActors(), SetDefendStance)
+	Utils.Do(Nod.GetActors(), SetDefendStance)
+	if GdiHarv ~= nil then
+		GdiHarv.Stop()
+	end
+
+	-- Guard-mission units are recruitable; Area Guard, Sticky, Hunt and
+	-- Harvest units are not (TeamClass::Add).
+	Utils.Do({ Actor167, Actor168, Actor171, Actor172, Actor173, Actor174, Actor175, Actor176, GuardTank1, GuardTank2 }, function(actor)
+		Recruitable[actor.ActorID] = true
+	end)
+
+	Trigger.OnPlayerDiscovered(AbandonedBase, DiscoverGDIBase)
+
+	Trigger.OnAllKilled(GDIStartUnits, function()
+		if XXXXActive then
+			MissionLost()
+		end
+	end)
+
+	Trigger.OnAllKilled(GDIBaseBuildings, function()
+		if YYYYActive then
+			MissionLost()
+		end
+	end)
+
+	Trigger.OnAllKilled(NodSams, function()
+		if MissionFinished then
+			return
+		end
+		GDI.MarkCompletedObjective(DestroySams)
+		Actor.Create("airstrike.proxy", true, { Owner = GDI })
+	end)
+
+	Trigger.OnAllKilled(NodHuntBuildings, AllToHunt)
+
+	Trigger.OnEnteredFootprint(DelyCells, function(actor, id)
+		if MissionFinished or actor.Owner ~= GDI or not actor.HasProperty("Move") then
+			return
+		end
+		Trigger.RemoveFootprintTrigger(id)
+		YYYYActive = false
+	end)
+
+	Trigger.OnEnteredFootprint(DelxCells, function(actor, id)
+		if MissionFinished or actor.Owner ~= GDI or not actor.HasProperty("Move") then
+			return
+		end
+		Trigger.RemoveFootprintTrigger(id)
+		XXXXActive = false
+	end)
+
+	Trigger.OnKilled(GuardTank1, function()
+		if Grd3Triggered then
+			return
+		end
+		Grd3Triggered = true
+		CreateTeam("grd3")
+	end)
+
+	Trigger.OnKilled(GuardTank2, function()
+		if Grd3Triggered then
+			return
+		end
+		Grd3Triggered = true
+		CreateTeam("grd3")
+	end)
+
+	Trigger.AfterDelay(TriggerTime(2), StartNodProduction)
+	Trigger.AfterDelay(TriggerTime(5), function() CreateTeam("grd1") end)
+	Trigger.AfterDelay(TriggerTime(8), function() CreateTeam("atk11") end)
+	Trigger.AfterDelay(TriggerTime(30), function() CreateTeam("atk1") end)
+	Trigger.AfterDelay(TriggerTime(40), function() CreateTeam("grd2") end)
+	Trigger.AfterDelay(TriggerTime(50), function() CreateTeam("atk2") end)
+	Trigger.AfterDelay(TriggerTime(90), function() CreateTeam("atk3") end)
+	Trigger.AfterDelay(TriggerTime(100), function() CreateTeam("atk4") end)
+	Trigger.AfterDelay(TriggerTime(140), ActivateAuto)
 end
 
 WorldLoaded = function()
-	AbandonedBase = Player.GetPlayer("AbandonedBase")
 	GDI = Player.GetPlayer("GDI")
 	Nod = Player.GetPlayer("Nod")
+	AbandonedBase = Player.GetPlayer("AbandonedBase")
 
 	InitObjectives(GDI)
+	RepairNamedActors(Nod, 0.25)
 
-	NodObjective = AddPrimaryObjective(Nod, "")
 	FindBase = AddPrimaryObjective(GDI, "find-gdi-base")
-	DestroySAMs = AddSecondaryObjective(GDI, "destroy-sams")
+	DestroySams = AddSecondaryObjective(GDI, "destroy-sams")
+
+	Nod.Cash = 3000
+
+	Camera.Position = GdiStartMtnk1.CenterPosition
 
 	SetupWorld()
-
-	Camera.Position = GdiTankRallyPoint.CenterPosition
 end
 
 Tick = function()
-	if DateTime.GameTime > 2 and GDI.HasNoRequiredUnits() then
-		Nod.MarkCompletedObjective(NodObjective)
+	if MissionFinished then
+		return
 	end
 
-	if BaseDiscovered and Nod.HasNoRequiredUnits() then
-		GDI.MarkCompletedObjective(EliminateNod)
+	if DateTime.GameTime > 2 and GDIHasNoRequiredUnits() then
+		MissionLost()
+		return
+	end
+
+	if Nod.HasNoRequiredUnits() then
+		MissionWon()
 	end
 end
