@@ -44,7 +44,8 @@ defend-bialystok = Defend the town of Białystok.
 find-gdi-base = Find the GDI base.
 
 ## gdi06
-destroy-nod-building = Destroy the Nod ********.
+destroy-nod-building = Infiltrate the Nod base and destroy one main building.
+destroy-island-sams = Destroy both island SAM sites to allow reinforcements.
 
 ## gdi07
 destroy-nod = Destroy remaining Nod structures and units.
