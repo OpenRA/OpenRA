@@ -930,6 +930,9 @@ Actors:
 		Owner: Nod
 		Facing: 640
 		SubCell: 1
+	Actor280: split2
+		Location: 29,13
+		Owner: Neutral
 	waypoint27: waypoint
 		Location: 32,32
 		Owner: Neutral
