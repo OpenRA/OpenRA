@@ -147,7 +147,6 @@ WorldLoaded = function()
 	Neutral = Player.GetPlayer("Neutral")
 
 	GDI.Cash = 5000
-	Nod.Cash = 2000
 
 	Camera.Position = Map.CenterOfCell(waypoint26.Location)
 

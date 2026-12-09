@@ -241,6 +241,26 @@ local BasePlan = {
 	{ "gun", 46, 20 },
 }
 
+local SupportQueue = { silo = true, gun = true }
+
+local function QueueFor(kind)
+	return SupportQueue[kind] and "Support.Nod" or "Building.Nod"
+end
+
+-- campaign-ai's default CA.Footprints only lists GDI structures; pass an
+-- extended mission-local table so hand (2x3) and afld (4x3) do not fall back
+-- to 1x1 during SiteFree checks.
+local RebuildFootprints = {}
+for kind, size in pairs(AI.Footprints or {}) do
+	RebuildFootprints[kind] = size
+end
+RebuildFootprints.hand = { 2, 3 }
+RebuildFootprints.afld = { 4, 3 }
+RebuildFootprints.gun = { 1, 1 }
+RebuildFootprints.sam = { 2, 1 }
+RebuildFootprints.obli = { 1, 1 }
+RebuildFootprints.tmpl = { 3, 3 }
+
 local function LiveMembers(team)
 	local live = {}
 	for _, entry in ipairs(team.members) do
@@ -301,9 +321,11 @@ local function TryFillTeam(team)
 		if missing > 0 then
 			local candidates = {}
 			for _, actor in ipairs(AI.GetActorsByType(Nod, kind)) do
-				local key = AI.ActorKey(actor)
-				if AI.IsLive(actor) and Recruitable[key] == kind and Claims[key] == nil then
-					candidates[#candidates + 1] = { actor = actor, key = key }
+				if AI.IsLive(actor) then
+					local key = AI.ActorKey(actor)
+					if Recruitable[key] == kind and Claims[key] == nil then
+						candidates[#candidates + 1] = { actor = actor, key = key }
+					end
 				end
 			end
 			table.sort(candidates, function(a, b)
@@ -487,9 +509,11 @@ end
 local function UnteamedCount(kind)
 	local count = 0
 	for _, actor in ipairs(AI.GetActorsByType(Nod, kind)) do
-		local key = AI.ActorKey(actor)
-		if AI.IsLive(actor) and Recruitable[key] == kind and Claims[key] == nil then
-			count = count + 1
+		if AI.IsLive(actor) then
+			local key = AI.ActorKey(actor)
+			if Recruitable[key] == kind and Claims[key] == nil then
+				count = count + 1
+			end
 		end
 	end
 	return count
@@ -605,10 +629,10 @@ local function RebuildTick()
 	if #AI.GetActorsByType(Nod, "fact") == 0 then return end
 	if DateTime.GameTime < NextRebuildTime then return end
 
-	local siteOptions = { owner = Nod }
+	local siteOptions = { owner = Nod, footprints = RebuildFootprints }
 	local options = {
 		player = Nod,
-		queueFor = function() return "Building.Nod" end,
+		queueFor = QueueFor,
 		siteOptions = siteOptions,
 		isActive = function() return not MissionFinished and not AllHunting end,
 		onComplete = function(building)
@@ -625,7 +649,7 @@ local function RebuildTick()
 			-- blocked; do not relocate the rebuild.
 			if AI.SiteFree(entry, siteOptions) then
 				if AI.TryRebuildEntry(nodBase, entry, options) then
-					local buildTime = Actor.BuildTime(entry[1], "Building.Nod")
+					local buildTime = Actor.BuildTime(entry[1], QueueFor(entry[1]))
 					NextRebuildTime = DateTime.GameTime
 						+ math.floor(buildTime * (Settings.rebuildTimeMultiplier - 1))
 				end
@@ -691,6 +715,9 @@ function StartNodAI(gdi, nod)
 	GDI, Nod = gdi, nod
 	Nod.Cash = Settings.nodStartCash
 
+	AI.ConfigureLand({ minX = 4, maxX = 61, minY = 1, maxY = 50, stride = 64 })
+	AI.BuildLandRegions()
+
 	nodBase = AI.NewBase({
 		player = Nod,
 		yard = { 55, 14 },
@@ -712,6 +739,7 @@ function StartNodAI(gdi, nod)
 		-- Team members keep their route; only unclaimed base guards are pulled
 		-- toward attackers.
 		exclude = function(actor)
+			if not AI.IsLive(actor) then return false end
 			return Claims[AI.ActorKey(actor)] ~= nil
 		end,
 	}
