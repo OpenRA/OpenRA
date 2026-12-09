@@ -75,10 +75,14 @@ local function IsLive(actor)
 end
 
 -- Actor wrappers are not guaranteed to keep Lua table identity across
--- callbacks. Use the stable ActorID when the engine exposes it.
+-- callbacks. Use the stable ActorID when the engine exposes it, and fall back
+-- to the table on older engine DLLs. A disposed actor no longer exposes
+-- ActorID, so only call this on live actors (IsLive/IsDead are safe on dead
+-- actors); a key needed after death must be the one frozen at registration.
 local function EconomyActorKey(actor)
 	if actor == nil then return nil end
-	if actor.HasProperty("ActorID") then return actor.ActorID end
+	local ok, id = pcall(function() return actor.ActorID end)
+	if ok and id ~= nil then return id end
 	return actor
 end
 
@@ -573,14 +577,19 @@ local function AllOutAttack(base, target)
 	end
 
 	for _, orca in ipairs(base.player.GetActorsByType("orca")) do
-		local orcaKey = EconomyActorKey(orca)
-		if IsLive(orca) and orca.IsInWorld and not retreatingOrcas[orcaKey] then
-			if orca.HasProperty("Stance") then orca.Stance = "AttackAnything" end
-			if orca.HasProperty("Stop") then orca.Stop() end
-			if orca.HasProperty("AttackMove") and #route > 0 then
-				orca.AttackMove(target.Location, 2)
-			else
-				IdleHunt(orca)
+		-- Only read the key on a live Orca: a dead one no longer exposes
+		-- ActorID and would yield the actor table instead of its stored
+		-- numeric key.
+		if IsLive(orca) and orca.IsInWorld then
+			local orcaKey = EconomyActorKey(orca)
+			if orcaKey ~= nil and not retreatingOrcas[orcaKey] then
+				if orca.HasProperty("Stance") then orca.Stance = "AttackAnything" end
+				if orca.HasProperty("Stop") then orca.Stop() end
+				if orca.HasProperty("AttackMove") and #route > 0 then
+					orca.AttackMove(target.Location, 2)
+				else
+					IdleHunt(orca)
+				end
 			end
 		end
 	end
@@ -690,7 +699,7 @@ end
 local function OrcaDamaged(base, orca, attacker, damage)
 	if MissionFinished or base == nil or damage == nil or damage <= 0 or not IsLive(orca) then return end
 	local key = EconomyActorKey(orca)
-	if retreatingOrcas[key] then return end
+	if key == nil or retreatingOrcas[key] then return end
 	if orca.Health * 4 > orca.MaxHealth or LocalBuilding(base, "hpad") == nil then return end
 	retreatingOrcas[key] = true
 	orca.Stop()
@@ -701,8 +710,8 @@ local function GuardOrca(base, orca)
 	if not IsLive(orca) or orca.Type ~= "orca" then return end
 	Guard(orca)
 	local key = EconomyActorKey(orca)
-	if base ~= nil then orcaBase[key] = base end
-	if not orcaHandled[key] then
+	if base ~= nil and key ~= nil then orcaBase[key] = base end
+	if key ~= nil and not orcaHandled[key] then
 		orcaHandled[key] = true
 		Trigger.OnDamaged(orca, function(actor, attacker, damage)
 			OrcaDamaged(orcaBase[EconomyActorKey(actor)] or BaseForPlayer(actor.Owner) or BaseAt(actor.Location), actor, attacker, damage)
@@ -719,14 +728,17 @@ local function OrcaWatch()
 	if MissionFinished then return end
 	for _, player in ipairs(gdiPlayers) do
 		for _, orca in ipairs(player.GetActorsByType("orca")) do
-			local key = EconomyActorKey(orca)
-			if IsLive(orca) and retreatingOrcas[key] then
-				local base = orcaBase[key] or BaseForPlayer(orca.Owner) or BaseAt(orca.Location)
-				if base == nil or LocalBuilding(base, "hpad") == nil or orca.Health * 10 >= orca.MaxHealth * 9 then
-					retreatingOrcas[key] = nil
-					if base ~= nil and base.defending then
-						if orca.HasProperty("Stance") then orca.Stance = "AttackAnything" end
-						IdleHunt(orca)
+			-- Read the key only on a live Orca (see AllOutAttack).
+			if IsLive(orca) then
+				local key = EconomyActorKey(orca)
+				if key ~= nil and retreatingOrcas[key] then
+					local base = orcaBase[key] or BaseForPlayer(orca.Owner) or BaseAt(orca.Location)
+					if base == nil or LocalBuilding(base, "hpad") == nil or orca.Health * 10 >= orca.MaxHealth * 9 then
+						retreatingOrcas[key] = nil
+						if base ~= nil and base.defending then
+							if orca.HasProperty("Stance") then orca.Stance = "AttackAnything" end
+							IdleHunt(orca)
+						end
 					end
 				end
 			end
@@ -736,13 +748,24 @@ local function OrcaWatch()
 end
 
 local function TrackHarvester(base, harv)
-	if harv == nil or base == nil then return end
+	-- IsDead is a BaseActorProperty and stays readable after disposal, so
+	-- this guard is safe on dead actors: a disposed harvester must never be
+	-- (re-)registered (its ActorID is gone, so the key would mismatch).
+	if base == nil or not IsLive(harv) then return end
 	local key = EconomyActorKey(harv)
-	if trackedHarvesters[key] then return end
+	if key == nil or trackedHarvesters[key] then return end
 	trackedHarvesters[key] = true
 	base.harvester = harv
 	Trigger.OnKilled(harv, function(_, killer)
-		if EconomyActorKey(base.harvester) == key then base.harvester = nil end
+		-- Clean up by the key frozen while the harvester was alive, never by
+		-- recomputing it from the dead actor.
+		trackedHarvesters[key] = nil
+		-- The actor is already dead here and no longer exposes ActorID; clear
+		-- the primary pointer by liveness/identity instead of recomputing it.
+		if not IsLive(base.harvester) or base.harvester == harv
+			or EconomyActorKey(base.harvester) == key then
+			base.harvester = nil
+		end
 		Trigger.AfterDelay(1, function()
 			RebuildHarvester(base, killer)
 			RequestRelief(base)
