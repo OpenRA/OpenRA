@@ -1422,12 +1422,14 @@ local function SellForEconomy(base, need, mode)
 	-- Selling for a harvester/MCV cannot help while its factory is missing,
 	-- still being built, or busy with another item. This was how the west
 	-- base stripped its helipads while waiting for a jammed weapons factory.
+	local hasFact = LocalBuilding(base, "fact") ~= nil
+	local hasProc = LocalBuilding(base, "proc") ~= nil
 	local factory = LocalBuilding(base, "weap")
 	local factoryUnavailable = base.rebuildingKind == "weap" or factory == nil
 		or (factory.HasProperty("IsProducing") and factory.IsProducing("harv"))
-	local harvesterNeed = need > 0 and need <= Actor.Cost("harv")
+	local harvesterNeed = hasFact and hasProc and need > 0 and need <= Actor.Cost("harv")
 		and LiveHarvesterCount(base) == 0 and not base.harvesterBuilding
-	local mcvNeed = need > 0 and need <= Actor.Cost("mcv")
+	local mcvNeed = not hasFact and need > 0 and need <= Actor.Cost("mcv")
 		and LocalBuilding(base, "mcv") == nil and not base.mcvBuilding
 	if (harvesterNeed or mcvNeed) and factoryUnavailable then
 		if base.lastSaleBlockLog == nil
