@@ -684,7 +684,7 @@ local function ClusterScore(actor, mobileOnly)
 end
 
 local function FindAirstrikeTarget()
-	local best, bestScore
+	local best, bestScore, bestKey
 
 	local function consider(actor, mobileOnly)
 		-- The candidate itself must be a valid strike target: no aircraft
@@ -694,9 +694,12 @@ local function FindAirstrikeTarget()
 			return
 		end
 		local score = ClusterScore(actor, mobileOnly)
+		-- Tie-break on the frozen ActorKey (pcall-safe), never on a direct
+		-- ActorID read: a disposed actor has no such property any more.
+		local key = AI.ActorKey(actor)
 		if best == nil or score > bestScore
-			or (score == bestScore and actor.ActorID < best.ActorID) then
-			best, bestScore = actor, score
+			or (score == bestScore and key ~= nil and bestKey ~= nil and key < bestKey) then
+			best, bestScore, bestKey = actor, score, key
 		end
 	end
 

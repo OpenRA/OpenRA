@@ -38,9 +38,11 @@ HARV:
 		SearchFromHarvesterRadius: 20
 
 # The original places a single wooden crate inside the cyclone-fenced pen in
-# the north-east of the GDI base. Vanilla WCRATE is decorative, so give the
-# pickup a fixed cash bonus instead of the original random goodie.
-WCRATE:
+# the north-east of the GDI base (59,6). The port places a MoneyCrate there
+# (same wcrate image, see map.yaml): the stock WCRATE actor has no
+# CrateAction at all and would be inert. Give the pickup a fixed cash bonus
+# of 1000 instead of the original random goodie (Checkliste H7).
+MoneyCrate:
 	GiveCashCrateAction:
 		Amount: 1000
 		SelectionShares: 1
