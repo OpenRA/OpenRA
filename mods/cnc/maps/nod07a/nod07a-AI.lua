@@ -241,7 +241,7 @@ MaintenanceTick = function()
 end
 
 function InitAI()
-	AI.ConfigureLand({ minX = 2, maxX = 60, minY = 6, maxY = 61, stride = 64 })
+	AI.ConfigureLand({ minX = 2, maxX = 59, minY = 6, maxY = 60, stride = 64 })
 	AI.BuildLandRegions()
 
 	GDIHome = AI.NewBase({
