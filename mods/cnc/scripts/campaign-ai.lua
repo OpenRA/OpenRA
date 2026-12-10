@@ -22,24 +22,10 @@
 --   * small funds and storage helpers
 --   * xpcall-based tick safety
 --
--- Status: bad-neighborhood, deceit, eviction-notice, cloak-and-dagger,
--- hostile-takeover and under-siege use this module. The scheduler, unit
--- self-defence, engineer capture, per-pad Orcas, "n-th building" start,
--- one-shot cell triggers, counter-attack helpers (2026-11-17) and the
--- type-filtered team formation / timed special threat (under-siege,
--- 2026-11-17) and cloak-aware scripted targeting (CA.IsCloaked,
--- CA.ClosestEnemy; under-siege playtest 2026-11-18) are covered by
--- harness/campaign-ai-harness.lua.
---
--- Verified by both older ports:
--- land/pool/orders, damage response, idle defence, Orca handling,
--- CA.FindFreeCell/FindFreeSite/SiteFree, CA.MissingBuilding/BuildQueue,
--- CA.TryRebuildEntry/MaintainBase, CA.QueueUnit/TryQueueFromPool,
--- CA.MaintainHarvesters/ReplaceHarvester and CA.RecallReserve.
--- Kept for future missions but not called by any mission yet:
--- CA.SafeTick, CA.SiteOccupied, CA.IsStartingLand, CA.AllOutAttack,
--- CA.StartBaseDefense and CA.Log. Treat those as "not yet verified by a
--- mission". CA.StartBaseDefense is intentionally not used by
+-- Used by the Nod Covert Ops, Nod 02-10, and GDI 07+ campaign missions.
+-- Kept for future missions (unit-tested, not yet called by a campaign script):
+-- CA.SafeTick, CA.SiteOccupied, CA.IsStartingLand, CA.AllOutAttack and
+-- CA.StartBaseDefense. CA.StartBaseDefense is intentionally not used by
 -- hostile-takeover, which needs CA.DefendAgainstAttacker instead.
 --
 -- IsLive requires IsInWorld. Callbacks that fire before an actor enters the
@@ -395,6 +381,8 @@ end
 -- options table passed to SiteFree; the defaults match the campaign ports.
 CA.Footprints = {
 	fact = { 3, 3 }, proc = { 3, 4 }, weap = { 3, 3 }, pyle = { 2, 3 },
+	hand = { 2, 3 }, afld = { 4, 3 }, gun = { 1, 1 }, sam = { 2, 1 },
+	obli = { 1, 1 }, tmpl = { 3, 3 },
 	nuke = { 2, 3 }, nuk2 = { 2, 3 }, atwr = { 1, 1 }, gtwr = { 1, 1 },
 	silo = { 2, 1 }, hq = { 2, 3 }, eye = { 2, 3 }, hpad = { 2, 2 },
 	fix = { 3, 3 },
