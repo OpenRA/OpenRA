@@ -371,6 +371,7 @@ Actors:
 	Actor109: proc
 		Location: 48,21
 		Owner: GDI
+		FreeActor: False
 	Actor110: pyle
 		Location: 46,18
 		Owner: GDI

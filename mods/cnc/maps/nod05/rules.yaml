@@ -155,3 +155,24 @@ HQ:
 A10:
 	Targetable:
 		TargetTypes: Air
+
+V24:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V28:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:

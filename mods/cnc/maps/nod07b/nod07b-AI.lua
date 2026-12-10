@@ -246,7 +246,7 @@ function OrderGDICapture(engineer)
 end
 
 function InitAI()
-	AI.ConfigureLand({ minX = 5, maxX = 62, minY = 5, maxY = 62, stride = 64 })
+	AI.ConfigureLand({ minX = 5, maxX = 58, minY = 5, maxY = 58, stride = 64 })
 	AI.BuildLandRegions()
 
 	GDIHome = AI.NewBase({

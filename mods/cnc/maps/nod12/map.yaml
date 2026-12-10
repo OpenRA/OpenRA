@@ -473,6 +473,7 @@ Actors:
 	GDIProc: proc
 		Location: 46,5
 		Owner: GDI
+		FreeActor: False
 	GDIWestGTWR1: gtwr
 		Location: 41,6
 		Owner: GDI
