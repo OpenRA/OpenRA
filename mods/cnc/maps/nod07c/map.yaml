@@ -23,14 +23,8 @@ Players:
 		Name: GDI
 		Faction: gdi
 		Color: F5D378
-		Allies: Civilians, Target
+		Allies: Civilians
 		Enemies: Nod
-		Bot: campaign
-	PlayerReference@Target:
-		Name: Target
-		Faction: gdi
-		Color: F5D378
-		Allies: Civilians, GDI
 		Bot: campaign
 	PlayerReference@Neutral:
 		Name: Neutral
@@ -40,8 +34,10 @@ Players:
 	PlayerReference@Civilians:
 		Name: Civilians
 		NonCombatant: True
+		LockColor: True
+		Color: F5D378
 		Faction: gdi
-		Allies: GDI, Target
+		Allies: GDI
 		Enemies: Nod
 		Bot: campaign
 	PlayerReference@Nod:
@@ -319,12 +315,12 @@ Actors:
 		Owner: Civilians
 		Health: 98
 		ScriptTags: Village
-	Actor86: v25
+	WinTarget1: v25
 		Location: 49,4
 		Owner: Civilians
 		Health: 50
 		ScriptTags: Village
-	Actor87: v22
+	WinTarget2: v22
 		Location: 46,9
 		Owner: Civilians
 		Health: 22
@@ -334,7 +330,7 @@ Actors:
 		Owner: Civilians
 		Health: 50
 		ScriptTags: Village
-	Actor89: v20
+	WinTarget3: v20
 		Location: 48,6
 		Owner: Civilians
 		Health: 25
@@ -348,7 +344,7 @@ Actors:
 	Actor92: v19
 		Location: 49,23
 		Owner: Neutral
-	Actor93: v22
+	WinTarget4: v22
 		Location: 45,5
 		Owner: Civilians
 		Health: 43
@@ -358,7 +354,7 @@ Actors:
 		Owner: Civilians
 		Health: 50
 		ScriptTags: Village
-	Actor95: v27
+	WinTarget5: v27
 		Location: 44,8
 		Owner: Civilians
 		Health: 25
@@ -708,7 +704,7 @@ Actors:
 		Location: 49,52
 		Owner: GDI
 		ScriptTags: GDIBuilding
-	GDIBuilding5: nuk2
+	GDIBuilding5: nuke
 		Location: 56,53
 		Owner: GDI
 		ScriptTags: GDIBuilding
@@ -720,8 +716,8 @@ Actors:
 		Location: 45,52
 		Owner: GDI
 		ScriptTags: GDIBuilding
-	GDIBuilding8: weap
-		Location: 48,54
+	GDIWeap: weap
+		Location: 48,53
 		Owner: GDI
 		ScriptTags: GDIBuilding
 	GuardTower1: gtwr
@@ -735,9 +731,9 @@ Actors:
 		Owner: GDI
 	GDIHpad: hpad.in
 		Location: 56,56
-		Owner: Target
+		Owner: GDI
 	GDIOrca: orca.in
-		Owner: Target
+		Owner: GDI
 		Location: 56,56
 		CenterPosition: 58450,58025,0
 		Facing: 920
@@ -771,5 +767,7 @@ Actors:
 		Location: 50,27
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+
+Weapons: weapons.yaml
 
 FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl
