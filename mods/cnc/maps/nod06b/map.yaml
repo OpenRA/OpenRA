@@ -305,6 +305,9 @@ Actors:
 	Actor85: nuke
 		Location: 44,18
 		Owner: GDI
+	Actor86: nuke
+		Location: 44,26
+		Owner: GDI
 	Obj2Actor1: v35
 		Location: 36,57
 		Owner: Civilians
@@ -368,6 +371,7 @@ Actors:
 	Actor109: proc
 		Location: 48,21
 		Owner: GDI
+		FreeActor: False
 	Actor110: pyle
 		Location: 46,18
 		Owner: GDI
@@ -570,7 +574,7 @@ Actors:
 		Location: 51,18
 		Owner: GDI
 	Chn2Actor1: weap
-		Location: 51,22
+		Location: 51,21
 		Owner: GDI
 	Atk1Actor1: gtwr
 		Location: 39,25
@@ -589,14 +593,12 @@ Actors:
 	waypoint13: waypoint
 		Owner: Neutral
 		Location: 43,58
-	Obj2UnitsEntry: waypoint
-		Owner: Neutral
-		Location: 45,61
-	Actor169: mtnk
+	Harvester: harv
 		Owner: GDI
-		Location: 33,54
-		Facing: 368
+		Location: 45,22
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+
+Weapons: weapons.yaml
 
 FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl

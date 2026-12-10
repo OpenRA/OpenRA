@@ -1,13 +1,23 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod09.lua, nod09-AI.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod09.lua, nod09-AI.lua
 	MusicPlaylist:
-		StartingMusic: march
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
-		LossVideo: banner.vqa
 		BriefingVideo: nod9.vqa
+		LossVideo: banner.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			20,55: sc2,0
@@ -27,26 +37,44 @@ World:
 			8,55: cr1,0
 			8,54: cr1,0
 			7,54: cr1,0
-	ScriptLobbyDropdown@difficulty:
-		ID: difficulty
-		Label: dropdown-difficulty.label
-		Description: dropdown-difficulty.description
-		Values:
-			easy: options-difficulty.easy
-			normal: options-difficulty.normal
-			hard: options-difficulty.hard
-		Default: normal
 
 Player:
+	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
 
-^Bridge:
-	DamageMultiplier@INVULNERABLE:
-		Modifier: 0
+^CivBuilding:
+	Tooltip:
+		GenericVisibility: Enemy
+		ShowOwnerRow: false
 
-BRIDGEHUT:
-	-Targetable:
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+			NodBase: 127, 126, 125, 124, 122, 46, 120, 47, 125, 124, 123, 122, 42, 121, 120, 120
+			NodTransport: 127, 126, 125, 124, 122, 46, 120, 47, 125, 124, 123, 122, 42, 121, 120, 120
+	IndexedPlayerPalette@units:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+			NodBase: 161, 200, 201, 202, 204, 205, 206, 12, 201, 202, 203, 204, 205, 115, 198, 114
+			NodTransport: 161, 200, 201, 202, 204, 205, 206, 12, 201, 202, 203, 204, 205, 115, 198, 114
+	FixedPlayerColorShift:
+		PlayerIndex:
+			Civilians: 0.777, -0.196, 1, 0.29, 0.37
+			NodBase: 0.667, 0.185, 1, 0.2892156, 0.37
+			NodTransport: 0.667, 0.185, 1, 0.2892156, 0.37
+	FixedPlayerColorShift@units:
+		PlayerIndex:
+			Civilians: 0.777, -0.196, 1, 0.29, 0.37
+			NodBase: 0.306, -0.655, 1, 0.29, 0.37
+			NodTransport: 0.306, -0.655, 1, 0.29, 0.37
+
+# BuildLevel=9. Keep the higher-tech options that the original mission does not
+# use hidden.
+CYCL:
+	Buildable:
+		Prerequisites: ~disabled
 
 NUK2:
 	Buildable:
@@ -79,6 +107,26 @@ TMPL:
 E2:
 	Buildable:
 		Prerequisites: ~pyle
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+
+JEEP:
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+
+# E3 defines its own AutoTarget block, so the ^AutoTargetGround override below
+# does not reach it.
+E3:
+	AutoTarget:
+		InitialStanceAI: Defend
 
 E5:
 	Buildable:
@@ -103,6 +151,12 @@ MLRS:
 MTNK:
 	Buildable:
 		Prerequisites: ~weap
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
 
 MSAM:
 	Buildable:
@@ -116,79 +170,120 @@ STNK:
 	Buildable:
 		Prerequisites: ~disabled
 
+# Base guard towers reveal themselves to the enemy when a Nod unit comes
+# close (nod06/11 pattern): the `revealed` condition exposes the tower cell +
+# 2.5 cells. The condition is granted by the proximity trigger in nod09-AI.lua,
+# not at mission start.
 GTWR:
 	Buildable:
 		Queue: Support.GDI
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy
 
 SBAG:
 	Buildable:
 		Queue: Support.GDI, Support.Nod
 
+^BaseBuilding:
+	AnnounceOnSeen:
+	Capturable:
+		Types: building
+
+# GDI is an unplayable bot player, so its units default to
+# InitialStanceAI=AttackAnything and chase the Nod start across the map.
+# The placed defenders stay on Defend; attack waves set AttackAnything later.
+^AutoTargetGround:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+^AutoTargetAir:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+# Boat/all-target units inherit this block directly. Without this override
+# they keep the engine default AttackAnything and engage passing Nod units.
+^AutoTargetAll:
+	AutoTarget:
+		InitialStanceAI: Defend
+		InitialStance: Defend
+
+# Civilians are armed in the stock rules but must not attack the player's
+# engineers in this mission.
+^ArmedCivilian:
+	AutoTarget:
+		InitialStanceAI: HoldFire
+		InitialStance: HoldFire
+
+# yyyy is the original a10 reinforcement: two A10s per strike.
 HQ:
 	AirstrikePower:
 		Prerequisites: gdi
 		SquadSize: 2
 
-BOAT:
-	Health:
-		HP: 150000
-	AutoTarget:
-		InitialStance: AttackAnything
-	RejectsOrders:
-		Except: Attack
-	RevealsShroud:
-		ValidRelationships: Ally, Neutral, Enemy
-		Range: 4c0
-
-TRAN.IN:
-	Inherits: TRAN
-	RejectsOrders:
-	-Selectable:
+A10.IN:
+	Inherits: A10
 	RenderSprites:
-		Image: TRAN
-	Buildable:
-		Prerequisites: ~disabled
-	Interactable:
+		Image: A10
+	Armament@BOMBS:
+		Weapon: Napalm.in
 
-NUKEOUT.IN:
-	Inherits: NUKE
-	RenderSprites:
-		Image: nuke
-	Buildable:
-		Prerequisites: ~disabled
-	ProvidesPrerequisite:
-		Prerequisite: anypower
-	Capturable:
-		Types: building
+airstrike.proxy:
+	AirstrikePower:
+		UnitType: a10.in
 
-PROCOUT.IN:
-	Inherits: PROC
-	RenderSprites:
-		Image: proc
-	Buildable:
-		Prerequisites: ~disabled
-	ProvidesPrerequisite:
-		Prerequisite: proc
-	Capturable:
-		Types: building
+# The rnf1/rnf2 transports must not block the "all GDI destroyed" win.
+TRAN:
+	-MustBeDestroyed:
 
-RMBO.easy:
-	Inherits: RMBO
-	Health:
-		HP: 30000
-	ChangesHealth:
-		Step: 500
-		Delay: 10
-		StartIfBelow: 50
-		DamageCooldown: 200
-	RenderSprites:
-		Image: RMBO
+# The GDI harvester is not a combat unit and may be parked in shroud far from
+# the base; it must not keep the mission from ending after the army and base
+# are gone.
+HARV:
+	-MustBeDestroyed:
 
-RMBO.hard:
-	Inherits: RMBO
-	-AutoTarget:
-	-AutoTargetPriority@DEFAULT:
-	-AutoTargetPriority@ATTACKANYTHING:
-	-AttackMove:
-	RenderSprites:
-		Image: RMBO
+V20:
+	-SpawnActorOnDeath:
+
+V23:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V28:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V31:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:
+
+V33:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:

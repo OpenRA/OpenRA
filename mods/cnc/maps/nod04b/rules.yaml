@@ -2,13 +2,23 @@ World:
 	LuaScript:
 		Scripts: campaign.lua, utils.lua, nod04b.lua
 	MusicPlaylist:
-		StartingMusic: valkyrie
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BriefingVideo: nod4b.vqa
 		StartVideo: retro.vqa
 		LossVideo: deskill.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			37,24: sc6,0
@@ -18,6 +28,34 @@ Player:
 	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
+
+# The village civilians are scripted win/lose actors; keep them in place.
+C1:
+	-Wanders:
+
+C2:
+	-Wanders:
+
+C3:
+	-Wanders:
+
+C4:
+	-Wanders:
+
+C5:
+	-Wanders:
+
+C6:
+	-Wanders:
+
+C7:
+	-Wanders:
+
+C8:
+	-Wanders:
+
+C9:
+	-Wanders:
 
 ^Palettes:
 	IndexedPlayerPalette:
@@ -36,94 +74,53 @@ Player:
 ^CivBuildingHusk:
 	AnnounceOnSeen:
 
-NUK2:
-	Buildable:
-		Prerequisites: ~disabled
+V20:
+	-SpawnActorOnDeath:
 
-GUN:
-	Buildable:
-		Prerequisites: ~disabled
+V21:
+	-SpawnActorOnDeath:
 
-CYCL:
-	Buildable:
-		Prerequisites: ~disabled
+V22:
+	-SpawnActorOnDeath:
 
-FIX:
-	Buildable:
-		Prerequisites: ~disabled
+V23:
+	-SpawnActorOnDeath:
 
-HPAD:
-	Buildable:
-		Prerequisites: ~disabled
+V24:
+	-SpawnActorOnDeath:
 
-OBLI:
-	Buildable:
-		Prerequisites: ~disabled
+V25:
+	-SpawnActorOnDeath:
 
-BRIK:
-	Buildable:
-		Prerequisites: ~disabled
+V26:
+	-SpawnActorOnDeath:
 
-TMPL:
-	Buildable:
-		Prerequisites: ~disabled
+V27:
+	-SpawnActorOnDeath:
 
-FTNK:
-	Buildable:
-		Prerequisites: ~disabled
+V28:
+	-SpawnActorOnDeath:
 
-STNK:
-	Buildable:
-		Prerequisites: ~disabled
+V29:
+	-SpawnActorOnDeath:
 
-ARTY:
-	Buildable:
-		Prerequisites: ~disabled
+V30:
+	-SpawnActorOnDeath:
 
-E5:
-	Buildable:
-		Prerequisites: ~disabled
+V31:
+	-SpawnActorOnDeath:
 
-RMBO:
-	Buildable:
-		Prerequisites: ~disabled
+V32:
+	-SpawnActorOnDeath:
 
-MLRS:
-	Buildable:
-		Prerequisites: ~disabled
+V33:
+	-SpawnActorOnDeath:
 
-MCV:
-	Buildable:
-		Prerequisites: ~disabled
+V34:
+	-SpawnActorOnDeath:
 
-SAM:
-	Buildable:
-		Prerequisites: ~disabled
+V35:
+	-SpawnActorOnDeath:
 
-AFLD:
-	Buildable:
-		Prerequisites: ~disabled
-
-E4:
-	Buildable:
-		Prerequisites: ~disabled
-
-SBAG:
-	Buildable:
-		Prerequisites: ~disabled
-
-GTWR:
-	Buildable:
-		Prerequisites: ~disabled
-
-WEAP:
-	Buildable:
-		Prerequisites: ~disabled
-
-EYE:
-	Buildable:
-		Prerequisites: ~disabled
-
-ATWR:
-	Buildable:
-		Prerequisites: ~disabled
+V36:
+	-SpawnActorOnDeath:
