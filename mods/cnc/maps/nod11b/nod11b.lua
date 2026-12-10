@@ -45,6 +45,7 @@
 -- Shared with nod11b-AI.lua: BaseTakenOver, CheckForSams, EliminateGDI, GDI,
 -- Nod, PendingGDIReinforcementsUntil, SetupAI, StartAttackSchedule, StrikeTeam,
 -- StrikeTeamSafe, TryStartGDIProduction.
+-- (The map actor `Commando` is only read here, never overwritten.)
 
 -- The north-west strike team. The original `xxxx` trigger is attached to 15
 -- of the 16 units; the E3 at (9,4) with subcell 2 is missing it. All 16 are
@@ -86,20 +87,24 @@ local SpawnBoat
 -- variant; Normal and Hard keep AutoTarget and AttackMove.
 local function SetCommandoVariant(nod, difficulty)
 	local commandoType = CommandoTypes[difficulty] or "rmbo"
-	if commandoType ~= "rmbo" and not Commando.IsDead then
-		local location = Commando.Location
-		local facing = Commando.Facing
-		Commando.Destroy()
+	-- Never overwrite the map-actor global Commando: keep the (possibly
+	-- replaced) actor in a local instead. StrikeTeam is patched by
+	-- identity below, which is all nod11b-AI.lua needs.
+	local commandoActor = Commando
+	if commandoType ~= "rmbo" and not commandoActor.IsDead then
+		local location = commandoActor.Location
+		local facing = commandoActor.Facing
+		commandoActor.Destroy()
 		local newCommando = Actor.Create(commandoType, true, { Owner = nod, Location = location, Facing = facing })
 		for i, actor in ipairs(StrikeTeam) do
-			if actor == Commando then
+			if actor == commandoActor then
 				StrikeTeam[i] = newCommando
 			end
 		end
-		Commando = newCommando
+		commandoActor = newCommando
 	end
 
-	Commando.Stance = "Defend"
+	commandoActor.Stance = "Defend"
 end
 
 local function NodBaseDiscovered(_, discoverer)

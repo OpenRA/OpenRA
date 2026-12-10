@@ -300,17 +300,26 @@ local function SendAtk4()
 			end)
 			-- Register before UnloadPassengers so the event cannot be missed.
 			Trigger.OnPassengerExited(transport, function(_, passenger)
-				if not IsLive(passenger) then
+				-- OnPassengerExited fires before the passenger is added to
+				-- the world, so IsLive (which requires IsInWorld) is always
+				-- false here. Only a destroyed actor is skipped now; the
+				-- orders are deferred by one tick until the passenger is live.
+				if passenger == nil or passenger.IsDead then
 					return
 				end
-				if passenger.Type == "e6" then
-					OrderGDICapture(passenger)
-				else
-					if passenger.HasProperty("Stance") then
-						passenger.Stance = "AttackAnything"
+				Trigger.AfterDelay(0, function()
+					if MissionFinished or not IsLive(passenger) then
+						return
 					end
-					IdleHunt(passenger)
-				end
+					if passenger.Type == "e6" then
+						OrderGDICapture(passenger)
+					else
+						if passenger.HasProperty("Stance") then
+							passenger.Stance = "AttackAnything"
+						end
+						IdleHunt(passenger)
+					end
+				end)
 			end)
 			if transport.HasProperty("UnloadPassengers") then
 				transport.UnloadPassengers()
