@@ -508,11 +508,16 @@ Actors:
 		Location: 23,56
 		Owner: Civilians
 		SubCell: 0
-	Actor155: e1
+	Actor155: e3
 		Location: 55,29
 		Owner: Nod
 		Facing: 640
 		SubCell: 0
+	Actor188: e3
+		Location: 50,28
+		Owner: Nod
+		Facing: 640
+		SubCell: 3
 	Actor156: e1
 		Location: 50,32
 		Owner: Nod
@@ -605,28 +610,36 @@ Actors:
 		Owner: GDI
 		Facing: 512
 		SubCell: 1
-	Actor175: e1
+	Civ2Guard1: e1
 		Location: 26,24
 		Owner: Nod
 		SubCell: 2
-	Actor176: e1
+	Civ2Guard2: e1
 		Location: 27,24
 		Owner: Nod
 		SubCell: 1
-	Actor177: e1
+	Civ2Guard3: e1
 		Location: 27,24
 		Owner: Nod
 		SubCell: 2
-	Actor178: e3
+	Civ2Guard4: e3
 		Location: 26,24
 		Owner: Nod
 		SubCell: 4
-	Actor179: e3
+	Civ3Guard1: e3
 		Location: 27,24
 		Owner: Nod
 		SubCell: 4
-	Actor182: e3
+	Civ3Guard2: e3
+		Location: 27,24
+		Owner: Nod
+		SubCell: 3
+	Civ3Guard3: e3
 		Location: 26,25
+		Owner: Nod
+		SubCell: 2
+	Civ3Guard4: e3
+		Location: 27,25
 		Owner: Nod
 		SubCell: 2
 	Actor184: e3
@@ -740,6 +753,12 @@ Actors:
 		Owner: Neutral
 	GDIUnloadWpt: waypoint
 		Location: 28,47
+		Owner: Neutral
+	GDIStartReinforEntry: waypoint
+		Location: 14,16
+		Owner: Neutral
+	GDIStartReinforRally: waypoint
+		Location: 28,18
 		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml

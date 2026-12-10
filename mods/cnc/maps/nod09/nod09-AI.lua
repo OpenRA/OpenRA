@@ -1,191 +1,516 @@
---[[
-   Copyright (c) The OpenRA Developers and Contributors
-   This file is part of OpenRA, which is free software. It is made
-   available to you under the terms of the GNU General Public License
-   as published by the Free Software Foundation, either version 3 of
-   the License, or (at your option) any later version. For more
-   information, see COPYING.
-]]
+-- Nod mission 09: Reinforce Egypt (SCB09EA)
+--
+-- GDI campaign AI. The original triggers, team compositions and routes stay in
+-- nod09.lua. This file adds the original `prod=Time,Production,90` behaviour
+-- (production/rebuild from 540 s), the economy/rebuild from the original
+-- [Base] Count=18 list and the Difficulty profiles.
+--
+-- Shared with nod09.lua: MissionFinished, InitAI, SendGDIWave,
+-- StartGDIProduction, AllGDIHunt.
 
-AttackPaths = { { AttackPath1 }, { AttackPath2 } }
+local AI = CampaignAI
 
-GDIBase = { GDICYard, GDIPyle, GDIWeap, GDIHQ, GDIProc, GDINuke1, GDINuke2, GDINuke3, GDIBuilding1, GDIBuilding2, GDIBuilding3, GDIBuilding4, GDIBuilding5, GDIBuilding6, GDIBuilding7, GDIBuilding8, GDIBuilding9, GDIBuilding10, GDIBuilding11 }
-GDIOrcas = { GDIOrca1, GDIOrca2 }
+---@type player
+local Nod = Player.GetPlayer("Nod")
+---@type player
+local GDI = Player.GetPlayer("GDI")
 
-InfantryAttackGroup = { }
-InfantryGroupSize = 5
-InfantryProductionCooldown = DateTime.Minutes(3)
-InfantryProductionTypes = { "e1", "e1", "e2" }
-HarvesterProductionType = { "harv" }
+local MAINTENANCE_INTERVAL = 20
 
-VehicleAttackGroup = { }
-VehicleGroupSize = 5
-VehicleProductionCooldown = DateTime.Minutes(3)
-VehicleProductionTypes = { "jeep", "jeep", "mtnk", "mtnk", "mtnk", "msam" }
+local ECONOMY_OPTIONS = {
+	harvesterKind = "harv",
+	refineryKind = "proc",
+	harvesterProductionKind = "weap",
+	harvestersPerRefinery = 1,
+	incomeWindow = 180,
+	strainedFunds = 1500,
+	crisisFunds = 700,
+}
 
-StartingCash = 4000
+-- [Base] Count=18: FACT, HQ, NUKE x4, WEAP, PYLE, SILO x4, GTWR x3,
+-- ATWR x2, PROC. This is the rebuild plan only; the initial map keeps the
+-- original [STRUCTURES] set (no PROC/NUKE4/ATWR at mission start).
+local RebuildPlan = {
+	{ "fact", 58, 4 },
+	{ "hq", 57, 10 },
+	{ "nuke", 57, 7 },
+	{ "nuke", 55, 7 },
+	{ "nuke", 59, 7 },
+	{ "nuke", 59, 10 },
+	{ "weap", 51, 6 },
+	{ "pyle", 49, 4 },
+	{ "silo", 59, 13 },
+	{ "silo", 57, 13 },
+	{ "silo", 46, 6 },
+	{ "silo", 46, 4 },
+	{ "gtwr", 42, 11 },
+	{ "gtwr", 42, 7 },
+	{ "gtwr", 43, 17 },
+	{ "atwr", 45, 6 },
+	{ "atwr", 45, 10 },
+	{ "proc", 54, 10 },
+}
 
-BaseProc = { type = "proc", pos = CPos.New(54, 10), cost = 1500 }
-BaseNuke1 = { type = "nuke", pos = CPos.New(57, 7), cost = 500 }
-BaseNuke2 = { type = "nuke", pos = CPos.New(55, 7), cost = 500 }
-BaseNuke3 = { type = "nuke", pos = CPos.New(59, 7), cost = 500 }
-BaseNuke4 = { type = "nuke", pos = CPos.New(59, 10), cost = 500 }
-InfantryProduction = { type = "pyle", pos = CPos.New(49, 4), cost = 500 }
-VehicleProduction = { type = "weap", pos = CPos.New(51, 7), cost = 2000 }
+-- Production is identical on every difficulty ("Normal = Original", Difficulty
+-- only changes the scripted waves).
+local PRODUCTION = {
+	interval = 90,
+	maxProduced = 4,
+	maxPerCategory = 2,
+	reserve = 1000,
+}
 
-BaseBuildings = { BaseProc, BaseNuke1, BaseNuke2, BaseNuke3, BaseNuke4, InfantryProduction, VehicleProduction }
+-- Hard-only main-base idle defence. Easy/Normal do not run it.
+local HARD_IDLE_DEFENSE_DELAY = 45
 
-AutoGuard = function(guards)
-	Utils.Do(guards, function(guard)
-		Trigger.OnDamaged(guard, IdleHunt)
-	end)
+---@type table
+local GDIHome
+---@type table
+local GIContext
+---@type table
+local GIUnitContext
+---@type table
+local RebuildOptions
+
+---@type table<integer, boolean>
+local ClaimedUnits = {}
+---@type table<integer, boolean>
+local RegisteredBuildings = {}
+---@type boolean
+local ProductionStarted = false
+---@type boolean
+local AllHunting = false
+
+-- Two defensive Orcas are spawned on the GDI helipads (nod08a pattern). They
+-- are deliberately not added to the CA attack pool: they guard the main base
+-- and are released only by base damage / all-out defence.
+---@type actor[]
+local BaseOrcas = {}
+---@type table
+local AllOutContext
+---@type table
+local IdleDefenseContext
+
+local MaintenanceTick
+
+local function Active()
+	return not MissionFinished
 end
 
-BuildBuilding = function(building, cyard)
-	if CyardIsBuilding or GDI.Cash < building.cost then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() BuildBuilding(building, cyard) end)
-		return
+local function Finished()
+	return MissionFinished
+end
+
+local function GDIHasBase()
+	return #AI.GetActorsByType(GDI, "fact") > 0
+end
+
+---@param units table
+---@return table
+local function ScaleComposition(units)
+	if Difficulty == "normal" then
+		return units
+	end
+	local scaled = {}
+	for _, entry in ipairs(units) do
+		local count = entry[2]
+		if Difficulty == "easy" and count > 1 then
+			count = count - 1
+		elseif Difficulty == "hard" then
+			count = count + 1
+		end
+		table.insert(scaled, { entry[1], count })
+	end
+	return scaled
+end
+
+---@param unit actor
+---@return boolean
+local function WaveExclude(unit)
+	return unit == NodApproachTank or ClaimedUnits[AI.ActorKey(unit)] == true
+end
+
+---@param route actor[]
+---@return cpos[]
+local function RouteCells(route)
+	local cells = {}
+	for _, waypoint in ipairs(route or {}) do
+		if waypoint ~= nil then
+			local ok, location = pcall(function() return waypoint.Location end)
+			if ok and location ~= nil then
+				table.insert(cells, location)
+			end
+		end
+	end
+	return cells
+end
+
+-- Create Team: form the team from the existing GDI army (nearest the route
+-- start, as the original does), then move/attack along the original route.
+-- auto9/auto10 are the original Guard:3,Loop:4 patrol teams.
+---@param units table
+---@param route actor[]?
+---@param baseAttack boolean
+---@param patrol boolean?
+---@return actor[]|nil
+function SendGDIWave(units, route, baseAttack, patrol)
+	if MissionFinished or units == nil or #units == 0 then
+		return nil
 	end
 
-	CyardIsBuilding = true
+	local team = AI.FormTeam(GDIHome, GIContext, ScaleComposition(units), {
+		routeStart = route and route[1],
+		exclude = WaveExclude,
+	})
+	if team == nil or #team == 0 then
+		return nil
+	end
 
-	GDI.Cash = GDI.Cash - building.cost
-	Trigger.AfterDelay(Actor.BuildTime(building.type), function()
-		CyardIsBuilding = false
+	for _, unit in ipairs(team) do
+		ClaimedUnits[AI.ActorKey(unit)] = true
+	end
 
-		if cyard.IsDead or cyard.Owner ~= GDI then
-			GDI.Cash = GDI.Cash + building.cost
+	if patrol then
+		local cells = RouteCells(route)
+		for _, unit in ipairs(team) do
+			if AI.IsLive(unit) then
+				if unit.HasProperty("Stance") then
+					unit.Stance = "Defend"
+				end
+				if unit.HasProperty("Patrol") and #cells > 0 then
+					unit.Patrol(cells, true, DateTime.Seconds(3))
+				end
+			end
+		end
+	else
+		AI.SendTeam(team, GDI, route or {}, true, baseAttack == true, GIContext)
+	end
+	return team
+end
+
+-- hunt "All to Hunt": ground actors only, never aircraft.
+function AllGDIHunt()
+	if MissionFinished then
+		return
+	end
+	AllHunting = true
+	for _, unit in ipairs(GDI.GetGroundAttackers()) do
+		if AI.IsLive(unit) then
+			if unit.HasProperty("Stance") then
+				unit.Stance = "AttackAnything"
+			end
+			IdleHunt(unit)
+		end
+	end
+end
+
+-- Guard towers reveal themselves (2.5-cell enemy shroud, as in nod06/nod11)
+-- when a Nod mobile unit approaches within 9 cells. Rebuilt towers get the
+-- same proximity trigger through RegisterGDIBuilding.
+---@param tower actor
+local function RevealTowerOnApproach(tower)
+	if not AI.IsLive(tower) then
+		return
+	end
+	Trigger.OnEnteredProximityTrigger(tower.CenterPosition, WDist.FromCells(9), function(actor, id)
+		if actor.Owner ~= Nod or not actor.HasProperty("Move") then
 			return
 		end
-
-		local actor = Actor.Create(building.type, true, { Owner = GDI, Location = building.pos })
-
-		if actor.Type == 'pyle' or actor.Type == 'hand' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(actor) end)
-		elseif actor.Type == 'weap' or actor.Type == 'afld' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(actor) end)
+		Trigger.RemoveProximityTrigger(id)
+		if AI.IsLive(tower) and tower.HasProperty("GrantCondition") then
+			tower.GrantCondition("revealed")
 		end
-
-		Trigger.OnKilled(actor, function()
-			BuildBuilding(building, cyard)
-		end)
-
-		RepairBuilding(GDI, actor, 0.75)
 	end)
 end
 
-CheckForHarvester = function()
-	local harv = GDI.GetActorsByType("harv")
-	return #harv > 0
+---@param building actor
+local function GuardBaseOrcas(building)
+	for _, orca in ipairs(BaseOrcas) do
+		if AI.IsLive(orca) then
+			if orca.HasProperty("Stop") then
+				orca.Stop()
+			end
+			if orca.HasProperty("Guard") then
+				orca.Guard(building)
+			end
+		end
+	end
 end
 
-GuardBase = function()
-	Utils.Do(GDIBase, function(building)
-		Trigger.OnDamaged(building, function()
-			Utils.Do(GDIOrcas, function(guard)
-				if not guard.IsDead and not building.IsDead then
-					guard.Stop()
-					guard.Guard(building)
+-- Keep GDI mobile units two cells inside the playable bounds. A jeep that
+-- was ordered to a map-edge cell (east of the bridge) could otherwise sit on
+-- the boundary and be hard/impossible to reach.
+local function ClampGDIUnits()
+	for _, unit in ipairs(GDI.GetGroundAttackers()) do
+		if AI.IsLive(unit) and unit.HasProperty("Location") then
+			local x, y = unit.Location.X, unit.Location.Y
+			local nx = math.max(3, math.min(59, x))
+			local ny = math.max(5, math.min(59, y))
+			if nx ~= x or ny ~= y then
+				if unit.HasProperty("Stop") then
+					unit.Stop()
 				end
-			end)
-		end)
-	end)
-end
-
-ProduceHarvester = function(building)
-	if not BuildingHarvester then
-		BuildingHarvester = true
-		building.Build(HarvesterProductionType, function()
-			BuildingHarvester = false
-		end)
+				if unit.HasProperty("Move") then
+					unit.Move(CPos.New(nx, ny))
+				end
+			end
+		end
 	end
 end
 
-ProduceInfantry = function(building)
-	if building.IsDead or building.Owner ~= GDI then
-		return
-	elseif not CheckForHarvester() then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(building) end)
+-- A save made before the SiteFree bounds fix can still contain a GDI
+-- building outside the playable land. It is unreachable and would keep the
+-- win condition open forever, so remove such leftovers once on load.
+local function CleanupOffMapGDIBuildings()
+	for _, building in ipairs(GDI.GetActors()) do
+		if AI.IsLive(building) and building.HasProperty("StartBuildingRepairs")
+			and building.HasProperty("Location") then
+			local size = AI.Footprint(building.Type, {})
+			local x, y = building.Location.X, building.Location.Y
+			if size ~= nil and (x < 1 or x + size[1] - 1 > 61
+				or y < 3 or y + size[2] - 1 > 61) then
+				building.Destroy()
+			end
+		end
+	end
+end
+
+local function SpawnBaseOrcas()
+	if MissionFinished then
 		return
 	end
 
-	local delay = Utils.RandomInteger(DateTime.Seconds(3), DateTime.Seconds(9))
-	local toBuild = { Utils.Random(InfantryProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		InfantryAttackGroup[#InfantryAttackGroup + 1] = unit[1]
+	local pads = {}
+	for _, pad in ipairs(AI.GetActorsByType(GDI, "hpad")) do
+		if AI.IsLive(pad) and AI.IsLocal(GDIHome, pad, GDIHome.baseRadius) then
+			table.insert(pads, pad)
+		end
+	end
+	if #pads == 0 then
+		return
+	end
 
-		if #InfantryAttackGroup >= InfantryGroupSize then
-			MoveAndHunt(InfantryAttackGroup, Path)
-			InfantryAttackGroup = { }
-			Trigger.AfterDelay(InfantryProductionCooldown, function() ProduceInfantry(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceInfantry(building) end)
+	for i = 1, math.min(2, #pads) do
+		local orca = Actor.Create("orca", true, { Owner = GDI, CenterPosition = pads[i].CenterPosition })
+		if orca ~= nil then
+			table.insert(BaseOrcas, orca)
+			AI.GuardOrca(GDIHome, orca, GIContext, false)
+			if orca.HasProperty("Stance") then
+				orca.Stance = "Defend"
+			end
+		end
+	end
+	AI.StartOrcaWatch({ GDIHome }, GIContext, 5)
+end
+
+-- A hit on a main-base building commits the local garrison and releases the
+-- defensive Orcas (playtest request: all-out when the GDI base is attacked).
+-- Outpost and remote pickets are not pulled; the base radius of GDIHome is 30.
+local function MainBaseDamaged(self, attacker)
+	if MissionFinished or not AI.IsLive(self) or not AI.IsLive(attacker) then
+		return
+	end
+	if attacker.Owner ~= Nod or not AI.IsLocal(GDIHome, self, GDIHome.baseRadius) then
+		return
+	end
+	GuardBaseOrcas(self)
+	AI.DefendAgainstAttacker(GDIHome, attacker, AllOutContext, {
+		alarmSeconds = 45,
+		isFinished = Finished,
+	})
+end
+
+---@param building actor
+local function RegisterGDIBuilding(building)
+	if not AI.IsLive(building) or building.Owner ~= GDI or not building.HasProperty("StartBuildingRepairs") then
+		return
+	end
+	local key = AI.ActorKey(building)
+	if RegisteredBuildings[key] then
+		return
+	end
+	RegisteredBuildings[key] = true
+	AI.RegisterDamageHandler(building, GIContext)
+	if building.Type == "gtwr" then
+		RevealTowerOnApproach(building)
+	end
+end
+
+---@param unit actor
+local function RegisterGDIUnit(unit)
+	if not AI.IsLive(unit) or unit.Owner ~= GDI or unit.Type == "harv" then
+		return
+	end
+	AI.RegisterUnit(unit, GIUnitContext)
+end
+
+-- prod: production starts only when the mission calls this at 540 s.
+function StartGDIProduction()
+	if ProductionStarted or MissionFinished then
+		return
+	end
+	ProductionStarted = true
+
+	local profile = PRODUCTION
+	AI.StartProduction(GDIHome, GIContext, {
+		pools = {
+			infantry = { "e1", "e2", "e3" },
+			vehicle = { "jeep", "mtnk", "msam" },
+		},
+		factories = { infantry = "pyle", vehicle = "weap" },
+		interval = profile.interval,
+		maxTotal = profile.maxProduced,
+		maxPerCategory = profile.maxPerCategory,
+		reserve = profile.reserve,
+		economy = ECONOMY_OPTIONS,
+		produceOrcas = false,
+		firstDelay = 0,
+		isActive = function() return Active() and GDIHasBase() end,
+		isFinished = Finished,
+	})
+end
+
+MaintenanceTick = function()
+	if MissionFinished then
+		return
+	end
+
+	AI.SafeCall("gdi-maintenance", function()
+		ClampGDIUnits()
+		if GDIHasBase() then
+			AI.MaintainBase(GDIHome, RebuildOptions)
+			AI.MaintainHarvesters(GDIHome, ECONOMY_OPTIONS)
+			AI.AdoptFreeHarvesters(GDIHome)
 		end
 	end)
 
+	Trigger.AfterDelay(DateTime.Seconds(MAINTENANCE_INTERVAL), MaintenanceTick)
 end
 
-ProduceVehicle = function(building)
-	if building.IsDead or building.Owner ~= GDI then
-		return
-	elseif not CheckForHarvester() then
-		ProduceHarvester(building)
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(building) end)
-		return
+function InitAI()
+	AI.ConfigureLand({ minX = 1, maxX = 61, minY = 3, maxY = 61, stride = 64 })
+	AI.BuildLandRegions()
+
+	GDIHome = AI.NewBase({
+		player = GDI,
+		yard = { 58, 4 },
+		defenderReserve = 0,
+		baseRadius = 30,
+	})
+
+	GIContext = {
+		enemy = Nod,
+		players = { GDI },
+		base = GDIHome,
+		keepAttackers = true,
+		repairThreshold = 0.7,
+		noResponse = true,
+		onDamage = MainBaseDamaged,
+		isActive = Active,
+		isFinished = Finished,
+	}
+
+	AllOutContext = {}
+	for key, value in pairs(GIContext) do
+		AllOutContext[key] = value
+	end
+	AllOutContext.exclude = function(unit)
+		return unit == NodApproachTank or not AI.IsLocal(GDIHome, unit, GDIHome.baseRadius)
 	end
 
-	local delay = Utils.RandomInteger(DateTime.Seconds(12), DateTime.Seconds(17))
-	local toBuild = { Utils.Random(VehicleProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		VehicleAttackGroup[#VehicleAttackGroup + 1] = unit[1]
+	-- Hard-only proactive defence of the main base. It deliberately uses a
+	-- context without the noResponse opt-out, but excludes every unit/target
+	-- outside the GDIHome radius so the remote pickets stay on their posts.
+	IdleDefenseContext = {}
+	for key, value in pairs(GIContext) do
+		IdleDefenseContext[key] = value
+	end
+	IdleDefenseContext.noResponse = false
+	IdleDefenseContext.exclude = function(unit)
+		return unit == NodApproachTank or not AI.IsLocal(GDIHome, unit, GDIHome.baseRadius)
+	end
 
-		if #VehicleAttackGroup >= VehicleGroupSize then
-			MoveAndHunt(VehicleAttackGroup, Path)
-			VehicleAttackGroup = { }
-			Trigger.AfterDelay(VehicleProductionCooldown, function() ProduceVehicle(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceVehicle(building) end)
+	GIUnitContext = AI.UnitContext(GDIHome, Nod, {
+		noResponse = true,
+		selfDefend = false,
+		isActive = Active,
+		isFinished = Finished,
+	})
+
+	RebuildOptions = {
+		plan = RebuildPlan,
+		targets = {
+			-- The GDI outpost PROC/NUKE are GDI-owned extras outside the
+			-- [Base] plan; count them in the targets so MaintainBase still
+			-- rebuilds the missing main PROC (54,10) and NUKE4 (59,10).
+			fact = 1, hq = 1, nuke = 5, weap = 1, pyle = 1,
+			silo = 4, gtwr = 3, atwr = 2, proc = 2,
+		},
+		targetOrder = { "nuke", "proc", "weap", "pyle" },
+		lateTargetOrder = { "silo", "hq", "gtwr", "atwr" },
+		reserve = 0,
+		siteOptions = { owner = GDI },
+		onComplete = RegisterGDIBuilding,
+		isActive = function() return Active() and GDIHasBase() and ProductionStarted end,
+	}
+
+	AI.InitEconomy(GDIHome, ECONOMY_OPTIONS)
+
+	if AI.IsLive(GDIHarvester) and GDIHarvester.Owner == GDI then
+		AI.TrackHarvester(GDIHome, GDIHarvester)
+		if GDIHarvester.HasProperty("FindResources") then
+			GDIHarvester.FindResources()
+		end
+	end
+
+	for _, unit in ipairs(GDI.GetGroundAttackers()) do
+		RegisterGDIUnit(unit)
+	end
+
+	-- GDI is a bot player: any unit/building with AutoTarget otherwise starts
+	-- on InitialStanceAI=AttackAnything. Force the whole placed army (including
+	-- the gunboat) to Defend; waves/hunt switch individual units later.
+	for _, actor in ipairs(GDI.GetActors()) do
+		if AI.IsLive(actor) and actor.HasProperty("Stance") then
+			actor.Stance = "Defend"
+		end
+		RegisterGDIBuilding(actor)
+	end
+
+	Trigger.OnAnyProduction(function(_, unit)
+		if unit == nil or unit.Owner ~= GDI then
+			return
+		end
+		if unit.Type == "harv" then
+			AI.TrackHarvester(GDIHome, unit)
+			if unit.HasProperty("FindResources") then
+				unit.FindResources()
+			end
+			return
+		end
+		if unit.Type == "a10" or unit.Type == "tran" or unit.Type == "apc" or unit.Type == "orca" then
+			return
+		end
+		RegisterGDIUnit(unit)
+		AI.AddToPool(GDIHome, unit, GIContext)
+		if AllHunting then
+			if unit.HasProperty("Stance") then
+				unit.Stance = "AttackAnything"
+			end
+			IdleHunt(unit)
 		end
 	end)
+
+	if Difficulty == "hard" then
+		Trigger.AfterDelay(DateTime.Seconds(HARD_IDLE_DEFENSE_DELAY), function()
+			if not MissionFinished then
+				AI.StartIdleDefense(IdleDefenseContext, 3)
+			end
+		end)
+	end
+
+	CleanupOffMapGDIBuildings()
+	ClampGDIUnits()
+	SpawnBaseOrcas()
+	Trigger.AfterDelay(DateTime.Seconds(MAINTENANCE_INTERVAL), MaintenanceTick)
 end
-
-StartAI = function()
-	RepairNamedActors(GDI, 0.75)
-
-	GDI.Cash = StartingCash
-	GuardBase()
-end
-
-Trigger.OnAllKilledOrCaptured(GDIBase, function()
-	Utils.Do(GDI.GetGroundAttackers(), IdleHunt)
-end)
-
-Trigger.OnKilled(GDIProc, function()
-	BuildBuilding(BaseProc, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke1, function()
-	BuildBuilding(BaseNuke1, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke2, function()
-	BuildBuilding(BaseNuke2, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke3, function()
-	BuildBuilding(BaseNuke3, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke4, function()
-	BuildBuilding(BaseNuke4, GDICYard)
-end)
-
-Trigger.OnKilled(GDIPyle, function()
-	BuildBuilding(InfantryProduction, GDICYard)
-end)
-
-Trigger.OnKilled(GDIWeap, function()
-	BuildBuilding(VehicleProduction, GDICYard)
-end)

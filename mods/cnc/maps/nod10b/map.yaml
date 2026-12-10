@@ -24,10 +24,17 @@ Players:
 		OwnsWorld: True
 		NonCombatant: True
 		Faction: gdi
-	PlayerReference@Creeps:
-		Name: Creeps
+	PlayerReference@Civilians:
+		Name: Civilians
 		NonCombatant: True
-		Faction: Random
+		Faction: gdi
+		Bot: campaign
+	PlayerReference@NodTransport:
+		Name: NodTransport
+		NonCombatant: True
+		Faction: nod
+		Color: FE1100
+		Allies: Nod
 	PlayerReference@GDI:
 		Name: GDI
 		Faction: gdi
@@ -403,65 +410,65 @@ Actors:
 		Location: 23,45
 		Owner: GDI
 	WeaponsFactory: weap
-		Location: 35,49
+		Location: 35,48
 		Owner: GDI
 	Actor119: v20
 		Location: 56,46
-		Owner: Neutral
+		Owner: Civilians
 	Actor120: v21
 		Location: 54,47
-		Owner: Neutral
+		Owner: Civilians
 	Actor121: v22
 		Location: 48,47
-		Owner: Neutral
+		Owner: Civilians
 	Actor122: v23
 		Location: 52,44
-		Owner: Neutral
+		Owner: Civilians
 	Actor123: v24
 		Location: 57,48
-		Owner: Neutral
+		Owner: Civilians
 	Actor124: v25
 		Location: 57,51
-		Owner: Neutral
+		Owner: Civilians
 	Actor125: v26
 		Location: 47,50
-		Owner: Neutral
+		Owner: Civilians
 	Actor126: v27
 		Location: 50,50
-		Owner: Neutral
+		Owner: Civilians
 	Actor127: v27
 		Location: 51,50
-		Owner: Neutral
+		Owner: Civilians
 	Actor128: v27
 		Location: 59,49
-		Owner: Neutral
+		Owner: Civilians
 	Actor129: v30
 		Location: 59,52
-		Owner: Neutral
+		Owner: Civilians
 	Actor130: v31
 		Location: 43,47
-		Owner: Neutral
+		Owner: Civilians
 	Actor131: v32
 		Location: 42,48
-		Owner: Neutral
+		Owner: Civilians
 	Actor132: v20
 		Location: 47,51
-		Owner: Neutral
+		Owner: Civilians
 	Actor133: v21
 		Location: 52,51
-		Owner: Neutral
+		Owner: Civilians
 	Actor134: v22
 		Location: 54,52
-		Owner: Neutral
+		Owner: Civilians
 	Actor135: v23
 		Location: 44,48
-		Owner: Neutral
+		Owner: Civilians
 	Actor136: v24
 		Location: 46,48
-		Owner: Neutral
+		Owner: Civilians
 	Actor137: v26
 		Location: 54,50
-		Owner: Neutral
+		Owner: Civilians
 	CommCenter: hq
 		Location: 30,42
 		Owner: GDI
@@ -600,18 +607,18 @@ Actors:
 		Owner: GDI
 		Facing: 636
 		SubCell: 0
-	Actor174: c8
+	Civ2C8: c8
 		Location: 57,54
-		Owner: Neutral
+		Owner: Civilians
 		SubCell: 0
 	Actor175: c3
 		Location: 56,49
-		Owner: Neutral
+		Owner: Civilians
 		Facing: 380
 		SubCell: 2
 	Actor176: c4
 		Location: 56,49
-		Owner: Neutral
+		Owner: Civilians
 		Facing: 892
 		SubCell: 3
 	Actor177: e3
@@ -699,29 +706,83 @@ Actors:
 		Location: 34,54
 		Owner: GDI
 		SubCell: 3
-	DefaultCameraPosition: waypoint
-		Location: 20,21
+	waypoint0: waypoint
+		Location: 31,47
 		Owner: Neutral
-	ChinookEntry: waypoint
-		Location: 20, 8
+	waypoint1: waypoint
+		Location: 48,48
 		Owner: Neutral
-	ChinookTarget: waypoint
+	waypoint2: waypoint
+		Location: 44,53
+		Owner: Neutral
+	waypoint3: waypoint
+		Location: 51,42
+		Owner: Neutral
+	waypoint4: waypoint
+		Location: 50,36
+		Owner: Neutral
+	waypoint5: waypoint
+		Location: 30,35
+		Owner: Neutral
+	waypoint6: waypoint
+		Location: 23,43
+		Owner: Neutral
+	waypoint7: waypoint
+		Location: 16,44
+		Owner: Neutral
+	waypoint8: waypoint
+		Location: 16,53
+		Owner: Neutral
+	waypoint9: waypoint
+		Location: 25,44
+		Owner: Neutral
+	waypoint10: waypoint
+		Location: 15,48
+		Owner: Neutral
+	waypoint11: waypoint
 		Location: 27,25
 		Owner: Neutral
-	MammothWaypoint1: waypoint
+	waypoint13: waypoint
+		Location: 57,40
+		Owner: Neutral
+	waypoint14: waypoint
 		Location: 9,37
 		Owner: Neutral
-	MammothWaypoint2: waypoint
+	waypoint15: waypoint
+		Location: 10,26
+		Owner: Neutral
+	waypoint16: waypoint
+		Location: 22,19
+		Owner: Neutral
+	waypoint17: waypoint
+		Location: 27,13
+		Owner: Neutral
+	waypoint18: waypoint
 		Location: 54,14
 		Owner: Neutral
-	NorthEntrance: waypoint
-		Location: 29,36
+	waypoint19: waypoint
+		Location: 42,19
 		Owner: Neutral
-	RiflemenWaypoint1: waypoint
-		Location: 16,41
+	waypoint20: waypoint
+		Location: 47,24
 		Owner: Neutral
-	RiflemenWaypoint2: waypoint
-		Location: 16,54
+	waypoint21: waypoint
+		Location: 44,29
+		Owner: Neutral
+	waypoint22: waypoint
+		Location: 30,20
+		Owner: Neutral
+	waypoint23: waypoint
+		Location: 34,36
+		Owner: Neutral
+	waypoint24: waypoint
+		Location: 33,29
+		Owner: Neutral
+	waypoint26: waypoint
+		Location: 20,21
+		Owner: Neutral
+	waypoint27: waypoint
+		Location: 31,32
 		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml

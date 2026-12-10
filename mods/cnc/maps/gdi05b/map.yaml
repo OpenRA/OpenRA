@@ -36,6 +36,7 @@ Players:
 		Color: F5D378
 		LockSpawn: True
 		LockTeam: True
+		Allies: GDI
 		Enemies: Nod
 	PlayerReference@Neutral:
 		Name: Neutral
@@ -528,12 +529,6 @@ Actors:
 	waypoint0: waypoint
 		Location: 47,27
 		Owner: Neutral
-	UnitsEntry: waypoint
-		Location: 11,13
-		Owner: Neutral
-	UnitsRally: waypoint
-		Location: 12,17
-		Owner: Neutral
 	Silo1: silo
 		Location: 51,20
 		Owner: Nod
@@ -543,6 +538,7 @@ Actors:
 	Proc1: proc
 		Location: 46,21
 		Owner: Nod
+		FreeActor: False
 	Silo2: silo
 		Location: 49,22
 		Owner: Nod
@@ -556,7 +552,7 @@ Actors:
 		Location: 40,18
 		Owner: Nod
 	Hand1: hand
-		Location: 41,22
+		Location: 41,21
 		Owner: Nod
 	Nuke2: nuke
 		Location: 47,18
@@ -577,7 +573,7 @@ Actors:
 		Health: 48
 		FreeActor: False
 	GdiWeap1: weap
-		Location: 35,52
+		Location: 35,51
 		Owner: AbandonedBase
 		Health: 41
 	GdiNuke1: nuke
@@ -607,9 +603,76 @@ Actors:
 	Sam4: sam
 		Location: 26,37
 		Owner: Nod
-	GDIBaseCenter: waypoint
-		Owner: Neutral
-		Location: 32,53
+
+	GdiStartMtnk1: mtnk
+		Location: 12,14
+		Owner: GDI
+		Facing: 512
+	GdiStartMtnk2: mtnk
+		Location: 10,14
+		Owner: GDI
+		Facing: 512
+	GdiStartJeep1: jeep
+		Location: 11,15
+		Owner: GDI
+		Facing: 512
+	GdiStartJeep2: jeep
+		Location: 12,15
+		Owner: GDI
+		Facing: 512
+	GdiStartApc: apc
+		Location: 10,15
+		Owner: GDI
+		Facing: 512
+	GdiStartE2_1: e2
+		Location: 10,16
+		Owner: GDI
+		Facing: 512
+		SubCell: 4
+	GdiStartE2_2: e2
+		Location: 10,17
+		Owner: GDI
+		Facing: 512
+		SubCell: 2
+	GdiStartE2_3: e2
+		Location: 11,16
+		Owner: GDI
+		Facing: 512
+		SubCell: 3
+	GdiStartE2_4: e2
+		Location: 11,17
+		Owner: GDI
+		Facing: 512
+		SubCell: 1
+	GdiStartE1_1: e1
+		Location: 12,17
+		Owner: GDI
+		Facing: 512
+		SubCell: 1
+	GdiStartE1_2: e1
+		Location: 12,16
+		Owner: GDI
+		Facing: 512
+		SubCell: 4
+	GdiStartE1_3: e1
+		Location: 12,16
+		Owner: GDI
+		Facing: 512
+		SubCell: 3
+	GdiStartE1_4: e1
+		Location: 12,17
+		Owner: GDI
+		Facing: 512
+		SubCell: 2
+	NodHarv: harv
+		Location: 34,37
+		Owner: Nod
+		Facing: 640
+
+	GdiHarv: harv
+		Location: 26,53
+		Owner: AbandonedBase
+		Facing: 256
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 
