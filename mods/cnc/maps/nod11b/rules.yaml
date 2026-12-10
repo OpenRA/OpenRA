@@ -186,10 +186,19 @@ V23:
 V24:
 	-SpawnActorOnDeath:
 
-V25:
+# The church drops a money crate when demolished (the original WCRATE sat
+# under the church at (11,53)); generic V25 buildings leave no husk. A
+# dedicated type keeps the crate to the placed church only.
+CHURCH:
+	Inherits: V25
+	RenderSprites:
+		Image: v25
 	SpawnActorOnDeath:
 		Actor: moneycrate
 		Offset: 0,1
+
+V25:
+	-SpawnActorOnDeath:
 
 V26:
 	-SpawnActorOnDeath:
