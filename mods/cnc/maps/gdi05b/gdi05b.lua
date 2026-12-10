@@ -190,7 +190,9 @@ local function AllToHunt()
 		Claims[key] = nil
 	end
 	Utils.Do(Nod.GetGroundAttackers(), function(actor)
-		Recruitable[actor.ActorID] = false
+		if not actor.IsDead and actor.IsInWorld then
+			Recruitable[actor.ActorID] = false
+		end
 		HuntUnit(actor)
 	end)
 	RequestProduction()
@@ -248,11 +250,13 @@ local function FormTeam(composition, kind, allowSteal, stealFromAny, onReady)
 					if needed <= 0 then
 						break
 					end
-					local key = actor.ActorID
-					if Recruitable[key] and not Claims[key] and not actor.IsDead then
-						Take(actor)
-						needed = needed - 1
-						remaining[actorType] = needed
+					if not actor.IsDead and actor.IsInWorld then
+						local key = actor.ActorID
+						if Recruitable[key] and not Claims[key] then
+							Take(actor)
+							needed = needed - 1
+							remaining[actorType] = needed
+						end
 					end
 				end
 
@@ -261,11 +265,13 @@ local function FormTeam(composition, kind, allowSteal, stealFromAny, onReady)
 						if needed <= 0 then
 							break
 						end
-						local claim = Claims[actor.ActorID]
-						if claim and claim.active and (stealFromAny or claim.kind == "patrol") and not actor.IsDead then
-							Take(actor)
-							needed = needed - 1
-							remaining[actorType] = needed
+						if not actor.IsDead and actor.IsInWorld then
+							local claim = Claims[actor.ActorID]
+							if claim and claim.active and (stealFromAny or claim.kind == "patrol") then
+								Take(actor)
+								needed = needed - 1
+								remaining[actorType] = needed
+							end
 						end
 					end
 				end
@@ -452,8 +458,11 @@ end
 local function CountRecruitable(actorType)
 	local count = 0
 	for _, actor in ipairs(Nod.GetActorsByType(actorType)) do
-		if Recruitable[actor.ActorID] and not Claims[actor.ActorID] and not actor.IsDead then
-			count = count + 1
+		if not actor.IsDead and actor.IsInWorld then
+			local key = actor.ActorID
+			if Recruitable[key] and not Claims[key] then
+				count = count + 1
+			end
 		end
 	end
 	return count
