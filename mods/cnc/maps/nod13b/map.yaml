@@ -613,6 +613,7 @@ Actors:
 	Actor184: proc
 		Location: 15,30
 		Owner: GDIWest
+		FreeActor: False
 	Actor185: fact
 		Location: 21,34
 		Owner: GDIWest
@@ -658,6 +659,7 @@ Actors:
 	Actor199: proc
 		Location: 29,48
 		Owner: GDI
+		FreeActor: False
 	Actor200: fact
 		Location: 58,48
 		Owner: GDI
