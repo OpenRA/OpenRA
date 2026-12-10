@@ -44,7 +44,8 @@ defend-bialystok = Defend the town of Białystok.
 find-gdi-base = Find the GDI base.
 
 ## gdi06
-destroy-nod-building = Destroy the Nod ********.
+destroy-nod-building = Infiltrate the Nod base and destroy one main building.
+destroy-island-sams = Destroy both island SAM sites to allow reinforcements.
 
 ## gdi07
 destroy-nod = Destroy remaining Nod structures and units.
@@ -134,22 +135,17 @@ secure-second-landing-zone = Secure the second landing zone.
 
 ## nod10a
 kill-gdi-scientist = Kill the GDI scientist.
-destroy-tech-center = Destroy the GDI Research Base.
+cross-river = Cross the river with the Chinook to Dr. Wong.
 
 ## nod10b
 destroy-capture-warfactory = Destroy or capture the Weapons Factory.
 destroy-mammoth-tanks = Destroy the Mammoth tanks in the Research Base.
-keep-commando-alive = Keep your Commando alive.
 
 ## eviction-notice, the-tiberium-strain
 nod-soldier = Nod Soldier
 
 ## eviction-notice
-take-civilians-money-crates = Find all the civilians' money; they won't be needing it anymore.
-quickly-destroy-ion-cannon = Disable the GDI Ion Cannon before it fires twice.
 civilians-running = Hey, those civilians... where are they going?
-destroy-ion-cannon-advice = The GDI are preparing their Ion Cannon. Don't let them get comfortable using it.
-village-destruction-warning = Be careful, commander. The GDI won't stay idle while we burn the entire village.
 
 ## the-tiberium-strain
 destroy-gdi-bio-centers = Destroy the GDI bio centers.
