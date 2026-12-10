@@ -553,6 +553,7 @@ Actors:
 	GDIProc: proc
 		Location: 45,6
 		Owner: GDI
+		FreeActor: False
 	GDIHQ: hq
 		Location: 48,6
 		Owner: GDI
@@ -571,7 +572,7 @@ Actors:
 	TechCenter: miss
 		Location: 10,28
 		Owner: GDI
-	Church: v25
+	Church: church
 		Location: 15,53
 		Owner: Neutral
 	Actor174: v26
