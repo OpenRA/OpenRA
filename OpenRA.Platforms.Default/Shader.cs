@@ -37,7 +37,7 @@ namespace OpenRA.Platforms.Default
 			unsafe
 			{
 				var length = code.Length;
-				OpenGL.glShaderSource(shader, 1, [code], new IntPtr(&length));
+				OpenGL.glShaderSource(shader, 1, [code], new nint(&length));
 			}
 
 			OpenGL.CheckGLError();
@@ -137,9 +137,9 @@ namespace OpenRA.Platforms.Default
 			{
 				var attribute = bindings.Attributes[i];
 				if (attribute.Type == ShaderVertexAttributeType.Float)
-					OpenGL.glVertexAttribPointer(i, attribute.Components, OpenGL.GL_FLOAT, false, bindings.Stride, new IntPtr(attribute.Offset));
+					OpenGL.glVertexAttribPointer(i, attribute.Components, OpenGL.GL_FLOAT, false, bindings.Stride, new nint(attribute.Offset));
 				else
-					OpenGL.glVertexAttribIPointer(i, attribute.Components, (int)attribute.Type, bindings.Stride, new IntPtr(attribute.Offset));
+					OpenGL.glVertexAttribIPointer(i, attribute.Components, (int)attribute.Type, bindings.Stride, new nint(attribute.Offset));
 				OpenGL.CheckGLError();
 			}
 		}
@@ -225,7 +225,7 @@ namespace OpenRA.Platforms.Default
 			{
 				fixed (float* pVec = vec.Span)
 				{
-					var ptr = new IntPtr(pVec);
+					var ptr = new nint(pVec);
 					switch (length)
 					{
 						case 1: OpenGL.glUniform1fv(param, 1, ptr); break;
@@ -252,7 +252,7 @@ namespace OpenRA.Platforms.Default
 			unsafe
 			{
 				fixed (float* pMtx = mtx)
-					OpenGL.glUniformMatrix4fv(uniformCache[name], 1, false, new IntPtr(pMtx));
+					OpenGL.glUniformMatrix4fv(uniformCache[name], 1, false, new nint(pMtx));
 			}
 
 			OpenGL.CheckGLError();

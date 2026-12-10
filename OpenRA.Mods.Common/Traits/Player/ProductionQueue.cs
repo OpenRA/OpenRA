@@ -726,8 +726,9 @@ namespace OpenRA.Mods.Common.Traits
 		public int RemainingCost { get; set; }
 		public int ResourcesPaid { get; set; }
 		public int RemainingTimeActual =>
-			(pm == null || pm.PowerState == PowerState.Normal) ? RemainingTime :
-				RemainingTime * Queue.Info.LowPowerModifier / 100;
+			(pm == null || pm.PowerState == PowerState.Normal)
+				? RemainingTime
+				: RemainingTime * Queue.Info.LowPowerModifier / 100;
 
 		public bool Paused { get; private set; }
 		public bool Done { get; private set; }

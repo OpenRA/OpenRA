@@ -124,7 +124,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					var powerText = power.ToString(NumberFormatInfo.CurrentInfo);
 					powerLabel.GetText = () => powerText;
 					powerLabel.GetColor = () => (pm.PowerProvided - pm.PowerDrained >= -power || power > 0)
-						? Color.White : Color.Red;
+						? Color.White
+						: Color.Red;
 					powerLabel.Visible = power != 0;
 					powerIcon.Visible = power != 0;
 					powerSize = font.Measure(powerText);

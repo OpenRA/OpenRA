@@ -185,8 +185,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		public int MovementSpeedForCell(CPos cell)
 		{
-			var index = cell.Layer == 0 ? world.Map.GetTerrainIndex(cell) :
-				world.GetCustomMovementLayers()[cell.Layer].GetTerrainIndex(cell);
+			var index = cell.Layer == 0
+				? world.Map.GetTerrainIndex(cell)
+				: world.GetCustomMovementLayers()[cell.Layer].GetTerrainIndex(cell);
 
 			return terrainInfos[index].Speed;
 		}

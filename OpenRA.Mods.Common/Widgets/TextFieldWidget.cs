@@ -601,9 +601,9 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			var color =
-				disabled ? TextColorDisabled
-				: IsValid() ? TextColor
-				: TextColorInvalid;
+				disabled ? TextColorDisabled :
+				IsValid() ? TextColor :
+				TextColorInvalid;
 			font.DrawText(apparentText, textPos.ToVector2(), color);
 
 			if (showCursor && HasKeyboardFocus)

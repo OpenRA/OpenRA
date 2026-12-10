@@ -228,8 +228,9 @@ namespace OpenRA.Mods.Common.Activities
 			mobile.SetLocation(mobile.FromCell, mobile.FromSubCell, nextCell.Value.Cell, nextCell.Value.SubCell);
 
 			var map = self.World.Map;
-			var from = (mobile.FromCell.Layer == 0 ? map.CenterOfCell(mobile.FromCell) :
-				self.World.GetCustomMovementLayers()[mobile.FromCell.Layer].CenterOfCell(mobile.FromCell)) +
+			var from = (mobile.FromCell.Layer == 0
+				? map.CenterOfCell(mobile.FromCell)
+				: self.World.GetCustomMovementLayers()[mobile.FromCell.Layer].CenterOfCell(mobile.FromCell)) +
 				map.Grid.OffsetOfSubCell(mobile.FromSubCell);
 
 			var to = Util.BetweenCells(self.World, mobile.FromCell, mobile.ToCell) +
@@ -609,8 +610,9 @@ namespace OpenRA.Mods.Common.Activities
 					parent.path.Add(nextCell.Value.Cell);
 				}
 
-				var toPos = mobile.ToCell.Layer == 0 ? map.CenterOfCell(mobile.ToCell) :
-					self.World.GetCustomMovementLayers()[mobile.ToCell.Layer].CenterOfCell(mobile.ToCell);
+				var toPos = mobile.ToCell.Layer == 0
+					? map.CenterOfCell(mobile.ToCell)
+					: self.World.GetCustomMovementLayers()[mobile.ToCell.Layer].CenterOfCell(mobile.ToCell);
 
 				var ret2 = new MoveSecondHalf(
 					Move,

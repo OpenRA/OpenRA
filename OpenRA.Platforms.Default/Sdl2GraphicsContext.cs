@@ -18,7 +18,7 @@ namespace OpenRA.Platforms.Default
 	sealed class Sdl2GraphicsContext : ThreadAffine, IGraphicsContext
 	{
 		readonly Sdl2PlatformWindow window;
-		IntPtr context;
+		nint context;
 
 		public string GLVersion => OpenGL.Version;
 
@@ -29,7 +29,7 @@ namespace OpenRA.Platforms.Default
 			// SDL requires us to create the GL context on the main thread to avoid various platform-specific issues.
 			// We must then release it from the main thread before we rebind it to the render thread (in InitializeOpenGL below).
 			context = SDL.SDL_GL_CreateContext(window.Window);
-			if (context == IntPtr.Zero || SDL.SDL_GL_MakeCurrent(window.Window, IntPtr.Zero) < 0)
+			if (context == nint.Zero || SDL.SDL_GL_MakeCurrent(window.Window, nint.Zero) < 0)
 				throw new InvalidOperationException($"Can not create OpenGL context. (Error: {SDL.SDL_GetError()})");
 		}
 
@@ -166,7 +166,7 @@ namespace OpenRA.Platforms.Default
 		public void DrawElements(int numIndices, int offset)
 		{
 			VerifyThreadAffinity();
-			OpenGL.glDrawElements(OpenGL.GL_TRIANGLES, numIndices, OpenGL.GL_UNSIGNED_INT, new IntPtr(offset));
+			OpenGL.glDrawElements(OpenGL.GL_TRIANGLES, numIndices, OpenGL.GL_UNSIGNED_INT, new nint(offset));
 			OpenGL.CheckGLError();
 		}
 
@@ -282,10 +282,10 @@ namespace OpenRA.Platforms.Default
 
 		void Dispose(bool _)
 		{
-			if (context != IntPtr.Zero)
+			if (context != nint.Zero)
 			{
 				SDL.SDL_GL_DeleteContext(context);
-				context = IntPtr.Zero;
+				context = nint.Zero;
 			}
 		}
 

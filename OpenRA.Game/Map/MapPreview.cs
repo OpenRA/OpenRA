@@ -412,8 +412,7 @@ namespace OpenRA
 			if (yaml.TryGetValue("MapFormat", out temp))
 				newData.MapFormat = FieldLoader.GetValue<int>("MapFormat", temp.Value);
 
-			newData.Status = modData.Manifest.MapCompatibility.Contains(requiresMod) ?
-				MapStatus.Available : MapStatus.Unavailable;
+			newData.Status = modData.Manifest.MapCompatibility.Contains(requiresMod) ? MapStatus.Available : MapStatus.Unavailable;
 
 			newData.HideSpawnPreviews = false;
 			if (yaml.TryGetValue("HideSpawnPreviews", out temp))

@@ -432,9 +432,9 @@ namespace OpenRA.Mods.Common.Widgets
 			// PERF: avoid an unnecessary enumeration by casting back to its known type
 			var cancelCount = modifiers.HasModifier(Modifiers.Ctrl) ? ((List<ProductionItem>)CurrentQueue.AllQueued()).Count : startCount;
 			var item = icon.Queued.FirstOrDefault();
-			var handled = btn == MouseButton.Left ? HandleLeftClick(item, icon, startCount, modifiers)
-				: btn == MouseButton.Right ? HandleRightClick(item, icon, cancelCount)
-				: btn == MouseButton.Middle && HandleMiddleClick(item, icon, cancelCount);
+			var handled = btn == MouseButton.Left ? HandleLeftClick(item, icon, startCount, modifiers) :
+						  btn == MouseButton.Right ? HandleRightClick(item, icon, cancelCount) :
+						  btn == MouseButton.Middle && HandleMiddleClick(item, icon, cancelCount);
 
 			if (!handled)
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
@@ -618,9 +618,9 @@ namespace OpenRA.Mods.Common.Widgets
 						{
 							var size = overlayFont.Measure(total.ToString(NumberFormatInfo.CurrentInfo));
 
-							pos = QueuedTextAlign == TextAlign.Center ?
-								new Vector2(QueuedOffset.X - size.X / 2, QueuedOffset.Y) :
-								new Vector2(QueuedOffset.X - size.X, QueuedOffset.Y);
+							pos = QueuedTextAlign == TextAlign.Center
+								? new Vector2(QueuedOffset.X - size.X / 2, QueuedOffset.Y)
+								: new Vector2(QueuedOffset.X - size.X, QueuedOffset.Y);
 						}
 
 						overlayFont.DrawTextWithContrast(total.ToString(NumberFormatInfo.CurrentInfo),

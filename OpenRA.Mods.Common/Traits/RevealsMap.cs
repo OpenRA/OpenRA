@@ -32,7 +32,8 @@ namespace OpenRA.Mods.Common.Traits
 		public RevealsMap(RevealsMapInfo info)
 			: base(info)
 		{
-			type = info.RevealGeneratedShroud ? Shroud.SourceType.Visibility
+			type = info.RevealGeneratedShroud
+				? Shroud.SourceType.Visibility
 				: Shroud.SourceType.PassiveVisibility;
 		}
 
