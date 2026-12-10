@@ -146,6 +146,22 @@ local function IsLive(actor)
 	return actor ~= nil and not actor.IsDead and actor.IsInWorld
 end
 
+-- Stable identity key, read via pcall so a disposed/dead actor can never
+-- throw here. Callers only use the key of actors that were live when the
+-- key was frozen.
+---@param actor actor
+---@return integer?
+local function ActorKey(actor)
+	if actor == nil then
+		return nil
+	end
+	local ok, id = pcall(function() return actor.ActorID end)
+	if ok and id ~= nil then
+		return id
+	end
+	return nil
+end
+
 ---@param unit actor
 local function PrepareNodUnit(unit)
 	if unit.HasProperty("Stance") then
@@ -180,24 +196,31 @@ end
 local function SelectTeam(kind, count, routeStart, excluded)
 	local start = routeStart and routeStart.Location
 	local candidates = {}
+	local candidateKeys = {}
 	for _, unit in ipairs(GDI.GetActorsByType(kind)) do
-		if IsLive(unit) and unit.HasProperty("Location")
-			and not excluded[unit.ActorID] then
-			table.insert(candidates, unit)
+		if IsLive(unit) and unit.HasProperty("Location") then
+			local key = ActorKey(unit)
+			if key ~= nil and not excluded[key] then
+				table.insert(candidates, unit)
+				candidateKeys[unit] = key
+			end
 		end
 	end
 	table.sort(candidates, function(a, b)
-		if start == nil then return a.ActorID < b.ActorID end
+		if start == nil then return candidateKeys[a] < candidateKeys[b] end
 		local da = (a.Location.X - start.X) ^ 2 + (a.Location.Y - start.Y) ^ 2
 		local db = (b.Location.X - start.X) ^ 2 + (b.Location.Y - start.Y) ^ 2
 		if da ~= db then return da < db end
-		return a.ActorID < b.ActorID
+		return candidateKeys[a] < candidateKeys[b]
 	end)
 
 	local team = {}
 	for i = 1, math.min(count, #candidates) do
 		local unit = candidates[i]
-		excluded[unit.ActorID] = true
+		local key = candidateKeys[unit]
+		if key ~= nil then
+			excluded[key] = true
+		end
 		table.insert(team, unit)
 	end
 	return team

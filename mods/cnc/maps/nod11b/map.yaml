@@ -505,6 +505,7 @@ Actors:
 	GDIProc: proc
 		Location: 43,4
 		Owner: GDI
+		FreeActor: False
 	GDIBarracks: pyle
 		Location: 40,6
 		Owner: GDI
@@ -536,7 +537,7 @@ Actors:
 		Location: 9,59
 		Owner: Neutral
 		Health: 99
-	Actor160: v25
+	Actor160: church
 		Location: 11,52
 		Owner: Neutral
 		Health: 99

@@ -374,13 +374,22 @@ local function SendApcWave()
 			end)
 			-- Register before UnloadPassengers so the event cannot be missed.
 			Trigger.OnPassengerExited(transport, function(_, passenger)
-				if not IsLive(passenger) then
+				-- OnPassengerExited fires before the passenger is added to
+				-- the world, so IsLive (which requires IsInWorld) is always
+				-- false here. Only a destroyed actor is skipped now; the
+				-- orders are deferred by one tick until the passenger is live.
+				if passenger == nil or passenger.IsDead then
 					return
 				end
-				if passenger.HasProperty("Stance") then
-					passenger.Stance = "AttackAnything"
-				end
-				IdleHunt(passenger)
+				Trigger.AfterDelay(0, function()
+					if MissionFinished or not IsLive(passenger) then
+						return
+					end
+					if passenger.HasProperty("Stance") then
+						passenger.Stance = "AttackAnything"
+					end
+					IdleHunt(passenger)
+				end)
 			end)
 			if transport.HasProperty("UnloadPassengers") then
 				transport.UnloadPassengers()

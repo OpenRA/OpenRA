@@ -223,6 +223,7 @@ Actors:
 	Actor59: proc
 		Location: 22,29
 		Owner: GDI
+		FreeActor: False
 	Actor60: v30
 		Location: 29,39
 		Owner: GDI
