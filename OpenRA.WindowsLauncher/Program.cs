@@ -24,7 +24,7 @@ namespace OpenRA.WindowsLauncher
 	sealed class WindowsLauncher
 	{
 		[DllImport("user32.dll")]
-		static extern bool SetForegroundWindow(IntPtr hWnd);
+		static extern bool SetForegroundWindow(nint hWnd);
 
 		[DllImport("user32.dll")]
 		static extern bool AllowSetForegroundWindow(int dwProcessId);

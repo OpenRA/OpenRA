@@ -167,8 +167,9 @@ namespace OpenRA.Mods.Common.Server
 						{
 							var regex = new Regex(@"^\[(?<code>-?\d+)\](?<message>.*)");
 							var match = regex.Match(masterResponseText);
-							errorMessage = match.Success && int.TryParse(match.Groups["code"].Value, out errorCode) ?
-								match.Groups["message"].Value.Trim() : InvalidErrorCode;
+							errorMessage = match.Success && int.TryParse(match.Groups["code"].Value, out errorCode)
+								? match.Groups["message"].Value.Trim()
+								: InvalidErrorCode;
 						}
 
 						isInitialPing = false;

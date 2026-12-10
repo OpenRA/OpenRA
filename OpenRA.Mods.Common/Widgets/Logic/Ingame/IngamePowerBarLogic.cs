@@ -35,9 +35,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			powerBar.GetUsed = () => powerManager.PowerDrained;
 			powerBar.TooltipTextCached = new CachedTransform<(float Current, float Capacity), string>(usage =>
 			{
-				var capacity = developerMode.UnlimitedPower ?
-					FluentProvider.GetMessage(Infinite) :
-					powerManager.PowerProvided.ToString(NumberFormatInfo.CurrentInfo);
+				var capacity = developerMode.UnlimitedPower
+					? FluentProvider.GetMessage(Infinite)
+					: powerManager.PowerProvided.ToString(NumberFormatInfo.CurrentInfo);
 
 				return FluentProvider.GetMessage(PowerUsage, "usage", usage.Current, "capacity", capacity);
 			});

@@ -220,8 +220,9 @@ namespace OpenRA.Mods.Common.Widgets
 
 					WidgetUtils.DrawSprite(sprite, (pos - offset).ToVector2());
 
-					var spawnLabelText = occupied && occupant.Team > 0 ? occupant.Team.ToStringInvariant() :
-						Convert.ToChar('A' + spawnPoints.IndexOf(p)).ToString();
+					var spawnLabelText = occupied && occupant.Team > 0
+						? occupant.Team.ToStringInvariant()
+						: Convert.ToChar('A' + spawnPoints.IndexOf(p)).ToString();
 
 					var textOffset = spawnFont.Measure(spawnLabelText) / 2 + spawnLabelOffset;
 					spawnFont.DrawTextWithContrast(spawnLabelText, (pos - textOffset).ToVector2(), spawnColor, spawnContrastColor, 1);

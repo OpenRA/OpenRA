@@ -306,8 +306,6 @@ namespace OpenRA.Mods.Common.Traits
 		bool cruising;
 		int airborneToken = Actor.InvalidConditionToken;
 		int cruisingToken = Actor.InvalidConditionToken;
-
-		MovementType movementTypes;
 		WPos cachedPosition;
 		WAngle cachedFacing;
 
@@ -618,7 +616,8 @@ namespace OpenRA.Mods.Common.Traits
 
 		public int MovementSpeed => !IsTraitDisabled && !IsTraitPaused ? Util.ApplyPercentageModifiers(Info.Speed, speedModifiers) : 0;
 		public int IdleMovementSpeed => Info.IdleSpeed < 0 ? MovementSpeed :
-			!IsTraitDisabled && !IsTraitPaused ? Util.ApplyPercentageModifiers(Info.IdleSpeed, speedModifiers) : 0;
+										!IsTraitDisabled && !IsTraitPaused ? Util.ApplyPercentageModifiers(Info.IdleSpeed, speedModifiers) :
+										0;
 
 		public (CPos Cell, SubCell SubCell)[] OccupiedCells()
 		{
@@ -957,12 +956,12 @@ namespace OpenRA.Mods.Common.Traits
 
 		public MovementType CurrentMovementTypes
 		{
-			get => movementTypes;
+			get;
 
 			set
 			{
-				var oldValue = movementTypes;
-				movementTypes = value;
+				var oldValue = field;
+				field = value;
 				if (value != oldValue)
 					foreach (var n in notifyMoving)
 						n.MovementTypeChanged(self, value);
@@ -1371,8 +1370,9 @@ namespace OpenRA.Mods.Common.Traits
 				IsQueued = modifiers.HasModifier(TargetModifiers.ForceQueue);
 
 				var explored = self.Owner.Shroud.IsExplored(location);
-				cursor = !aircraft.IsTraitPaused && (explored || aircraft.Info.MoveIntoShroud) && self.World.Map.Contains(location) ?
-					aircraft.Info.Cursor : aircraft.Info.BlockedCursor;
+				cursor = !aircraft.IsTraitPaused && (explored || aircraft.Info.MoveIntoShroud) && self.World.Map.Contains(location)
+					? aircraft.Info.Cursor
+					: aircraft.Info.BlockedCursor;
 
 				return true;
 			}

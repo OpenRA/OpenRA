@@ -42,8 +42,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		public IEnumerable<CPos> BridgeCells()
 		{
-			var dimensions = Orientation == ElevatedBridgePlaceholderOrientation.X ?
-				new CVec(Length + 1, 3) : new CVec(3, Length + 1);
+			var dimensions = Orientation == ElevatedBridgePlaceholderOrientation.X
+				? new CVec(Length + 1, 3)
+				: new CVec(3, Length + 1);
 
 			for (var y = 0; y < dimensions.Y; y++)
 				for (var x = 0; x < dimensions.X; x++)

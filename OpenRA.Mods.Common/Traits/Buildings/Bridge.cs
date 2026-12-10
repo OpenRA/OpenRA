@@ -164,8 +164,7 @@ namespace OpenRA.Mods.Common.Traits
 					continue; // End piece type
 
 				neighbours[d] = GetNeighbor(offset, bridges);
-				if (neighbours[d] != null)
-					neighbours[d].neighbours[1 - d] = this; // Save reverse lookup
+				neighbours[d]?.neighbours[1 - d] = this; // Save reverse lookup
 			}
 		}
 
@@ -241,7 +240,8 @@ namespace OpenRA.Mods.Common.Traits
 
 			var ds = health.DamageState;
 			return (ds == DamageState.Dead && info.DestroyedTemplate > 0) ? info.DestroyedTemplate :
-				(ds >= DamageState.Heavy && info.DamagedTemplate > 0) ? info.DamagedTemplate : info.Template;
+				   (ds >= DamageState.Heavy && info.DamagedTemplate > 0) ? info.DamagedTemplate :
+				   info.Template;
 		}
 
 		bool killedUnits = false;
@@ -289,8 +289,9 @@ namespace OpenRA.Mods.Common.Traits
 			// Repair adjacent spans onto next hut or end
 			if (direction >= 0 && Hut == null && neighbours[direction] != null)
 			{
-				var delay = initialDamage == DamageState.Undamaged || NeighbourIsDeadShore(neighbours[direction]) ?
-					0 : info.RepairPropagationDelay;
+				var delay = initialDamage == DamageState.Undamaged || NeighbourIsDeadShore(neighbours[direction])
+					? 0
+					: info.RepairPropagationDelay;
 
 				self.World.AddFrameEndTask(w => w.Add(new DelayedAction(delay, () =>
 					neighbours[direction].Repair(repairer, direction, onComplete))));
@@ -339,8 +340,9 @@ namespace OpenRA.Mods.Common.Traits
 			// Destroy adjacent spans between (including) huts
 			if (direction >= 0 && Hut == null && neighbours[direction] != null)
 			{
-				var delay = initialDamage == DamageState.Dead || NeighbourIsDeadShore(neighbours[direction]) ?
-					0 : info.RepairPropagationDelay;
+				var delay = initialDamage == DamageState.Dead || NeighbourIsDeadShore(neighbours[direction])
+					? 0
+					: info.RepairPropagationDelay;
 
 				self.World.AddFrameEndTask(w => w.Add(new DelayedAction(delay, () =>
 					neighbours[direction].Demolish(saboteur, direction, damageTypes))));

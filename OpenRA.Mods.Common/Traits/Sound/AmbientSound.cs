@@ -84,12 +84,14 @@ namespace OpenRA.Mods.Common.Traits.Sound
 			if (self.OccupiesSpace != null)
 			{
 				cachedPosition = self.CenterPosition;
-				s = loop ? Game.Sound.PlayLooped(SoundType.World, sound, cachedPosition) :
-					Game.Sound.Play(SoundType.World, sound, self.CenterPosition);
+				s = loop
+					? Game.Sound.PlayLooped(SoundType.World, sound, cachedPosition)
+					: Game.Sound.Play(SoundType.World, sound, self.CenterPosition);
 			}
 			else
-				s = loop ? Game.Sound.PlayLooped(SoundType.World, sound) :
-					Game.Sound.Play(SoundType.World, sound);
+				s = loop
+					? Game.Sound.PlayLooped(SoundType.World, sound)
+					: Game.Sound.Play(SoundType.World, sound);
 
 			currentSounds.Add(s);
 		}

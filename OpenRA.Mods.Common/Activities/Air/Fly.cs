@@ -71,8 +71,9 @@ namespace OpenRA.Mods.Common.Activities
 			var roll = idleTurn ? aircraft.Info.IdleRoll ?? aircraft.Info.Roll : aircraft.Info.Roll;
 			if (roll != WAngle.Zero)
 			{
-				var desiredRoll = aircraft.Facing == desiredFacing ? WAngle.Zero :
-					new WAngle(roll.Angle * Util.GetTurnDirection(aircraft.Facing, oldFacing));
+				var desiredRoll = aircraft.Facing == desiredFacing
+					? WAngle.Zero
+					: new WAngle(roll.Angle * Util.GetTurnDirection(aircraft.Facing, oldFacing));
 
 				aircraft.Roll = Util.TickFacing(aircraft.Roll, desiredRoll, aircraft.Info.RollSpeed);
 			}

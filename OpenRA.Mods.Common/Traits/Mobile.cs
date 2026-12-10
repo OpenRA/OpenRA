@@ -182,15 +182,14 @@ namespace OpenRA.Mods.Common.Traits
 		readonly CPos[] creationRallypoint;
 
 		#region IMove CurrentMovementTypes
-		MovementType movementTypes;
 		public MovementType CurrentMovementTypes
 		{
-			get => movementTypes;
+			get;
 
 			set
 			{
-				var oldValue = movementTypes;
-				movementTypes = value;
+				var oldValue = field;
+				field = value;
 				if (value != oldValue)
 				{
 					self.World.ActorMap.UpdateOccupiedCells(self.OccupiesSpace);
@@ -482,8 +481,9 @@ namespace OpenRA.Mods.Common.Traits
 			subCell = GetValidSubCell(subCell);
 			SetLocation(cell, subCell, cell, subCell);
 
-			var position = cell.Layer == 0 ? self.World.Map.CenterOfCell(cell) :
-				self.World.GetCustomMovementLayers()[cell.Layer].CenterOfCell(cell);
+			var position = cell.Layer == 0
+				? self.World.Map.CenterOfCell(cell)
+				: self.World.GetCustomMovementLayers()[cell.Layer].CenterOfCell(cell);
 
 			position += self.World.Map.Grid.OffsetOfSubCell(subCell);
 			position -= new WVec(0, 0, self.World.Map.DistanceAboveTerrain(position).Length);
