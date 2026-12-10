@@ -167,8 +167,9 @@ namespace OpenRA.Mods.Common.Widgets
 						centerPosition + pio.Offset(iconSize), 0.5f);
 
 				var clock = clocks[queue];
-				clock.PlayFetchIndex(ClockSequence, () => current.TotalTime == 0 ? 0 :
-					(current.TotalTime - current.RemainingTime) * (clock.CurrentSequence.Length - 1) / current.TotalTime);
+				clock.PlayFetchIndex(ClockSequence, () => current.TotalTime == 0
+					? 0
+					: (current.TotalTime - current.RemainingTime) * (clock.CurrentSequence.Length - 1) / current.TotalTime);
 
 				clock.Tick();
 				WidgetUtils.DrawSpriteCentered(clock.Image, worldRenderer.Palette(ClockPalette), centerPosition, 0.5f);

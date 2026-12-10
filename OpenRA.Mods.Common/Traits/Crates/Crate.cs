@@ -68,7 +68,8 @@ namespace OpenRA.Mods.Common.Traits
 				return SubCell.FullCell;
 
 			return !world.ActorMap.GetActorsAt(cell).Any(x => x != ignoreActor)
-				? SubCell.FullCell : SubCell.Invalid;
+				? SubCell.FullCell
+				: SubCell.Invalid;
 		}
 	}
 

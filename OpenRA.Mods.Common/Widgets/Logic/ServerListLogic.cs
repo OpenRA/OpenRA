@@ -585,9 +585,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var noTeams = players.Count == 1;
 			foreach (var p in players)
 			{
-				var label = noTeams ? FluentProvider.GetMessage(Players) : p.Key > 0
-					? FluentProvider.GetMessage(TeamNumber, "team", p.Key)
-					: FluentProvider.GetMessage(NoTeam);
+				var label = noTeams ? FluentProvider.GetMessage(Players) :
+							p.Key > 0 ? FluentProvider.GetMessage(TeamNumber, "team", p.Key) :
+							FluentProvider.GetMessage(NoTeam);
 				teams.Add(label, p);
 			}
 

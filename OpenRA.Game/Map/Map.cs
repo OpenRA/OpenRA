@@ -92,7 +92,8 @@ namespace OpenRA
 
 			var t = field != null ? field.FieldType : property.PropertyType;
 			type = t == typeof(IReadOnlyCollection<MiniYamlNode>) ? Type.NodeList :
-				t == typeof(MiniYaml) ? Type.MiniYaml : Type.Normal;
+				   t == typeof(MiniYaml) ? Type.MiniYaml :
+				   Type.Normal;
 		}
 
 		public void Deserialize(Map map, MiniYaml yaml)
@@ -1238,7 +1239,8 @@ namespace OpenRA
 			// Project this guessed cell and take the first available cell
 			// If it is projected outside the layer, then make another guess.
 			var allProjected = ProjectedCellsCovering(uv);
-			var projected = allProjected.Length > 0 ? allProjected[0]
+			var projected = allProjected.Length > 0
+				? allProjected[0]
 				: new PPos(uv.U, uv.V.Clamp(Bounds.Top, Bounds.Bottom));
 
 			// Clamp the projected cell to the map area

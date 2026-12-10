@@ -201,9 +201,9 @@ namespace OpenRA.Support
 				Symbol = symbol;
 				Precedence = precedence;
 				WhitespaceSides = Sides.None;
-				OperandSides = opens == Grouping.None ?
-					(closes == Grouping.None ? Sides.None : Sides.Left) :
-					(closes == Grouping.None ? Sides.Right : Sides.Both);
+				OperandSides = opens == Grouping.None
+					? (closes == Grouping.None ? Sides.None : Sides.Left)
+					: (closes == Grouping.None ? Sides.Right : Sides.Both);
 				Associativity = associativity;
 				Opens = opens;
 				Closes = closes;

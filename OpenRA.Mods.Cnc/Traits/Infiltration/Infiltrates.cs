@@ -94,7 +94,8 @@ namespace OpenRA.Mods.Cnc.Traits
 		public string VoicePhraseForOrder(Actor self, Order order)
 		{
 			return order.OrderString == "Infiltrate" && IsValidOrder(order)
-				? Info.Voice : null;
+				? Info.Voice
+				: null;
 		}
 
 		public bool CanInfiltrateTarget(Actor self, in Target target)

@@ -57,9 +57,9 @@ namespace OpenRA.Mods.Common.Orders
 			if (!modifiers.HasModifier(TargetModifiers.ForceAttack) && playerRelationship == PlayerRelationship.Enemy && !targetEnemyUnits)
 				return false;
 
-			return type == TargetType.FrozenActor ?
-				CanTargetFrozenActor(self, target.FrozenActor, modifiers, ref cursor) :
-				CanTargetActor(self, target.Actor, modifiers, ref cursor);
+			return type == TargetType.FrozenActor
+				? CanTargetFrozenActor(self, target.FrozenActor, modifiers, ref cursor)
+				: CanTargetActor(self, target.Actor, modifiers, ref cursor);
 		}
 
 		public virtual bool IsQueued { get; protected set; }

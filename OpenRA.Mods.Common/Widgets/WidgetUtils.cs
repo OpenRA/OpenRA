@@ -34,10 +34,10 @@ namespace OpenRA.Mods.Common.Widgets
 			string baseName, bool disabled = false, bool pressed = false, bool hover = false, bool focused = false)
 		{
 			var suffix = disabled ? "-disabled" :
-				focused ? "-focused" :
-				pressed ? "-pressed" :
-				hover ? "-hover" :
-				"";
+						 focused ? "-focused" :
+						 pressed ? "-pressed" :
+						 hover ? "-hover" :
+						 "";
 
 			return baseName + suffix;
 		}

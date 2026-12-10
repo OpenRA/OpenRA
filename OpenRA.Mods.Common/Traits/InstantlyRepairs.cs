@@ -116,7 +116,8 @@ namespace OpenRA.Mods.Common.Traits
 		public string VoicePhraseForOrder(Actor self, Order order)
 		{
 			return order.OrderString == "InstantRepair" && IsValidOrder(order)
-				? Info.Voice : null;
+				? Info.Voice
+				: null;
 		}
 
 		public void ResolveOrder(Actor self, Order order)

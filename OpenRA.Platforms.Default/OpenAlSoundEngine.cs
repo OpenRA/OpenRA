@@ -56,8 +56,8 @@ namespace OpenRA.Platforms.Default
 
 		readonly Dictionary<uint, PoolSlot> sourcePool = new(PoolSize);
 		float volume = 1f;
-		IntPtr device;
-		IntPtr context;
+		nint device;
+		nint context;
 
 		static string[] QueryDevices(string label, int type)
 		{
@@ -65,8 +65,8 @@ namespace OpenRA.Platforms.Default
 			AL10.alGetError();
 
 			// Returns a null separated list of strings, terminated by two nulls.
-			var devicesPtr = ALC10.alcGetString(IntPtr.Zero, type);
-			if (devicesPtr == IntPtr.Zero || AL10.alGetError() != AL10.AL_NO_ERROR)
+			var devicesPtr = ALC10.alcGetString(nint.Zero, type);
+			if (devicesPtr == nint.Zero || AL10.alGetError() != AL10.AL_NO_ERROR)
 			{
 				Log.Write("sound", $"Failed to query OpenAL device list using {label}");
 				return [];
@@ -97,10 +97,10 @@ namespace OpenRA.Platforms.Default
 		static string[] PhysicalDevices()
 		{
 			// Returns all devices under Windows Vista and newer
-			if (ALC11.alcIsExtensionPresent(IntPtr.Zero, "ALC_ENUMERATE_ALL_EXT"))
+			if (ALC11.alcIsExtensionPresent(nint.Zero, "ALC_ENUMERATE_ALL_EXT"))
 				return QueryDevices("ALC_ENUMERATE_ALL_EXT", ALC11.ALC_ALL_DEVICES_SPECIFIER);
 
-			if (ALC11.alcIsExtensionPresent(IntPtr.Zero, "ALC_ENUMERATION_EXT"))
+			if (ALC11.alcIsExtensionPresent(nint.Zero, "ALC_ENUMERATION_EXT"))
 				return QueryDevices("ALC_ENUMERATION_EXT", ALC10.ALC_DEVICE_SPECIFIER);
 
 			return [];
@@ -122,16 +122,16 @@ namespace OpenRA.Platforms.Default
 				Console.WriteLine("Using default sound device");
 
 			device = ALC10.alcOpenDevice(deviceName);
-			if (device == IntPtr.Zero)
+			if (device == nint.Zero)
 			{
 				Console.WriteLine("Failed to open device. Falling back to default");
 				device = ALC10.alcOpenDevice(null);
-				if (device == IntPtr.Zero)
+				if (device == nint.Zero)
 					throw new InvalidOperationException("Can't create OpenAL device");
 			}
 
 			context = ALC10.alcCreateContext(device, null);
-			if (context == IntPtr.Zero)
+			if (context == nint.Zero)
 				throw new InvalidOperationException("Can't create OpenAL context");
 			ALC10.alcMakeContextCurrent(context);
 
@@ -376,17 +376,17 @@ namespace OpenRA.Platforms.Default
 
 			sourcePool.Clear();
 
-			if (context != IntPtr.Zero)
+			if (context != nint.Zero)
 			{
-				ALC10.alcMakeContextCurrent(IntPtr.Zero);
+				ALC10.alcMakeContextCurrent(nint.Zero);
 				ALC10.alcDestroyContext(context);
-				context = IntPtr.Zero;
+				context = nint.Zero;
 			}
 
-			if (device != IntPtr.Zero)
+			if (device != nint.Zero)
 			{
 				ALC10.alcCloseDevice(device);
-				device = IntPtr.Zero;
+				device = nint.Zero;
 			}
 		}
 	}

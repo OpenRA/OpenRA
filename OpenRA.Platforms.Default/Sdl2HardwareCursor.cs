@@ -19,22 +19,22 @@ namespace OpenRA.Platforms.Default
 {
 	sealed class Sdl2HardwareCursor : IHardwareCursor
 	{
-		public IntPtr Cursor { get; private set; }
-		IntPtr surface;
+		public nint Cursor { get; private set; }
+		nint surface;
 
 		public Sdl2HardwareCursor(Size size, byte[] data, int2 hotspot)
 		{
 			try
 			{
 				surface = SDL.SDL_CreateRGBSurface(0, size.Width, size.Height, 32, 0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000);
-				if (surface == IntPtr.Zero)
+				if (surface == nint.Zero)
 					throw new InvalidDataException($"Failed to create surface: {SDL.SDL_GetError()}");
 
 				var sur = Marshal.PtrToStructure<SDL.SDL_Surface>(surface);
 				Marshal.Copy(data, 0, sur.pixels, data.Length);
 
 				// This call very occasionally fails on Windows, but often works when retried.
-				for (var retries = 0; retries < 3 && Cursor == IntPtr.Zero; retries++)
+				for (var retries = 0; retries < 3 && Cursor == nint.Zero; retries++)
 					Cursor = SDL.SDL_CreateColorCursor(surface, hotspot.X, hotspot.Y);
 			}
 			catch
@@ -52,16 +52,16 @@ namespace OpenRA.Platforms.Default
 
 		void Dispose(bool _)
 		{
-			if (Cursor != IntPtr.Zero)
+			if (Cursor != nint.Zero)
 			{
 				SDL.SDL_FreeCursor(Cursor);
-				Cursor = IntPtr.Zero;
+				Cursor = nint.Zero;
 			}
 
-			if (surface != IntPtr.Zero)
+			if (surface != nint.Zero)
 			{
 				SDL.SDL_FreeSurface(surface);
-				surface = IntPtr.Zero;
+				surface = nint.Zero;
 			}
 		}
 

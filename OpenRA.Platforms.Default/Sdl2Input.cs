@@ -25,10 +25,10 @@ namespace OpenRA.Platforms.Default
 
 		static MouseButton MakeButton(byte b)
 		{
-			return b == SDL.SDL_BUTTON_LEFT ? MouseButton.Left
-				: b == SDL.SDL_BUTTON_RIGHT ? MouseButton.Right
-				: b == SDL.SDL_BUTTON_MIDDLE ? MouseButton.Middle
-				: 0;
+			return b == SDL.SDL_BUTTON_LEFT ? MouseButton.Left :
+				   b == SDL.SDL_BUTTON_RIGHT ? MouseButton.Right :
+				   b == SDL.SDL_BUTTON_MIDDLE ? MouseButton.Middle :
+				   0;
 		}
 
 		static Modifiers MakeModifiers(int raw)
@@ -156,12 +156,13 @@ namespace OpenRA.Platforms.Default
 							else
 								keyCode = Keycode.MOUSE5;
 
-							var type = e.type == SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN ?
-								KeyInputEvent.Down : KeyInputEvent.Up;
+							var type = e.type == SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN
+								? KeyInputEvent.Down
+								: KeyInputEvent.Up;
 
-							var tapCount = e.type == SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN ?
-								MultiTapDetection.DetectFromKeyboard(keyCode, mods) :
-								MultiTapDetection.InfoFromKeyboard(keyCode, mods);
+							var tapCount = e.type == SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN
+								? MultiTapDetection.DetectFromKeyboard(keyCode, mods)
+								: MultiTapDetection.InfoFromKeyboard(keyCode, mods);
 
 							var keyEvent = new KeyInput
 							{
@@ -207,7 +208,7 @@ namespace OpenRA.Platforms.Default
 					case SDL.SDL_EventType.SDL_TEXTINPUT:
 					{
 						var rawBytes = new byte[SDL.SDL_TEXTINPUTEVENT_TEXT_SIZE];
-						unsafe { Marshal.Copy((IntPtr)e.text.text, rawBytes, 0, SDL.SDL_TEXTINPUTEVENT_TEXT_SIZE); }
+						unsafe { Marshal.Copy((nint)e.text.text, rawBytes, 0, SDL.SDL_TEXTINPUTEVENT_TEXT_SIZE); }
 						inputHandler.OnTextInput(Encoding.UTF8.GetString(rawBytes, 0, rawBytes.IndexOf((byte)0)));
 						break;
 					}
@@ -216,12 +217,13 @@ namespace OpenRA.Platforms.Default
 					case SDL.SDL_EventType.SDL_KEYUP:
 					{
 						var keyCode = (Keycode)e.key.keysym.sym;
-						var type = e.type == SDL.SDL_EventType.SDL_KEYDOWN ?
-							KeyInputEvent.Down : KeyInputEvent.Up;
+						var type = e.type == SDL.SDL_EventType.SDL_KEYDOWN
+							? KeyInputEvent.Down
+							: KeyInputEvent.Up;
 
-						var tapCount = e.type == SDL.SDL_EventType.SDL_KEYDOWN ?
-							MultiTapDetection.DetectFromKeyboard(keyCode, mods) :
-							MultiTapDetection.InfoFromKeyboard(keyCode, mods);
+						var tapCount = e.type == SDL.SDL_EventType.SDL_KEYDOWN
+							? MultiTapDetection.DetectFromKeyboard(keyCode, mods)
+							: MultiTapDetection.InfoFromKeyboard(keyCode, mods);
 
 						var keyEvent = new KeyInput
 						{
