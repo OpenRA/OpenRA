@@ -277,7 +277,7 @@ Actors:
 	Actor75: cycl
 		Location: 60,6
 		Owner: Neutral
-	Crate1: wcrate
+	Crate1: moneycrate
 		Location: 59,6
 		Owner: Neutral
 	Actor77: cycl
@@ -409,9 +409,11 @@ Actors:
 	GDIProc1: proc
 		Location: 42,11
 		Owner: GDI
+		FreeActor: False
 	GDIProc2: proc
 		Location: 45,12
 		Owner: GDI
+		FreeActor: False
 	GDIPyle: pyle
 		Location: 55,14
 		Owner: GDI
