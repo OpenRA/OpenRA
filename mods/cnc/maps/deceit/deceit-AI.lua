@@ -147,8 +147,10 @@ local Routes = { SouthRoute, CenterRoute, EastRoute }
 -- Commit the units closest to the Nod base first, so an assault does not start
 -- with the furthest outpost garrison while nearer units idle at home.
 local function PreferFront(unit)
-	local target = NodFact and NodFact.Location or CPos.New(3, 52)
-	if unit.Location == nil then
+	-- NodFact may be destroyed/disposed by the time GDI attacks again; reading
+	-- its Location then throws. Fall back to the Nod base start cell.
+	local target = IsLive(NodFact) and NodFact.Location or CPos.New(3, 52)
+	if unit == nil or not AI.IsAlive(unit) or unit.Location == nil then
 		return math.huge
 	end
 	local dx = unit.Location.X - target.X

@@ -205,3 +205,18 @@ HQ:
 FLARE:
 	Tooltip:
 		ShowOwnerRow: false
+
+V23:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:
+
+V36:
+	-SpawnActorOnDeath:
