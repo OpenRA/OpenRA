@@ -2,129 +2,258 @@
    Copyright (c) The OpenRA Developers and Contributors
    This file is part of OpenRA, which is free software. It is made
    available to you under the terms of the GNU General Public License
-   as published by the Free Software Foundation, either version 3 of
-   the License, or (at your option) any later version. For more
-   information, see COPYING.
+   for more information, see COPYING.
 ]]
 
-SamSites = { sam1, sam2, sam3 }
+-- GDI mission 08a, Restore GDI Presence Near Salzburg (SCG08EA.INI).
+--
+-- Original time unit is 6 s per Time step (HouseClass::AI,
+-- TriggerTime = TICKS_PER_MINUTE/10). [Triggers] mapping:
+--   prod    Time 3    Nod production from 18 s.
+--   auto    Discovered on either auto GUN -> autocreate (in gdi08a-AI.lua).
+--   atk1    Destroyed on the LTNK at (40,35) -> team atk1 (in gdi08a-AI.lua).
+--   atk2    Attacked on the BGGY at (10,21) -> team atk2 (in gdi08a-AI.lua).
+--   atk3    Time 40   -> team nod6 at 240 s.
+--   yyyy    Time 90   -> team nod1 at 540 s, Persist=2: repeats every 540 s
+--                        until dely removes the trigger.
+--   atk4    Time 130  -> team nod2 at 780 s.
+--   xxxx    Time 170  -> team nod8 at 1020 s, Persist=2: repeats every
+--                        1020 s until delx removes the trigger.
+--   atk5    Time 200  -> team nod4 at 1200 s.
+--   atk6    Time 250  -> team nod5 at 1500 s.
+--   civ1    Destroyed, Persist=1 on four E1 -> all four dead first, then the
+--           Neutral C3 flees along waypoints 0,1,2,3 (Guard 3, Guard 4).
+--   hunt    Destroyed, Persist=1 on six buildings -> All to Hunt.
+--   air1    Destroyed, Persist=1 on three SAMs -> GDI airstrike.
+--   delx    Player Enters (GoodGuy) on rows 26-27 -> destroy trigger XXXX.
+--   dely    Player Enters (GoodGuy) on rows 24-25 -> destroy trigger YYYY.
+--   win/lose All Destr. BadGuy/GoodGuy with the 30 s EndCountDown.
+-- nod3 and nod7 are dead original data (no trigger references them).
+--
+-- Shared with gdi08a-AI.lua: MissionFinished, StartNodAI, StartNodProduction,
+-- StartNodTeam, AllNodHunt.
 
-WaypointGroup1 = { waypoint4, waypoint5, waypoint6, waypoint7, waypoint10, waypoint11, waypoint12 }
-WaypointGroup2 = { waypoint4, waypoint5, waypoint13, waypoint16 }
-WaypointGroup3 = { waypoint4, waypoint5, waypoint6, waypoint8 }
-WaypointGroup4 = { waypoint4, waypoint5, waypoint6, waypoint7, waypoint9 }
-WaypointGroup5 = { waypoint4, waypoint5, waypoint6 }
-WaypointGroup6 = { waypoint4, waypoint5, waypoint6, waypoint7, waypoint14, waypoint15 }
-WaypointGroup7 = { waypoint4, waypoint5 }
-WaypointGroupCiv = { waypoint0, waypoint1, waypoint2, waypoint3 }
+MissionFinished = false
 
-Atk1 = { units = { ['ltnk'] = 1 }, waypoints = WaypointGroup1, delay = 0 }
-Atk2 = { units = { ['ltnk'] = 1 }, waypoints = WaypointGroup2, delay = 0 }
-Civ1 = { units = { ['c3'] = 1 }, waypoints = WaypointGroupCiv, delay = 0 }
-Nod1 = { units = { ['e1'] = 2, ['e2'] = 2, ['e4'] = 2 }, waypoints = WaypointGroup3, delay = 90 }
-Nod2 = { units = { ['e3'] = 2, ['e4'] = 2 }, waypoints = WaypointGroup3, delay = 130 }
-Nod3 = { units = { ['e1'] = 2, ['e3'] = 3 }, waypoints = WaypointGroup3, delay = 50 }
-Nod4 = { units = { ['bggy'] = 2 }, waypoints = WaypointGroup3, delay = 200 }
-Nod5 = { units = { ['e4'] = 2, ['ltnk'] = 1 }, waypoints = WaypointGroup1, delay = 250 }
-Nod6 = { units = { ['arty'] = 1 }, waypoints = WaypointGroup4, delay = 40 }
-Nod7 = { units = { ['e3'] = 2, ['e4'] = 2 }, waypoints = WaypointGroup4, delay = 40 }
-Nod8 = { units = { ['ltnk'] = 1, ['bggy'] = 1 }, waypoints = WaypointGroup3, delay = 170 }
-Auto1 = { units = { ['e1'] = 2, ['e2'] = 2 }, waypoints = WaypointGroup5, delay = 50 }
-Auto2 = { units = { ['e3'] = 3, ['e4'] = 2 }, waypoints = WaypointGroup3, delay = 50 }
-Auto3 = { units = { ['ltnk'] = 1, ['bggy'] = 1 }, waypoints = WaypointGroup3, delay = 50 }
-Auto4 = { units = { ['bggy'] = 2 }, waypoints = WaypointGroup7, delay = 50 }
-Auto5 = { units = { ['ltnk'] = 1 }, waypoints = WaypointGroup6, delay = 50 }
-Auto6 = { units = { ['arty'] = 1 }, waypoints = WaypointGroup4, delay = 50 }
-Auto7 = { units = { ['e3'] = 3, ['e4'] = 2 }, waypoints = WaypointGroup6, delay = 50 }
+local AI = CampaignAI
 
-AutoAttackWaves = { Atk1, Atk2, Nod1, Nod2, Nod3, Nod4, Nod5, Nod6, Nod7, Nod8, Auto1, Auto2, Auto3, Auto4, Auto5, Auto6, Auto7 }
+local SamSites = { sam1, sam2, sam3 }
+local HuntBuildings = { NodYard, nodrefinery, nodairfield, nodpower2, nodpower4, handofnod }
+-- The four civ1-tagged BadGuy E1 infantry at the southern village.
+local Civ1E1 = { Actor181, Actor182, Actor183, Actor184 }
+-- GDI base buildings and vehicles that start damaged; the secondary
+-- repair objective checks this fixed port list (infantry excluded).
+local DamagedGDIAssets = {
+	Actor126, Actor127, Actor128, Actor129, Actor130, Actor131, Actor132,
+	Actor133, Actor134, Actor135, Actor136, Actor137, Actor138,
+	Actor160, Actor161, Actor162, Actor163, Actor164, Actor165, Actor166,
+	Actor168, Actor169, Actor170,
+}
 
-StationaryGuardUnits = { Actor181, Actor182, Actor183, Actor184, Actor198, Actor199, Actor157, Actor175, Actor176, Actor173, Actor174, Actor158, Actor200, Actor159, Actor179, Actor180, Actor184, Actor185, Actor216, Actor217, Actor153, Actor215, Actor214, Actor213}
+local GDI
+local Nod
+local Neutral
+local SecureArea
+local RepairAssets
+local DestroySams
+local DelXEntered = false
+local DelYEntered = false
 
-DamagedGDIAssets = { Actor126, Actor127, Actor128, Actor129, Actor130,Actor131, Actor132, Actor133, Actor134, Actor135, Actor136, Actor137, Actor138, Actor160, Actor161, Actor162, Actor163, Actor164, Actor165, Actor166, Actor168, Actor169, Actor170}
-
-StartStationaryGuards = function(StationaryGuards)
-	Utils.Do(StationaryGuards, function(unit)
-		if not unit.IsDead then
-			unit.Patrol( { unit.Location } , true, 20)
-		end
-	end)
+local function TriggerTime(tenths)
+	return DateTime.Seconds(tenths * 6)
 end
 
-SendWaves = function(counter, Waves)
-	if counter <= #Waves then
-		local team = Waves[counter]
-
-		for type, amount in pairs(team.units) do
-			MoveAndHunt(Utils.Take(amount, Nod.GetActorsByType(type)), team.waypoints)
-		end
-
-		Trigger.AfterDelay(DateTime.Seconds(team.delay), function() SendWaves(counter + 1, Waves) end)
+local function SetDefendStance(actor)
+	if not actor.IsDead and actor.HasProperty("Stance") then
+		actor.Stance = "Defend"
 	end
 end
 
-CheckRepairGDIAssetsObjective = function()
+local function SetupInitialStances()
+	Utils.Do(Nod.GetGroundAttackers(), SetDefendStance)
+	Utils.Do(Neutral.GetActors(), SetDefendStance)
+end
+
+local function CellDistance(a, b)
+	local dx = a.X - b.X
+	local dy = a.Y - b.Y
+	return dx * dx + dy * dy
+end
+
+local function MoveThen(actor, cell, nextStep)
+	if actor.HasProperty("Stop") then actor.Stop() end
+	if actor.HasProperty("Stance") then actor.Stance = "Defend" end
+	actor.Move(cell)
+	local remaining = 40
+	local function poll()
+		if MissionFinished or actor.IsDead then return end
+		if CellDistance(actor.Location, cell) <= 4 or remaining <= 0 then
+			nextStep()
+			return
+		end
+		remaining = remaining - 1
+		Trigger.AfterDelay(DateTime.Seconds(1), poll)
+	end
+	poll()
+end
+
+local function SendCiv1()
+	local civilian = nil
+	for _, actor in ipairs(Neutral.GetActorsByType("c3")) do
+		if not actor.IsDead then civilian = actor end
+	end
+	if civilian == nil then return end
+
+	-- civ1 route: Move 0,1,2,3 then Guard 3 and Guard 4 (= 18 s and 24 s).
+	MoveThen(civilian, waypoint0.Location, function()
+		MoveThen(civilian, waypoint1.Location, function()
+			MoveThen(civilian, waypoint2.Location, function()
+				MoveThen(civilian, waypoint3.Location, function()
+					Trigger.AfterDelay(DateTime.Seconds(18), function()
+						if MissionFinished or civilian.IsDead then return end
+						Trigger.AfterDelay(DateTime.Seconds(24), function() end)
+					end)
+				end)
+			end)
+		end)
+	end)
+end
+
+local function CheckRepairAssets()
+	if MissionFinished then return end
 	local failed = false
 	local repaired = true
-	Utils.Do(DamagedGDIAssets, function(actor)
+	for _, actor in ipairs(DamagedGDIAssets) do
 		if actor.IsDead then
 			failed = true
 		elseif actor.Health < actor.MaxHealth then
 			repaired = false
 		end
-	end)
-
+	end
 	if failed then
 		GDI.MarkFailedObjective(RepairAssets)
 		return
-	elseif repaired then
+	end
+	if repaired then
 		GDI.MarkCompletedObjective(RepairAssets)
 		return
 	end
-	Trigger.AfterDelay(DateTime.Seconds(3), function() CheckRepairGDIAssetsObjective() end)
+	Trigger.AfterDelay(DateTime.Seconds(3), CheckRepairAssets)
+end
+
+local function CheckObjectives()
+	if MissionFinished then return end
+
+	-- HouseClass::EndCountDown is 30 s.
+	if DateTime.GameTime <= DateTime.Seconds(30) then return end
+
+	if GDI.HasNoRequiredUnits() then
+		MissionFinished = true
+		GDI.MarkFailedObjective(SecureArea)
+		return
+	end
+
+	if Nod.HasNoRequiredUnits() then
+		MissionFinished = true
+		GDI.MarkCompletedObjective(SecureArea)
+	end
+end
+
+local function FootprintCells(ranges)
+	local cells = {}
+	for _, range in ipairs(ranges) do
+		for y = range[3], range[4] do
+			for x = range[1], range[2] do
+				cells[#cells + 1] = CPos.New(x, y)
+			end
+		end
+	end
+	return cells
 end
 
 WorldLoaded = function()
 	GDI = Player.GetPlayer("GDI")
 	Nod = Player.GetPlayer("Nod")
+	Neutral = Player.GetPlayer("Neutral")
 
-	Camera.Position = DefaultCameraPosition.CenterPosition
+	GDI.Cash = 5000
 
-	StartStationaryGuards(StationaryGuardUnits)
-
-	StartAI()
+	Camera.Position = Map.CenterOfCell(DefaultCameraPosition.Location)
 
 	InitObjectives(GDI)
-
 	SecureArea = AddPrimaryObjective(GDI, "destroy-nod-force")
-	KillGDI = AddPrimaryObjective(Nod, "")
-
 	RepairAssets = AddSecondaryObjective(GDI, "repair-base-vehicles")
-	Trigger.AfterDelay(DateTime.Seconds(5), function() CheckRepairGDIAssetsObjective() end)
+	DestroySams = AddSecondaryObjective(GDI, "destroy-sams")
 
-	AirSupport = AddSecondaryObjective(GDI, "destroy-sams")
+	StartNodAI(GDI, Nod)
+	SetupInitialStances()
+
+	Trigger.AfterDelay(TriggerTime(3), StartNodProduction)
+	Trigger.AfterDelay(TriggerTime(40), function()
+		StartNodTeam("nod6")
+	end)
+
+	-- yyyy and xxxx are Persist=2 (repeating) Time triggers. delx/dely
+	-- destroy them permanently, including before their first firing.
+	local function ScheduleYyyy()
+		Trigger.AfterDelay(TriggerTime(90), function()
+			if MissionFinished or DelYEntered then return end
+			StartNodTeam("nod1")
+			ScheduleYyyy()
+		end)
+	end
+	ScheduleYyyy()
+
+	Trigger.AfterDelay(TriggerTime(130), function()
+		StartNodTeam("nod2")
+	end)
+
+	local function ScheduleXxxx()
+		Trigger.AfterDelay(TriggerTime(170), function()
+			if MissionFinished or DelXEntered then return end
+			StartNodTeam("nod8")
+			ScheduleXxxx()
+		end)
+	end
+	ScheduleXxxx()
+
+	Trigger.AfterDelay(TriggerTime(200), function()
+		StartNodTeam("nod4")
+	end)
+	Trigger.AfterDelay(TriggerTime(250), function()
+		StartNodTeam("nod5")
+	end)
+
+	Trigger.OnAllKilled(HuntBuildings, function()
+		if MissionFinished then return end
+		AllNodHunt()
+	end)
+
 	Trigger.OnAllKilled(SamSites, function()
-		GDI.MarkCompletedObjective(AirSupport)
+		if MissionFinished then return end
+		GDI.MarkCompletedObjective(DestroySams)
 		Actor.Create("airstrike.proxy", true, { Owner = GDI })
 	end)
 
-	local InitialArrivingUnits = { Actor166 }
-	Utils.Do(InitialArrivingUnits, function(unit)
-		unit.Move(unit.Location + CVec.New(1, 1), 0)
+	-- civ1 is Persist=1 (semipersistent): it fires only after all four
+	-- tagged E1 are destroyed, hence OnAllKilled rather than OnKilled.
+	Trigger.OnAllKilled(Civ1E1, function()
+		if MissionFinished then return end
+		SendCiv1()
 	end)
 
-	Trigger.AfterDelay(DateTime.Minutes(1), function() SendWaves(1, AutoAttackWaves) end)
-	Trigger.AfterDelay(DateTime.Minutes(2), function() ProduceInfantry(handofnod) end)
-	Trigger.AfterDelay(DateTime.Minutes(2), function() ProduceVehicle(nodairfield) end)
+	-- delx rows 26-27 (x 14-27) destroy XXXX; dely rows 24-25 destroy YYYY.
+	-- A GDI unit entering from the south crosses delx first.
+	AI.OnFirstEntry(FootprintCells({ { 14, 27, 26, 27 } }), GDI, function()
+		DelXEntered = true
+	end, { isFinished = function() return MissionFinished end })
+	AI.OnFirstEntry(FootprintCells({ { 14, 25, 24, 24 }, { 14, 26, 25, 25 } }), GDI, function()
+		DelYEntered = true
+	end, { isFinished = function() return MissionFinished end })
+
+	Trigger.AfterDelay(DateTime.Seconds(5), CheckRepairAssets)
 end
 
 Tick = function()
-	if DateTime.GameTime > DateTime.Seconds(5) then
-		if GDI.HasNoRequiredUnits()  then
-			Nod.MarkCompletedObjective(KillGDI)
-		end
-		if Nod.HasNoRequiredUnits() then
-			GDI.MarkCompletedObjective(SecureArea)
-		end
-	end
+	CheckObjectives()
 end

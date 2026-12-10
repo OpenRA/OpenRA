@@ -2,8 +2,9 @@ World:
 	LuaScript:
 		Scripts: campaign.lua, utils.lua, gdi06.lua
 	MusicPlaylist:
+		# SCG06EA has Theme=No theme. rain-ambient is a deliberate,
+		# non-original port atmosphere kept by request; there is no StartingMusic.
 		BackgroundMusic: rain-ambient
-		StartingMusic: rain
 	WeatherOverlay:
 		ChangingWindLevel: true
 		InstantWindChanges: false
@@ -55,16 +56,56 @@ FLARE:
 	RevealsShroud:
 		Range: 5c0
 
-SAM:
-	SpawnActorOnDeath:
-		Actor: e1
+# The original map uses village scenery without OpenRA husks.
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V12:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+
+V17:
+	-SpawnActorOnDeath:
+
+V18:
+	-SpawnActorOnDeath:
+
+# Keep the civ1 civilian at its post until CivFleeTrigger dies.
+C8:
+	-Wanders:
+
+TRAN:
+	-MustBeDestroyed:
 
 RMBO:
 	MustBeDestroyed:
 		RequiredForShortGame: true
-	AutoTarget:
-		EnableStances: false
-		InitialStance: ReturnFire
 	Health:
 		HP: 15000
 
@@ -82,9 +123,7 @@ RMBO.easy:
 
 RMBO.hard:
 	Inherits: RMBO
-	-AutoTarget:
-	-AutoTargetPriority@DEFAULT:
-	-AutoTargetPriority@ATTACKANYTHING:
+	Inherits@AUTOTARGET: ^AutoTargetGround
 	-AttackMove:
 	RenderSprites:
 		Image: RMBO
@@ -95,3 +134,27 @@ E3.sticky:
 		AllowMovement: false
 	RenderSprites:
 		Image: E3
+
+SAM:
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy
+
+BGGY:
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy

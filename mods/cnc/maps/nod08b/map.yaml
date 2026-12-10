@@ -23,7 +23,6 @@ Players:
 		Name: GDI
 		Faction: gdi
 		Color: F5D378
-		Allies: Outpost
 		Enemies: Nod
 		Bot: campaign
 	PlayerReference@Neutral:
@@ -35,13 +34,6 @@ Players:
 		Name: Civilians
 		NonCombatant: True
 		Faction: gdi
-		Enemies: Nod
-		Bot: campaign
-	PlayerReference@Outpost:
-		Name: Outpost
-		Faction: gdi
-		Color: F5D378
-		Allies: GDI
 		Enemies: Nod
 		Bot: campaign
 	PlayerReference@Nod:
@@ -61,8 +53,6 @@ Players:
 		NonCombatant: True
 		Faction: nod
 		Color: FE1100
-		Enemies: Nod
-		Bot: campaign
 
 Actors:
 	Actor0: brik
@@ -423,9 +413,6 @@ Actors:
 		Location: 47,3
 		Owner: GDI
 		Facing: 768
-	Actor148: jeep
-		Location: 56,33
-		Owner: GDI
 	Actor151: mtnk
 		Location: 16,32
 		Owner: GDI
@@ -435,16 +422,16 @@ Actors:
 		Owner: GDI
 		Facing: 896
 	Actor153: jeep
-		Location: 18,55
+		Location: 12,55
 		Owner: GDI
 	Actor154: jeep
-		Location: 19,55
+		Location: 13,55
 		Owner: GDI
 	Actor155: mtnk
-		Location: 21,55
+		Location: 15,55
 		Owner: GDI
 	Actor156: mtnk
-		Location: 22,55
+		Location: 16,55
 		Owner: GDI
 	Actor157: e2
 		Location: 16,16
@@ -454,30 +441,11 @@ Actors:
 		Location: 15,16
 		Owner: GDI
 		SubCell: 4
-	Actor159: e2
-		Location: 50,3
-		Owner: GDI
-		Facing: 896
-		SubCell: 1
-	Actor160: e2
-		Location: 49,5
-		Owner: GDI
-		Facing: 768
-		SubCell: 2
 	Actor161: e1
 		Location: 48,6
 		Owner: GDI
 		Facing: 896
 		SubCell: 4
-	Actor162: e2
-		Location: 41,16
-		Owner: GDI
-		SubCell: 1
-	Actor163: e2
-		Location: 35,17
-		Owner: GDI
-		Facing: 896
-		SubCell: 2
 	Actor171: e1
 		Location: 45,5
 		Owner: GDI
@@ -714,23 +682,15 @@ Actors:
 	GDINuke4: nuke
 		Location: 13,52
 		Owner: GDI
-	GDIOrca1: orca
-		Owner: GDI
-		Location: 17,52
-		Facing: 368
-	GDIOrca2: orca
-		Owner: GDI
-		Location: 12,52
-		Facing: 368
 	GDIWeap: weap
 		Location: 8,48
 		Owner: GDI
 	Gunboat1: boat
-		Location: 31,59
+		Location: 38,59
 		Owner: GDI
 		Facing: 768
 	Gunboat2: boat
-		Location: 25,60
+		Location: 34,60
 		Owner: GDI
 		Facing: 768
 	MoneyCrate: MoneyCrate
@@ -750,24 +710,24 @@ Actors:
 		Health: 41
 	OutpostCYard: factout.in
 		Location: 58,24
-		Owner: Outpost
+		Owner: GDI
 	OutpostHarv: harv
 		Location: 55,27
-		Owner: Outpost
+		Owner: GDI
 		Facing: 768
 	OutpostNuke: nukeout.in
 		Location: 59,27
-		Owner: Outpost
+		Owner: GDI
 	OutpostProc: procout.in
 		Location: 55,23
-		Owner: Outpost
+		Owner: GDI
 		FreeActor: False
 	ReinforcementsHelicopterSpawn: waypoint
 		Owner: Neutral
 		Location: 31,2
 	ReinforcementsHelicopterRally: waypoint
 		Owner: Neutral
-		Location: 38,4
+		Location: 36,4
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 
