@@ -856,7 +856,10 @@ local function OrcaWatch()
 end
 
 local function TrackHarvester(base, harv)
-	if harv == nil or base == nil then return end
+	-- IsDead is a BaseActorProperty and stays readable after disposal, so
+	-- this guard is safe on dead actors: a disposed harvester must never be
+	-- (re-)registered (its ActorID is gone, so the key would mismatch).
+	if base == nil or not IsLive(harv) then return end
 	local key = EconomyActorKey(harv)
 	if key == nil or trackedHarvesters[key] then return end
 	trackedHarvesters[key] = true
@@ -864,6 +867,7 @@ local function TrackHarvester(base, harv)
 	Trigger.OnKilled(harv, function(_, killer)
 		-- The actor is already dead here; use the key captured while it was
 		-- alive instead of asking the engine for ActorID again.
+		trackedHarvesters[key] = nil
 		UnclaimHarvester(base, harv, key)
 		base.harvesterLost = true
 		-- The economy tick is the single decision point. Do not sell or
@@ -1023,9 +1027,6 @@ local economyTickScheduled = false
 -- Included in lua.log so a log can be matched to the code that produced it.
 local ECONOMY_LOG_VERSION = "v2.15"
 local function EconomyErrorText(err)
-	if debug ~= nil and debug.traceback ~= nil then
-		return debug.traceback(tostring(err), 2)
-	end
 	return tostring(err)
 end
 
