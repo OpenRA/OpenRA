@@ -58,3 +58,48 @@ Player:
 ^Bridge:
 	DamageMultiplier@INVULNERABLE:
 		Modifier: 0
+
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V09:
+	-SpawnActorOnDeath:
+
+V11:
+	-SpawnActorOnDeath:
+
+V12:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+
+V17:
+	-SpawnActorOnDeath:
+
+V18:
+	-SpawnActorOnDeath:
