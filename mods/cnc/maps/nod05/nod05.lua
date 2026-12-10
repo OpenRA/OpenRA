@@ -1,202 +1,382 @@
---[[
-   Copyright (c) The OpenRA Developers and Contributors
-   This file is part of OpenRA, which is free software. It is made
-   available to you under the terms of the GNU General Public License
-   as published by the Free Software Foundation, either version 3 of
-   the License, or (at your option) any later version. For more
-   information, see COPYING.
-]]
+-- Nod mission 05: Warthog Hunt (SCB05EA)
+--
+-- Shared with nod05-AI.lua: MissionFinished, InitAI, SendGDIWave,
+-- SendGDIPatrol, AllGDIHunt.
 
-NodUnitsVehicle = { 'bike', 'bike', 'bggy', 'ltnk', 'bike', 'bike' }
-NodUnitsRocket = { 'e1', 'e1', 'e1', 'e1' }
-NodUnitsGunner = { 'e3', 'e3', 'e3', 'e3' }
-GDIReinforceUnits = { 'e2', 'e2', 'e2', 'e2', 'e2' }
+---@type boolean
+MissionFinished = false
 
-GDI1Units = { ['e1'] = 3, ['e2'] = 1 }
-GDI2Units = { ['e1'] = 2, ['e2'] = 1 }
-GDI3Units = { ['jeep'] = 1 }
-GDI4Units = { ['mtnk'] = 1 }
-GDI5Units = { ['e1'] = 1, ['e2'] = 2 }
-GDI6Units = { ['e1'] = 3 }
-GDI7Units = { ['e2'] = 2 }
-GDI8Units = { ['e2'] = 5 }
+---@type player
+local Nod
+---@type player
+local GDI
 
-AllUnits = { GDI1Units, GDI2Units, GDI3Units, GDI4Units, GDI5Units, GDI6Units, GDI7Units, GDI8Units }
+---@type integer
+local BuildSamObjective
+---@type integer
+local DestroyGDI
+---@type integer
+local GDIObjective
 
-AirstrikeDelay = DateTime.Minutes(1) + DateTime.Seconds(40)
+---@type boolean
+local SamBuilt = false
+---@type integer
+local NextSamCheck = 0
+---@type boolean
+local YyyyCancelled = false
+---@type boolean
+local ZzzzCancelled = false
+---@type boolean
+local XxxxCancelled = false
+---@type boolean
+local Atk1Triggered = false
+---@type boolean
+local Atk5Triggered = false
+---@type boolean
+local Alerted = false
 
-SamSiteGoal = 3
+---@type table<string, { gdi10Cargo: integer }>
+local DifficultySettings = {
+	easy = { gdi10Cargo = 4 },
+	normal = { gdi10Cargo = 5 },
+	hard = { gdi10Cargo = 5 },
+}
 
-DelyCellTriggerActivator = { CPos.New(29,30), CPos.New(28,30), CPos.New(27,30), CPos.New(26,30), CPos.New(25,30), CPos.New(24,30), CPos.New(23,30), CPos.New(22,30), CPos.New(21,30), CPos.New(29,29), CPos.New(28,29), CPos.New(27,29), CPos.New(26,29), CPos.New(25,29), CPos.New(24,29), CPos.New(23,29), CPos.New(22,29) }
-DelzCellTriggerActivator = { CPos.New(29,27), CPos.New(28,27), CPos.New(27,27), CPos.New(26,27), CPos.New(25,27), CPos.New(24,27), CPos.New(29,26), CPos.New(28,26), CPos.New(27,26), CPos.New(26,26), CPos.New(25,26), CPos.New(24,26) }
-Atk5CellTriggerActivator = { CPos.New(10,33), CPos.New(9,33), CPos.New(8,33), CPos.New(9,32), CPos.New(8,32), CPos.New(7,32), CPos.New(8,31), CPos.New(7,31), CPos.New(6,31) }
-Atk1CellTriggerActivator = { CPos.New(10,33), CPos.New(9,33), CPos.New(8,33), CPos.New(9,32), CPos.New(8,32), CPos.New(7,32), CPos.New(8,31), CPos.New(7,31), CPos.New(6,31) }
+---@return { gdi10Cargo: integer }
+local function Settings()
+	return DifficultySettings[Difficulty or "normal"] or DifficultySettings.normal
+end
 
-GDI1Waypoints = { waypoint0, waypoint1, waypoint3, waypoint4 }
-GDI2Waypoints = { waypoint0, waypoint1, waypoint3, waypoint4, waypoint5 }
-GDI3Waypoints = { waypoint0, waypoint1, waypoint2 }
-GDI5Waypoints = { waypoint0, waypoint1, waypoint3, waypoint1, waypoint6 }
-GDI11Waypoints = { waypoint0, waypoint1, waypoint3, waypoint4, waypoint7, waypoint8 }
-GDI12Waypoints = { waypoint0, waypoint1, waypoint3, waypoint11, waypoint12 }
+---@return integer
+local function SamGoal()
+	return Difficulty == "hard" and 3 or 1
+end
 
-AllWaypoints = { GDI1Waypoints, GDI2Waypoints, GDI3Waypoints, GDI5Waypoints, GDI11Waypoints, GDI12Waypoints }
+---@type string[]
+local NodUnitsVehicle = { "bike", "bike", "bggy", "ltnk", "bike", "bike" }
+---@type string[]
+local NodUnitsRocket = { "e1", "e1", "e1", "e1" }
+---@type string[]
+local NodUnitsGunner = { "e3", "e3", "e3", "e3" }
 
-PrimaryTargets = { Tower1, Tower2, CommCenter, Silo1, Silo2, Silo3, Refinery, Barracks, Plant1, Plant2, Yard, Factory }
+---@type { [1]: string, [2]: integer }[]
+local GDI1Composition = { { "e1", 3 }, { "e2", 1 } }
+---@type { [1]: string, [2]: integer }[]
+local GDI2Composition = { { "e1", 2 }, { "e2", 1 } }
+---@type { [1]: string, [2]: integer }[]
+local GDI3Composition = { { "jeep", 1 } }
+---@type { [1]: string, [2]: integer }[]
+local GDI4Composition = { { "mtnk", 1 } }
+---@type { [1]: string, [2]: integer }[]
+local GDI12Composition = { { "mtnk", 1 } }
 
-SendGDIAirstrike = function()
-	if not CommCenter.IsDead and CommCenter.Owner == GDI then
-		local target = GetAirstrikeTarget(Nod)
+---@type actor[]
+local GDI1Route = { waypoint0, waypoint1, waypoint2 }
+---@type actor[]
+local GDI2Route = { waypoint0, waypoint1, waypoint3, waypoint4, waypoint5 }
+---@type actor[]
+local GDI3Route = { waypoint0, waypoint1, waypoint2 }
+---@type actor[]
+local GDI4Route = { waypoint0, waypoint1, waypoint3, waypoint4, waypoint5 }
+---@type actor[]
+local GDI5Route = { waypoint0, waypoint1, waypoint3, waypoint1, waypoint6 }
+---@type actor[]
+local GDI12Route = { waypoint0, waypoint1, waypoint3, waypoint11, waypoint12 }
 
-		if target then
-			CommCenter.TargetAirstrike(target, Angle.NorthEast + Angle.New(16))
-			Trigger.AfterDelay(AirstrikeDelay, SendGDIAirstrike)
-		else
-			Trigger.AfterDelay(AirstrikeDelay/4, SendGDIAirstrike)
+-- atk1: y16 x50-54 (5), y15 x50-54 (5). Original CellTrigger list 1078-1074,
+-- 1014-1010. This is deliberately not the atk5 footprint.
+---@type cpos[]
+local Atk1Cells = {
+	CPos.New(54, 16), CPos.New(53, 16), CPos.New(52, 16), CPos.New(51, 16), CPos.New(50, 16),
+	CPos.New(54, 15), CPos.New(53, 15), CPos.New(52, 15), CPos.New(51, 15), CPos.New(50, 15),
+}
+
+-- atk5: 2122,2121,2120, 2057,2056,2055, 1992,1991,1990.
+---@type cpos[]
+local Atk5Cells = {
+	CPos.New(10, 33), CPos.New(9, 33), CPos.New(8, 33),
+	CPos.New(9, 32), CPos.New(8, 32), CPos.New(7, 32),
+	CPos.New(8, 31), CPos.New(7, 31), CPos.New(6, 31),
+}
+
+-- dely: y30 x21-29 (9), y29 x22-29 (8).
+---@type cpos[]
+local DelyCells = {
+	CPos.New(29, 30), CPos.New(28, 30), CPos.New(27, 30), CPos.New(26, 30),
+	CPos.New(25, 30), CPos.New(24, 30), CPos.New(23, 30), CPos.New(22, 30),
+	CPos.New(21, 30),
+	CPos.New(29, 29), CPos.New(28, 29), CPos.New(27, 29), CPos.New(26, 29),
+	CPos.New(25, 29), CPos.New(24, 29), CPos.New(23, 29), CPos.New(22, 29),
+}
+
+-- delz: y27 x24-29 (6), y26 x24-29 (6).
+---@type cpos[]
+local DelzCells = {
+	CPos.New(29, 27), CPos.New(28, 27), CPos.New(27, 27),
+	CPos.New(26, 27), CPos.New(25, 27), CPos.New(24, 27),
+	CPos.New(29, 26), CPos.New(28, 26), CPos.New(27, 26),
+	CPos.New(26, 26), CPos.New(25, 26), CPos.New(24, 26),
+}
+
+-- hunt is attached to FACT, PROC, PYLE, NUKE, NUKE and WEAP only.
+---@type actor[]
+local HuntTargets = { Factory, Refinery, Barracks, Plant1, Plant2, Yard }
+
+---@param units actor[]
+local function PrepareNodUnits(units)
+	Utils.Do(units, function(unit)
+		if unit.HasProperty("Stance") then
+			unit.Stance = "Defend"
+		end
+	end)
+end
+
+---@param companions { [1]: string, [2]: integer }[]
+---@param route actor[]
+---@param baseAttack boolean
+local function SendWave(companions, route, baseAttack)
+	if MissionFinished then return end
+	SendGDIWave(companions, route, true, baseAttack)
+end
+
+---@param companions { [1]: string, [2]: integer }[]
+---@param route actor[]
+---@param baseAttack boolean
+---@param delay integer
+---@param cancelled fun(): boolean
+local function SendRepeatingWave(companions, route, baseAttack, delay, cancelled)
+	if MissionFinished or cancelled() then return end
+	SendGDIWave(companions, route, true, baseAttack)
+	Trigger.AfterDelay(DateTime.Seconds(delay), function()
+		SendRepeatingWave(companions, route, baseAttack, delay, cancelled)
+	end)
+end
+
+---@return wpos|nil
+local function A10Target()
+	for _, unit in ipairs(Nod.GetGroundAttackers()) do
+		if not unit.IsDead and unit.IsInWorld then
+			return unit.CenterPosition
+		end
+	end
+
+	for _, actor in ipairs(Nod.GetActors()) do
+		if not actor.IsDead and actor.IsInWorld then
+			return actor.CenterPosition
 		end
 	end
 end
 
-SendGDI2Units = function()
-	if DontSendGDI2 then
+-- xxxx: Time 100 = 600 s, Reinforce gdi13 (A10 x1), persistent. delx cancels
+-- it when the GDI HQ is destroyed. AirstrikePower's TargetAirstrike is the
+-- engine path that gives AttackBomber a target; a plain Reinforce would only
+-- fly the plane over the map without bombing.
+local function SendA10()
+	if MissionFinished or XxxxCancelled then return end
+
+	if CommCenter.IsDead or not CommCenter.IsInWorld
+		or CommCenter.Owner ~= GDI or not CommCenter.HasProperty("TargetAirstrike") then
+		XxxxCancelled = true
 		return
 	end
 
-	for type, count in pairs(GDI2Units) do
-		MoveAndHunt(Utils.Take(count, GDI.GetActorsByType(type)), GDI2Waypoints)
+	local target = A10Target()
+	if target ~= nil then
+		CommCenter.TargetAirstrike(target, Angle.NorthEast + Angle.New(16))
 	end
+
+	Trigger.AfterDelay(DateTime.Seconds(600), SendA10)
 end
 
-SendGDI1Units = function()
-	if DontSendGDI1 then
-		return
+-- atk1: Player Enters (50-54,15-16) -> Reinforce gdi10
+-- (E2 x5 + TRAN, Move 9, Unload 9, Move 10, Attack Units).
+local function SendGDI10()
+	if MissionFinished or Atk1Triggered then return end
+	Atk1Triggered = true
+
+	local cargo = {}
+	for _ = 1, Settings().gdi10Cargo do
+		table.insert(cargo, "e2")
 	end
 
-	for type, count in pairs(GDI1Units) do
-		MoveAndHunt(Utils.Take(count, GDI.GetActorsByType(type)), GDI1Waypoints)
-	end
-end
-
-AutoPatrol = function()
-	local units = AllUnits[DateTime.GameTime % #AllUnits + 1]
-	local waypoints = AllWaypoints[DateTime.GameTime % #AllWaypoints + 1]
-
-	for type, count in pairs(units) do
-		MoveAndHunt(Utils.Take(count, GDI.GetActorsByType(type)), waypoints)
-	end
-
-	Trigger.AfterDelay(DateTime.Seconds(45), AutoPatrol)
-end
-
-RebuildStartUnits = function()
-	local types = { "e1", "e2", "jeep", "mtnk" }
-	local factories = { Barracks, Barracks, Factory, Factory }
-
-	for i = 1, 4 do
-		Utils.Do(GDI.GetActorsByType(types[i]), function(actor)
-			RebuildUnit({ actor }, GDI, factories[i])
+	local deployed = Reinforcements.ReinforceWithTransport(GDI, "tran", cargo,
+		{ CPos.New(52, 11), waypoint9.Location }, { waypoint10.Location },
+		function(transport, passengers)
+			transport.UnloadPassengers()
+			Trigger.AfterDelay(DateTime.Seconds(2), function()
+				if MissionFinished then return end
+				Utils.Do(passengers, function(unit)
+					if unit.IsInWorld and not unit.IsDead then
+						if unit.HasProperty("Stance") then
+							unit.Stance = "AttackAnything"
+						end
+						IdleHunt(unit)
+					end
+				end)
+			end)
 		end)
-	end
+	local transport = deployed[1]
+
+	Trigger.AfterDelay(DateTime.Seconds(60), function()
+		if transport ~= nil and not transport.IsDead and transport.IsInWorld then
+			transport.Destroy()
+		end
+	end)
+end
+
+-- atk5: Player Enters (6-10,31-33) -> Create Team gdi12 (MTNK x1,
+-- 0,1,3,11,12, Attack Units).
+local function SendGDI12()
+	if MissionFinished or Atk5Triggered then return end
+	Atk5Triggered = true
+	SendWave(GDI12Composition, GDI12Route, false)
+end
+
+local function OnTowerDiscovered(_, discoverer)
+	if MissionFinished or Alerted or discoverer ~= Nod then return end
+	Alerted = true
+	AllGDIHunt()
+end
+
+---@param a actor
+---@param id integer
+local function OnAtk1Entered(a, id)
+	if MissionFinished or a.Owner ~= Nod or Atk1Triggered then return end
+	Trigger.RemoveFootprintTrigger(id)
+	SendGDI10()
+end
+
+---@param a actor
+---@param id integer
+local function OnAtk5Entered(a, id)
+	if MissionFinished or a.Owner ~= Nod or Atk5Triggered then return end
+	Trigger.RemoveFootprintTrigger(id)
+	SendGDI12()
+end
+
+---@param a actor
+---@param id integer
+local function OnDelyEntered(a, id)
+	if MissionFinished or a.Owner ~= Nod then return end
+	YyyyCancelled = true
+	Trigger.RemoveFootprintTrigger(id)
+end
+
+---@param a actor
+---@param id integer
+local function OnDelzEntered(a, id)
+	if MissionFinished or a.Owner ~= Nod then return end
+	ZzzzCancelled = true
+	Trigger.RemoveFootprintTrigger(id)
 end
 
 WorldLoaded = function()
 	Nod = Player.GetPlayer("Nod")
 	GDI = Player.GetPlayer("GDI")
 
+	Nod.Cash = 5000
+	GDI.Cash = 2000
+
 	Camera.Position = UnitsEntry.CenterPosition
 
-	Media.PlaySpeechNotification(Nod, "Reinforce")
-	Reinforcements.Reinforce(Nod, NodUnitsVehicle, { UnitsEntry.Location, UnitsRallyVehicle.Location }, 1)
-	Reinforcements.Reinforce(Nod, NodUnitsRocket, { UnitsEntry.Location, UnitsRallyRocket.Location }, 50)
-	Reinforcements.Reinforce(Nod, NodUnitsGunner, { UnitsEntry.Location, UnitsRallyGunner.Location }, 50)
-	Trigger.AfterDelay(DateTime.Seconds(6), function()
-		Reinforcements.Reinforce(Nod, { 'mcv' }, { UnitsEntry.Location, UnitsRallyMCV.Location })
-	end)
-
 	InitObjectives(Nod)
-
-	local localBuildSAMs = UserInterface.GetFluentMessage("build-sams", { ["sams"] = SamSiteGoal })
-	BuildSAMObjective = AddPrimaryObjective(Nod, localBuildSAMs)
+	BuildSamObjective = AddPrimaryObjective(Nod,
+		Difficulty == "hard" and "build-three-sam-sites" or "build-sam-site")
 	DestroyGDI = AddPrimaryObjective(Nod, "destroy-gdi-base")
 	GDIObjective = AddPrimaryObjective(GDI, "")
 
-	Trigger.AfterDelay(AirstrikeDelay, SendGDIAirstrike)
-	Trigger.AfterDelay(DateTime.Minutes(1) + DateTime.Seconds(30), SendGDI2Units)
-	Trigger.AfterDelay(DateTime.Minutes(2) + DateTime.Seconds(30), SendGDI1Units)
+	Media.PlaySpeechNotification(Nod, "Reinforce")
+	PrepareNodUnits(Reinforcements.Reinforce(Nod, NodUnitsVehicle,
+		{ UnitsEntry.Location, UnitsRallyVehicle.Location }, 1))
+	PrepareNodUnits(Reinforcements.Reinforce(Nod, NodUnitsRocket,
+		{ UnitsEntry.Location, UnitsRallyRocket.Location }, 50))
+	PrepareNodUnits(Reinforcements.Reinforce(Nod, NodUnitsGunner,
+		{ UnitsEntry.Location, UnitsRallyGunner.Location }, 50))
 
-	Trigger.OnEnteredFootprint(DelyCellTriggerActivator, function(a, id)
-		if a.Owner == Nod then
-			DontSendGDI2 = true
-			Trigger.RemoveFootprintTrigger(id)
-		end
+	Trigger.AfterDelay(DateTime.Seconds(6), function()
+		if MissionFinished then return end
+		PrepareNodUnits(Reinforcements.Reinforce(Nod, { "mcv" },
+			{ UnitsEntry.Location, UnitsRallyMCV.Location }))
 	end)
 
-	Trigger.OnEnteredFootprint(DelzCellTriggerActivator, function(a, id)
-		if a.Owner == Nod then
-			DontSendGDI1 = true
-			Trigger.RemoveFootprintTrigger(id)
-		end
+	-- grd1 at 12 s; gdi5 is the two-JEEP patrol, not the gdi6 team.
+	Trigger.AfterDelay(DateTime.Seconds(12), function()
+		if MissionFinished then return end
+		SendGDIPatrol(GDI5Route)
 	end)
 
-	Trigger.OnEnteredFootprint(Atk5CellTriggerActivator, function(a, id)
-		if a.Owner == Nod then
-			MoveAndHunt(Utils.Take(1, GDI.GetActorsByType("mtnk")), GDI12Waypoints)
-			Trigger.RemoveFootprintTrigger(id)
-		end
+	-- atk2 at 420 s.
+	Trigger.AfterDelay(DateTime.Seconds(420), function()
+		SendWave(GDI1Composition, GDI1Route, false)
 	end)
 
-	Trigger.AfterDelay(DateTime.Seconds(3), function()
-		MoveAndHunt(Utils.Take(2, GDI.GetActorsByType("jeep")), GDI5Waypoints)
+	-- yyyy at 540 s, persistent; dely stops it.
+	Trigger.AfterDelay(DateTime.Seconds(540), function()
+		SendRepeatingWave(GDI2Composition, GDI2Route, true, 540, function() return YyyyCancelled end)
 	end)
 
-	Trigger.AfterDelay(DateTime.Minutes(1) + DateTime.Seconds(10), function()
-		for type, count in pairs(GDI1Units) do
-			MoveAndHunt(Utils.Take(count, GDI.GetActorsByType(type)), GDI1Waypoints)
-		end
+	-- xxxx at 600 s, persistent; delx stops it.
+	Trigger.AfterDelay(DateTime.Seconds(600), SendA10)
+
+	-- atk6 and zzzz both at 900 s.
+	Trigger.AfterDelay(DateTime.Seconds(900), function()
+		SendWave(GDI4Composition, GDI4Route, true)
+	end)
+	Trigger.AfterDelay(DateTime.Seconds(900), function()
+		SendRepeatingWave(GDI1Composition, GDI1Route, false, 900, function() return ZzzzCancelled end)
 	end)
 
-	Trigger.AfterDelay(DateTime.Minutes(3) + DateTime.Seconds(10), function()
-		for type, count in pairs(GDI2Units) do
-			MoveAndHunt(Utils.Take(count, GDI.GetActorsByType(type)), GDI2Waypoints)
-		end
+	-- atk3 at 1140 s and atk4 at 1560 s.
+	Trigger.AfterDelay(DateTime.Seconds(1140), function()
+		SendWave(GDI2Composition, GDI2Route, true)
+	end)
+	Trigger.AfterDelay(DateTime.Seconds(1560), function()
+		SendWave(GDI3Composition, GDI3Route, true)
 	end)
 
-	Trigger.AfterDelay(DateTime.Minutes(4) + DateTime.Seconds(40), function()
-		MoveAndHunt(Utils.Take(1, GDI.GetActorsByType("jeep")), GDI3Waypoints)
+	Trigger.OnEnteredFootprint(Atk1Cells, OnAtk1Entered)
+	Trigger.OnEnteredFootprint(Atk5Cells, OnAtk5Entered)
+	Trigger.OnEnteredFootprint(DelyCells, OnDelyEntered)
+	Trigger.OnEnteredFootprint(DelzCells, OnDelzEntered)
+
+	Trigger.OnDiscovered(Tower1, OnTowerDiscovered)
+	Trigger.OnDiscovered(Tower2, OnTowerDiscovered)
+
+	Trigger.OnAllKilled(HuntTargets, function()
+		if MissionFinished then return end
+		AllGDIHunt()
 	end)
 
-	Trigger.AfterDelay(DateTime.Minutes(2) + DateTime.Seconds(30), function()
-		MoveAndHunt(Utils.Take(1, GDI.GetActorsByType("mtnk")), GDI1Waypoints)
+	Trigger.OnKilled(CommCenter, function()
+		if MissionFinished then return end
+		XxxxCancelled = true
 	end)
 
-	Trigger.OnEnteredFootprint(Atk1CellTriggerActivator, function(a, id)
-		if a.Owner == Nod then
-			local cargo = Reinforcements.ReinforceWithTransport(GDI, "tran", GDIReinforceUnits, { waypoint9.Location, waypoint26.Location }, { waypoint9.Location })[2]
-			Utils.Do(cargo, IdleHunt)
-			Trigger.RemoveFootprintTrigger(id)
-		end
-	end)
-
-	Trigger.OnAllKilledOrCaptured(PrimaryTargets, function()
-		Nod.MarkCompletedObjective(DestroyGDI)
-		Utils.Do(GDI.GetGroundAttackers(), IdleHunt)
-	end)
-
-	Trigger.AfterDelay(0, RebuildStartUnits)
-
-	AutoPatrol()
+	InitAI()
 end
 
 Tick = function()
-	if DateTime.GameTime > 2 and Nod.HasNoRequiredUnits() then
+	if MissionFinished then return end
+
+	if DateTime.GameTime > DateTime.Seconds(2) and Nod.HasNoRequiredUnits() then
+		MissionFinished = true
+		Nod.MarkFailedObjective(DestroyGDI)
 		GDI.MarkCompletedObjective(GDIObjective)
+		return
 	end
 
-	if not Nod.IsObjectiveCompleted(BuildSAMObjective) and CheckForSams(Nod) then
-		Nod.MarkCompletedObjective(BuildSAMObjective)
+	-- win2: Built It 10 (SAM), Allow Win, BadGuy. One SAM unlocks the win;
+	-- the original does not require three. Checking once a second is enough.
+	if not SamBuilt and DateTime.GameTime >= NextSamCheck then
+		NextSamCheck = DateTime.GameTime + DateTime.Seconds(1)
+		if #Nod.GetActorsByType("sam") >= SamGoal() then
+			SamBuilt = true
+			Nod.MarkCompletedObjective(BuildSamObjective)
+		end
 	end
-end
 
-CheckForSams = function(Nod)
-	local sams = Nod.GetActorsByType("sam")
-	return #sams >= SamSiteGoal
+	if SamBuilt and GDI.HasNoRequiredUnits() then
+		MissionFinished = true
+		Nod.MarkCompletedObjective(DestroyGDI)
+	end
 end
