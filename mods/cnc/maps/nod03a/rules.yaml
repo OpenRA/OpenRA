@@ -114,3 +114,24 @@ MISS:
 	CaptureManager:
 	Capturable:
 		Types: building
+
+V19:
+	-SpawnActorOnDeath:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
