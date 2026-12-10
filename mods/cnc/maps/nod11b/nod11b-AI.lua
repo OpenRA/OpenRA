@@ -1372,26 +1372,42 @@ local RegisteredHarvesters = {}
 local RegisteredHarvesterList = {}
 
 -- Actor wrappers do not have stable Lua table identity across callbacks.
--- Key by the stable ActorID when the running engine exposes it.
+-- Key by the stable ActorID when the running engine exposes it. The ID is
+-- read only here, on the living actor at registration: after disposal the
+-- engine no longer exposes ActorID, so HasProperty would answer false and
+-- a dead actor added to the fallback list would leak. The captured key is
+-- reused by the OnKilled cleanup instead of re-reading the dead actor.
 local function RegisteredHarvesterKey(harv)
 	if harv == nil then return nil end
-	if harv.HasProperty("ActorID") then return harv.ActorID end
+	local ok, id = pcall(function() return harv.ActorID end)
+	if ok and id ~= nil then return id end
 	return nil
 end
 
 local function RegisterHarvesterDefense(harv)
-	if harv == nil then
+	-- IsDead is a BaseActorProperty and stays readable after disposal.
+	if harv == nil or harv.IsDead then
 		return
 	end
 	local key = RegisteredHarvesterKey(harv)
 	if key ~= nil then
 		if RegisteredHarvesters[key] then return end
 		RegisteredHarvesters[key] = true
+		Trigger.OnKilled(harv, function()
+			RegisteredHarvesters[key] = nil
+		end)
 	else
 		for _, other in ipairs(RegisteredHarvesterList) do
 			if other == harv then return end
 		end
 		table.insert(RegisteredHarvesterList, harv)
+		Trigger.OnKilled(harv, function()
+			for i = #RegisteredHarvesterList, 1, -1 do
+				if RegisteredHarvesterList[i] == harv then
+					table.remove(RegisteredHarvesterList, i)
+				end
+			end
+		end)
 	end
 	Trigger.OnDamaged(harv, PullDefenders)
 end
