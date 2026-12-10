@@ -7,8 +7,8 @@ briefing =
     the codes, do not destroy the center.
 
 ## lua
-capture-advanced-communications-center = Capture the GDI Advanced Communications Center without destroying it.
+capture-advanced-communications-center = Capture the Advanced Communications Center intact.
 advanced-communications-center-destroyed = The Advanced Communications Center has been destroyed. The firing codes are lost.
 ion-cannon-online = Warning: the GDI Ion Cannon is now online.
-destroy-gdi-construction-yard = Destroy the GDI Construction Yard to stop their reinforcements.
-destroy-gdi-communications-center = Destroy the GDI Communications Center to stop the airstrikes.
+destroy-gdi-construction-yard = Destroy the Construction Yard to stop reinforcements.
+destroy-gdi-communications-center = Destroy the Communications Center to stop airstrikes.

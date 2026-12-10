@@ -110,3 +110,22 @@ TRAN.IN:
 	RejectsOrders:
 	-Selectable:
 	Interactable:
+
+# Civilian buildings leave no husk. Only the types placed in map.yaml.
+V30:
+	-SpawnActorOnDeath:
+
+V31:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:
+
+V33:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:

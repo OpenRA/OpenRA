@@ -157,7 +157,7 @@ local function ReservedKeys()
 end
 
 -- Deterministic recruitment: choose the nearest free units to the first
--- waypoint, breaking ties by ActorID. The original TeamClass may act with
+-- waypoint, breaking ties by actor key. The original TeamClass may act with
 -- an understrength team (IsReinforcable=0), so take up to the requested
 -- count instead of failing when one unit is missing. Returns nil only when
 -- no matching unit is available at all.
@@ -182,7 +182,7 @@ local function FindGDIUnits(classes, routeStart)
 					return da < db
 				end
 			end
-			return a.ActorID < b.ActorID
+			return AI.ActorKey(a) < AI.ActorKey(b)
 		end)
 
 		local take = math.min(#candidates, count)
@@ -340,7 +340,7 @@ local function FindSurplusUnits(limit)
 	table.sort(candidates, function(a, b)
 		local da, db = PreferFront(a), PreferFront(b)
 		if da ~= db then return da < db end
-		return a.ActorID < b.ActorID
+		return AI.ActorKey(a) < AI.ActorKey(b)
 	end)
 
 	local function IsHome(unit)
@@ -646,8 +646,12 @@ ProductionTick = function()
 end
 
 local function DoAllToHunt()
-	for _, actor in ipairs(GDI.GetActors()) do
-		if IsLive(actor) and actor.HasProperty("Hunt") then
+	-- Ground attackers only: aircraft (ORCA/A10) also expose Hunt via
+	-- AttackBase, but Hunt on a plane would break its Fly/ReturnToBase
+	-- activities. Harvesters/MCVs are unarmed and stay out as well.
+	for _, actor in ipairs(GDI.GetGroundAttackers()) do
+		if IsLive(actor) and actor.HasProperty("Hunt")
+			and actor.Type ~= "harv" and actor.Type ~= "mcv" then
 			if actor.HasProperty("Stance") then
 				actor.Stance = "AttackAnything"
 			end

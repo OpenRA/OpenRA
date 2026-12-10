@@ -36,8 +36,9 @@
 -- imported separately.
 --
 -- Shared with nod11a-AI.lua: BaseDefenseTriggered, BaseTakenOver, CheckForSams,
--- Commando, EliminateGDI, GDI, InitialUnits, Nod, PendingGDIReinforcementsUntil,
+-- EliminateGDI, GDI, InitialUnits, Nod, PendingGDIReinforcementsUntil,
 -- SetupAI, StartAttackSchedule, StartMammothPatrol, TryStartGDIProduction.
+-- (The map actor `Commando` is only read here, never overwritten.)
 
 local NodBase = { NodConYard }
 
@@ -68,20 +69,24 @@ BaseTakenOver = false
 -- variant; Normal and Hard keep AutoTarget and AttackMove.
 local function SetCommandoVariant(nod, difficulty)
 	local commandoType = CommandoTypes[difficulty] or "rmbo"
-	if commandoType ~= "rmbo" and not Commando.IsDead then
-		local location = Commando.Location
-		local facing = Commando.Facing
-		Commando.Destroy()
+	-- Never overwrite the map-actor global Commando: keep the (possibly
+	-- replaced) actor in a local instead. InitialUnits is patched by
+	-- identity below, which is all nod11a-AI.lua needs.
+	local commandoActor = Commando
+	if commandoType ~= "rmbo" and not commandoActor.IsDead then
+		local location = commandoActor.Location
+		local facing = commandoActor.Facing
+		commandoActor.Destroy()
 		local newCommando = Actor.Create(commandoType, true, { Owner = nod, Location = location, Facing = facing })
 		for i, actor in ipairs(InitialUnits) do
-			if actor == Commando then
+			if actor == commandoActor then
 				InitialUnits[i] = newCommando
 			end
 		end
-		Commando = newCommando
+		commandoActor = newCommando
 	end
 
-	Commando.Stance = "Defend"
+	commandoActor.Stance = "Defend"
 end
 
 -- Called from nod11a-AI.lua.
