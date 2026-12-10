@@ -10,6 +10,11 @@ World:
 		StartVideo: seige.vqa
 		WinVideo: nodlose.vqa
 		LossVideo: gdilose.vqa
+	MapOptions:
+		ShortGameCheckboxLocked: True
+		ShortGameCheckboxEnabled: False
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			15,56: sc3,0
@@ -18,11 +23,21 @@ World:
 			39,52: sc5,0
 			24,52: sc1,0
 			39,51: sc4,0
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
 
 Player:
 	EnemyWatcher:
 	PlayerResources:
-		DefaultCash: 4000
+		DefaultCash: 2000
 
 ^Palettes:
 	IndexedPlayerPalette:
@@ -93,7 +108,7 @@ E2:
 
 E3:
 	Buildable:
-		Prerequisites: ~disabled
+		Queue: Infantry.Nod
 
 E5:
 	Buildable:
@@ -101,10 +116,13 @@ E5:
 
 HARV:
 	Buildable:
+		# TD RULES.INI: HARV BuildLevel 7; this scenario is BuildLevel 5.
+		# The free refinery harvester from Grand_Opening is the only one.
 		Prerequisites: ~disabled
 
 MTNK:
 	Buildable:
+		# TD RULES.INI: MTNK BuildLevel 7; the starting MTNKs are not replaceable.
 		Prerequisites: ~disabled
 
 HTNK:
@@ -142,3 +160,5 @@ FTNK:
 airstrike.proxy:
 	AirstrikePower:
 		SquadSize: 1
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
