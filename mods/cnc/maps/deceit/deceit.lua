@@ -263,6 +263,17 @@ end
 -- A consumed engineer is also removed, but with IsDead still false, so plain
 -- IsDead would count it as alive forever. Check the cargo list explicitly.
 local function IsInCargo(actor)
+	-- Passengers are not in the world while loaded, so IsLive (which requires
+	-- IsInWorld) would reject exactly the actors this check is for. Gate on
+	-- IsAlive/not IsDead instead and compare ActorKey values (pcall inside
+	-- CampaignAI.ActorKey): a disposed actor (e.g. a consumed engineer whose
+	-- IsDead is still false in the engine) then simply never matches a
+	-- passenger key instead of throwing on a direct ActorID read.
+	if actor == nil or actor.IsDead then
+		return false
+	end
+
+	local actorKey = CampaignAI.ActorKey(actor)
 	for _, transport in ipairs(Nod.GetActors()) do
 		if not transport.IsDead and transport.HasProperty("Passengers") then
 			local ok, passengers = pcall(function()
@@ -270,8 +281,7 @@ local function IsInCargo(actor)
 			end)
 			if ok and passengers ~= nil then
 				for _, passenger in ipairs(passengers) do
-					if not passenger.IsDead and passenger.ActorID ~= nil
-						and passenger.ActorID == actor.ActorID then
+					if CampaignAI.IsAlive(passenger) and CampaignAI.ActorKey(passenger) == actorKey then
 						return true
 					end
 				end
@@ -656,15 +666,17 @@ local function SetupVillageJeepReaction()
 		if MissionFinished or not IsLive(AgentJeep) then
 			return
 		end
-		if attacker == nil or attacker.IsDead then
+		if attacker == nil or not CampaignAI.IsAlive(attacker) then
 			return
 		end
 		if not IsCombatantPlayer(attacker.Owner) then
 			return
 		end
-		-- A dead actor loses its script properties (including ActorID), so
-		-- only compare while the stored target is still alive.
-		if IsLive(VillageJeepTarget) and VillageJeepTarget.ActorID == attacker.ActorID then
+		-- A dead/disposed actor loses its script properties (including
+		-- ActorID), so only compare ActorKeys while the stored target is
+		-- still live; ActorKey itself reads ActorID via pcall.
+		if IsLive(VillageJeepTarget)
+			and CampaignAI.ActorKey(VillageJeepTarget) == CampaignAI.ActorKey(attacker) then
 			return
 		end
 
