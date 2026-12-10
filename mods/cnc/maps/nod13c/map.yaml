@@ -695,6 +695,7 @@ Actors:
 	Actor209: proc
 		Location: 39,2
 		Owner: GDI
+		FreeActor: False
 	Actor210: silo
 		Location: 42,2
 		Owner: GDI
@@ -764,6 +765,7 @@ Actors:
 	Actor233: proc
 		Location: 12,53
 		Owner: GDIWest
+		FreeActor: False
 	Actor234: silo
 		Location: 19,53
 		Owner: GDIWest
