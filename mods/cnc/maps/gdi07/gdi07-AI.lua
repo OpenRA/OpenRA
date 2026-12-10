@@ -776,11 +776,13 @@ function StartNodAI(gdi, nod)
 			return
 		end
 		RegisterActor(unit, unit.Type)
-		local key = AI.ActorKey(unit)
-		ProducedUnits[key] = unit
-		Trigger.OnKilled(unit, function()
-			ProducedUnits[key] = nil
-		end)
+		if AI.IsLive(unit) then
+			local key = AI.ActorKey(unit)
+			ProducedUnits[key] = unit
+			Trigger.OnKilled(unit, function()
+				ProducedUnits[key] = nil
+			end)
+		end
 		if AllHunting then
 			if unit.HasProperty("Stance") then unit.Stance = "AttackAnything" end
 		elseif unit.HasProperty("Stance") then
