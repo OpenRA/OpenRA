@@ -68,6 +68,9 @@ destroy-nod-bunkers = Destroy the Nod bunkers to allow Carter's
     convoy to pass through safely.
 convoy-passed-partly = Part of Carter's convoy passed through!
 
+## gdi11
+evacuate-delphi = Evacuate Agent Delphi.
+
 ## nod01
 destroy-gdi-troops-area = Destroy all GDI troops in the area.
 kill-nikoomba = Kill Nikoomba.
