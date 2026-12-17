@@ -1,0 +1,142 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi13a.lua, gdi13a-AI.lua
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		BriefingVideo: gdi13.vqa
+		StartVideo: visor.vqa
+		WinVideo: bombflee.vqa
+		LossVideo: gameover.vqa
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
+
+ATWR:
+	Buildable:
+		Prerequisites: ~disabled
+
+NUK2:
+	Buildable:
+		Prerequisites: ~disabled
+
+BRIK:
+	Buildable:
+		Prerequisites: ~disabled
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+OBLI:
+	Buildable:
+		Prerequisites: ~disabled
+
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+
+TRAN:
+	Buildable:
+		Prerequisites: ~disabled
+
+RMBO:
+	Buildable:
+		Prerequisites: ~disabled
+
+MCV:
+	Buildable:
+		Prerequisites: ~disabled
+
+STNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+HELI:
+	Buildable:
+		Prerequisites: ~disabled
+
+LTNK:
+	Buildable:
+		Prerequisites: ~afld
+
+ARTY:
+	Buildable:
+		Prerequisites: afld
+
+E4:
+	Buildable:
+		Prerequisites: barracks
+
+FTNK:
+	Buildable:
+		Prerequisites: afld
+
+E5:
+	Buildable:
+		Prerequisites: ~disabled
+
+MLRS:
+	Buildable:
+		Prerequisites: ~disabled
+
+SAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+airstrike.proxy:
+	AirstrikePower:
+		SquadSize: 2
+		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
+
+V01:
+	-SpawnActorOnDeath:
+
+V02:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V09:
+	-SpawnActorOnDeath:
+
+V11:
+	-SpawnActorOnDeath:

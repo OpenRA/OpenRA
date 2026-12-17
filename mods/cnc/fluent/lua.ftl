@@ -75,6 +75,10 @@ evacuate-delphi = Evacuate Agent Delphi.
 evacuate-mobius = Evacuate Dr. Mobius.
 destroy-sams-transport = Destroy all SAM sites.
 
+## gdi13
+destroy-bio-lab = Destroy the Bio-Research Laboratory.
+build-adv-comm = Build an Advanced Communications Center.
+
 ## nod01
 destroy-gdi-troops-area = Destroy all GDI troops in the area.
 kill-nikoomba = Kill Nikoomba.
