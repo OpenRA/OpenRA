@@ -71,6 +71,10 @@ convoy-passed-partly = Part of Carter's convoy passed through!
 ## gdi11
 evacuate-delphi = Evacuate Agent Delphi.
 
+## gdi12
+evacuate-mobius = Evacuate Dr. Mobius.
+destroy-sams-transport = Destroy all SAM sites.
+
 ## nod01
 destroy-gdi-troops-area = Destroy all GDI troops in the area.
 kill-nikoomba = Kill Nikoomba.
