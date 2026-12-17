@@ -24,7 +24,7 @@ Players:
 		Faction: nod
 		Color: FE1100
 		Allies: Nod
-		Enemies: GDI
+		Enemies: GDI, AbandonedBase
 		Bot: campaign
 	PlayerReference@GDI:
 		Name: GDI
@@ -42,6 +42,7 @@ Players:
 	PlayerReference@AbandonedBase:
 		Name: AbandonedBase
 		NonCombatant: True
+		Enemies: Nod
 		Color: F5D378
 		Faction: gdi
 		Bot: campaign
@@ -492,7 +493,7 @@ Actors:
 	Actor162: ltnk
 		Location: 9,34
 		Owner: Nod
-		Facing: 768
+		Facing: 256
 	Actor164: ltnk
 		Location: 29,37
 		Owner: Nod
@@ -671,12 +672,8 @@ Actors:
 		Owner: AbandonedBase
 		Health: 31
 		FreeActor: False
-	GdiHarv: harv
-		Location: 48,53
-		Owner: AbandonedBase
-		Facing: 256
 	GdiWeap: weap
-		Location: 50,55
+		Location: 50,54
 		Owner: AbandonedBase
 		Health: 27
 	GdiNuke1: nuke
@@ -707,7 +704,7 @@ Actors:
 		Owner: Nod
 		FreeActor: False
 	HandOfNod: hand
-		Location: 15,23
+		Location: 15,22
 		Owner: Nod
 	Airfield: afld
 		Location: 9,25
@@ -734,27 +731,56 @@ Actors:
 	GuardTank2: ltnk
 		Location: 18,28
 		Owner: Nod
-	GdiTankEntry: waypoint
-		Location: 8,59
-		Owner: Neutral
-	GdiApcEntry: waypoint
-		Location: 11,59
-		Owner: Neutral
-	GdiInfantryEntry: waypoint
-		Location: 8,53
-		Owner: Neutral
-	GdiTankRallyPoint: waypoint
-		Location: 14,54
-		Owner: Neutral
-	GdiApcRallyPoint: waypoint
-		Location: 15,56
-		Owner: Neutral
-	GdiInfantryRallyPoint: waypoint
-		Location: 12,53
-		Owner: Neutral
 	MoneyCrate: MoneyCrate
 		Location: 44,40
 		Owner: Neutral
+
+	GdiStartMtnk1: mtnk
+		Location: 12,54
+		Owner: GDI
+	GdiStartMtnk2: mtnk
+		Location: 14,54
+		Owner: GDI
+	GdiStartApc: apc
+		Location: 13,54
+		Owner: GDI
+	GdiStartE2_1: e2
+		Location: 11,53
+		Owner: GDI
+		SubCell: 4
+	GdiStartE2_2: e2
+		Location: 12,53
+		Owner: GDI
+		SubCell: 3
+	GdiStartE2_3: e2
+		Location: 11,53
+		Owner: GDI
+		SubCell: 2
+	GdiStartE2_4: e2
+		Location: 12,53
+		Owner: GDI
+		SubCell: 1
+	GdiStartE1_1: e1
+		Location: 15,53
+		Owner: GDI
+		SubCell: 1
+	GdiStartE1_2: e1
+		Location: 14,53
+		Owner: GDI
+		SubCell: 2
+	GdiStartE1_3: e1
+		Location: 14,53
+		Owner: GDI
+		SubCell: 4
+	GdiStartE1_4: e1
+		Location: 15,53
+		Owner: GDI
+		SubCell: 3
+
+	GdiHarv: harv
+		Location: 48,53
+		Owner: AbandonedBase
+		Facing: 256
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 

@@ -1,6 +1,8 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod10a.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod10a.lua, nod10a-AI.lua
+	MusicPlaylist:
+		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BackgroundVideo: kanepre.vqa
@@ -31,33 +33,132 @@ World:
 			normal: options-difficulty.normal
 			hard: options-difficulty.hard
 		Default: normal
-	-LegacyBridgeLayer:
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 ^CivBuilding:
 	AnnounceOnSeen:
+	Tooltip:
+		GenericVisibility: Enemy
+		ShowOwnerRow: false
+
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+	IndexedPlayerPalette@units:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+	FixedPlayerColorShift:
+		PlayerIndex:
+			Civilians: 0.777, -0.196, 1, 0.29, 0.37
+	FixedPlayerColorShift@units:
+		PlayerIndex:
+			Civilians: 0.777, -0.196, 1, 0.29, 0.37
 
 Player:
 	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
 
-RMBO.easy:
-	Inherits: RMBO
-	Health:
-		HP: 30000
-	ChangesHealth:
-		Step: 500
-		Delay: 10
-		StartIfBelow: 50
-		DamageCooldown: 200
-	RenderSprites:
-		Image: RMBO
+# Base guard towers reveal themselves to the enemy when a Nod mobile unit
+# comes close (nod06/09/11 pattern): the `revealed` condition exposes the
+# tower cell + 2.5 cells. The condition is granted by the proximity trigger
+# in the mission script, not at mission start.
+GTWR:
+	Buildable:
+		Queue: Support.GDI
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy
 
-RMBO.hard:
-	Inherits: RMBO
-	-AutoTarget:
-	-AutoTargetPriority@DEFAULT:
-	-AutoTargetPriority@ATTACKANYTHING:
-	-AttackMove:
-	RenderSprites:
-		Image: RMBO
+^BaseBuilding:
+	AnnounceOnSeen:
+	Capturable:
+		Types: building
+
+^AutoTargetGround:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+^AutoTargetAir:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+^AutoTargetAll:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+# E3 defines its own AutoTarget block, so the ^AutoTargetAll override above
+# does not reach it.
+E3:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+^ArmedCivilian:
+	AutoTarget:
+		InitialStanceAI: HoldFire
+		InitialStance: HoldFire
+
+# Dr. Wong stays at his post; the original Guard order does not wander.
+CHAN:
+	-Wanders:
+
+# Scripted transports leave the map and must not block win/lose checks.
+TRAN:
+	-MustBeDestroyed:
+
+V19:
+	-SpawnActorOnDeath:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V23:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V28:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:
+
+V33:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:

@@ -194,13 +194,13 @@ Actors:
 		Location: 28,54
 		Owner: Nod
 	Actor54: bggy
-		Location: 55,53
+		Location: 39,45
 		Owner: Nod
-		Facing: 128
+		Facing: 768
 	Actor55: bggy
 		Location: 38,43
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor56: jeep
 		Location: 13,53
 		Owner: GDI
@@ -225,7 +225,7 @@ Actors:
 	Actor63: ltnk
 		Location: 44,53
 		Owner: Nod
-		Facing: 768
+		Facing: 256
 	Actor64: e3
 		Location: 45,36
 		Owner: Nod
@@ -258,10 +258,6 @@ Actors:
 		Location: 14,54
 		Owner: GDI
 		SubCell: 3
-	Actor710: e1
-		Location: 12,54
-		Owner: GDI
-		SubCell: 5
 	Actor71: e1
 		Location: 12,54
 		Owner: GDI
@@ -332,10 +328,6 @@ Actors:
 		Owner: Nod
 		Facing: 256
 		SubCell: 4
-	Actor860: e2
-		Location: 14,54
-		Owner: GDI
-		SubCell: 5
 	Actor86: e2
 		Location: 14,54
 		Owner: GDI
@@ -409,7 +401,7 @@ Actors:
 		Location: 56,23
 		Owner: Neutral
 	HandOfNod: hand
-		Location: 30,53
+		Location: 30,52
 		Owner: Nod
 	Hunter1: bggy
 		Location: 35,43
@@ -423,28 +415,22 @@ Actors:
 		Location: 25,58
 		Owner: Neutral
 	NodHeliEntry: waypoint
-		Location: 41,24
+		Location: 16,39
 		Owner: Neutral
 	NodHeliLZ1: waypoint
 		Location: 31,39
 		Owner: Neutral
 	NodHeliLZ2: waypoint
-		Location: 17,28
-		Owner: Neutral
-	NodHeliLZ3: waypoint
-		Location: 53,32
+		Location: 17,24
 		Owner: Neutral
 	GDIReinforcementsEntry: waypoint
-		Location: 7,50
+		Location: 11,59
 		Owner: Neutral
 	GDIReinforcementsWP1: waypoint
 		Location: 11,52
 		Owner: Neutral
-	GDIReinforcementsWP2: waypoint
-		Location: 11,51
-		Owner: Neutral
 	GDIHeliEntry: waypoint
-		Location: 34,59
+		Location: 16,39
 		Owner: Neutral
 	GDIHeliLZ: waypoint
 		Location: 27,58

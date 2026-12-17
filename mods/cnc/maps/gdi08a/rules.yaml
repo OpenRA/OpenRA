@@ -1,8 +1,20 @@
 World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi08a.lua, gdi08a-AI.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi08a.lua, gdi08a-AI.lua
 	MusicPlaylist:
-		StartingMusic: march
 		VictoryMusic: gdi_win1
 	MissionData:
 		Briefing: briefing
@@ -18,6 +30,15 @@ World:
 			43,50: sc3,0
 			40,48: sc4,0
 			47,46: sc5,0
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
 
 ATWR:
 	Buildable:
@@ -93,7 +114,7 @@ LTNK:
 
 ARTY:
 	Buildable:
-		Prerequisites: ~disabled
+		Prerequisites: afld
 
 E4:
 	Buildable:
@@ -142,6 +163,8 @@ airstrike.proxy:
 	AirstrikePower:
 		SquadSize: 2
 		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
 
 HQ:
 	Tooltip:
@@ -152,3 +175,37 @@ HQ:
 AFLD:
 	RallyPoint:
 		Path: -5,2
+
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+
+V17:
+	-SpawnActorOnDeath:
+
+V18:
+	-SpawnActorOnDeath:
+

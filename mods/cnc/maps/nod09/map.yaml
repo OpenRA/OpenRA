@@ -2,7 +2,7 @@ MapFormat: 12
 
 RequiresMod: cnc
 
-Title: 09:   Reinforce Egypt
+Title: 09: Reinforce Egypt
 
 Author: Westwood Studios
 
@@ -24,7 +24,6 @@ Players:
 		LockFaction: True
 		Faction: gdi
 		Color: F5D378
-		Allies: Outpost
 		Enemies: Nod
 		Bot: campaign
 	PlayerReference@Neutral:
@@ -36,15 +35,18 @@ Players:
 		Name: Civilians
 		NonCombatant: True
 		Faction: gdi
-		Enemies: Nod
 		Bot: campaign
-	PlayerReference@Outpost:
-		Name: Outpost
-		Faction: gdi
-		Color: F5D378
-		Allies: GDI
-		Enemies: Nod
-		Bot: campaign
+	PlayerReference@NodBase:
+		Name: NodBase
+		NonCombatant: True
+		Faction: nod
+		Color: FE1100
+	PlayerReference@NodTransport:
+		Name: NodTransport
+		NonCombatant: True
+		Faction: nod
+		Color: FE1100
+		Allies: Nod
 	PlayerReference@Nod:
 		Name: Nod
 		AllowBots: False
@@ -56,14 +58,8 @@ Players:
 		Color: FE1100
 		LockSpawn: True
 		LockTeam: True
-		Enemies: GDI, Civilians
-	PlayerReference@NodBase:
-		Name: NodBase
-		NonCombatant: True
-		Faction: nod
-		Color: FE1100
-		Enemies: Nod
-		Bot: campaign
+		Allies: NodTransport
+		Enemies: GDI
 
 Actors:
 	Actor0: brik
@@ -478,7 +474,7 @@ Actors:
 	Actor155: jeep
 		Location: 47,13
 		Owner: GDI
-	Actor156: mtnk
+	NodApproachTank: mtnk
 		Location: 14,37
 		Owner: GDI
 	Actor157: mtnk
@@ -488,19 +484,19 @@ Actors:
 		Location: 46,14
 		Owner: GDI
 	Actor159: mtnk
-		Location: 52,12
+		Location: 55,12
 		Owner: GDI
 		Facing: 384
-	Actor162: jeep
+	SouthJeep: jeep
 		Location: 9,17
 		Owner: GDI
 		Facing: 256
-	Actor163: jeep
-		Location: 23,4
+	ApproachJeep: jeep
+		Location: 33,5
 		Owner: GDI
 		Facing: 384
-	Actor164: jeep
-		Location: 1,19
+	SouthwestJeep: jeep
+		Location: 5,19
 		Owner: GDI
 		Facing: 256
 	Actor165: e2
@@ -516,11 +512,11 @@ Actors:
 		Owner: GDI
 		SubCell: 4
 	Actor168: e1
-		Location: 50,12
+		Location: 59,12
 		Owner: GDI
 		SubCell: 2
 	Actor169: e1
-		Location: 49,10
+		Location: 60,10
 		Owner: GDI
 		SubCell: 3
 	Actor170: e2
@@ -567,22 +563,22 @@ Actors:
 		Location: 40,32
 		Owner: GDI
 		SubCell: 1
-	Actor181: e2
+	SouthGrenadier3: e2
 		Location: 21,17
 		Owner: GDI
 		Facing: 640
 		SubCell: 1
-	Actor182: e2
+	SouthGrenadier1: e2
 		Location: 11,16
 		Owner: GDI
 		Facing: 384
 		SubCell: 2
-	Actor183: e2
+	SouthGrenadier4: e2
 		Location: 21,17
 		Owner: GDI
 		Facing: 640
 		SubCell: 4
-	Actor184: e2
+	SouthGrenadier2: e2
 		Location: 11,16
 		Owner: GDI
 		Facing: 384
@@ -602,23 +598,23 @@ Actors:
 		Owner: Civilians
 		Facing: 128
 		SubCell: 4
-	Actor189: e2
-		Location: 21,4
+	ApproachGrenadier2: e2
+		Location: 31,5
 		Owner: GDI
 		Facing: 640
 		SubCell: 3
-	Actor190: e2
-		Location: 20,4
+	ApproachGrenadier1: e2
+		Location: 30,5
 		Owner: GDI
 		Facing: 640
 		SubCell: 1
-	Actor191: e2
-		Location: 27,6
+	ApproachGrenadier4: e2
+		Location: 38,6
 		Owner: GDI
 		Facing: 384
 		SubCell: 4
-	Actor192: e2
-		Location: 27,5
+	ApproachGrenadier3: e2
+		Location: 37,5
 		Owner: GDI
 		Facing: 256
 		SubCell: 3
@@ -691,13 +687,10 @@ Actors:
 		Location: 56,14
 		Owner: GDI
 		SubCell: 3
-	Actor244: msam
-		Owner: GDI
-		Location: 54,6
-		Facing: 368
-	Actor245: moneycrate
-		Location: 5,6
-		Owner: Neutral
+	NodRambo: rmbo
+		Location: 58,25
+		Owner: Nod
+		Facing: 128
 	waypoint27: waypoint
 		Location: 32,32
 		Owner: Neutral
@@ -717,7 +710,7 @@ Actors:
 		Location: 24,26
 		Owner: Neutral
 	waypoint10: waypoint
-		Location: 18,21
+		Location: 17,21
 		Owner: Neutral
 	waypoint9: waypoint
 		Location: 23,14
@@ -735,13 +728,13 @@ Actors:
 		Location: 16,31
 		Owner: Neutral
 	waypoint4: waypoint
-		Location: 11,19
+		Location: 10,20
 		Owner: Neutral
 	waypoint3: waypoint
 		Location: 32,4
 		Owner: Neutral
 	waypoint2: waypoint
-		Location: 9,5
+		Location: 8,5
 		Owner: Neutral
 	waypoint1: waypoint
 		Location: 20,10
@@ -749,23 +742,11 @@ Actors:
 	waypoint0: waypoint
 		Location: 40,9
 		Owner: Neutral
-	AttackPath1: waypoint
-		Owner: Neutral
-		Location: 10,21
-	AttackPath2: waypoint
-		Location: 17,21
-		Owner: Neutral
-	CameraEngineerPath: camera
-		Location: 09,20
-		Owner: Neutral
-	CameraIntro: camera
-		Location: 48,23
-		Owner: Neutral
-	FlareEngineer: waypoint
+	waypoint25: waypoint
 		Location: 9,4
 		Owner: Neutral
-	FlareRocket: waypoint
-		Location: 20,12
+	waypoint26: waypoint
+		Location: 48,23
 		Owner: Neutral
 	GDIBuilding1: gtwr
 		Location: 42,11
@@ -776,14 +757,6 @@ Actors:
 	GDIBuilding3: gtwr
 		Location: 43,17
 		Owner: GDI
-	GDIBuilding4: atwr
-		Owner: GDI
-		Location: 45,7
-		TurretFacing: 368
-	GDIBuilding5: atwr
-		Owner: GDI
-		Location: 45,11
-		TurretFacing: 368
 	GDIBuilding6: silo
 		Location: 59,13
 		Owner: GDI
@@ -805,12 +778,9 @@ Actors:
 	GDICYard: fact
 		Location: 58,4
 		Owner: GDI
-	GDICYardLocation: waypoint
-		Owner: Neutral
-		Location: 59,6
 	GDIHarvester: harv
 		Owner: GDI
-		Location: 54,12
+		Location: 50,50
 		Facing: 368
 	GDIHQ: hq
 		Location: 57,10
@@ -824,63 +794,26 @@ Actors:
 	GDINuke3: nuke
 		Location: 59,7
 		Owner: GDI
-	GDINuke4: nuke
-		Owner: GDI
-		Location: 59,10
-	GDIOrca1: orca
-		Owner: GDI
-		Location: 51,4
-		Facing: 368
-	GDIOrca2: orca
-		Owner: GDI
-		Location: 53,4
-		Facing: 368
-	GDIProc: proc
-		Owner: GDI
-		Location: 54,10
-		FreeActor: False
 	GDIPyle: pyle
 		Location: 49,4
 		Owner: GDI
 	GDIWeap: weap
-		Location: 51,7
+		Location: 51,6
 		Owner: GDI
 	Gunboat: boat
 		Location: 60,58
 		Owner: GDI
 		Facing: 768
-	HelicopterEntryEngineer: waypoint
-		Owner: Neutral
-		Location: 1,3
-	HelicopterEntryRmbo: waypoint
-		Owner: Neutral
-		Location: 61,23
-	HelicopterEntryRocket: waypoint
-		Owner: Neutral
-		Location: 12,3
-	HelicopterGoalEngineer: waypoint
-		Location: 8,5
-		Owner: Neutral
-	HelicopterGoalRmbo: waypoint
-		Owner: Neutral
-		Location: 58,25
-	HelicopterGoalRocket: waypoint
-		Location: 19,12
-		Owner: Neutral
 	NodCYard: fact
 		Location: 14,48
 		Owner: NodBase
-	OutpostNuke: nukeout.in
+	OutpostNuke: nuke
 		Location: 19,51
-		Owner: Outpost
-	OutpostProc: procout.in
+		Owner: GDI
+	OutpostProc: proc
 		Location: 16,50
-		Owner: Outpost
+		Owner: GDI
 		FreeActor: False
-	OutpostHarv: harv
-		Location: 8,49
-		Owner: Outpost
-		Facing: 256
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 
