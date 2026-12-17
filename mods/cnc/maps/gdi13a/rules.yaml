@@ -32,18 +32,6 @@ HARV:
 		SearchFromProcRadius: 30
 		SearchFromHarvesterRadius: 20
 
-ATWR:
-	Buildable:
-		Prerequisites: ~disabled
-
-NUK2:
-	Buildable:
-		Prerequisites: ~disabled
-
-BRIK:
-	Buildable:
-		Prerequisites: ~disabled
-
 GUN:
 	Buildable:
 		Prerequisites: ~disabled
@@ -75,6 +63,10 @@ STNK:
 HELI:
 	Buildable:
 		Prerequisites: ~disabled
+
+ORCA:
+	Buildable:
+		Prerequisites: hpad, ~techlevel.medium
 
 LTNK:
 	Buildable:

@@ -982,6 +982,12 @@ Actors:
 		Location: 54,23
 		Owner: Nod
 		SubCell: 4
+	Actor306: split2
+		Location: 28,3
+		Owner: Neutral
+	Actor307: split2
+		Location: 33,3
+		Owner: Neutral
 	DefaultChinookTarget: waypoint
 		Location: 57,45
 		Owner: Neutral

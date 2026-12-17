@@ -58,6 +58,10 @@ local Nod
 local DestroyBioLab
 local BuildAdvComm
 local EasyExtraUnit
+-- Hard-only extra split2 blossom (tiberium) trees east of the
+-- northern split2 at (23,3), placed in map.yaml (Actor306/307);
+-- removed again on Easy/Normal in WorldLoaded.
+local HardTreeExtras = { Actor306, Actor307 }
 
 local function TriggerTime(tenths)
 	return DateTime.Seconds(tenths * 6)
@@ -147,6 +151,22 @@ WorldLoaded = function()
 		})
 		Trigger.AfterDelay(0, function()
 			SetDefendStance(EasyExtraUnit)
+		end)
+	end
+
+	-- Hard only: the two extra split2 blossom (tiberium) trees east
+	-- of the northern split2 at (23,3) are placed statically in
+	-- map.yaml (Actor306 (28,3), Actor307 (33,3) — anchors 5 cells
+	-- apart on Clear terrain in the same row) and removed again on
+	-- Easy/Normal below. Split trees seed tiberium over time, so on
+	-- Hard the north-west field north of the north base grows
+	-- faster. (Static placement like the original trees; spawning
+	-- tc01 regular trees here was the wrong actor type.)
+	if Difficulty ~= "hard" then
+		Trigger.AfterDelay(0, function()
+			for _, tree in ipairs(HardTreeExtras) do
+				if tree ~= nil and not tree.IsDead then tree.Destroy() end
+			end
 		end)
 	end
 
