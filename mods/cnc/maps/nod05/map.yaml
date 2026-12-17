@@ -2,7 +2,7 @@ MapFormat: 12
 
 RequiresMod: cnc
 
-Title: 05:   Warthog Hunt
+Title: 05: Warthog Hunt
 
 Author: Westwood Studios
 
@@ -175,6 +175,9 @@ Actors:
 	Actor40: t08
 		Location: 21,52
 		Owner: Neutral
+	Actor41: t08
+		Location: 51,56
+		Owner: Neutral
 	Actor42: t08
 		Location: 54,56
 		Owner: Neutral
@@ -278,6 +281,9 @@ Actors:
 		Location: 39,43
 		Owner: GDI
 		SubCell: 1
+	Harvester: harv
+		Location: 5,36
+		Owner: GDI
 	waypoint27: waypoint
 		Location: 39,36
 		Owner: Neutral
@@ -359,10 +365,11 @@ Actors:
 	Refinery: proc
 		Location: 18,17
 		Owner: GDI
+		FreeActor: False
 	Barracks: pyle
 		Location: 25,18
 		Owner: GDI
-	Plant1: nuk2
+	Plant1: nuke
 		Location: 21,17
 		Owner: GDI
 	Plant2: nuke
@@ -372,7 +379,7 @@ Actors:
 		Location: 18,14
 		Owner: GDI
 	Factory: weap
-		Location: 26,14
+		Location: 26,13
 		Owner: GDI
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml

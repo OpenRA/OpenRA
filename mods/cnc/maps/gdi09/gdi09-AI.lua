@@ -7,198 +7,865 @@
    information, see COPYING.
 ]]
 
-AttackPaths = { { waypoint7 }, { waypoint8 } }
-NodBase = { handofnod, nodairfield, nodrefinery, NodCYard, nodpower1, nodpower2, nodpower3, nodpower4, nodpower5, gun5, gun6, gun7, gun8, nodsilo1, nodsilo2, nodsilo3, nodsilo4, nodobelisk }
+-- Nod AI for GDI mission 09, Secure the Danube (SCG09EA.INI).
+--
+-- Original time unit is 6 s per Time step. [Triggers] mapping:
+--   prod    Time 80   Nod production from 480 s.
+--   grd1    Time 2    Create Team grd1 at 12 s (in gdi09.lua).
+--   atk1    Time 80   Create Team nod1 at 480 s (in gdi09.lua).
+--   atk2    Time 95   Create Team nod2 at 570 s (in gdi09.lua).
+--   atk3    Time 130  Create Team nod3 at 780 s (in gdi09.lua).
+--   atk4    Time 135  Create Team nod4 at 810 s (in gdi09.lua).
+--   atk5    Time 180  Create Team nod5 at 1080 s (in gdi09.lua).
+--   auto    Time 210  Autocreate teams auto1-auto8 from 1260 s (in gdi09.lua).
+--   grd2    Destroyed (volatile) on the Sticky ARTY at (8,15) or either
+--           Sticky E4 at (7,14) -> Create Team grd2 (below).
+--   hunt    Destroyed, Persist=1 on ten buildings -> All to Hunt
+--           (in gdi09.lua).
+-- nod1, nod2 and nod3 are IsPrebuilt=1 and supply the production quota
+-- (HouseClass::Suggest_New_Object); the other teams only create demand
+-- while they exist and are below strength. The GDI reinforcement triggers
+-- (chn1/chn2/bot1/bot2/bot3) and the airstrike trigger (air1) are handled
+-- in gdi09.lua; there are no dead TeamTypes in this mission. Loop targets
+-- follow the gdi08a convention: Loop:N resumes at step N (0 = first step).
+--
+-- Only Guard-mission units are recruitable (TeamClass::Add rejects Area
+-- Guard, Hunt, Sticky, Sleep and Harvest). InitialGuardUnits below are the
+-- Guard units by map actor and subcell; everything else must be produced.
+--
+-- Shared with gdi09.lua: MissionFinished, StartNodAI, StartNodProduction,
+-- ActivateNodAutocreate, StartNodTeam, AllNodHunt.
+--
+-- Wired to campaign-ai.lua through `local AI = CampaignAI`: NewBase,
+-- InitEconomy, AdoptFreeHarvesters, TrackHarvester, StartHarvester,
+-- MaintainHarvesters, ReplaceHarvester, RegisterDamageHandler (standard
+-- defense/repair at 0.7), StartIdleDefense, RepeatingSafeTick,
+-- GetActorsByType, ActorKey, IsLive, Funds, BuildingAt, SiteFree,
+-- TryRebuildEntry and OrderAttackBase. Only the original TeamType demand,
+-- the grd2 object trigger and the team routes are mission-specific.
+local AI = CampaignAI
 
-PatrolProductionQueue = { }
-InfantryAttackGroup = { }
-InfantryGroupSize = 5
-InfantryProductionCooldown = DateTime.Minutes(3)
-InfantryProductionTypes = { "e1", "e1", "e1", "e3", "e3", "e4" }
-HarvesterProductionType = { "harv" }
-VehicleAttackGroup = { }
-VehicleGroupSize = 5
-VehicleProductionCooldown = DateTime.Minutes(3)
-VehicleProductionTypes = { "bggy", "bggy", "bggy", "ltnk", "ltnk", "arty" }
-StartingCash = 14000
+-- Difficulty follows the campaign ScriptLobbyDropdown convention (gdi04b):
+-- TD slows AI building construction on easy/normal (TechnoTypeClass::Raw_Cost)
+-- and skips harvester replacement on easy (HouseClass::Suggest_New_Object).
+local GameDifficulty = Difficulty or "normal"
+local DifficultySettings = {
+	easy = { rebuildTimeMultiplier = 3, replaceHarvester = false, nodStartCash = 3000, maxProducedUnits = 4 },
+	normal = { rebuildTimeMultiplier = 2, replaceHarvester = true, nodStartCash = 3000, maxProducedUnits = 6 },
+	hard = { rebuildTimeMultiplier = 1, replaceHarvester = true, nodStartCash = 3000, maxProducedUnits = 8 },
+}
+local Settings = DifficultySettings[GameDifficulty] or DifficultySettings.normal
 
-BaseRefinery = { type = "proc", pos = CPos.New(12, 25) }
-BaseNuke1 = { type = "nuke", pos = CPos.New(5, 24) }
-BaseNuke2 = { type = "nuke", pos = CPos.New(3, 24) }
-BaseNuke3 = { type = "nuke", pos = CPos.New(16, 30) }
-BaseNuke4 = { type = "nuke", pos = CPos.New(14, 30) }
-BaseNuke5 = { type = "nuke", pos = CPos.New(12, 30) }
-InfantryProduction = { type = "hand", pos = CPos.New(15, 24) }
-VehicleProduction = { type = "afld", pos = CPos.New(3, 27) }
+local GDI
+local Nod
+local nodBase
+local ctx
+local Started = false
+local ProductionStarted = false
+local AutocreateActive = false
+local AllHunting = false
+local Teams = {}
+local Recruitable = {}
+local Claims = {}
+local ProducedUnits = {}
+local NextRebuildTime = 0
+local Grd2Fired = false
 
-NodGuards = { Actor168, Actor169, Actor170, Actor171, Actor172, Actor181, Actor177, Actor188, Actor189, Actor190 }
+local InitialGuardUnits = {
+	Actor168, Actor169, Actor171, Actor172,
+	Actor188, Actor189, Actor190,
+}
 
-BaseBuildings = { BaseRefinery, BaseNuke1, BaseNuke2, BaseNuke3, BaseNuke4, InfantryProduction, VehicleProduction }
+local TeamDefs = {
+	grd1 = {
+		name = "grd1",
+		composition = { { "e3", 3 } },
+		steps = {
+			{ kind = "move", cell = waypoint11.Location },
+			{ kind = "guard", seconds = 12 },
+			{ kind = "move", cell = waypoint10.Location },
+			{ kind = "guard", seconds = 12 },
+		},
+		loopTo = 1,
+	},
+	grd2 = {
+		name = "grd2",
+		composition = { { "e1", 2 }, { "e3", 2 }, { "e4", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint4.Location },
+			{ kind = "move", cell = waypoint5.Location },
+			{ kind = "move", cell = waypoint6.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	nod1 = {
+		name = "nod1",
+		composition = { { "e1", 2 }, { "e3", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "units", seconds = 240 },
+		},
+	},
+	nod2 = {
+		name = "nod2",
+		composition = { { "e3", 2 }, { "e4", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint9.Location },
+			{ kind = "attack", target = "base", seconds = 300 },
+		},
+	},
+	nod3 = {
+		name = "nod3",
+		composition = { { "e1", 2 }, { "e3", 3 }, { "e4", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	nod4 = {
+		name = "nod4",
+		composition = { { "bggy", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint9.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	nod5 = {
+		name = "nod5",
+		composition = { { "e4", 2 }, { "ltnk", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "base", seconds = 300 },
+		},
+	},
+	auto1 = {
+		name = "auto1",
+		composition = { { "e4", 2 }, { "arty", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "base", seconds = 300 },
+		},
+	},
+	auto2 = {
+		name = "auto2",
+		composition = { { "e1", 2 }, { "e3", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint9.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	auto3 = {
+		name = "auto3",
+		composition = { { "e3", 2 }, { "e4", 2 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "base", seconds = 300 },
+		},
+	},
+	auto4 = {
+		name = "auto4",
+		composition = { { "e1", 3 }, { "e4", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	auto5 = {
+		name = "auto5",
+		composition = { { "ltnk", 1 }, { "bggy", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint8.Location },
+			{ kind = "attack", target = "base", seconds = 360 },
+		},
+	},
+	auto6 = {
+		name = "auto6",
+		composition = { { "bggy", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint9.Location },
+			{ kind = "attack", target = "units", seconds = 300 },
+		},
+	},
+	auto7 = {
+		name = "auto7",
+		composition = { { "ltnk", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "move", cell = waypoint9.Location },
+			{ kind = "attack", target = "base", seconds = 300 },
+		},
+	},
+	auto8 = {
+		name = "auto8",
+		composition = { { "e4", 2 }, { "bggy", 1 } },
+		steps = {
+			{ kind = "move", cell = waypoint1.Location },
+			{ kind = "move", cell = waypoint2.Location },
+			{ kind = "move", cell = waypoint3.Location },
+			{ kind = "guard", seconds = 24 },
+		},
+		loopTo = 3,
+	},
+}
 
-BuildBuilding = function(building, cyard)
-	local buildingCost = Actor.Cost(building.type)
-	if CyardIsBuilding or Nod.Cash < buildingCost then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() BuildBuilding(building, cyard) end)
-		return
+local AutoTeamOrder = { "auto1", "auto2", "auto3", "auto4", "auto5", "auto6", "auto7", "auto8" }
+local AutoMaxAllowed = { auto1 = 1, auto2 = 1, auto3 = 1, auto4 = 1, auto5 = 1, auto6 = 1, auto7 = 1, auto8 = 1 }
+local InfantryOrder = { "e1", "e3", "e4" }
+local VehicleOrder = { "bggy", "ltnk", "arty" }
+local KindOrder = { e1 = 1, e3 = 2, e4 = 3, bggy = 1, ltnk = 2, arty = 3 }
+
+-- [Base], in the original node order. The campaign AI rebuilds holes
+-- at the exact node coordinates (BUILDING.CPP Exit_Object, GAME_NORMAL).
+local BasePlan = {
+	{ "fact", 7, 30 },
+	{ "obli", 18, 31 },
+	{ "nuke", 16, 30 },
+	{ "nuke", 14, 30 },
+	{ "silo", 5, 31 },
+	{ "silo", 10, 31 },
+	{ "silo", 3, 31 },
+	{ "proc", 12, 25 },
+	{ "afld", 3, 27 },
+	{ "hand", 15, 24 },
+	{ "silo", 17, 24 },
+	{ "nuke", 12, 30 },
+	{ "gun", 22, 25 },
+	{ "gun", 22, 31 },
+}
+
+local SupportQueue = { silo = true, gun = true, obli = true }
+
+local function QueueFor(kind)
+	return SupportQueue[kind] and "Support.Nod" or "Building.Nod"
+end
+
+-- campaign-ai's default CA.Footprints only lists GDI structures; pass an
+-- extended mission-local table so hand (2x3) and afld (4x3) do not fall back
+-- to 1x1 during SiteFree checks.
+local RebuildFootprints = {}
+for kind, size in pairs(AI.Footprints or {}) do
+	RebuildFootprints[kind] = size
+end
+RebuildFootprints.hand = { 2, 3 }
+RebuildFootprints.afld = { 4, 3 }
+RebuildFootprints.gun = { 1, 1 }
+RebuildFootprints.sam = { 2, 1 }
+RebuildFootprints.obli = { 1, 1 }
+RebuildFootprints.tmpl = { 3, 3 }
+
+local function LiveMembers(team)
+	local live = {}
+	for _, entry in ipairs(team.members) do
+		if AI.IsLive(entry.actor) then
+			live[#live + 1] = entry
+		elseif Claims[entry.key] == team then
+			Claims[entry.key] = nil
+		end
 	end
+	team.members = live
+	return live
+end
 
-	CyardIsBuilding = true
+local function RemoveTeam(team)
+	team.deleted = true
+	for index = #Teams, 1, -1 do
+		if Teams[index] == team then
+			table.remove(Teams, index)
+		end
+	end
+	for _, entry in ipairs(team.members) do
+		if Claims[entry.key] == team then
+			Claims[entry.key] = nil
+		end
+	end
+	team.members = {}
+end
 
-	Nod.Cash = Nod.Cash - buildingCost
-	Trigger.AfterDelay(Actor.BuildTime(building.type), function()
-		CyardIsBuilding = false
+local function MembersOfKind(team, kind)
+	local count = 0
+	for _, entry in ipairs(team.members) do
+		if entry.kind == kind then count = count + 1 end
+	end
+	return count
+end
 
-		if cyard.IsDead or cyard.Owner ~= Nod then
-			Nod.Cash = Nod.Cash + buildingCost
+local function IsFull(team)
+	return #LiveMembers(team) >= team.total
+end
+
+local function RegisterActor(actor, kind)
+	if actor == nil or not AI.IsLive(actor) or kind == nil then return end
+	local key = AI.ActorKey(actor)
+	if Recruitable[key] ~= nil then return end
+	Recruitable[key] = kind
+	Trigger.OnKilled(actor, function()
+		Recruitable[key] = nil
+		if Claims[key] ~= nil then Claims[key] = nil end
+	end)
+end
+
+local function TryFillTeam(team)
+	if team.started then return end
+	LiveMembers(team)
+	for _, entry in ipairs(team.composition) do
+		local kind, wanted = entry[1], entry[2]
+		local missing = wanted - MembersOfKind(team, kind)
+		if missing > 0 then
+			local candidates = {}
+			for _, actor in ipairs(AI.GetActorsByType(Nod, kind)) do
+				if AI.IsLive(actor) then
+					local key = AI.ActorKey(actor)
+					if Recruitable[key] == kind and Claims[key] == nil then
+						candidates[#candidates + 1] = { actor = actor, key = key }
+					end
+				end
+			end
+			table.sort(candidates, function(a, b)
+				if type(a.key) == "number" and type(b.key) == "number" then return a.key < b.key end
+				return tostring(a.key) < tostring(b.key)
+			end)
+			for index = 1, math.min(missing, #candidates) do
+				local candidate = candidates[index]
+				Claims[candidate.key] = team
+				team.members[#team.members + 1] = {
+					actor = candidate.actor,
+					key = candidate.key,
+					kind = kind,
+				}
+			end
+		end
+	end
+	team.full = IsFull(team)
+end
+
+local function NewTeam(definition)
+	local total = 0
+	for _, entry in ipairs(definition.composition) do
+		total = total + entry[2]
+	end
+	return {
+		name = definition.name,
+		composition = definition.composition,
+		steps = definition.steps,
+		loop = definition.loop,
+		loopTo = definition.loopTo,
+		total = total,
+		members = {},
+		started = false,
+		full = false,
+	}
+end
+
+local function TeamCount(name)
+	local count = 0
+	for _, team in ipairs(Teams) do
+		if team.name == name then count = count + 1 end
+	end
+	return count
+end
+
+local function Distance(a, b)
+	local dx = a.X - b.X
+	local dy = a.Y - b.Y
+	return dx * dx + dy * dy
+end
+
+local function AttackNearestUnit(actor)
+	local target, bestDistance
+	for _, enemy in ipairs(GDI.GetGroundAttackers()) do
+		if AI.IsLive(enemy) and enemy.HasProperty("Location") and AI.SameLand(actor.Location, enemy.Location) then
+			local distance = Distance(actor.Location, enemy.Location)
+			if bestDistance == nil or distance < bestDistance then
+				target, bestDistance = enemy, distance
+			end
+		end
+	end
+	if target ~= nil then
+		actor.AttackMove(target.Location, 2)
+	end
+end
+
+local function WatchAttack(team, target, seconds, onDone)
+	local deadline = DateTime.GameTime + DateTime.Seconds(seconds)
+
+	local function tick()
+		if MissionFinished or AllHunting or team.deleted then return end
+		local members = LiveMembers(team)
+		if #members == 0 then
+			RemoveTeam(team)
 			return
 		end
-
-		local actor = Actor.Create(building.type, true, { Owner = Nod, Location = building.pos })
-
-		if actor.Type == 'hand' or actor.Type == 'pyle' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(actor) end)
-		elseif actor.Type == 'afld' or actor.Type == 'weap' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(actor) end)
+		if DateTime.GameTime >= deadline then
+			onDone()
+			return
 		end
+		for _, entry in ipairs(members) do
+			if entry.actor.IsIdle then
+				if target == "base" then
+					AI.OrderAttackBase(entry.actor, ctx)
+				else
+					AttackNearestUnit(entry.actor)
+				end
+			end
+		end
+		Trigger.AfterDelay(DateTime.Seconds(10), tick)
+	end
 
-		Trigger.OnKilled(actor, function()
-			BuildBuilding(building, cyard)
-		end)
-
-		RepairBuilding(Nod, actor, 0.75)
-	end)
+	tick()
 end
 
-HasHarvester = function()
-	local harv = Nod.GetActorsByType("harv")
-	return #harv > 0
+local StartStep
+
+local function WaitForArrival(team, cell, nextStep)
+	local remaining = 30
+
+	local function poll()
+		if MissionFinished or AllHunting or team.deleted then return end
+		local members = LiveMembers(team)
+		if #members == 0 then
+			RemoveTeam(team)
+			return
+		end
+		local arrived = true
+		for _, entry in ipairs(members) do
+			if Distance(entry.actor.Location, cell) > 4 then
+				arrived = false
+			end
+		end
+		if arrived or remaining <= 0 then
+			nextStep()
+			return
+		end
+		remaining = remaining - 1
+		Trigger.AfterDelay(DateTime.Seconds(1), poll)
+	end
+
+	poll()
 end
 
-GuardBase = function()
-	Utils.Do(NodBase, function(building)
-		Trigger.OnDamaged(building, function()
-			if not building.IsDead then
-				Utils.Do(NodGuards, function(guard)
-					if not guard.IsDead then
-						guard.Stop()
-						guard.Guard(building)
-					end
-				end)
+local function StartTeamRoute(team)
+	team.started = true
+	StartStep(team, 1)
+end
+
+StartStep = function(team, index)
+	if MissionFinished or AllHunting or team.deleted then return end
+	local members = LiveMembers(team)
+	if #members == 0 then
+		RemoveTeam(team)
+		return
+	end
+
+	local step = team.steps[index]
+	if step == nil then
+		if team.loopTo then
+			StartStep(team, team.loopTo)
+		elseif team.loop then
+			StartStep(team, 1)
+		else
+			RemoveTeam(team)
+		end
+		return
+	end
+
+	local function nextStep()
+		StartStep(team, index + 1)
+	end
+
+	if step.kind == "move" then
+		for _, entry in ipairs(members) do
+			if entry.actor.HasProperty("Stop") then entry.actor.Stop() end
+			if entry.actor.HasProperty("Stance") then entry.actor.Stance = "Defend" end
+			entry.actor.Move(step.cell)
+		end
+		WaitForArrival(team, step.cell, nextStep)
+	elseif step.kind == "guard" then
+		for _, entry in ipairs(members) do
+			if entry.actor.HasProperty("Stop") then entry.actor.Stop() end
+			if entry.actor.HasProperty("Stance") then entry.actor.Stance = "Defend" end
+		end
+		Trigger.AfterDelay(DateTime.Seconds(step.seconds), nextStep)
+	elseif step.kind == "invalid" then
+		nextStep()
+	elseif step.kind == "attack" then
+		for _, entry in ipairs(members) do
+			if entry.actor.HasProperty("Stance") then entry.actor.Stance = "AttackAnything" end
+		end
+		WatchAttack(team, step.target, step.seconds, function()
+			if team.loop then
+				StartStep(team, 1)
+			else
+				RemoveTeam(team)
 			end
 		end)
-	end)
+	end
 end
 
-ProduceHarvester = function(building)
-	if not BuildingHarvester then
-		BuildingHarvester = true
-		building.Build(HarvesterProductionType, function()
-			BuildingHarvester = false
+local function UnteamedCount(kind)
+	local count = 0
+	for _, actor in ipairs(AI.GetActorsByType(Nod, kind)) do
+		if AI.IsLive(actor) then
+			local key = AI.ActorKey(actor)
+			if Recruitable[key] == kind and Claims[key] == nil then
+				count = count + 1
+			end
+		end
+	end
+	return count
+end
+
+local function InfantryNeed()
+	local need = { e1 = 0, e3 = 0, e4 = 0 }
+	for _, team in ipairs(Teams) do
+		local live = LiveMembers(team)
+		if #live < team.total then
+			for _, entry in ipairs(team.composition) do
+				if need[entry[1]] ~= nil then
+					need[entry[1]] = need[entry[1]] + entry[2] + 1
+				end
+			end
+		end
+	end
+
+	-- IsPrebuilt=1 in [TeamTypes] (nod1/nod2/nod3). HOUSE.CPP caps the running
+	-- counter at 5 after each prebuilt class, not just the prebuilt value.
+	local prebuilt = { TeamDefs.nod1, TeamDefs.nod2, TeamDefs.nod3 }
+	for _, definition in ipairs(prebuilt) do
+		for _, entry in ipairs(definition.composition) do
+			need[entry[1]] = math.min(math.max(need[entry[1]], entry[2]), 5)
+		end
+	end
+
+	for _, kind in ipairs(InfantryOrder) do
+		need[kind] = need[kind] - UnteamedCount(kind)
+	end
+	return need
+end
+
+local function VehicleNeed()
+	local need = { bggy = 0, ltnk = 0, arty = 0 }
+	for _, team in ipairs(Teams) do
+		local live = LiveMembers(team)
+		if #live < team.total then
+			for _, entry in ipairs(team.composition) do
+				if need[entry[1]] ~= nil then need[entry[1]] = 1 end
+			end
+		end
+	end
+	for _, kind in ipairs(VehicleOrder) do
+		need[kind] = need[kind] - UnteamedCount(kind)
+	end
+	return need
+end
+
+local function ProducedCombatUnitCount()
+	local count = 0
+	for key, actor in pairs(ProducedUnits) do
+		if AI.IsLive(actor) then
+			-- Like the Nod missions' produced pool: units already committed
+			-- to a team do not count against the standing production cap.
+			if Claims[key] == nil then count = count + 1 end
+		else
+			ProducedUnits[key] = nil
+		end
+	end
+	return count
+end
+
+local function FirstLive(kind)
+	for _, actor in ipairs(AI.GetActorsByType(Nod, kind)) do
+		if AI.IsLive(actor) then return actor end
+	end
+	return nil
+end
+
+local function TryBuild(factory, kinds, need)
+	local candidates = {}
+	for _, kind in ipairs(kinds) do
+		if need[kind] ~= nil and need[kind] > 0 then
+			candidates[#candidates + 1] = kind
+		end
+	end
+	table.sort(candidates, function(a, b)
+		if need[a] ~= need[b] then return need[a] > need[b] end
+		return KindOrder[a] < KindOrder[b]
+	end)
+
+	for _, kind in ipairs(candidates) do
+		if AI.Funds(Nod) >= Actor.Cost(kind) and factory.Build({ kind }) then
+			return true
+		end
+	end
+	return false
+end
+
+local function HandTick()
+	if ProducedCombatUnitCount() >= Settings.maxProducedUnits then return end
+	local factory = FirstLive("hand")
+	if factory == nil then return end
+	TryBuild(factory, InfantryOrder, InfantryNeed())
+end
+
+local function AirfieldTick()
+	local factory = FirstLive("afld")
+	if factory == nil then return end
+
+	-- Suggest_New_Object checks the harvester before any team counter.
+	-- The harvester is economy and does not count against MaxProducedUnits.
+	if Settings.replaceHarvester
+		and AI.ReplaceHarvester(nodBase, { harvesterProductionKind = "afld" }) then
+		return
+	end
+	if ProducedCombatUnitCount() >= Settings.maxProducedUnits then return end
+	TryBuild(factory, VehicleOrder, VehicleNeed())
+end
+
+local function RebuildTick()
+	if #AI.GetActorsByType(Nod, "fact") == 0 then return end
+	if DateTime.GameTime < NextRebuildTime then return end
+
+	local siteOptions = { owner = Nod, footprints = RebuildFootprints }
+	local options = {
+		player = Nod,
+		queueFor = QueueFor,
+		siteOptions = siteOptions,
+		isActive = function() return not MissionFinished and not AllHunting end,
+		onComplete = function(building)
+			AI.RegisterDamageHandler(building, ctx)
+		end,
+	}
+
+	for _, entry in ipairs(BasePlan) do
+		-- TD's BaseClass::Get_Building checks type+cell only, not ownership: a
+		-- captured building still occupies its node and does not trigger a
+		-- pointless rebuild attempt.
+		if AI.BuildingAt(entry[1], entry[2], entry[3]) == nil then
+			-- The original AI places at the exact node and aborts if the site is
+			-- blocked; do not relocate the rebuild.
+			if AI.SiteFree(entry, siteOptions) then
+				if AI.TryRebuildEntry(nodBase, entry, options) then
+					local buildTime = Actor.BuildTime(entry[1], QueueFor(entry[1]))
+					NextRebuildTime = DateTime.GameTime
+						+ math.floor(buildTime * (Settings.rebuildTimeMultiplier - 1))
+				end
+			end
+			return
+		end
+	end
+end
+
+local function EconomyTick()
+	if AllHunting then return end
+	AI.MaintainHarvesters(nodBase, { harvestersPerRefinery = 1 })
+end
+
+local function CreateTeam(definition)
+	local team = NewTeam(definition)
+	Teams[#Teams + 1] = team
+	TryFillTeam(team)
+	if team.full then StartTeamRoute(team) end
+end
+
+local function TeamTimeTick()
+	if MissionFinished or AllHunting then return end
+
+	if AutocreateActive then
+		for _, name in ipairs(AutoTeamOrder) do
+			if TeamCount(name) < (AutoMaxAllowed[name] or 1) then
+				CreateTeam(TeamDefs[name])
+				return
+			end
+		end
+	end
+end
+
+local function FormationTick()
+	if MissionFinished or AllHunting then return end
+	local snapshot = {}
+	for _, team in ipairs(Teams) do snapshot[#snapshot + 1] = team end
+	for _, team in ipairs(snapshot) do
+		if not team.started then
+			TryFillTeam(team)
+			if team.full then StartTeamRoute(team) end
+		end
+	end
+end
+
+local function IsDone()
+	return MissionFinished or AllHunting
+end
+
+function ActivateNodAutocreate()
+	if MissionFinished then return end
+	AutocreateActive = true
+end
+
+local function RegisterGrd2Trigger()
+	-- grd2 is Destroyed/Create Team with Persist=0 (volatile) on the Sticky
+	-- ARTY at (8,15) and the two Sticky E4 at (7,14): the first loss of a
+	-- tagged actor creates the team, later losses do not.
+	local tagged = { Actor174, Actor182, Actor183 }
+	for _, actor in ipairs(tagged) do
+		Trigger.OnKilled(actor, function()
+			if Grd2Fired or MissionFinished then return end
+			Grd2Fired = true
+			StartNodTeam("grd2")
 		end)
 	end
 end
 
-ProduceInfantry = function(building)
-	if building.IsDead or building.Owner ~= Nod then
-		return
-	elseif not HasHarvester() then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(building) end)
-		return
+function StartNodAI(gdi, nod)
+	if Started then return end
+	Started = true
+	GDI, Nod = gdi, nod
+	Nod.Cash = Settings.nodStartCash
+
+	AI.ConfigureLand({ minX = 2, maxX = 61, minY = 3, maxY = 50, stride = 64 })
+	AI.BuildLandRegions()
+
+	nodBase = AI.NewBase({
+		player = Nod,
+		yard = { 7, 30 },
+		defenderReserve = 0,
+		baseRadius = 24,
+	})
+
+	ctx = {
+		player = Nod,
+		enemy = GDI,
+		players = { Nod },
+		base = nodBase,
+		isActive = function() return not MissionFinished and not AllHunting end,
+		isFinished = IsDone,
+		keepAttackers = true,
+		-- Standard campaign-ai behavior: repair Nod buildings below 70 %, for
+		-- example like nod07a/nod09/under-siege.
+		repairThreshold = 0.7,
+		-- Team members keep their route; only unclaimed base guards are pulled
+		-- toward attackers.
+		exclude = function(actor)
+			if not AI.IsLive(actor) then return false end
+			return Claims[AI.ActorKey(actor)] ~= nil
+		end,
+	}
+
+	AI.InitEconomy(nodBase, {
+		harvesterKind = "harv",
+		refineryKind = "proc",
+		harvesterProductionKind = "afld",
+	})
+	AI.AdoptFreeHarvesters(nodBase)
+	for _, harv in ipairs(AI.GetActorsByType(Nod, "harv")) do
+		if AI.IsLive(harv) then
+			AI.TrackHarvester(nodBase, harv)
+			AI.StartHarvester(harv, nodBase)
+		end
 	end
 
-	if #PatrolProductionQueue >= 1 then
-		local inQueue = PatrolProductionQueue[1]
-		local toBuild = { inQueue.unit[1] }
-		local patrolPath = inQueue.waypoints
-		building.Build(toBuild, function(unit)
-			ReplenishPatrolUnit(unit[1], handofnod, patrolPath, 40)
-			table.remove(PatrolProductionQueue, 1)
-		end)
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(building) end)
-		return
+	for _, actor in ipairs(Nod.GetActors()) do
+		if AI.IsLive(actor) and actor.HasProperty("StartBuildingRepairs") then
+			AI.RegisterDamageHandler(actor, ctx)
+		end
 	end
 
-	local delay = Utils.RandomInteger(DateTime.Seconds(3), DateTime.Seconds(9))
-	local toBuild = { Utils.Random(InfantryProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		InfantryAttackGroup[#InfantryAttackGroup + 1] = unit[1]
+	AI.StartIdleDefense(ctx, 10)
 
-		if #InfantryAttackGroup >= InfantryGroupSize then
-			MoveAndHunt(InfantryAttackGroup, Path)
-			InfantryAttackGroup = { }
-			Trigger.AfterDelay(InfantryProductionCooldown, function() ProduceInfantry(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceInfantry(building) end)
+	Trigger.OnAnyProduction(function(_, unit)
+		if MissionFinished or unit == nil or unit.Owner ~= Nod then return end
+		if unit.Type == "harv" then
+			AI.TrackHarvester(nodBase, unit)
+			AI.StartHarvester(unit, nodBase)
+			if unit.HasProperty("Stance") then
+				unit.Stance = AllHunting and "AttackAnything" or "Defend"
+			end
+			return
+		end
+		RegisterActor(unit, unit.Type)
+		if AI.IsLive(unit) then
+			local key = AI.ActorKey(unit)
+			ProducedUnits[key] = unit
+			Trigger.OnKilled(unit, function()
+				ProducedUnits[key] = nil
+			end)
+		end
+		if AllHunting then
+			if unit.HasProperty("Stance") then unit.Stance = "AttackAnything" end
+		elseif unit.HasProperty("Stance") then
+			unit.Stance = "Defend"
 		end
 	end)
 
-end
-
-ProduceVehicle = function(building)
-	if building.IsDead or building.Owner ~= Nod then
-		return
-	elseif not HasHarvester() then
-		ProduceHarvester(building)
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(building) end)
-		return
+	for _, actor in ipairs(InitialGuardUnits) do
+		RegisterActor(actor, actor.Type)
 	end
 
-	local delay = Utils.RandomInteger(DateTime.Seconds(12), DateTime.Seconds(17))
-	local toBuild = { Utils.Random(VehicleProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		VehicleAttackGroup[#VehicleAttackGroup + 1] = unit[1]
+	RegisterGrd2Trigger()
 
-		if #VehicleAttackGroup >= VehicleGroupSize then
-			MoveAndHunt(VehicleAttackGroup, Path)
-			VehicleAttackGroup = { }
-			Trigger.AfterDelay(VehicleProductionCooldown, function() ProduceVehicle(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceVehicle(building) end)
+	Trigger.AfterDelay(DateTime.Seconds(6),
+		AI.RepeatingSafeTick("gdi09-teamtime", 6, TeamTimeTick, nil, IsDone))
+	AI.RepeatingSafeTick("gdi09-formation", 2, FormationTick, nil, IsDone)()
+	AI.RepeatingSafeTick("gdi09-hand", 2, HandTick,
+		function() return ProductionStarted and not AllHunting end,
+		IsDone)()
+	AI.RepeatingSafeTick("gdi09-afld", 2, AirfieldTick,
+		function() return ProductionStarted and not AllHunting end,
+		IsDone)()
+	AI.RepeatingSafeTick("gdi09-rebuild", 15, RebuildTick,
+		function() return ProductionStarted and not AllHunting end,
+		IsDone)()
+	AI.RepeatingSafeTick("gdi09-economy", 15, EconomyTick, nil, IsDone)()
+end
+
+function StartNodProduction()
+	if MissionFinished then return end
+	ProductionStarted = true
+end
+
+function StartNodTeam(name)
+	if MissionFinished or AllHunting then return end
+	local definition = TeamDefs[name]
+	if definition == nil or definition.teamTime then return end
+	CreateTeam(definition)
+end
+
+function AllNodHunt()
+	if MissionFinished or AllHunting then return end
+	AllHunting = true
+	for _, actor in ipairs(Nod.GetGroundAttackers()) do
+		if AI.IsLive(actor) then
+			if actor.HasProperty("Stop") then actor.Stop() end
+			if actor.HasProperty("Stance") then actor.Stance = "AttackAnything" end
 		end
-	end)
+	end
 end
-
-StartAI = function()
-	RepairNamedActors(Nod, 0.75)
-
-	Nod.Cash = StartingCash
-	GuardBase()
-end
-
-Trigger.OnAllKilledOrCaptured(NodBase, function()
-	Utils.Do(Nod.GetGroundAttackers(), IdleHunt)
-end)
-
-Trigger.OnKilled(nodrefinery, function(building)
-	BuildBuilding(BaseRefinery, NodCYard)
-end)
-
-Trigger.OnKilled(nodpower1, function(building)
-	BuildBuilding(BaseNuke1, NodCYard)
-end)
-
-Trigger.OnKilled(nodpower2, function(building)
-	BuildBuilding(BaseNuke2, NodCYard)
-end)
-
-Trigger.OnKilled(nodpower3, function(building)
-	BuildBuilding(BaseNuke3, NodCYard)
-end)
-
-Trigger.OnKilled(nodpower4, function(building)
-	BuildBuilding(BaseNuke4, NodCYard)
-end)
-
-Trigger.OnKilled(nodpower5, function(building)
-	BuildBuilding(BaseNuke5, NodCYard)
-end)
-
-Trigger.OnKilled(handofnod, function(building)
-	BuildBuilding(InfantryProduction, NodCYard)
-end)
-
-Trigger.OnKilled(nodairfield, function(building)
-	BuildBuilding(VehicleProduction, NodCYard)
-end)

@@ -29,11 +29,12 @@ Players:
 		NonCombatant: True
 		Faction: nod
 		Bot: campaign
+		Enemies: GDI
 	PlayerReference@GDI:
 		Name: GDI
 		Faction: gdi
 		Color: F5D378
-		Enemies: Nod
+		Enemies: Nod, NodSupporter
 		Bot: campaign
 	PlayerReference@Nod:
 		Name: Nod
@@ -46,6 +47,7 @@ Players:
 		Color: FE1100
 		LockSpawn: True
 		LockTeam: True
+		Allies: NodSupporter
 		Enemies: GDI
 
 Actors:
@@ -362,7 +364,7 @@ Actors:
 		Location: 47,35
 		Owner: Neutral
 	waypoint6: waypoint
-		Location: 45,11
+		Location: 45,10
 		Owner: Neutral
 	waypoint5: waypoint
 		Location: 40,17
@@ -384,11 +386,11 @@ Actors:
 		Owner: Neutral
 	Civilian1: v33
 		Location: 48,34
-		Owner: Neutral
+		Owner: NodSupporter
 		Health: 62
 	Civilian2: v33
 		Location: 54,37
-		Owner: Neutral
+		Owner: NodSupporter
 	Soldier1: e2
 		Location: 22,15
 		Owner: GDI
@@ -485,7 +487,7 @@ Actors:
 		Owner: NodSupporter
 		Facing: 512
 		SubCell: 2
-	NodCiv2: e3
+	NodCiv2: c7
 		Location: 48,36
 		Owner: NodSupporter
 		Facing: 768

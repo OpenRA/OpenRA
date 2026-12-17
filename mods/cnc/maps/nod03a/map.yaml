@@ -48,139 +48,139 @@ Players:
 Actors:
 	Actor0: sbag
 		Location: 30,23
-		Owner: Neutral
+		Owner: GDI
 	Actor1: sbag
 		Location: 29,23
-		Owner: Neutral
+		Owner: GDI
 	Actor2: sbag
 		Location: 28,23
-		Owner: Neutral
+		Owner: GDI
 	Actor3: sbag
 		Location: 22,23
-		Owner: Neutral
+		Owner: GDI
 	Actor4: sbag
 		Location: 21,23
-		Owner: Neutral
+		Owner: GDI
 	Actor5: sbag
 		Location: 20,23
-		Owner: Neutral
+		Owner: GDI
 	Actor6: sbag
 		Location: 19,23
-		Owner: Neutral
+		Owner: GDI
 	Actor7: sbag
 		Location: 30,22
-		Owner: Neutral
+		Owner: GDI
 	Actor8: sbag
 		Location: 19,22
-		Owner: Neutral
+		Owner: GDI
 	Actor9: sbag
 		Location: 30,21
-		Owner: Neutral
+		Owner: GDI
 	Actor10: sbag
 		Location: 19,21
-		Owner: Neutral
+		Owner: GDI
 	Actor11: sbag
 		Location: 18,21
-		Owner: Neutral
+		Owner: GDI
 	Actor12: sbag
 		Location: 17,21
-		Owner: Neutral
+		Owner: GDI
 	Actor13: sbag
 		Location: 30,20
-		Owner: Neutral
+		Owner: GDI
 	Actor14: sbag
 		Location: 17,20
-		Owner: Neutral
+		Owner: GDI
 	Actor15: sbag
 		Location: 16,20
-		Owner: Neutral
+		Owner: GDI
 	Actor16: sbag
 		Location: 15,20
-		Owner: Neutral
+		Owner: GDI
 	Actor17: sbag
 		Location: 14,20
-		Owner: Neutral
+		Owner: GDI
 	Actor18: sbag
 		Location: 13,20
-		Owner: Neutral
+		Owner: GDI
 	Actor19: sbag
 		Location: 30,19
-		Owner: Neutral
+		Owner: GDI
 	Actor20: sbag
 		Location: 17,19
-		Owner: Neutral
+		Owner: GDI
 	Actor21: sbag
 		Location: 13,19
-		Owner: Neutral
+		Owner: GDI
 	Actor22: sbag
 		Location: 30,18
-		Owner: Neutral
+		Owner: GDI
 	Actor23: sbag
 		Location: 13,18
-		Owner: Neutral
+		Owner: GDI
 	Actor24: sbag
 		Location: 30,17
-		Owner: Neutral
+		Owner: GDI
 	Actor25: sbag
 		Location: 17,17
-		Owner: Neutral
+		Owner: GDI
 	Actor26: sbag
 		Location: 13,17
-		Owner: Neutral
+		Owner: GDI
 	Actor27: sbag
 		Location: 30,16
-		Owner: Neutral
+		Owner: GDI
 	Actor28: sbag
 		Location: 29,16
-		Owner: Neutral
+		Owner: GDI
 	Actor29: sbag
 		Location: 28,16
-		Owner: Neutral
+		Owner: GDI
 	Actor30: sbag
 		Location: 27,16
-		Owner: Neutral
+		Owner: GDI
 	Actor31: sbag
 		Location: 26,16
-		Owner: Neutral
+		Owner: GDI
 	Actor32: sbag
 		Location: 25,16
-		Owner: Neutral
+		Owner: GDI
 	Actor33: sbag
 		Location: 24,16
-		Owner: Neutral
+		Owner: GDI
 	Actor34: sbag
 		Location: 23,16
-		Owner: Neutral
+		Owner: GDI
 	Actor35: sbag
 		Location: 22,16
-		Owner: Neutral
+		Owner: GDI
 	Actor36: sbag
 		Location: 21,16
-		Owner: Neutral
+		Owner: GDI
 	Actor37: sbag
 		Location: 20,16
-		Owner: Neutral
+		Owner: GDI
 	Actor38: sbag
 		Location: 19,16
-		Owner: Neutral
+		Owner: GDI
 	Actor39: sbag
 		Location: 18,16
-		Owner: Neutral
+		Owner: GDI
 	Actor40: sbag
 		Location: 17,16
-		Owner: Neutral
+		Owner: GDI
 	Actor41: sbag
 		Location: 16,16
-		Owner: Neutral
+		Owner: GDI
 	Actor42: sbag
 		Location: 15,16
-		Owner: Neutral
+		Owner: GDI
 	Actor43: sbag
 		Location: 14,16
-		Owner: Neutral
+		Owner: GDI
 	Actor44: sbag
 		Location: 13,16
-		Owner: Neutral
+		Owner: GDI
 	Actor45: t18
 		Location: 29,23
 		Owner: Neutral
@@ -229,6 +229,7 @@ Actors:
 	Base3: proc
 		Location: 20,17
 		Owner: GDI
+		FreeActor: False
 	Base6: nuke
 		Location: 25,17
 		Owner: GDI
@@ -391,9 +392,15 @@ Actors:
 	TechCenter: miss
 		Location: 14,17
 		Owner: GDI
-	TibFieldHumvee01: jeep
-		Location: 52,19
+	PatrolJeep: jeep
+		Location: 51,30
 		Owner: GDI
+		Facing: 32
+	Harvester: harv
+		Location: 23,22
+		Owner: GDI
+		Facing: 128
+		Health: 100
 	VillageGuard01: e1
 		Location: 38,22
 		Owner: GDI
@@ -418,20 +425,32 @@ Actors:
 	NodRallyPoint: waypoint
 		Location: 45,42
 		Owner: Neutral
-	AttackWaveSpawnA: waypoint
-		Location: 45,16
+	waypoint0: waypoint
+		Location: 24,28
 		Owner: Neutral
-	AttackWaveSpawnB: waypoint
-		Location: 44,48
+	waypoint1: waypoint
+		Location: 19,34
 		Owner: Neutral
-	AttackWaveSpawnC: waypoint
-		Location: 33,16
+	waypoint2: waypoint
+		Location: 25,39
 		Owner: Neutral
-	PatrolA: waypoint
-		Location: 24,26
+	waypoint3: waypoint
+		Location: 24,47
 		Owner: Neutral
-	PatrolB: waypoint
-		Location: 32,47
+	waypoint4: waypoint
+		Location: 34,47
+		Owner: Neutral
+	waypoint5: waypoint
+		Location: 31,32
+		Owner: Neutral
+	waypoint6: waypoint
+		Location: 40,34
+		Owner: Neutral
+	waypoint7: waypoint
+		Location: 44,47
+		Owner: Neutral
+	waypoint8: waypoint
+		Location: 32,27
 		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml

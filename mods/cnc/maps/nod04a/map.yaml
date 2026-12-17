@@ -24,12 +24,18 @@ Players:
 		Bot: campaign
 		Faction: gdi
 		Color: F5D378
+		Allies: Villagers
 		Enemies: Nod
 	PlayerReference@Neutral:
 		Name: Neutral
 		OwnsWorld: True
 		NonCombatant: True
 		Faction: gdi
+	PlayerReference@Villagers:
+		Name: Villagers
+		NonCombatant: True
+		Faction: gdi
+		Bot: campaign
 	PlayerReference@Nod:
 		Name: Nod
 		AllowBots: False
@@ -41,7 +47,7 @@ Players:
 		Color: FE1100
 		LockSpawn: True
 		LockTeam: True
-		Enemies: GDI
+		Enemies: GDI, Villagers
 
 Actors:
 	Actor0: sbag
@@ -341,89 +347,86 @@ Actors:
 	waypoint0: waypoint
 		Location: 54,42
 		Owner: Neutral
-	Convoi: apc
-		Location: 24,53
-		Owner: GDI
 	CivBuilding1: v26
 		Location: 8,51
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding2: v30
 		Location: 17,46
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding3: v29
 		Location: 16,46
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding4: v28
 		Location: 15,45
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding5: v27
 		Location: 14,51
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding6: v27
 		Location: 13,51
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding7: v27
 		Location: 12,51
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding8: v26
 		Location: 14,46
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding9: v25
 		Location: 19,46
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding10: v24
 		Location: 8,47
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding11: v22
 		Location: 9,45
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding12: v22
 		Location: 18,52
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding13: v21
 		Location: 16,51
-		Owner: GDI
+		Owner: Villagers
 	CivBuilding14: v20
 		Location: 8,45
-		Owner: GDI
+		Owner: Villagers
 	Civilian1: c2
 		Location: 11,50
-		Owner: GDI
+		Owner: Villagers
 		Facing: 896
 		SubCell: 0
 	Civilian2: c9
 		Location: 12,49
-		Owner: GDI
+		Owner: Villagers
 		Facing: 896
 		SubCell: 2
 	Civilian3: c8
 		Location: 14,49
-		Owner: GDI
+		Owner: Villagers
 		Facing: 256
 		SubCell: 3
 	Civilian4: c7
 		Location: 13,50
-		Owner: GDI
+		Owner: Villagers
 		Facing: 896
 		SubCell: 0
 	Civilian5: c6
 		Location: 11,49
-		Owner: GDI
+		Owner: Villagers
 		Facing: 128
 		SubCell: 0
 	Civilian6: c5
 		Location: 12,50
-		Owner: GDI
+		Owner: Villagers
 		Facing: 896
 		SubCell: 2
 	Civilian7: c4
 		Location: 10,50
-		Owner: GDI
+		Owner: Villagers
 		Facing: 128
 		SubCell: 1
 	Civilian8: c3
 		Location: 10,51
-		Owner: GDI
+		Owner: Villagers
 		Facing: 128
 		SubCell: 1
 	Actor56: t18

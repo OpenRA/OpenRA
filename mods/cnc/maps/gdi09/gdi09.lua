@@ -7,165 +7,224 @@
    information, see COPYING.
 ]]
 
-InsertionHelicopterType = "tran.insertion"
-GDIHeliReinfUnits = { "e2", "e2", "e2", "e3", "e3" }
+-- GDI mission 09, Secure the Danube (SCG09EA.INI).
+--
+-- Original time unit is 6 s per Time step (HouseClass::AI,
+-- TriggerTime = TICKS_PER_MINUTE/10). [Triggers] mapping:
+--   prod    Time 80   Nod production from 480 s (in gdi09-AI.lua).
+--   grd1    Time 2    Create Team grd1 at 12 s.
+--   atk1    Time 80   Create Team nod1 at 480 s.
+--   atk2    Time 95   Create Team nod2 at 570 s.
+--   atk3    Time 130  Create Team nod3 at 780 s.
+--   atk4    Time 135  Create Team nod4 at 810 s.
+--   atk5    Time 180  Create Team nod5 at 1080 s.
+--   auto    Time 210  Autocreate teams auto1-auto8 from 1260 s.
+--   grd2    Destroyed (volatile) on the Sticky ARTY/E4 -> team grd2
+--           (in gdi09-AI.lua).
+--   chn2    Time 5    Reinforce gdi2 at 30 s: Chinook with E2 x3, E3 x2
+--           unloading at waypoint 0.
+--   chn1    Destroyed, Persist=1 on both southern GUNs -> Reinforce gdi3
+--           (empty Chinook to waypoint 0).
+--   bot1    Player Enters (GoodGuy) on the shore footprint -> Reinforce
+--           gdi1 (gunboat).
+--   bot2    Destroyed on the GUN at (34,33) -> Reinforce gdi1 (gunboat).
+--   bot3    Destroyed on the GUN at (32,33) -> Reinforce gdi1 (gunboat).
+--   air1    Destroyed, Persist=1 on four SAMs -> GDI airstrike.
+--   dzne    Time 2    DZ at 'Z': drop-zone flare at waypoint 25 at 12 s.
+--   hunt    Destroyed, Persist=1 on ten buildings -> All to Hunt.
+--   win/lose All Destr. BadGuy/GoodGuy with the 30 s EndCountDown.
+-- There are no dead triggers or TeamTypes in this mission.
+--
+-- Shared with gdi09-AI.lua: MissionFinished, StartNodAI, StartNodProduction,
+-- ActivateNodAutocreate, StartNodTeam, AllNodHunt.
 
-SamSites = { sam1, sam2, sam3, sam4 }
-NodBunkersNorth = { gun3, gun4 }
-NodBunkersSouth = { gun1, gun2 }
+MissionFinished = false
 
-BoatEscapeTrigger = { CPos.New(2,37) }
+local AI = CampaignAI
 
-WaypointGroup1 = { waypoint1, waypoint2, waypoint8 }
-WaypointGroup2 = { waypoint1, waypoint2, waypoint3, waypoint9 }
-WaypointGroup3 = { waypoint1, waypoint2, waypoint3, waypoint10, waypoint11, waypoint12, waypoint6, waypoint13 }
-WaypointGroup4 = { waypoint1, waypoint2, waypoint3, waypoint4 }
-Patrol1Waypoints = { waypoint11.Location, waypoint10.Location }
-Patrol2Waypoints = { waypoint1.Location, waypoint2.Location, waypoint3.Location, waypoint4.Location, waypoint5.Location, waypoint4.Location, waypoint3.Location, waypoint2.Location, waypoint1.Location, waypoint6.Location }
-
-Nod1 = { units = { ['e1'] = 2, ['e3'] = 2 }, waypoints = WaypointGroup1, delay = 40 }
-Nod2 = { units = { ['e3'] = 2, ['e4'] = 2 }, waypoints = WaypointGroup2, delay = 50 }
-Nod3 = { units = { ['e1'] = 2, ['e3'] = 3, ['e4'] = 2 }, waypoints = WaypointGroup1, delay = 50 }
-Nod4 = { units = { ['bggy'] = 2 }, waypoints = WaypointGroup2, delay = 50 }
-Nod5 = { units = { ['e4'] = 2, ['ltnk'] = 1 }, waypoints = WaypointGroup1, delay = 50 }
-Auto1 = { units = { ['e4'] = 2, ['arty'] = 1 }, waypoints = WaypointGroup1, delay = 50 }
-Auto2 = { units = { ['e1'] = 2, ['e3'] = 2 }, waypoints = WaypointGroup2, delay = 50 }
-Auto3 = { units = { ['e3'] = 2, ['e4'] = 2 }, waypoints = WaypointGroup1, delay = 50 }
-Auto4 = { units = { ['e1'] = 3, ['e4'] = 1 }, waypoints = WaypointGroup1, delay = 50 }
-Auto5 = { units = { ['ltnk'] = 1, ['bggy'] = 1 }, waypoints = WaypointGroup1, delay = 60 }
-Auto6 = { units = { ['bggy'] = 1 }, waypoints = WaypointGroup2, delay = 50 }
-Auto7 = { units = { ['ltnk'] = 1 }, waypoints = WaypointGroup2, delay = 50 }
-Auto8 = { units = { ['e4'] = 2, ['bggy'] = 1 }, waypoints = WaypointGroup4, delay = 0 }
-
-Patrols = {
-	grd1 = { units = { ['e3'] = 3 }, waypoints = Patrol1Waypoints, wait = 40, initialWaypointPlacement = { 1 } },
-	grd2 = { units = { ['e1'] = 2, ['e3'] = 2, ['e4'] = 2 }, waypoints = Patrol2Waypoints, wait = 20, initialWaypointPlacement = { 4, 10, 1 } }
+local SamSites = { sam1, sam2, sam3, sam4 }
+-- hunt: FACT, PROC, AFLD, HAND, OBLI and the five NUKE power plants.
+local HuntBuildings = {
+	NodCYard, nodrefinery, nodairfield, handofnod, nodobelisk,
+	nodpower1, nodpower2, nodpower3, nodpower4, nodpower5,
 }
+-- The four shore turrets: the southern pair carries chn1, the village
+-- pair (32,33)/(34,33) carries bot3/bot2.
+local ShoreBunkers = { gun1, gun2, gun3, gun4 }
 
-AutoAttackWaves = { Nod1, Nod2, Nod3, Nod4, Nod5, Auto1, Auto2, Auto3, Auto4, Auto5, Auto6, Auto7, Auto8 }
+local GDI
+local Nod
+local DestroyBunkers
+local SecureArea
+local DestroySams
 
-StationaryGuards = { Actor174, Actor173, Actor182, Actor183, Actor184, Actor185, Actor186, Actor187 , Actor199, Actor200, Actor201, Actor202, Actor203, Actor204 }
-
-StartStationaryGuards = function()
-	Utils.Do(StationaryGuards, function(unit)
-		if not unit.IsDead then
-			unit.Patrol( { unit.Location } , true, 20)
-		end
-	end)
+local function TriggerTime(tenths)
+	return DateTime.Seconds(tenths * 6)
 end
 
-SendWaves = function(counter, Waves)
-	if counter <= #Waves then
-		local team = Waves[counter]
-
-		for type, amount in pairs(team.units) do
-			MoveAndHunt(Utils.Take(amount, Nod.GetActorsByType(type)), team.waypoints)
-		end
-
-		Trigger.AfterDelay(DateTime.Seconds(team.delay), function() SendWaves(counter + 1, Waves) end)
+local function SetDefendStance(actor)
+	if not actor.IsDead and actor.HasProperty("Stance") then
+		actor.Stance = "Defend"
 	end
 end
 
-StartPatrols = function()
-	for k, team in pairs(Patrols) do
-		local group = 1
-		for type, amount in pairs(team.units) do
-			for i = 1, amount do
-				Reinforcements.Reinforce(Nod, { type }, { team.waypoints[team.initialWaypointPlacement[group]] }, 0, function(unit)
-					ReplenishPatrolUnit(unit, handofnod, team.waypoints, team.wait)
-				end)
+local function SetupInitialStances()
+	Utils.Do(Nod.GetGroundAttackers(), SetDefendStance)
+end
+
+local function FootprintCells(ranges)
+	local cells = {}
+	for _, range in ipairs(ranges) do
+		for y = range[3], range[4] do
+			for x = range[1], range[2] do
+				cells[#cells + 1] = CPos.New(x, y)
 			end
-			group = group + 1
 		end
 	end
-	Patrols = nil
+	return cells
 end
 
-ReplenishPatrolUnit = function(unit, building, waypoints, waitatwaypoint)
-	unit.Patrol(waypoints, true, waitatwaypoint)
-	Trigger.OnKilled(unit, function()
-		local queueUnit = { unit = { unit.Type }, atbuilding = { building }, waypoints = waypoints }
-		PatrolProductionQueue[#PatrolProductionQueue + 1] = queueUnit
-	end)
-end
-
-SendGDIReinforcements = function()
+local function SpawnBoat()
+	if MissionFinished then return end
 	Media.PlaySpeechNotification(GDI, "Reinforce")
-	Reinforcements.ReinforceWithTransport(GDI, InsertionHelicopterType, GDIHeliReinfUnits, { GDIHeliEntryNorth.Location, GDIHeliLZ.Location }, { GDIHeliLZ.Location + CVec.New(20, 0) })
+	-- gdi1 is a BOAT reinforcement along the shipping lane (Move:23 at
+	-- row 37); the TD gunboat trait sails it west from the east edge.
+	Actor.Create("boat", true, { Owner = GDI, Facing = Angle.West, Location = CPos.New(62, 37) })
 end
 
-SendGDIReinforcementChinook = function()
-	Reinforcements.ReinforceWithTransport(GDI, 'tran', nil, { GDIHeliEntryNorth.Location, GDIHeliLZ.Location })
-end
-
-SpawnGunboat = function()
+local function SendGDIInsertion()
+	if MissionFinished then return end
 	Media.PlaySpeechNotification(GDI, "Reinforce")
-	Actor.Create("boat", true, { Owner = GDI, Facing = Angle.North, Location = CPos.New(62,37) })
+	-- gdi2: Move:0, Unload:0. Entry is waypoint 27 (GDIHeliEntryNorth),
+	-- unload at waypoint 0 (GDIHeliLZ); the empty Chinook leaves east.
+	Reinforcements.ReinforceWithTransport(GDI, "tran.insertion",
+		{ "e2", "e2", "e2", "e3", "e3" },
+		{ GDIHeliEntryNorth.Location, GDIHeliLZ.Location },
+		{ CPos.New(61, 44) })
+end
+
+local function SendEmptyTran()
+	if MissionFinished then return end
+	Media.PlaySpeechNotification(GDI, "Reinforce")
+	-- gdi3: an empty TRAN (Move:0 only, no Unload) flies to waypoint 0
+	-- and lands there; without an exit path it stays (deceit/gdi04a
+	-- empty-transport pattern).
+	Reinforcements.ReinforceWithTransport(GDI, "tran", nil,
+		{ GDIHeliEntryNorth.Location, GDIHeliLZ.Location })
+end
+
+local function LoseMission()
+	if MissionFinished then return end
+	MissionFinished = true
+	GDI.MarkFailedObjective(SecureArea)
+	GDI.MarkFailedObjective(DestroyBunkers)
+end
+
+local function CheckObjectives()
+	if MissionFinished then return end
+
+	-- HouseClass::EndCountDown is 30 s.
+	if DateTime.GameTime <= DateTime.Seconds(30) then return end
+
+	if GDI.HasNoRequiredUnits() then
+		LoseMission()
+		return
+	end
+
+	if Nod.HasNoRequiredUnits() then
+		MissionFinished = true
+		GDI.MarkCompletedObjective(SecureArea)
+		GDI.MarkCompletedObjective(DestroyBunkers)
+	end
 end
 
 WorldLoaded = function()
 	GDI = Player.GetPlayer("GDI")
 	Nod = Player.GetPlayer("Nod")
 
-	Camera.Position = DefaultCameraPosition.CenterPosition
+	GDI.Cash = 4000
 
+	Camera.Position = Map.CenterOfCell(DefaultCameraPosition.Location)
+
+	InitObjectives(GDI)
 	DestroyBunkers = AddPrimaryObjective(GDI, "destroy-nod-bunkers")
-	Trigger.OnAllKilled(NodBunkersNorth, function()
-		GDI.MarkCompletedObjective(DestroyBunkers)
-		Trigger.AfterDelay(DateTime.Seconds(1), SpawnGunboat)
-	end)
-	Trigger.OnAllKilled(NodBunkersSouth, function()
-		GDI.MarkCompletedObjective(DestroyBunkers)
-		SendGDIReinforcementChinook()
-		Trigger.AfterDelay(DateTime.Seconds(1), SpawnGunboat)
-	end)
-	Trigger.OnEnteredFootprint(BoatEscapeTrigger, function(a, id)
-		if a.Type == "boat" then
-			a.Stop()
-			a.Destroy()
-			Media.DisplayMessage(UserInterface.GetFluentMessage("convoy-passed-partly"))
-			Media.PlaySoundNotification(GDI, "Beepy6")
-		end
-	end)
-
 	SecureArea = AddPrimaryObjective(GDI, "destroy-nod-force")
-	KillGDI = AddPrimaryObjective(Nod, "")
+	DestroySams = AddSecondaryObjective(GDI, "destroy-sams")
 
-	Trigger.AfterDelay(DateTime.Seconds(5), SendGDIReinforcements)
+	StartNodAI(GDI, Nod)
+	SetupInitialStances()
 
-	AirSupport = AddSecondaryObjective(GDI, "destroy-sams")
+	Trigger.AfterDelay(TriggerTime(80), StartNodProduction)
+	Trigger.AfterDelay(TriggerTime(2), function()
+		StartNodTeam("grd1")
+	end)
+	Trigger.AfterDelay(TriggerTime(80), function()
+		StartNodTeam("nod1")
+	end)
+	Trigger.AfterDelay(TriggerTime(95), function()
+		StartNodTeam("nod2")
+	end)
+	Trigger.AfterDelay(TriggerTime(130), function()
+		StartNodTeam("nod3")
+	end)
+	Trigger.AfterDelay(TriggerTime(135), function()
+		StartNodTeam("nod4")
+	end)
+	Trigger.AfterDelay(TriggerTime(180), function()
+		StartNodTeam("nod5")
+	end)
+	Trigger.AfterDelay(TriggerTime(210), ActivateNodAutocreate)
+
+	-- chn2: the insertion Chinook at 30 s; dzne: the drop-zone flare at 12 s.
+	Trigger.AfterDelay(TriggerTime(5), SendGDIInsertion)
+	Trigger.AfterDelay(TriggerTime(2), function()
+		if MissionFinished then return end
+		Actor.Create("flare", true, { Owner = GDI, Location = DefaultFlareLocation.Location })
+	end)
+
+	Trigger.OnAllKilled(HuntBuildings, function()
+		if MissionFinished then return end
+		AllNodHunt()
+	end)
+
 	Trigger.OnAllKilled(SamSites, function()
-		GDI.MarkCompletedObjective(AirSupport)
+		if MissionFinished then return end
+		GDI.MarkCompletedObjective(DestroySams)
 		Actor.Create("airstrike.proxy", true, { Owner = GDI })
 	end)
 
-	Actor.Create("flare", true, { Owner = GDI, Location = DefaultFlareLocation.Location })
+	-- The bunkers objective needs all four shore turrets gone.
+	Trigger.OnAllKilled(ShoreBunkers, function()
+		if MissionFinished then return end
+		GDI.MarkCompletedObjective(DestroyBunkers)
+	end)
 
-	StartStationaryGuards()
+	-- chn1 is Persist=1: only after both southern GUNs die does the empty
+	-- Chinook fly in. bot2/bot3 are volatile single-gun triggers.
+	Trigger.OnAllKilled({ gun1, gun2 }, function()
+		SendEmptyTran()
+	end)
+	Trigger.OnKilled(gun3, function()
+		SpawnBoat()
+	end)
+	Trigger.OnKilled(gun4, function()
+		SpawnBoat()
+	end)
 
-	StartAI()
+	-- bot1: a GDI unit entering the shore footprint sends a gunboat.
+	-- Cells: rows 30-32, x 31-38, plus (36-38,33) and (36-37,34).
+	AI.OnFirstEntry(FootprintCells({ { 31, 38, 30, 32 }, { 36, 38, 33, 33 }, { 36, 37, 34, 34 } }),
+		GDI, SpawnBoat, { isFinished = function() return MissionFinished end })
 
-	StartPatrols()
-
-	InitObjectives(GDI)
-
-	Trigger.AfterDelay(DateTime.Minutes(1), function() SendWaves(1, AutoAttackWaves) end)
-	Trigger.AfterDelay(DateTime.Minutes(3), function() ProduceInfantry(handofnod) end)
-	Trigger.AfterDelay(DateTime.Minutes(3), function() ProduceVehicle(nodairfield) end)
-
-	local initialArrivingUnits = { Actor175, Actor191, Actor192, Actor193, Actor194, Actor195, Actor196, Actor197, Actor198 }
-	Utils.Do(initialArrivingUnits, function(unit)
-		unit.Move(unit.Location + CVec.New(0, 1), 0)
+	-- A gunboat that sails through to the west edge leaves the map.
+	Trigger.OnEnteredFootprint({ CPos.New(2, 37) }, function(a)
+		if MissionFinished or a.Type ~= "boat" then return end
+		a.Stop()
+		if a.Destroy ~= nil then a.Destroy() end
+		Media.DisplayMessageToPlayer(GDI, UserInterface.GetFluentMessage("convoy-passed-partly"))
 	end)
 end
 
 Tick = function()
-	if DateTime.GameTime > DateTime.Seconds(5) then
-		if GDI.HasNoRequiredUnits()  then
-			Nod.MarkCompletedObjective(KillGDI)
-		end
-		if Nod.HasNoRequiredUnits() then
-			GDI.MarkCompletedObjective(SecureArea)
-		end
-	end
+	CheckObjectives()
 end

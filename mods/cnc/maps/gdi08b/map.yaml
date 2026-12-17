@@ -623,7 +623,7 @@ Actors:
 		Location: 5,9
 		Owner: Nod
 	handofnod: hand
-		Location: 5,12
+		Location: 5,11
 		Owner: Nod
 	nodpower4: nuke
 		Location: 52,5
@@ -697,7 +697,7 @@ Actors:
 		Location: 3,58
 		Owner: Civilians
 	Actor212: v11
-		Location: 12,56
+		Location: 12,57
 		Owner: Civilians
 	Actor213: v11
 		Location: 15,62
@@ -706,7 +706,7 @@ Actors:
 		Location: 12,61
 		Owner: Civilians
 	Actor215: v02
-		Location: 12,56
+		Location: 12,57
 		Owner: Civilians
 	Church: v01
 		Location: 3,55
@@ -716,17 +716,14 @@ Actors:
 		Owner: Nod
 		FreeActor: False
 	Actor218: mcv
-		Location: 34,52
-		Owner: GDI
-	gdiAPC1: apc
-		Location: 36,52
+		Location: 34,50
 		Owner: GDI
 	terrortank: ltnk
 		Location: 13,29
 		Owner: Nod
 		Facing: 512
 	Actor220: msam
-		Location: 35,50
+		Location: 35,49
 		Owner: GDI
 	harv1: harv
 		Location: 9,11
@@ -739,13 +736,13 @@ Actors:
 		Location: 33,48
 		Owner: GDI
 	Actor224: mtnk
-		Location: 34,50
+		Location: 34,49
 		Owner: GDI
 	Actor225: jeep
 		Location: 34,48
 		Owner: GDI
 	Actor226: msam
-		Location: 33,50
+		Location: 33,49
 		Owner: GDI
 	Actor227: ltnk
 		Location: 7,15
@@ -892,7 +889,7 @@ Actors:
 		Owner: Civilians
 		SubCell: 0
 	civ6: c8
-		Location: 12,58
+		Location: 12,59
 		Owner: Civilians
 		SubCell: 2
 	civ7: c9
@@ -904,15 +901,15 @@ Actors:
 		Owner: Civilians
 		SubCell: 1
 	civ9: c3
-		Location: 7,59
+		Location: 15,61
 		Owner: Civilians
 		SubCell: 2
 	civ10: c4
-		Location: 13,56
+		Location: 13,57
 		Owner: Civilians
 		SubCell: 2
 	civ11: c2
-		Location: 11,62
+		Location: 14,60
 		Owner: Civilians
 		SubCell: 0
 	civ12: c7
@@ -1012,6 +1009,9 @@ Actors:
 	waypoint17: waypoint
 		Location: 8,39
 		Owner: Neutral
+	waypoint27: waypoint
+		Location: 33,32
+		Owner: Neutral
 	waypoint14: waypoint
 		Location: 3,53
 		Owner: Neutral
@@ -1043,7 +1043,7 @@ Actors:
 		Location: 25,48
 		Owner: Neutral
 	waypoint1: waypoint
-		Location: 45,47
+		Location: 44,47
 		Owner: Neutral
 	waypoint0: waypoint
 		Location: 21,60
@@ -1054,9 +1054,6 @@ Actors:
 	Actor305: camera.small
 		Owner: Nod
 		Location: 3,62
-	waypoint31: waypoint
-		Owner: Neutral
-		Location: 32,43
 	DefaultChinookTarget: waypoint
 		Owner: Neutral
 		Location: 57,24
