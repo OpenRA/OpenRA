@@ -475,7 +475,7 @@ Actors:
 		Owner: Nod
 		Facing: 384
 	HandOfNod: hand
-		Location: 15,15
+		Location: 15,14
 		Owner: Nod
 	Hunter1: bggy
 		Location: 27,37
@@ -500,7 +500,7 @@ Actors:
 		Location: 14,13
 		Owner: Neutral
 	HeliEntry: waypoint
-		Location: 5,26
+		Location: 40,30
 		Owner: Neutral
 	GDIHeliLZ: waypoint
 		Location: 8,14
@@ -521,7 +521,7 @@ Actors:
 		Location: 18,47
 		Owner: Neutral
 	GDIReinforcementsEntry: waypoint
-		Location: 54,45
+		Location: 50,48
 		Owner: Neutral
 	GDIReinforcementsWP1: waypoint
 		Location: 50,45

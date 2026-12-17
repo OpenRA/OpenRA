@@ -35,6 +35,8 @@ Players:
 	PlayerReference@Civilians:
 		Name: Civilians
 		NonCombatant: True
+		LockColor: True
+		Color: F5D378
 		Faction: gdi
 		Allies: GDI
 		Enemies: Nod
@@ -53,9 +55,10 @@ Players:
 		Enemies: GDI, Civilians
 	PlayerReference@NodBase:
 		Name: NodBase
+		NonCombatant: True
 		Faction: nod
+		LockColor: True
 		Color: FE1100
-		Bot: campaign
 
 Actors:
 	Actor0: cycl
@@ -256,40 +259,40 @@ Actors:
 	Actor80: hosp
 		Location: 4,49
 		Owner: GDI
-	Actor82: v20
+	Win2Building1: v20
 		Location: 17,42
 		Owner: Civilians
-	Actor83: v21
+	Win2Building2: v21
 		Location: 19,43
 		Owner: Civilians
-	Actor84: v22
+	Win2Building3: v22
 		Location: 16,46
 		Owner: Civilians
-	Actor85: v23
+	Win2Building4: v23
 		Location: 17,47
 		Owner: Civilians
-	Actor86: v24
+	Win2Building5: v24
 		Location: 12,43
 		Owner: Civilians
-	Actor87: v27
+	Win2Building6: v27
 		Location: 11,47
 		Owner: Civilians
-	Actor88: v27
+	Win2Building7: v27
 		Location: 9,48
 		Owner: Civilians
-	Actor89: v28
+	Win2Building8: v28
 		Location: 8,48
 		Owner: Civilians
-	Actor90: v29
+	Win2Building9: v29
 		Location: 14,43
 		Owner: Civilians
 	Actor91: v30
 		Location: 16,48
 		Owner: Civilians
-	Actor92: v28
+	Win2Building10: v28
 		Location: 9,46
 		Owner: Civilians
-	Actor93: v29
+	Win2Building11: v29
 		Location: 10,47
 		Owner: Civilians
 	Actor94: v33
@@ -319,7 +322,7 @@ Actors:
 	Actor102: v26
 		Location: 47,54
 		Owner: Civilians
-	Actor106: v25
+	Win2Building12: v25
 		Location: 14,47
 		Owner: Civilians
 	Actor107: jeep
@@ -539,6 +542,9 @@ Actors:
 		Location: 22,51
 		Owner: GDI
 		FreeActor: False
+	SouthTiberium: waypoint
+		Owner: Neutral
+		Location: 47,34
 	GDISearchTopLeft: waypoint
 		Owner: Neutral
 		Location: 11,50
@@ -546,7 +552,7 @@ Actors:
 		Owner: Neutral
 		Location: 30,60
 	GDIWeap: weap
-		Location: 27,55
+		Location: 27,54
 		Owner: GDI
 	NodBuilding1: fact
 		Location: 54,11
@@ -563,7 +569,7 @@ Actors:
 		Health: 47
 	NodHarvester: harv
 		Owner: NodBase
-		Location: 46,31
+		Location: 52,13
 		Facing: 368
 	ReinforcementsBottomSpawn: waypoint
 		Owner: Neutral
@@ -595,6 +601,10 @@ Actors:
 	ReinforcementsTopSpawn: waypoint
 		Owner: Neutral
 		Location: 59,38
+
+	SouthTibTree: SPLIT2
+		Location: 48,36
+		Owner: Neutral
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 

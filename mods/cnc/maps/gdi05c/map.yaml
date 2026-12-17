@@ -36,6 +36,7 @@ Players:
 		Color: F5D378
 		LockSpawn: True
 		LockTeam: True
+		Allies: GDI
 		Enemies: Nod
 	PlayerReference@Neutral:
 		Name: Neutral
@@ -470,7 +471,7 @@ Actors:
 		Location: 34,12
 		Owner: Neutral
 	Hand1: hand
-		Location: 57,23
+		Location: 57,22
 		Owner: Nod
 	Nuke3: nuke
 		Location: 60,31
@@ -493,6 +494,7 @@ Actors:
 	Proc1: proc
 		Location: 54,21
 		Owner: Nod
+		FreeActor: False
 	Nuke1: nuke
 		Location: 57,20
 		Owner: Nod
@@ -521,7 +523,7 @@ Actors:
 		Owner: AbandonedBase
 		Health: 10
 	GdiWeap1: weap
-		Location: 30,3
+		Location: 30,2
 		Owner: AbandonedBase
 		Health: 25
 	GdiPyle1: pyle
@@ -535,11 +537,11 @@ Actors:
 	Actor157: gun
 		Location: 48,30
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor158: gun
 		Location: 48,24
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Sam1: sam
 		Location: 51,33
 		Owner: Nod
@@ -552,47 +554,47 @@ Actors:
 	Actor162: ltnk
 		Location: 61,7
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor163: ltnk
 		Location: 33,32
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 	Actor164: ltnk
 		Location: 39,43
 		Owner: Nod
-		Facing: 768
+		Facing: 256
 	Actor165: bggy
 		Location: 56,20
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 	Actor166: bggy
 		Location: 57,32
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor167: bggy
 		Location: 48,21
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor168: bggy
 		Location: 48,33
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor169: ltnk
 		Location: 48,20
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor170: ltnk
 		Location: 52,27
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor171: ltnk
 		Location: 32,27
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor177: harv
 		Location: 30,27
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 	Actor178: bggy
 		Location: 27,22
 		Owner: Nod
@@ -614,37 +616,37 @@ Actors:
 	Actor183: e1
 		Location: 61,26
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 		SubCell: 4
 	Actor184: e1
 		Location: 57,33
 		Owner: Nod
-		Facing: 128
+		Facing: 896
 		SubCell: 3
 	Actor185: e1
 		Location: 61,26
 		Owner: Nod
-		Facing: 896
+		Facing: 128
 		SubCell: 2
 	Actor186: e1
 		Location: 61,26
 		Owner: Nod
-		Facing: 128
+		Facing: 896
 		SubCell: 1
 	Actor187: e1
 		Location: 61,26
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 		SubCell: 3
 	Actor188: e1
 		Location: 54,20
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 		SubCell: 0
 	Actor189: e1
 		Location: 54,20
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 		SubCell: 2
 	Actor190: e3
 		Location: 50,20
@@ -658,24 +660,24 @@ Actors:
 	Actor192: e3
 		Location: 59,29
 		Owner: Nod
-		Facing: 128
+		Facing: 896
 		SubCell: 1
 	Actor193: e3
 		Location: 47,33
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 		SubCell: 1
 		Stance: Defend
 	Actor194: e3
 		Location: 47,33
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 		SubCell: 3
 		Stance: Defend
 	Actor195: e3
 		Location: 47,34
 		Owner: Nod
-		Facing: 256
+		Facing: 768
 		SubCell: 1
 		Stance: Defend
 	Actor196: e3
@@ -687,12 +689,12 @@ Actors:
 	Actor197: e3
 		Location: 31,39
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 		SubCell: 0
 	Actor198: e3
 		Location: 28,40
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 		SubCell: 0
 	Actor199: e3
 		Location: 17,16
@@ -758,15 +760,72 @@ Actors:
 	waypoint0: waypoint
 		Location: 46,26
 		Owner: Neutral
-	UnitsEntry: waypoint
-		Location: 54,45
-		Owner: Neutral
-	UnitsRally: waypoint
-		Location: 51,42
-		Owner: Neutral
-	GDIBaseCenter: waypoint
-		Owner: Neutral
-		Location: 29,6
+
+	GdiStartMtnk1: mtnk
+		Location: 54,42
+		Owner: GDI
+		Facing: 768
+	GdiStartMtnk2: mtnk
+		Location: 54,44
+		Owner: GDI
+		Facing: 768
+	GdiStartApc1: apc
+		Location: 55,45
+		Owner: GDI
+		Facing: 768
+	GdiStartApc2: apc
+		Location: 55,41
+		Owner: GDI
+		Facing: 768
+	GdiStartJeep: jeep
+		Location: 53,43
+		Owner: GDI
+		Facing: 768
+	GdiStartE1_1: e1
+		Location: 55,42
+		Owner: GDI
+		Facing: 256
+		SubCell: 4
+	GdiStartE1_2: e1
+		Location: 56,42
+		Owner: GDI
+		Facing: 512
+		SubCell: 3
+	GdiStartE1_3: e1
+		Location: 55,42
+		Owner: GDI
+		Facing: 768
+		SubCell: 2
+	GdiStartE1_4: e1
+		Location: 56,42
+		Owner: GDI
+		Facing: 512
+		SubCell: 1
+	GdiStartE2_1: e2
+		Location: 55,43
+		Owner: GDI
+		Facing: 256
+		SubCell: 4
+	GdiStartE2_2: e2
+		Location: 56,43
+		Owner: GDI
+		Facing: 768
+		SubCell: 3
+	GdiStartE2_3: e2
+		Location: 56,44
+		Owner: GDI
+		Facing: 896
+		SubCell: 1
+	GdiStartE2_4: e2
+		Location: 55,44
+		Owner: GDI
+		Facing: 768
+		SubCell: 2
+
+	GdiHarv: harv
+		Location: 24,5
+		Owner: AbandonedBase
+		Facing: 256
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 

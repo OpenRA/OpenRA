@@ -1,8 +1,7 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod06a.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod06a.lua
 	MusicPlaylist:
-		StartingMusic: rout
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
@@ -17,8 +16,9 @@ World:
 			easy: options-difficulty.easy
 			normal: options-difficulty.normal
 			hard: options-difficulty.hard
-			tough: options-difficulty.tough
 		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 Player:
 	EnemyWatcher:
@@ -28,14 +28,206 @@ Player:
 ^Infantry:
 	AnnounceOnSeen:
 
+# Issue #8346: mark the unit that picked up the detonator and only allow that
+# unit to be evacuated.
+^GainsExperience:
+	ExternalCondition@DETONATOR:
+		Condition: detonator-carrier
+	ExternalCondition@DETONATOR-PICKUP:
+		Condition: detonator-pickup
+	WithDecoration@DETONATOR-PICKUP:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		BlinkInterval: 5
+		BlinkPattern: On, On, On, Off
+		RequiresCondition: detonator-pickup
+	WithDecoration@DETONATOR:
+		Image: scrate
+		Sequence: idle
+		Palette: effect
+		Position: TopRight
+		Margin: 5, 10
+		ValidRelationships: Ally, Enemy, Neutral
+		RequiresCondition: detonator-carrier && !detonator-pickup
+
+# SCB06EA BuildLevel=6. E3 is buildable at this level; everything above
+# BuildLevel 6 stays hidden. MTNK is BuildLevel 7 but GDI-only (Vehicle.GDI
+# queue) and is used by the map's GDI Create Team units. HARV stays hidden
+# (BuildLevel 7); the map harvester is the only one.
+NUK2:
+	Buildable:
+		Prerequisites: ~disabled
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+CYCL:
+	Buildable:
+		Prerequisites: ~disabled
+
+FIX:
+	Buildable:
+		Prerequisites: ~disabled
+
+HPAD:
+	Buildable:
+		Prerequisites: ~disabled
+
+OBLI:
+	Buildable:
+		Prerequisites: ~disabled
+
+BRIK:
+	Buildable:
+		Prerequisites: ~disabled
+
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+
+E5:
+	Buildable:
+		Prerequisites: ~disabled
+
+RMBO:
+	Buildable:
+		Prerequisites: ~disabled
+
+MLRS:
+	Buildable:
+		Prerequisites: ~disabled
+
+MCV:
+	Buildable:
+		Prerequisites: ~disabled
+
+GTWR:
+	Buildable:
+		Prerequisites: ~disabled
+	Armament:
+		Weapon: HighV.in
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy
+
+WEAP:
+	Buildable:
+		Prerequisites: ~disabled
+
+EYE:
+	Buildable:
+		Prerequisites: ~disabled
+
+ATWR:
+	Buildable:
+		Prerequisites: ~disabled
+
 HARV:
+	Buildable:
+		Prerequisites: ~disabled
 	Harvester:
 		SearchFromProcRadius: 64
+
+FTNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+STNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+ARTY:
+	Buildable:
+		Prerequisites: ~disabled
+
+HTNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+ORCA:
+	Buildable:
+		Prerequisites: ~disabled
+
+MSAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+SBAG:
+	Buildable:
+		Queue: Support.GDI, Support.Nod
+
+# atk3 is the original a10s reinforcement: exactly one A10, not the default
+# three-plane HQ strike.
+HQ:
+	AirstrikePower:
+		Prerequisites: gdi
+		SquadSize: 1
+
+A10:
+	Targetable:
+		TargetTypes: Air
 
 FLARE:
 	Tooltip:
 		ShowOwnerRow: false
 
+# The extraction chopper stays at the landing zone; it is not a required unit
+# and must not act as a hidden mission timer.
 TRAN:
 	-Selectable:
+	-MustBeDestroyed:
 	Interactable:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V23:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V31:
+	-SpawnActorOnDeath:
+
+V33:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:

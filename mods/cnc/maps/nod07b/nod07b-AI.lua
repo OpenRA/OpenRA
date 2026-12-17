@@ -1,164 +1,339 @@
---[[
-   Copyright (c) The OpenRA Developers and Contributors
-   This file is part of OpenRA, which is free software. It is made
-   available to you under the terms of the GNU General Public License
-   as published by the Free Software Foundation, either version 3 of
-   the License, or (at your option) any later version. For more
-   information, see COPYING.
-]]
+-- Nod mission 07b: Sick and Dying (SCB07EB)
+--
+-- GDI campaign AI. The original triggers, team compositions and routes stay in
+-- nod07b.lua. This file adds `prod=Time,Production,3` (18 s), the economy and
+-- rebuild from the original [Base] Count=14 list, and the Difficulty profiles.
+--
+-- Shared with nod07b.lua: MissionFinished, InitAI, SendGDIWave,
+-- StartGDIProduction, AllGDIHunt.
 
-AttackPaths = { { AttackPath1 }, { AttackPath2 } }
-GDIBase = { GDICYard, GDIPyle, GDIWeap, GDIHQ, GDIProc, GDINuke1, GDINuke2, GDINuke3, GDIBuilding1, GDIBuilding2, GDIBuilding3, GDIBuilding4, GDIBuilding5, GDIBuilding6, GDIBuilding7, GDIBuilding8, GDIBuilding9 }
-InfantryAttackGroup = { }
-InfantryGroupSize = 4
-InfantryProductionCooldown = DateTime.Minutes(3)
-InfantryProductionTypes = { "e1", "e1", "e2" }
-HarvesterProductionType = { "harv" }
-VehicleAttackGroup = { }
-VehicleGroupSize = 4
-VehicleProductionCooldown = DateTime.Minutes(4)
-VehicleProductionTypes = { "jeep", "jeep", "mtnk", "mtnk", "mtnk" }
-StartingCash = 4000
+local AI = CampaignAI
 
-BaseProc = { type = "proc", pos = CPos.New(49, 36), cost = 1500 }
-BaseNuke1 = { type = "nuke", pos = CPos.New(52, 36), cost = 500 }
-BaseNuke2 = { type = "nuke", pos = CPos.New(54, 36), cost = 500 }
-BaseNuke3 = { type = "nuke", pos = CPos.New(56, 36), cost = 500 }
-InfantryProduction = { type = "pyle", pos = CPos.New(52, 39), cost = 500 }
-VehicleProduction = { type = "weap", pos = CPos.New(55, 39), cost = 2000 }
+---@type player
+local Nod = Player.GetPlayer("Nod")
+---@type player
+local GDI = Player.GetPlayer("GDI")
 
-BaseBuildings = { BaseProc, BaseNuke1, BaseNuke2, BaseNuke3, InfantryProduction, VehicleProduction }
+local MAINTENANCE_INTERVAL = 20
 
-BuildBuilding = function(building, cyard)
-	if CyardIsBuilding or GDI.Cash < building.cost then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() BuildBuilding(building, cyard) end)
+local ECONOMY_OPTIONS = {
+	harvesterKind = "harv",
+	refineryKind = "proc",
+	harvesterProductionKind = "weap",
+	harvestersPerRefinery = 1,
+	incomeWindow = 180,
+	strainedFunds = 1500,
+	crisisFunds = 700,
+}
+
+-- [Base] Count=14: FACT, PROC, PYLE, NUKE x3, SILO x4, HQ, WEAP, GTWR x2.
+local RebuildPlan = {
+	{ "fact", 55, 43 },
+	{ "proc", 49, 36 },
+	{ "pyle", 52, 39 },
+	{ "nuke", 56, 36 },
+	{ "nuke", 54, 36 },
+	{ "nuke", 52, 36 },
+	{ "silo", 44, 45 },
+	{ "silo", 46, 45 },
+	{ "silo", 46, 47 },
+	{ "silo", 44, 47 },
+	{ "hq", 42, 36 },
+	{ "weap", 55, 38 },
+	{ "gtwr", 40, 42 },
+	{ "gtwr", 40, 46 },
+}
+
+-- Hard keeps the previous Normal pacing (32 s / 14 / 7). Normal is toned
+-- down for mission 7; Easy goes further down.
+local Profiles = {
+	easy = {
+		productionInterval = 70,
+		maxProduced = 6,
+		maxPerCategory = 3,
+		reserve = 800,
+		idleDefenseDelay = 150,
+	},
+	normal = {
+		productionInterval = 50,
+		maxProduced = 9,
+		maxPerCategory = 4,
+		reserve = 600,
+		idleDefenseDelay = 90,
+	},
+	hard = {
+		productionInterval = 32,
+		maxProduced = 14,
+		maxPerCategory = 7,
+		reserve = 400,
+		idleDefenseDelay = 45,
+	},
+}
+
+---@type table
+local GDIHome
+---@type table
+local GIContext
+---@type table
+local GIUnitContext
+---@type table
+local RebuildOptions
+
+---@type table<integer, boolean>
+local ClaimedUnits = {}
+---@type table<integer, boolean>
+local RegisteredBuildings = {}
+---@type boolean
+local ProductionStarted = false
+---@type boolean
+local AllHunting = false
+
+local MaintenanceTick
+
+local function Profile()
+	return Profiles[Difficulty] or Profiles.normal
+end
+
+local function Active()
+	return not MissionFinished
+end
+
+local function Finished()
+	return MissionFinished
+end
+
+local function GDIHasBase()
+	return #AI.GetActorsByType(GDI, "fact") > 0
+end
+
+---@param units table
+---@return table
+local function ScaleComposition(units)
+	if Difficulty ~= "easy" then
+		return units
+	end
+	local scaled = {}
+	for _, entry in ipairs(units) do
+		local count = entry[2]
+		if count > 1 then
+			count = count - 1
+		end
+		table.insert(scaled, { entry[1], count })
+	end
+	return scaled
+end
+
+---@param unit actor
+---@return boolean
+local function WaveExclude(unit)
+	return ClaimedUnits[AI.ActorKey(unit)] == true
+end
+
+---@param units table
+---@param route actor[]?
+---@param baseAttack boolean
+function SendGDIWave(units, route, baseAttack)
+	if MissionFinished or units == nil or #units == 0 then
 		return
 	end
 
-	CyardIsBuilding = true
+	local team = AI.FormTeam(GDIHome, GIContext, ScaleComposition(units), {
+		routeStart = route and route[1],
+		exclude = WaveExclude,
+	})
+	if team == nil or #team == 0 then
+		return
+	end
 
-	GDI.Cash = GDI.Cash - building.cost
-	Trigger.AfterDelay(Actor.BuildTime(building.type), function()
-		CyardIsBuilding = false
+	for _, unit in ipairs(team) do
+		ClaimedUnits[AI.ActorKey(unit)] = true
+	end
+	AI.SendTeam(team, GDI, route or {}, true, baseAttack == true, GIContext)
+end
 
-		if cyard.IsDead or cyard.Owner ~= GDI then
-			GDI.Cash = GDI.Cash + building.cost
+function AllGDIHunt()
+	if MissionFinished then
+		return
+	end
+	AllHunting = true
+	for _, unit in ipairs(GDI.GetGroundAttackers()) do
+		if AI.IsLive(unit) then
+			if unit.HasProperty("Stance") then
+				unit.Stance = "AttackAnything"
+			end
+			IdleHunt(unit)
+		end
+	end
+end
+
+---@param building actor
+local function RegisterGDIBuilding(building)
+	if not AI.IsLive(building) or building.Owner ~= GDI or not building.HasProperty("StartBuildingRepairs") then
+		return
+	end
+	local key = AI.ActorKey(building)
+	if RegisteredBuildings[key] then
+		return
+	end
+	RegisteredBuildings[key] = true
+	AI.RegisterDamageHandler(building, GIContext)
+end
+
+---@param unit actor
+local function RegisterGDIUnit(unit)
+	if not AI.IsLive(unit) or unit.Owner ~= GDI or unit.Type == "harv" then
+		return
+	end
+	AI.RegisterUnit(unit, GIUnitContext)
+end
+
+function StartGDIProduction()
+	if ProductionStarted or MissionFinished then
+		return
+	end
+	ProductionStarted = true
+
+	local profile = Profile()
+	AI.StartProduction(GDIHome, GIContext, {
+		pools = {
+			infantry = { "e1", "e2" },
+			vehicle = { "jeep", "mtnk" },
+		},
+		factories = { infantry = "pyle", vehicle = "weap" },
+		interval = profile.productionInterval,
+		maxTotal = profile.maxProduced,
+		maxPerCategory = profile.maxPerCategory,
+		reserve = profile.reserve,
+		economy = ECONOMY_OPTIONS,
+		produceOrcas = false,
+		firstDelay = 0,
+		isActive = function() return Active() and GDIHasBase() end,
+		isFinished = Finished,
+	})
+end
+
+MaintenanceTick = function()
+	if MissionFinished then
+		return
+	end
+
+	AI.SafeCall("gdi-maintenance", function()
+		if not GDIHasBase() then
 			return
 		end
+		AI.MaintainBase(GDIHome, RebuildOptions)
+		AI.AdoptFreeHarvesters(GDIHome)
+		AI.MaintainHarvesters(GDIHome, ECONOMY_OPTIONS)
+	end)
 
-		local actor = Actor.Create(building.type, true, { Owner = GDI, Location = building.pos })
+	Trigger.AfterDelay(DateTime.Seconds(MAINTENANCE_INTERVAL), MaintenanceTick)
+end
 
-		if actor.Type == 'pyle' or actor.Type == 'hand' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(actor) end)
-		elseif actor.Type == 'weap' or actor.Type == 'afld' then
-			Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(actor) end)
+-- GDI engineers from atk4/gdi1: order the capture immediately after the APC
+-- unloads. Trigger.OnIdle never fires reliably for a freshly unloaded
+-- passenger, which is why the old version did nothing (same issue as the
+-- hostile-takeover Chinook drop).
+local CaptureClaims = {}
+function OrderGDICapture(engineer)
+	if not AI.IsLive(engineer) or not engineer.HasProperty("Capture") then return end
+	AI.CaptureWithEngineers({ engineer }, Nod, {
+		claims = CaptureClaims,
+		context = GIContext,
+		onNoTarget = function(unit)
+			AI.OrderAttackBase(unit, GIContext)
+		end,
+	})
+end
+
+function InitAI()
+	AI.ConfigureLand({ minX = 5, maxX = 58, minY = 5, maxY = 58, stride = 64 })
+	AI.BuildLandRegions()
+
+	GDIHome = AI.NewBase({
+		player = GDI,
+		yard = { 55, 43 },
+		defenderReserve = 0,
+		baseRadius = 26,
+	})
+	-- GDI economy uses the field north of the village, not the bottom-left one.
+	GDIHome.harvesterDestination = NorthTiberium.Location
+
+	GIContext = {
+		enemy = Nod,
+		players = { GDI },
+		base = GDIHome,
+		keepAttackers = true,
+		repairThreshold = 0.7,
+		isActive = Active,
+		isFinished = Finished,
+	}
+
+	GIUnitContext = AI.UnitContext(GDIHome, Nod, {
+		isActive = Active,
+		isFinished = Finished,
+	})
+
+	RebuildOptions = {
+		plan = RebuildPlan,
+		targets = {
+			fact = 1, proc = 1, pyle = 1, nuke = 3, silo = 4,
+			hq = 1, weap = 1, gtwr = 2,
+		},
+		targetOrder = { "nuke", "proc", "weap", "pyle" },
+		lateTargetOrder = { "silo", "hq", "gtwr" },
+		reserve = 0,
+		siteOptions = { owner = GDI },
+		onComplete = RegisterGDIBuilding,
+		isActive = function() return Active() and GDIHasBase() end,
+	}
+
+	AI.InitEconomy(GDIHome, ECONOMY_OPTIONS)
+
+	if AI.IsLive(GDIHarvester) and GDIHarvester.Owner == GDI then
+		AI.TrackHarvester(GDIHome, GDIHarvester)
+		AI.StartHarvester(GDIHarvester, GDIHome)
+	end
+
+	for _, unit in ipairs(GDI.GetGroundAttackers()) do
+		RegisterGDIUnit(unit)
+		if AI.IsLive(unit) and unit.HasProperty("Stance") then
+			unit.Stance = "Defend"
 		end
+	end
 
-		Trigger.OnKilled(actor, function()
-			BuildBuilding(building, cyard)
+	for _, building in ipairs(GDI.GetActors()) do
+		RegisterGDIBuilding(building)
+	end
+
+	Trigger.OnAnyProduction(function(_, unit)
+		if unit == nil or unit.Owner ~= GDI then
+			return
+		end
+		if unit.Type == "harv" then
+			AI.TrackHarvester(GDIHome, unit)
+			AI.StartHarvester(unit, GDIHome)
+			return
+		end
+		if unit.Type == "a10" or unit.Type == "tran" or unit.Type == "apc" then
+			return
+		end
+		RegisterGDIUnit(unit)
+		AI.AddToPool(GDIHome, unit, GIContext)
+		if AllHunting then
+			if unit.HasProperty("Stance") then
+				unit.Stance = "AttackAnything"
+			end
+			IdleHunt(unit)
+		end
+	end)
+
+	if Difficulty == "hard" then
+		Trigger.AfterDelay(DateTime.Seconds(Profile().idleDefenseDelay), function()
+			if not MissionFinished then
+				AI.StartIdleDefense(GIContext, 3)
+			end
 		end)
-
-		RepairBuilding(GDI, actor, 0.75)
-	end)
-end
-
-CheckForHarvester = function()
-	local harv = GDI.GetActorsByType("harv")
-	return #harv > 0
-end
-
-ProduceHarvester = function(building)
-	if not BuildingHarvester then
-		BuildingHarvester = true
-		building.Build(HarvesterProductionType, function()
-			BuildingHarvester = false
-		end)
-	end
-end
-
-ProduceInfantry = function(building)
-	if building.IsDead or building.Owner ~= GDI then
-		return
-	elseif not CheckForHarvester() then
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceInfantry(building) end)
-		return
 	end
 
-	local delay = Utils.RandomInteger(DateTime.Seconds(3), DateTime.Seconds(9))
-	local toBuild = { Utils.Random(InfantryProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		InfantryAttackGroup[#InfantryAttackGroup + 1] = unit[1]
-
-		if #InfantryAttackGroup >= InfantryGroupSize then
-			MoveAndHunt(InfantryAttackGroup, Path)
-			InfantryAttackGroup = { }
-			Trigger.AfterDelay(InfantryProductionCooldown, function() ProduceInfantry(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceInfantry(building) end)
-		end
-	end)
-
+	Trigger.AfterDelay(DateTime.Seconds(MAINTENANCE_INTERVAL), MaintenanceTick)
 end
-
-ProduceVehicle = function(building)
-	if building.IsDead or building.Owner ~= GDI then
-		return
-	elseif not CheckForHarvester() then
-		ProduceHarvester(building)
-		Trigger.AfterDelay(DateTime.Seconds(10), function() ProduceVehicle(building) end)
-		return
-	end
-
-	local delay = Utils.RandomInteger(DateTime.Seconds(12), DateTime.Seconds(17))
-	local toBuild = { Utils.Random(VehicleProductionTypes) }
-	local Path = Utils.Random(AttackPaths)
-	building.Build(toBuild, function(unit)
-		VehicleAttackGroup[#VehicleAttackGroup + 1] = unit[1]
-
-		if #VehicleAttackGroup >= VehicleGroupSize then
-			MoveAndHunt(VehicleAttackGroup, Path)
-			VehicleAttackGroup = { }
-			Trigger.AfterDelay(VehicleProductionCooldown, function() ProduceVehicle(building) end)
-		else
-			Trigger.AfterDelay(delay, function() ProduceVehicle(building) end)
-		end
-	end)
-end
-
-StartAI = function()
-	RepairNamedActors(GDI, 0.75)
-
-	GDI.Cash = StartingCash
-
-	Trigger.AfterDelay(DateTime.Minutes(2), function() ProduceInfantry(GDIPyle) end)
-	Trigger.AfterDelay(DateTime.Minutes(3), function() ProduceVehicle(GDIWeap) end)
-end
-
-Trigger.OnAllKilledOrCaptured(GDIBase, function()
-	Utils.Do(GDI.GetGroundAttackers(), IdleHunt)
-end)
-
-Trigger.OnKilled(GDIProc, function()
-	BuildBuilding(BaseProc, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke1, function()
-	BuildBuilding(BaseNuke1, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke2, function()
-	BuildBuilding(BaseNuke2, GDICYard)
-end)
-
-Trigger.OnKilled(GDINuke3, function()
-	BuildBuilding(BaseNuke3, GDICYard)
-end)
-
-Trigger.OnKilled(GDIPyle, function()
-	BuildBuilding(InfantryProduction, GDICYard)
-end)
-
-Trigger.OnKilled(GDIWeap, function(building)
-	BuildBuilding(VehicleProduction, GDICYard)
-end)
