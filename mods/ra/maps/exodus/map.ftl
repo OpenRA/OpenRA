@@ -1,2 +1,2 @@
 ## rules.yaml
-briefing = We are being flanked from both sides. Evacuate before the remaining Allied forces in the area are wiped out. Einstein has recently developed a technology which allows us to obscure units from the enemy. Pull out at least one prototype mobile gap generator intact.
+briefing = Estamos a ser flanqueados de ambos os lados. Evacuem antes que as forças aliadas remanescentes na área sejam eliminadas. Einstein desenvolveu recentemente uma tecnologia que nos permite obscurecer as unidades do inimigo. Puxe pelo menos um protótipo do gerador móvel intacto.

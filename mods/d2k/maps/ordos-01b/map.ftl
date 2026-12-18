@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Spice is wealth. Serve the Ordos by harvesting Spice in the Imperial Basin. If Harkonnen forces attempt to interrupt the flow of the Spice - neutralize them.
+    Tempero é riqueza. Sirva os Ordos colhendo Especiarias na Bacia Imperial. Se as forças de Harkonnen tentarem interromper o fluxo da Especiaria, neutralize-as.
     
-    Efficiency dictates that Silos must be built to avoid loss of Spice. Build concrete foundations to avoid unnecessary damage from the elements. To do otherwise is wasteful.
+    Eficiência determina que Silos deve ser construído para evitar a perda de Especiaria. Construir fundações concretas para evitar danos desnecessários dos elementos. Fazer o contrário é um desperdício.

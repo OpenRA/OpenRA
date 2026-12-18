@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    Nod has captured classified GDI property.
+    A Nod capturou propriedade confidencial da GDI.
     
-    You must find and retrieve the stolen equipment.
+    Você deve encontrar e recuperar o equipamento roubado.
     
-    It is being transported in a shipping crate.
+    Está a ser transportada numa caixa de transporte.
     
-    Use the new APC to safely transport infantry through Nod forces.
+    Use o novo APC para transportar a infantaria através das forças Nod.

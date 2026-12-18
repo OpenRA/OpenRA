@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    GDI is developing a new, heavily armored tank. Our spies have located the GDI R&D base.
+    A GDI está a desenvolver um novo tanque fortemente blindado. Os nossos espiões localizaram a base de I&D da GDI.
     
-    Use your small strike force to breach the facility. Ensure the tanks in the base are destroyed, as well as the factory.
+    Use a sua pequena força de ataque para invadir as instalações. Certifique-se de que os tanques na base são destruídos, bem como a fábrica.

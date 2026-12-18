@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    We have infiltrated the Soviets' Sarin facility. However, the main entrance is guarded by a wall of Tesla coils. We can't move a large force in until they are taken down.
+    Infiltramo-nos nas instalações de Sarin dos soviéticos. No entanto, a entrada principal é protegida por uma parede de bobinas de Tesla. Não podemos mover uma grande força até que sejam derrubados.
     
-    Infiltrate the power grid to the east or destroy the power plants. Once done, reinforcements will arrive.
+    Infiltrar a rede de energia a leste ou destruir as centrais elétricas. Uma vez feito, os reforços chegarão.
     
-    Destroy the Soviet compound, but capture all of the Sarin processor buildings intact -- we can't risk a chemical spill.
+    Destruir o composto soviético, mas capturar todos os edifícios do processador Sarin intactos -- não podemos arriscar um derramamento químico.

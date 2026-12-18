@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Defend your position, deploy the MCV, then build a sizable force to search out and destroy the Nod base in the area.
+    Defenda sua posição, implante o MCV e, em seguida, construa uma força considerável para pesquisar e destruir a base Nod na área.
     
-    All Nod units and structures must be either destroyed or captured to complete the objective.
+    Todas as unidades e estruturas Nod devem ser destruídas ou capturadas para completar o objetivo.

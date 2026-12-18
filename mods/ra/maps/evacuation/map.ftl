@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    One of our outposts is under heavy attack from a nearby Soviet base. Einstein, Tanya and many of our forces were evacuated by helicopter, but were shot down on the other side of the river. Fortunately they survived the crash, but are now stranded in enemy territory and must fight their way out. The air defenses must be eliminated before another Search & Rescue helicopter can arrive.
+    Um dos nossos postos avançado está sob forte ataque de uma base soviética próxima. Einstein, Tanya e muitas de nossas forças foram evacuadas de helicóptero, mas foram derrubadas do outro lado do rio. Felizmente sobreviveram ao acidente, mas agora estão encalhados em território inimigo e devem lutar para sair. As defesas aéreas devem ser eliminadas antes que outro helicóptero de Busca & Resgate possa chegar.
     
-    Meanwhile, those left at the base need to fend off Soviet attacks.
+    Entretanto, os que ficaram na base precisam de se defender dos ataques soviéticos.

@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    We had set up a small recon post in Nod territory, but they captured and reinforced it.
+    Tínhamos montado um pequeno posto de reconhecimento no território de Nod, mas eles capturaram e reforçaram-no.
     
-    Getting that post back would be a major coup.
+    Recuperar o posto seria um grande golpe.
     
-    An MCV and armed convoy are on their way to aid you in establishing a new base.
+    Um comboio MCV e um comboio armado estão a caminho para ajudá-lo a estabelecer uma nova base.
     
-    Once established, eliminate all Nod forces in the area.
+    Após estabelecer a base, elimine todas as forças da Nod na região.

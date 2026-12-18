@@ -1,1117 +1,1117 @@
 ## player.yaml
 options-tech-level =
-    .infantry-only = Infantry Only
-    .low = Low
-    .medium = Medium
-    .no-superweapons = No Superweapons
-    .unrestricted = Unrestricted
+    .infantry-only = Apenas Infantaria
+    .low = Baixo
+    .medium = Médio
+    .no-superweapons = Sem Superarmas
+    .unrestricted = Sem restrições
 
 checkbox-kill-bounties =
-    .label = Kill Bounties
-    .description = Players receive cash bonuses for killing enemy units
+    .label = Matar recompensas
+    .description = Os jogadores recebem bônus em dinheiro por matar unidades inimigas
 
 checkbox-redeployable-mcvs =
-    .label = Redeployable MCVs
-    .description = Allows Construction Yards to be undeployed
+    .label = MCVs reutilizáveis
+    .description = Permite que os estaleiros de construção não sejam ocupados
 
 checkbox-reusable-engineers =
-    .label = Reusable Engineers
-    .description = Engineers stay on the battlefield after capturing a structure
+    .label = Engenheiros reutilizáveis
+    .description = Os engenheiros ficam no campo de batalha depois de capturar uma estrutura
 
-notification-insufficient-funds = Insufficient funds.
-notification-new-construction-options = New construction options.
-notification-cannot-deploy-here = Cannot deploy here.
-notification-low-power = Low power.
-notification-base-under-attack = Base under attack.
-notification-ally-under-attack = Our ally is under attack.
-notification-silos-needed = Silos needed.
+notification-insufficient-funds = Fundos insuficientes.
+notification-new-construction-options = Novas opções de construção.
+notification-cannot-deploy-here = Não é possível implantar aqui.
+notification-low-power = Baixa potência.
+notification-base-under-attack = Base sob ataque.
+notification-ally-under-attack = O nosso aliado está sob ataque.
+notification-silos-needed = Os Silos precisavam.
 
 ## world.yaml
-notification-game-saved = Game saved.
+notification-game-saved = Jogo salvo.
 
 options-starting-units =
-    .mcv-only = MCV Only
-    .light-support = Light Support
-    .heavy-support = Heavy Support
+    .mcv-only = Apenas MCV
+    .light-support = Suporte à luz
+    .heavy-support = Suporte pesado
 
-resource-minerals = Valuable Minerals
+resource-minerals = Minerais valiosos
 
-map-generator-classic = Map Generator
-map-generator-clear = Clear Terrain
+map-generator-classic = Gerador de mapas
+map-generator-clear = Limpar o Terreno
 
 ## Faction
 faction-allies =
-    .name = Allies
+    .name = Aliados
 
 faction-england =
-    .name = England
-    .description = England: Counterintelligence
-     Special Unit: British Spy
-     Special Unit: Mobile Gap Generator
+    .name = Inglaterra
+    .description = Inglaterra: Contrainteligência
+     Unidade Especial: Espião Britânico
+     Unidade especial: Gerador móvel Gap
 
 faction-france =
-    .name = France
-    .description = France: Deception
-     Special Ability: Can build fake structures
-     Special Unit: Phase Transport
+    .name = França
+    .description = França: Dissimulação
+     Capacidade especial: Pode construir estruturas falsas
+     Unidade Especial: Transporte de Fase
 
 faction-germany =
-    .name = Germany
-    .description = Germany: Chronoshift Technology
-     Special Ability: Advanced Chronoshift
-     Special Unit: Chrono Tank
+    .name = Alemanha
+    .description = Alemanha: Tecnologia Chronoshift
+     Capacidade especial: Avançado Chronoshift
+     Unidade especial: Tanque Chrono
 
 faction-soviet =
-    .name = Soviet
+    .name = Soviético
 
 faction-russia =
-    .name = Russia
-    .description = Russia: Tesla Weapons
-     Special Unit: Tesla Tank
-     Special Unit: Shock Trooper
+    .name = Rússia
+    .description = Rússia: Armas de Tesla
+     Unidade Especial: Tanque Tesla
+     Unidade especial: Trooper de choque
 
 faction-ukraine =
-    .name = Ukraine
-    .description = Ukraine: Demolitions
-     Special Ability: Parabombs
-     Special Unit: Demolition Truck
+    .name = Ucrânia
+    .description = Ucrânia: demolições
+     Capacidade especial: Parabombs
+     Unidade especial: Caminhão de demolição
 
 faction-random =
-    .name = Any
-    .description = Random Country
-     A random country is chosen when the game starts
+    .name = Qualquer
+    .description = País Aleatório
+     Um país aleatório é escolhido quando o jogo começa
 
 faction-randomallies =
-    .name = Allies
-    .description = Random Allied Country
-     A random Allied country is chosen when the game starts
+    .name = Aliados
+    .description = País Aliado Aleatório
+     Um país aliado aleatório é escolhido quando o jogo começa
 
 faction-randomsoviet =
-    .name = Soviet
-    .description = Random Soviet Country
-     A random Soviet country is chosen when the game starts
+    .name = Soviético
+    .description = País Soviético Aleatório
+     Um país soviético aleatório é escolhido quando o jogo começa
 
 ## aircraft.yaml
-actor-badr-name = Badger
+actor-badr-name = Texugo
 
 actor-mig =
-    .name = MiG Attack Plane
+    .name = Avião de ataque MiG
     .description =
-    Fast Ground-Attack Plane.
-      Strong vs Buildings and Vehicles
-      Weak vs Infantry and Aircraft
+    Avião de ataque rápido.
+      Forte contra edifícios e veículos
+      Fraco contra infantaria e aeronaves
 
 actor-yak =
-    .name = Yak Attack Plane
+    .name = Avião de ataque Yak
     .description =
-    Attack Plane with dual machine guns.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Avião de ataque com metralhadoras duplas.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 actor-tran =
     .name = Chinook
     .description =
-    Fast infantry transport helicopter.
-      Unarmed
+    Helicóptero de transporte rápido da infantaria.
+      Sem armas
 
 actor-heli =
     .name = Longbow
     .description =
-    Helicopter gunship with multi-purpose missiles.
-      Strong vs Buildings, Vehicles and Aircraft
-      Weak vs Infantry
+    Uma nave de helicóptero com mísseis multi-funcionais.
+      Forte contra edifícios, veículos e aeronaves
+      Fraco contra infantaria
 
 actor-hind =
     .name = Hind
     .description =
-    Helicopter gunship with dual chain guns.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Uma nave de helicóptero com duas correntes.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
-actor-u2-name = Spy Plane
+actor-u2-name = Avião espião
 
 actor-mh60 =
     .name = Black Hawk
     .description =
-    Helicopter gunship with dual chain guns.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Uma nave de helicóptero com duas correntes.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 ## civilian.yaml
-actor-c10-name = Scientist
-actor-tecn-name = Technician
-actor-tecn2-name = Technician
-actor-v01-name = Church
-actor-v19-name = Oil Pump
-actor-v19-husk-name = Husk (Oil Pump)
-actor-barl-name = Explosive Barrel
-actor-brl3-name = Explosive Barrel
-actor-v25-name = Church
-actor-lhus-name = Lighthouse
-actor-windmill-name = Windmill
+actor-c10-name = Cientista
+actor-tecn-name = Técnico
+actor-tecn2-name = Técnico
+actor-v01-name = Igreja
+actor-v19-name = Bomba de óleo
+actor-v19-husk-name = Carcaça (Bomba de óleo)
+actor-barl-name = Barril Explosivo
+actor-brl3-name = Barril Explosivo
+actor-v25-name = Igreja
+actor-lhus-name = Farol
+actor-windmill-name = Moinho de vento
 
 ## decoration.yaml
-actor-ice01-name = Ice Floe
-actor-ice02-name = Ice Floe
-actor-ice03-name = Ice Floe
-actor-ice04-name = Ice Floe
-actor-ice05-name = Ice Floe
-actor-utilpol1-name = Utility Pole
-actor-utilpol2-name = Utility Pole
-actor-tanktrap1-name = Tank Trap
-actor-tanktrap2-name = Tank Trap
+actor-ice01-name = Floe de Gelo
+actor-ice02-name = Floe de Gelo
+actor-ice03-name = Floe de Gelo
+actor-ice04-name = Floe de Gelo
+actor-ice05-name = Floe de Gelo
+actor-utilpol1-name = Pólo utilitário
+actor-utilpol2-name = Pólo utilitário
+actor-tanktrap1-name = Armadilha de Tanques
+actor-tanktrap2-name = Armadilha de Tanques
 
 ## defaults.yaml
-notification-unit-lost = Unit lost.
-notification-airborne-unit-lost = Airborne Unit lost.
-notification-naval-unit-lost = Naval Unit lost.
-notification-unit-promoted = Unit promoted.
-notification-primary-building-selected = Primary building selected.
-notification-structure-captured = Structure captured.
-notification-unit-stolen = Unit stolen.
+notification-unit-lost = Unidade perdida.
+notification-airborne-unit-lost = Unidade aérea perdida.
+notification-naval-unit-lost = Unidade Naval perdida.
+notification-unit-promoted = Unidade promovida.
+notification-primary-building-selected = Edifício primário selecionado.
+notification-structure-captured = Estrutura capturada.
+notification-unit-stolen = Unidade roubada.
 
-meta-vehicle-generic-name = Vehicle
-meta-infantry-generic-name = Soldier
-meta-civinfantry-name = Civilian
-meta-ship-generic-name = Ship
-meta-neutralplane-generic-name = Plane
-meta-helicopter-generic-name = Helicopter
-meta-basicbuilding-generic-name = Structure
-meta-techbuilding-name = Civilian Building
-meta-ammobox-name = Ammo Box
-meta-civfield-name = Field
+meta-vehicle-generic-name = Veículo
+meta-infantry-generic-name = Soldado
+meta-civinfantry-name = Civilista
+meta-ship-generic-name = Navio
+meta-neutralplane-generic-name = Avião
+meta-helicopter-generic-name = Helicóptero
+meta-basicbuilding-generic-name = Estrutura
+meta-techbuilding-name = Edifício Civil
+meta-ammobox-name = Caixa de munição
+meta-civfield-name = Campo
 
 meta-civhaystackorigloo =
-    .winter-name = Igloo
+    .winter-name = Igluo
     .summer-name = Haystack
 
-meta-tree-name = Tree
-meta-treehusk-name = Tree (Burnt)
-meta-box-name = Boxes
-meta-husk-generic-name = Destroyed Vehicle
-meta-planehusk-generic-name = Destroyed Plane
-meta-helicopterhusk-generic-name = Destroyed Helicopter
-meta-bridge-name = Bridge
-meta-rock-name = Rock
+meta-tree-name = Árvore
+meta-treehusk-name = Árvore (Burnt)
+meta-box-name = Caixas
+meta-husk-generic-name = Veículo destruído
+meta-planehusk-generic-name = Avião destruído
+meta-helicopterhusk-generic-name = Helicóptero destruído
+meta-bridge-name = Ponte
+meta-rock-name = Rocha
 
 meta-crate =
-    .name = Crate
-    .generic-name = Crate
+    .name = Caixa
+    .generic-name = Caixa
 
 meta-mine =
-    .name = Mine
-    .generic-name = Mine
+    .name = Mina
+    .generic-name = Mina
 
 ## fakes.yaml
 actor-fpwr =
-    .name = Fake Power Plant
-    .generic-name = Power Plant
-    .description = Looks like a Power Plant.
+    .name = Usina falsa
+    .generic-name = Usina elétrica
+    .description = Parece uma central elétrica.
 
 actor-tenf =
-    .name = Fake Allied Barracks
-    .generic-name = Allied Barracks
-    .description = Looks like an Allied Barracks.
+    .name = Quartel aliado falso
+    .generic-name = Quartel aliado
+    .description = Parece um Quartel dos Aliados.
 
 actor-syrf =
-    .name = Fake Naval Yard
-    .generic-name = Naval Yard
-    .description = Looks like a Naval Yard.
+    .name = Estaleiro falso
+    .generic-name = Estaleiro
+    .description = Parece um estaleiro naval.
 
 actor-spef =
-    .name = Fake Sub Pen
-    .generic-name = Sub Pen
-    .description = Looks like a Sub Pen.
+    .name = Base de submarinos falsa
+    .generic-name = Base de submarinos
+    .description = Parece uma base de submarinos.
 
 actor-weaf =
-    .name = Fake War Factory
-    .generic-name = War Factory
-    .description = Looks like a War Factory.
+    .name = Fábrica de veículos falsa
+    .generic-name = Fábrica de veículos
+    .description = Parece uma Fábrica de Guerra.
 
 actor-domf =
-    .name = Fake Radar Dome
-    .generic-name = Radar Dome
-    .description = Looks like a Radar Dome.
+    .name = Radar falso
+    .generic-name = Cúpula de radar
+    .description = Parece uma cúpula de radar.
 
 actor-fixf =
-    .name = Fake Service Depot
-    .generic-name = Service Depot
-    .description = Looks like a Service Depot.
+    .name = Oficina falsa
+    .generic-name = Oficina
+    .description = Parece um depósito de serviços.
 
 actor-fapw =
-    .name = Fake Advanced Power Plant
-    .generic-name = Advanced Power Plant
-    .description = Looks like an Advanced Power Plant.
+    .name = Usina avançada falsa
+    .generic-name = Usina elétrica avançada
+    .description = Parece uma central de energia avançada.
 
 actor-atef =
-    .name = Fake Allied Tech Center
-    .generic-name = Allied Tech Center
-    .description = Looks like an Allied Tech Center.
+    .name = Centro tecnológico aliado falso
+    .generic-name = Centro tecnológico aliado
+    .description = Parece um Centro Técnico Aliado.
 
 actor-pdof =
-    .name = Fake Chronosphere
-    .generic-name = Chronosphere
+    .name = Cronosfera falsa
+    .generic-name = Cronosfera
     .description =
-    Looks like a Chronosphere.
-    Maximum of one can be built.
+    Parece uma Cronosfera.
+    Limite de uma construção.
 
 actor-mslf =
-    .name = Fake Missile Silo
-    .generic-name = Missile Silo
+    .name = Silo de mísseis falso
+    .generic-name = Silo de mísseis
     .description =
-    Looks like a Missile Silo.
-    Maximum of one can be built.
+    Parece um míssil Silo.
+    Limite de uma construção.
 
 actor-facf =
-    .name = Fake Construction Yard
-    .generic-name = Construction Yard
-    .description = Looks like a Construction Yard.
+    .name = Pátio de construção falso
+    .generic-name = Pátio de construção
+    .description = Parece um estaleiro de construção.
 
 ## husks.yaml
-actor-2tnk-husk-name = Husk (Medium Tank)
-actor-3tnk-husk-name = Husk (Heavy Tank)
-actor-4tnk-husk-name = Husk (Mammoth Tank)
-actor-harv-fullhusk-name = Husk (Ore Truck)
-actor-harv-emptyhusk-name = Husk (Ore Truck)
-actor-mcv-husk-name = Husk (Mobile Construction Vehicle)
-actor-mgg-husk-name = Husk (Mobile Gap Generator)
+actor-2tnk-husk-name = Carcaça ( Tanque médio)
+actor-3tnk-husk-name = Carcaça (Tanque Pesado)
+actor-4tnk-husk-name = Carcaça (Tank mamute)
+actor-harv-fullhusk-name = Carcaça (Caminhão de carga)
+actor-harv-emptyhusk-name = Carcaça (Caminhão de carga)
+actor-mcv-husk-name = Carcaça (Veículo de construção móvel)
+actor-mgg-husk-name = Carcaça (Mobile Gap Generator)
 actor-tran-husk-name = Chinook
-actor-tran-husk1-name = Husk (Chinook)
-actor-tran-husk2-name = Husk (Chinook)
-actor-badr-husk-name = Badger
-actor-mig-husk-name = MiG Attack Plane
-actor-yak-husk-name = Yak Attack Plane
+actor-tran-husk1-name = Carcaça (Chinook)
+actor-tran-husk2-name = Carcaça (Chinook)
+actor-badr-husk-name = Texugo
+actor-mig-husk-name = Avião de ataque MiG
+actor-yak-husk-name = Avião de ataque Yak
 actor-heli-husk-name = Longbow
 actor-hind-husk-name = Hind
-actor-u2-husk-name = Husk (Spy Plane)
+actor-u2-husk-name = Carcaça (Avião Espinho)
 actor-mh60-husk-name = Black Hawk
 
 ## infantry.yaml
-notification-building-infiltrated = Building infiltrated.
+notification-building-infiltrated = O edifício está infiltrado.
 
 actor-dog =
-    .name = Attack Dog
-    .generic-name = Dog
+    .name = Cão de ataque
+    .generic-name = Cão
     .description =
-    Anti-infantry unit.
-    Can detect spies.
-      Strong vs Infantry
-      Weak vs Vehicles and Aircraft
+    Unidade anti-infantaria.
+    Pode detectar espiões.
+      Forte contra infantaria
+      Fraco contra veículos e aeronaves
 
 actor-e1 =
-    .name = Rifle Infantry
+    .name = Fuzileiro
     .description =
-    General-purpose infantry.
-      Strong vs Infantry
-      Weak vs Vehicles and Aircraft
+    Infantaria de uso geral.
+      Forte contra infantaria
+      Fraco contra veículos e aeronaves
 
 actor-e2 =
-    .name = Grenadier
+    .name = Granadeiro
     .description =
-    Infantry with grenades.
-      Strong vs Buildings and Infantry
-      Weak vs Vehicles and Aircraft
+    Infantaria com granadas.
+      Forte contra edifícios e infantaria
+      Fraco contra veículos e aeronaves
 
 actor-e3 =
-    .name = Rocket Soldier
+    .name = Soldado com lança-foguetes
     .description =
-    Anti-tank/Anti-aircraft infantry.
-      Strong vs Vehicles and Aircraft
-      Weak vs Infantry
+    Infantaria antitanque/aérea.
+      Forte contra Veículos e Aeronaves
+      Fraco contra infantaria
 
 actor-e4 =
-    .name = Flame Infantry
+    .name = Soldado lança-chamas
     .description =
-    Advanced anti-structure unit.
-      Strong vs Infantry and Buildings
-      Weak vs Vehicles and Aircraft
+    Unidade anti-estrutura avançada.
+      Forte contra infantaria e edifícios
+      Fraco contra veículos e aeronaves
 
 actor-e6 =
-    .name = Engineer
+    .name = Engenheiro
     .description =
-    Infiltrates and captures
-    enemy structures.
-      Unarmed
+    Infiltra-se e captura-se
+    estruturas inimigas.
+      Sem armas
 
 actor-spy =
-    .disguisetooltip-name = Spy
-    .disguisetooltip-generic-name = Soldier
+    .disguisetooltip-name = Espião
+    .disguisetooltip-generic-name = Soldado
     .description =
-    Infiltrates enemy structures for intel or
-    sabotage. Exact effect depends on the
-    building infiltrated.
-    Loses disguise when attacking.
-    Can detect spies.
-      Strong vs Infantry
-      Weak vs Vehicles and Aircraft
-      Special Ability: Disguised
+    Infiltra estruturas inimigas para informações ou
+    sabotagem. O efeito exacto depende da
+    O edifício está infiltrado.
+    Perde o disfarce ao atacar.
+    Pode detectar espiões.
+      Forte contra infantaria
+      Fraco contra veículos e aeronaves
+      Habilidade Especial: Disfarçado
 
-actor-spy-england-disguisetooltip-name = British Spy
+actor-spy-england-disguisetooltip-name = Espião Britânico
 
 actor-e7 =
     .name = Tanya
     .description =
-    Elite commando infantry, with dual pistols
-    and C4.
-    Maximum of one can be built.
-      Strong vs Infantry and Buildings
-      Weak vs Vehicles and Aircraft
-      Special Ability: Destroys buildings with C4
+    Infantaria Elite comando, com pistolas duplas
+    e C4.
+    Limite de uma construção.
+      Forte contra infantaria e edifícios
+      Fraco contra veículos e aeronaves
+      Capacidade especial: Destrui edifícios com C4
 
 actor-medi =
-    .name = Medic
+    .name = Médico
     .description =
-    Heals nearby infantry.
-      Unarmed
+    Cura a infantaria nas proximidades.
+      Sem armas
 
 actor-mech =
-    .name = Mechanic
+    .name = Mecânico
     .description =
-    Repairs nearby vehicles and restores husks to
-    working condition by capturing them.
-      Unarmed
+    Repara veículos próximos e restaura cascas para
+    condição de trabalho, capturando-os.
+      Sem armas
 
 actor-einstein-name = Prof. Einstein
-actor-delphi-name = Agent Delphi
-actor-chan-name = Scientist
-actor-gnrl-name = General
+actor-delphi-name = Agente Delphi
+actor-chan-name = Cientista
+actor-gnrl-name = Geral
 
 actor-thf =
-    .name = Thief
+    .name = Ladrão
     .description =
-    Steals enemy credits.
-    Hijacks enemy vehicles.
-      Unarmed
+    Rouba créditos inimigos.
+    Hijacks veículos inimigos.
+      Sem armas
 
 actor-shok =
-    .name = Shock Trooper
+    .name = Soldado de choque
     .description =
-    Elite infantry with portable Tesla coils.
-      Strong vs Infantry and Vehicles
-      Weak vs Aircraft
+    Infantaria de elite com bobinas Tesla portáteis.
+      Forte contra infantaria e veículos
+      Fraco contra aeronaves
 
 actor-zombie =
-    .name = Zombie
+    .name = Zumbi
     .description =
-    Slow-moving undead that attack in close combat.
+    Mortos-vivos em movimento lento que atacam em combate.
 
 actor-ant =
-    .name = Giant Ant
-    .generic-name = Ant
+    .name = Formiga Gigante
+    .generic-name = Formiga
     .description =
-    Irradiated insect that grew to an abnormally large size.
+    Insecto irradiado que cresceu para um tamanho anormalmente grande.
 
-actor-fireant-name = Fire Ant
-actor-scoutant-name = Scout Ant
-actor-warriorant-name = Warrior Ant
+actor-fireant-name = Formiga de Fogo
+actor-scoutant-name = Formiga de escuteiro
+actor-warriorant-name = Formiga Guerreiro
 
 ## misc.yaml
-notification-sonar-pulse-ready = Sonar pulse ready.
+notification-sonar-pulse-ready = Pulso do sonar pronto.
 
-actor-moneycrate-name = Money Crate
-actor-healcrate-name = Heal Crate
-actor-wcrate-name = Wooden Crate
-actor-scrate-name = Steel Crate
-actor-camera-name = (reveals area to owner)
-actor-camera-paradrop-name = (support power proxy camera)
-actor-camera-spyplane-name = (support power proxy camera)
-actor-sonar-name = (support power proxy camera)
-actor-flare-name = Flare
-actor-mine-name = Ore Mine
-actor-gmine-name = Gem Mine
-actor-railmine-name = Abandoned Mine
-actor-quee-name = Queen Ant
-actor-lar1-name = Ant Larva
-actor-lar2-name = Ant Larvae
-actor-mpspawn-name = (multiplayer starting point)
-actor-waypoint-name = (waypoint for scripted behavior)
-actor-ctflag-name = Flag
+actor-moneycrate-name = Crate de dinheiro
+actor-healcrate-name = Grelha
+actor-wcrate-name = Crate de madeira
+actor-scrate-name = Crate de aço
+actor-camera-name = (área de entrega ao proprietário)
+actor-camera-paradrop-name = (Câmera proxy de energia de suporte)
+actor-camera-spyplane-name = (Câmera proxy de energia de suporte)
+actor-sonar-name = (Câmera proxy de energia de suporte)
+actor-flare-name = Chama
+actor-mine-name = Mina de minério
+actor-gmine-name = Mina de Jóia
+actor-railmine-name = Abandonados os Meus
+actor-quee-name = Formiga Rainha
+actor-lar1-name = Formiga Larva
+actor-lar2-name = Larvas de Formigas
+actor-mpspawn-name = (ponto de partida multijogador)
+actor-waypoint-name = (ponto de passagem para o comportamento scripted)
+actor-ctflag-name = Bandeira
 
 ## ships.yaml
 actor-ss =
-    .name = Submarine
+    .name = Submarino
     .description =
-    Submerged anti-ship unit with torpedoes.
-    Can detect other submarines.
-      Strong vs Naval units
-      Weak vs Ground units and Aircraft
-      Special Ability: Submerge
+    Unidade anti-navio submersa com torpedos.
+    Pode detectar outros submarinos.
+      Forte contra unidades navais
+      Fraco contra terrestres e aeronaves
+      Capacidade especial: Submersão
 
 actor-msub =
-    .name = Missile Submarine
+    .name = Submarino lança-mísseis
     .description =
-    Submerged anti-ground siege unit with anti-air
-    capabilities.
-    Can detect other submarines.
-      Strong vs Buildings, Ground units and Aircraft
-      Weak vs Naval units
-      Special Ability: Submerge
+    Unidade de cerco anti-terra submersa com anti-ar
+    Capacidades.
+    Pode detectar outros submarinos.
+      Forte contra edifícios, unidades terrestres e aeronaves
+      Fraco contra unidades navais
+      Capacidade especial: Submersão
 
 actor-dd =
-    .name = Destroyer
+    .name = Contratorpedeiro
     .description =
-    Fast multi-role ship.
-    Can detect submarines.
-      Strong vs Naval units, Vehicles and Aircraft
-      Weak vs Infantry
+    Nave multi-papel rápida.
+    Pode detectar submarinos.
+      Forte contra Unidades Navais, Veículos e Aeronaves
+      Fraco contra infantaria
 
 actor-ca =
-    .name = Cruiser
+    .name = Cruzador
     .description =
-    Very slow long-range ship.
-      Strong vs Buildings and Ground units
-      Weak vs Naval units and Aircraft
+    Uma nave de longo alcance muito lenta.
+      Forte contra edifícios e unidades de terra
+      Fraco contra unidades navais e aeronaves
 
 actor-lst =
-    .name = Transport
+    .name = Transporte
     .description =
-    General-purpose naval transport.
-    Carries infantry and tanks
-      Unarmed
+    Transporte naval de uso geral.
+    Transporta infantaria e tanques
+      Sem armas
 
 actor-pt =
-    .name = Gunboat
+    .name = Canhoneira
     .description =
-    Light scout and support ship.
-    Can detect submarines.
-      Strong vs Naval units
-      Weak vs Ground units and Aircraft
+    Escoteiro e nave de apoio.
+    Pode detectar submarinos.
+      Forte contra unidades navais
+      Fraco contra terrestres e aeronaves
 
 ## structures.yaml
-notification-construction-complete = Construction complete.
-notification-unit-ready = Unit ready.
-notification-unable-to-build-more = Unable to build more.
-notification-unable-to-comply-building-in-progress = Unable to comply. Building in progress.
-notification-repairing = Repairing.
-notification-unit-repaired = Unit repaired.
-notification-select-target = Select target.
-notification-insufficient-power = Insufficient power.
-notification-reinforcements-have-arrived = Reinforcements have arrived.
-notification-abomb-prepping = A-bomb prepping.
-notification-abomb-ready = A-bomb ready.
-notification-abomb-launch-detected = A-bomb launch detected.
-notification-iron-curtain-charging = Iron curtain charging.
-notification-iron-curtain-ready = Iron curtain ready.
-notification-chronosphere-charging = Chronosphere charging.
-notification-chronosphere-ready = Chronosphere ready.
-notification-satellite-launched = Satellite launched.
-notification-credits-stolen = Credits stolen.
-notification-spy-plane-ready = Spy plane ready.
+notification-construction-complete = Construção completa.
+notification-unit-ready = Unidade pronta.
+notification-unable-to-build-more = Incapaz de construir mais.
+notification-unable-to-comply-building-in-progress = Incapaz de obedecer. A construir em progresso.
+notification-repairing = A reparar.
+notification-unit-repaired = Unidade reparada.
+notification-select-target = Selecione o alvo.
+notification-insufficient-power = Energia insuficiente.
+notification-reinforcements-have-arrived = Chegaram reforços.
+notification-abomb-prepping = A-bomba a preparar-se.
+notification-abomb-ready = Bomba-A pronta.
+notification-abomb-launch-detected = Lançamento da bomba atómica detectado.
+notification-iron-curtain-charging = Cortina de ferro a carregar.
+notification-iron-curtain-ready = Cortina de ferro pronta.
+notification-chronosphere-charging = Cronosfera a carregar.
+notification-chronosphere-ready = Cronosfera pronta.
+notification-satellite-launched = Satélite lançado.
+notification-credits-stolen = Créditos roubados.
+notification-spy-plane-ready = Avião espião pronto.
 
 actor-mslo =
-    .name = Missile Silo
+    .name = Silo de mísseis
     .description =
-    Provides an atomic bomb.
-    Requires power to operate.
-    Maximum of one can be built.
-      Special Ability: Atom Bomb
-    .nukepower-name = Atom Bomb
-    .nukepower-description = Launches a devastating atomic bomb
-    at the target location.
+    Fornece uma bomba atómica.
+    Requer energia para funcionar.
+    Limite de uma construção.
+      Habilidade especial: Bomba de Átomo
+    .nukepower-name = Bomba de Átomo
+    .nukepower-description = Lança uma bomba atômica devastadora
+    no local do alvo.
 
 actor-gap =
-    .name = Gap Generator
+    .name = Gerador de camuflagem
     .description =
-    Obscures the enemy's view with shroud.
-    Requires power to operate.
+    Obscurece a visão do inimigo com mortalha.
+    Requer energia para funcionar.
 
 actor-spen =
-    .name = Sub Pen
+    .name = Base de submarinos
     .description =
-    Produces and repairs submarines
-    and transports.
+    Produz e repara submarinos
+    e transportes.
 
 actor-syrd =
-    .name = Naval Yard
+    .name = Estaleiro
     .description =
-    Produces and repairs ships and
-    transports.
+    Produz e repara navios e
+    Transportes.
 
 actor-iron =
-    .name = Iron Curtain
+    .name = Cortina de Ferro
     .description =
-    Grants a group of units temporary
-    invulnerability.
-    Requires power to operate.
-    Maximum of one can be built.
-      Special Ability: Invulnerability
-    .grantexternalconditionpower-ironcurtain-name = Invulnerability
-    .grantexternalconditionpower-ironcurtain-description = Grants invulnerability to a group of units
-    for 20 seconds.
+    Concede um grupo de unidades temporárias
+    invulnerabilidade.
+    Requer energia para funcionar.
+    Limite de uma construção.
+      Capacidade especial: Invulnerabilidade
+    .grantexternalconditionpower-ironcurtain-name = Invulnerabilidade
+    .grantexternalconditionpower-ironcurtain-description = Concede invulnerabilidade a um grupo de unidades
+    durante 20 segundos.
 
 actor-pdox =
-    .name = Chronosphere
+    .name = Cronosfera
     .description =
-    Teleports a group of units across
-    the map for a short time.
-    Requires power to operate.
-    Maximum of one can be built.
-      Special Ability: Chronoshift
-    .chronoshiftpower-chronoshift-name = Chronoshift
-    .chronoshiftpower-chronoshift-description = Teleports a group of units across
-    the map for 20 seconds.
-    .chronoshiftpower-advancedchronoshift-name = Advanced Chronoshift
-    .chronoshiftpower-advancedchronoshift-description = Teleports a large group of units across
-    the map for 20 seconds.
+    Teletransporta um grupo de unidades através
+    o mapa por um curto período de tempo.
+    Requer energia para funcionar.
+    Limite de uma construção.
+      Capacidade especial: Chronoshift
+    .chronoshiftpower-chronoshift-name = Cronoshift
+    .chronoshiftpower-chronoshift-description = Teletransporta um grupo de unidades através
+    O mapa durante 20 segundos.
+    .chronoshiftpower-advancedchronoshift-name = Cronoshift Avançado
+    .chronoshiftpower-advancedchronoshift-description = Teletransporta um grande grupo de unidades através
+    O mapa durante 20 segundos.
 
 actor-tsla =
-    .name = Tesla Coil
+    .name = Bobina de Tesla
     .description =
-    Advanced base defense.
-    Requires power to operate.
-    Can detect cloaked units.
-      Strong vs Vehicles and Infantry
-      Weak vs Aircraft
+    Defesa avançada da base.
+    Requer energia para funcionar.
+    Pode detectar unidades camufladas.
+      Forte contra veículos e infantaria
+      Fraco contra aeronaves
 
 actor-agun =
-    .name = AA Gun
+    .name = Canhão antiaéreo
     .description =
-    Anti-Air base defense.
-    Requires power to operate.
-      Strong vs Aircraft
-      Weak vs Ground units
+    Defesa anti-aérea.
+    Requer energia para funcionar.
+      Forte contra aeronaves
+      Fraco contra terrestres
 
 actor-dome =
-    .name = Radar Dome
+    .name = Cúpula de radar
     .description =
-    Provides an overview of
-    the battlefield.
-    Requires power to operate.
+    Fornece uma visão geral de
+    O campo de batalha.
+    Requer energia para funcionar.
 
 actor-pbox =
-    .name = Pillbox
+    .name = Casamata
     .description =
-    Static defense with a fireport for
-    a garrisoned soldier.
-    Can detect cloaked units.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Defesa estática com um porta-fogo para
+    Um soldado guarnecido.
+    Pode detectar unidades camufladas.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 actor-hbox =
-    .name = Camo Pillbox
+    .name = Casamata camuflada
     .description =
-    Camouflaged static defense with a fireport
-    for a garrisoned soldier.
-    Can detect cloaked units.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Defesa estática camuflada com uma porta de incêndio
+    para um soldado guarnecido.
+    Pode detectar unidades camufladas.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 actor-gun =
-    .name = Turret
+    .name = Torreta
     .description =
-    Anti-Armor base defense.
-    Can detect cloaked units.
-      Strong vs Vehicles
-      Weak vs Infantry and Aircraft
+    Defesa anti-Armor.
+    Pode detectar unidades camufladas.
+      Forte contra veículos
+      Fraco contra infantaria e aeronaves
 
 actor-ftur =
-    .name = Flame Tower
+    .name = Torre de Chamas
     .description =
-    Anti-Infantry base defense.
-    Can detect cloaked units.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Defesa da base anti-infantaria.
+    Pode detectar unidades camufladas.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 actor-sam =
-    .name = SAM Site
+    .name = Bateria antiaérea
     .description =
-    Anti-Air base defense.
-    Requires power to operate.
-      Strong vs Aircraft
-      Weak vs Ground units
+    Defesa anti-aérea.
+    Requer energia para funcionar.
+      Forte contra aeronaves
+      Fraco contra terrestres
 
 actor-atek =
-    .name = Allied Tech Center
+    .name = Centro tecnológico aliado
     .description =
-    Provides advanced Allied technology.
-      Special Ability: GPS Satellite
-    .gpspower-name = GPS Satellite
+    Fornece tecnologia avançada aliada.
+      Capacidade especial: GPS Satellite
+    .gpspower-name = Satélite GPS
     .gpspower-description =
-    Reveals map terrain and provides tactical information.
-    Requires power and active radar.
+    Revela o terreno do mapa e fornece informações táticas.
+    Requer energia e radar ativo.
 
 actor-weap =
-    .name = War Factory
+    .name = Fábrica de veículos
     .description =
-    Produces vehicles.
+    Produz veículos.
 
 actor-fact =
-    .name = Construction Yard
+    .name = Pátio de construção
     .description =
-    Produces structures.
+    Produz estruturas.
 
 actor-proc =
-    .name = Ore Refinery
+    .name = Refinaria de minério
     .description =
-    Refines Ore and Gems into
-    credits.
+    Refinar o Ore e as gemas em
+    créditos.
 
 actor-silo =
     .name = Silo
     .description =
-    Stores excess refined
-    Ore and Gems.
+    Armazena o excesso refinado
+    Ore e Gems.
 
 actor-hpad =
-    .name = Helipad
+    .name = Heliporto
     .description =
-    Produces and reloads helicopters.
+    Produz e recarrega helicópteros.
 
 actor-afld =
-    .name = Airfield
+    .name = Campo de aviação
     .description =
-    Produces and reloads aircraft.
-      Special Ability: Spy Plane
-      Special Ability: Paratroopers
-    .airstrikepower-spyplane-name = Spy Plane
-    .airstrikepower-spyplane-description = Reveals an area of the map.
-    .paratrooperspower-paratroopers-name = Paratroopers
-    .paratrooperspower-paratroopers-description = A Badger drops a squad of infantry
-    at the selected location.
-    .airstrikepower-parabombs-name = Parabombs
-    .airstrikepower-parabombs-description = A Badger drops parachuted bombs
-    at the selected location.
+    Produz e recarrega aeronaves.
+      Capacidade especial: Espião avião
+      Capacidade especial: Paraquedistas
+    .airstrikepower-spyplane-name = Avião espião
+    .airstrikepower-spyplane-description = Revela uma área do mapa.
+    .paratrooperspower-paratroopers-name = Paraquedistas
+    .paratrooperspower-paratroopers-description = Um texugo deixa cair um esquadrão de infantaria
+    no local selecionado.
+    .airstrikepower-parabombs-name = Parabombas
+    .airstrikepower-parabombs-description = Um texugo lança bombas de pára-quedas
+    no local selecionado.
 
 actor-afld-ukraine-description =
-    Produces and reloads aircraft.
-      Special Ability: Spy Plane
-      Special Ability: Paratroopers
-      Special Ability: Parabombs
+    Produz e recarrega aeronaves.
+      Capacidade especial: Espião avião
+      Capacidade especial: Paraquedistas
+      Capacidade especial: Parabombs
 
 actor-powr =
-    .name = Power Plant
+    .name = Usina elétrica
     .description =
-    Provides power for other
-    structures.
+    Fornece energia para outros
+    estruturas.
 
 actor-apwr =
-    .name = Advanced Power Plant
+    .name = Usina elétrica avançada
     .description =
-    Provides double the power of a standard
-    Power Plant.
+    Proporciona o dobro do poder de um padrão
+    Central de Energia.
 
 actor-stek =
-    .name = Soviet Tech Center
+    .name = Centro tecnológico soviético
     .description =
-    Provides advanced Soviet technology.
+    Fornece tecnologia soviética avançada.
 
 actor-barr =
-    .name = Soviet Barracks
+    .name = Quartel soviético
     .description =
-    Trains infantry units.
+    Treina unidades de infantaria.
 
 actor-kenn =
-    .name = Kennel
+    .name = Canil
     .description =
-    Trains Attack Dogs.
+    Trens atacam cães.
 
 actor-tent =
-    .name = Allied Barracks
+    .name = Quartel aliado
     .description =
-    Trains infantry.
+    Infantaria de comboios.
 
 actor-fix =
-    .name = Service Depot
+    .name = Oficina
     .description =
-    Repairs vehicles for credits.
+    Repara veículos para créditos.
 
 actor-sbag =
-    .name = Sandbag Wall
+    .name = Barreira de sacos de areia
     .description =
-    Stops infantry and light vehicles.
-       Can be crushed by tanks.
+    Para a infantaria e os veículos leves.
+       Pode ser esmagado por tanques.
 
 actor-fenc =
-    .name = Wire Fence
+    .name = Cerca de Fios
     .description =
-    Stops infantry and light vehicles.
-       Can be crushed by tanks.
+    Para a infantaria e os veículos leves.
+       Pode ser esmagado por tanques.
 
 actor-brik =
-    .name = Concrete Wall
+    .name = Muro de concreto
     .description =
-    Stops units and blocks enemy fire.
+    Para unidades e bloqueia fogo inimigo.
 
-actor-cycl-name = Chain-Link Barrier
-actor-barb-name = Barbed-Wire Fence
-actor-wood-name = Wooden Fence
-actor-barracks-name = Infantry Production
-actor-techcenter-name = Tech Center
-actor-anypower-name = Any Power Generation
+actor-cycl-name = Barreira de Ligação à Corrente
+actor-barb-name = Cerca de arame farpado
+actor-wood-name = Cerca de madeira
+actor-barracks-name = Produção de Infantaria
+actor-techcenter-name = Centro Técnico
+actor-anypower-name = Qualquer Geração de Energia
 
 ## vehicles.yaml
 actor-v2rl =
-    .name = V2 Rocket Launcher
+    .name = Lançador de foguetes V2
     .description =
-    Long-range rocket artillery.
-      Strong vs Infantry and Buildings
-      Weak vs Vehicles and Aircraft
+    Artilharia de foguetes de longo alcance.
+      Forte contra infantaria e edifícios
+      Fraco contra veículos e aeronaves
 
 actor-1tnk =
-    .name = Light Tank
-    .generic-name = Tank
+    .name = Tanque de Luz
+    .generic-name = Tanque
     .description =
-    Fast tank; good for scouting.
-      Strong vs Light armor
-      Weak vs Infantry, Tanks and Aircraft
+    Tanque rápido; bom para o escotismo.
+      Forte contra blindagem leve
+      Fraco contra infantaria, tanques e aeronaves
 
 actor-2tnk =
-    .name = Medium Tank
-    .generic-name = Tank
+    .name = Tanque Médio
+    .generic-name = Tanque
     .description =
-    Allied Main Battle Tank.
-      Strong vs Vehicles
-      Weak vs Infantry and Aircraft
+    Tanque de Batalha Principal Aliado.
+      Forte contra veículos
+      Fraco contra infantaria e aeronaves
 
 actor-3tnk =
-    .name = Heavy Tank
-    .generic-name = Tank
+    .name = Tanque Pesado
+    .generic-name = Tanque
     .description =
-    Soviet Main Battle Tank with dual cannons.
-      Strong vs Vehicles
-      Weak vs Infantry and Aircraft
+    Tanque de batalha principal soviético com canhões duplos.
+      Forte contra veículos
+      Fraco contra infantaria e aeronaves
 
 actor-4tnk =
-    .name = Mammoth Tank
-    .generic-name = Tank
+    .name = Tanque Mamute
+    .generic-name = Tanque
     .description =
-    Large, slow tank with anti-air capabilities.
-    Can crush concrete walls.
-      Strong vs Vehicles, Infantry and Aircraft
-      Weak vs Nothing
+    Tanque grande e lento com capacidades anti-ar.
+    Pode esmagar paredes de cimento.
+      Forte contra veículos, infantaria e aeronaves
+      Fraco contra nada
 
 actor-arty =
-    .name = Artillery
+    .name = Artilharia
     .description =
-    Long-range artillery.
-      Strong vs Infantry and Buildings
-      Weak vs Vehicles and Aircraft
+    Artilharia de longo alcance.
+      Forte contra infantaria e edifícios
+      Fraco contra veículos e aeronaves
 
 actor-harv =
-    .name = Ore Truck
-    .generic-name = Harvester
+    .name = Caminhão de minério
+    .generic-name = Coletor
     .description =
-    Collects Ore and Gems for
-    processing.
-      Unarmed
+    Coleciona Ore e Jóias para
+    Processamento.
+      Sem armas
 
 actor-mcv =
-    .name = Mobile Construction Vehicle
+    .name = Veículo de construção móvel
     .description =
-    Deploys into a Construction Yard.
-      Unarmed
+    Coloca-se num estaleiro de construção.
+      Sem armas
 
 actor-jeep =
     .name = Ranger
     .description =
-    Fast scout and anti-infantry vehicle.
-    Can carry just one infantry unit.
-      Strong vs Infantry
-      Weak vs Vehicles and Aircraft
+    Velocista rápido e veículo antifantaria.
+    Pode levar apenas uma unidade de infantaria.
+      Forte contra infantaria
+      Fraco contra veículos e aeronaves
 
 actor-apc =
-    .name = Armored Personnel Carrier
+    .name = Transportador de pessoal blindado
     .description =
-    Tough infantry transport.
-      Strong vs Infantry and Light armor
-      Weak vs Tanks and Aircraft
+    Transporte de infantaria difícil.
+      Forte contra infantaria e blindagem leve
+      Fraco contra tanques e aeronaves
 
 actor-mnly =
-    .name = Minelayer
+    .name = Lança-minas
     .description =
-    Lays mines to destroy
-    unwary enemy units.
-    Can detect mines.
-      Unarmed
+    Coloca minas para destruir
+    Unidades inimigas descuidadas.
+    Pode detectar minas.
+      Sem armas
 
 actor-truk =
-    .name = Supply Truck
+    .name = Caminhão de suprimentos
     .description =
-    Transports cash to other players.
-      Unarmed
+    Transporta dinheiro para outros jogadores.
+      Sem armas
 
 actor-mgg =
-    .name = Mobile Gap Generator
+    .name = Gerador móvel de camuflagem
     .description =
-    Regenerates shroud to obscure nearby areas.
-      Unarmed
+    Regenera envolto para áreas próximas obscuras.
+      Sem armas
 
 actor-mrj =
-    .name = Mobile Radar Jammer
+    .name = Bloqueador móvel de radar
     .description =
-    Jams nearby enemy Radar Domes
-    and deflects incoming missiles.
-      Unarmed
+    Jams próximo inimigo Radar Domes
+    E desvia os mísseis que estão a chegar.
+      Sem armas
 
 actor-ttnk =
-    .name = Tesla Tank
-    .generic-name = Tank
+    .name = Tanque Tesla
+    .generic-name = Tanque
     .description =
-    Tank with mounted Tesla coil.
-      Strong vs Infantry, Vehicles and Buildings
-      Weak vs Aircraft
+    Tanque com bobina de Tesla montada.
+      Forte contra infantaria, veículos e edifícios
+      Fraco contra aeronaves
 
 actor-ftrk =
-    .name = Mobile Flak
+    .name = Antiaéreo móvel
     .description =
-    Mobile unit with a Flak cannon.
-      Strong vs Infantry, Light armor and Aircraft
-      Weak vs Tanks
+    Unidade móvel com um canhão Flak.
+      Forte contra infantaria, blindagem leve e aeronave
+      Fraco contra tanques
 
 actor-dtrk =
-    .name = Demolition Truck
+    .name = Caminhão de demolição
     .description =
-    Truck carrying armed nuclear explosives,
-    with very weak armor.
+    Caminhão com explosivos nucleares armados,
+    com armadura muito fraca.
 
 actor-ctnk =
-    .name = Chrono Tank
-    .generic-name = Tank
+    .name = Tanque Chrono
+    .generic-name = Tanque
     .description =
-    Armed with anti-ground missiles.
-    Teleports to any area within range.
-      Strong vs Vehicles and Buildings
-      Weak vs Infantry and Aircraft
-      Special ability: Can teleport
+    Armado com mísseis anti-terra.
+    Teletransporta para qualquer área ao alcance.
+      Forte contra veículos e edifícios
+      Fraco contra infantaria e aeronaves
+      Capacidade especial: Pode teletransportar
 
 actor-qtnk =
-    .name = MAD Tank
-    .generic-name = Tank
+    .name = Tanque MAD
+    .generic-name = Tanque
     .description =
-    Deals seismic damage to nearby vehicles
-    and structures.
-      Strong vs Vehicles and Buildings
-      Weak vs Infantry and Aircraft
+    Lida com danos sísmicos em veículos próximos
+    e estruturas.
+      Forte contra veículos e edifícios
+      Fraco contra infantaria e aeronaves
 
 actor-stnk =
-    .name = Phase Transport
+    .name = Transporte em Fase
     .description =
-    Light armored infantry transport which can
-    cloak. Armed with anti-ground missiles.
-      Strong vs Light armor
-      Weak vs Infantry, Tanks and Aircraft
+    Leve transporte de infantaria blindado que pode
+    Capa. Armado com mísseis anti-terra.
+      Forte contra blindagem leve
+      Fraco contra infantaria, tanques e aeronaves
 
 ## Civilian Tech
 actor-hosp =
     .name = Hospital
-    .captured-desc = Provides infantry with self-healing.
-    .capturable-desc = Capture to enable self-healing for infantry.
+    .captured-desc = Fornece infantaria com auto-cura.
+    .capturable-desc = Capturar para permitir a auto-cura para infantaria.
 
 actor-fcom =
-    .name = Forward Command
-    .captured-desc = Provides buildable area.
-    .capturable-desc = Capture to give buildable area.
+    .name = Comando Avançar
+    .captured-desc = Fornece área de construção.
+    .capturable-desc = Capturar para dar área de construção.
 
 actor-miss =
-    .name = Communications Center
-    .captured-desc = Provides range of vision.
-    .capturable-desc = Capture to give visual range.
+    .name = Centro de Comunicações
+    .captured-desc = Fornece uma gama de visão.
+    .capturable-desc = Capturar para dar alcance visual.
 
 actor-bio =
-    .name = Biological Lab
-    .captured-desc = Provides prerequisite for Bio-Lab units.
-    .capturable-desc = Capture to produce Bio-Lab units.
+    .name = Laboratório Biológico
+    .captured-desc = Fornece pré-requisito para unidades Bio-Lab.
+    .capturable-desc = Capturar para produzir unidades Bio-Lab.
 
 actor-oilb =
-    .name = Oil Derrick
-    .captured-desc = Provides additional funds.
-    .capturable-desc =  Capture to receive additional funds.
+    .name = Torre de petróleo
+    .captured-desc = Fornece fundos adicionais.
+    .capturable-desc =  Capturar para receber fundos adicionais.
 
 ## misc.yaml
 actor-powerproxy-parabombs =
-    .name = Parabombs (Single Use)
+    .name = Parabombas (Uso Único)
     .description =
-    A Badger drops parachuted bombs
-    over a selected location.
+    Um texugo lança bombas de pára-quedas
+    sobre um local selecionado.
 
 actor-powerproxy-sonarpulse =
-    .name = Sonar Pulse
+    .name = Pulso Sonar
     .description =
-    Reveals all submarines in the vicinity for a
-    short time.
+    Revela todos os submarinos nas proximidades para um
+    Pouco tempo.
 
 actor-powerproxy-paratroopers =
-    .name = Paratroopers
+    .name = Paraquedistas
     .description =
-    A Badger drops a squad of infantry
-    anywhere on the map.
+    Um texugo deixa cair um esquadrão de infantaria
+    em qualquer lugar no mapa.
 
 ## ai.yaml
 bot-rush-ai =
-    .name = Rush AI
+    .name = IA agressiva
 
 bot-normal-ai =
-    .name = Normal AI
+    .name = IA normal
 
 bot-turtle-ai =
-    .name = Turtle AI
+    .name = IA defensiva
 
 bot-naval-ai =
-    .name = Naval AI
+    .name = IA naval
 
 ## map-generators.yaml
-label-random-map = Random Map
-label-clear-map-generator-option-tile = Tile
+label-random-map = Mapa aleatório
+label-clear-map-generator-option-tile = Bloco
 label-clear-map-generator-choice-tile-clear =
-   .label = Clear
+   .label = Limpar
 label-clear-map-generator-choice-tile-water =
-   .label = Water
+   .label = Água
 label-clear-map-generator-choice-tile-empty =
-   .label = Empty space
+   .label = Espaço vazio
 
-label-ra-map-generator-option-seed = Seed
+label-ra-map-generator-option-seed = Sementes
 
-label-ra-map-generator-option-terrain-type = Terrain Type
+label-ra-map-generator-option-terrain-type = Tipo de terreno
 label-ra-map-generator-choice-terrain-type-lakes =
-   .label = Lakes
-   .description = Open spaces with moderately sized lakes
+   .label = Lagos
+   .description = Espaços abertos com lagos de tamanho moderado
 label-ra-map-generator-choice-terrain-type-puddles =
-   .label = Puddles
-   .description = Open spaces with small ponds
+   .label = Poças
+   .description = Espaços abertos com pequenos lagos
 label-ra-map-generator-choice-terrain-type-gardens =
-   .label = Gardens
-   .description = Densely-packed terrain with ponds, cliffs, and forests
+   .label = Jardins
+   .description = Terreno densamente embalado com lagoas, falésias e florestas
 label-ra-map-generator-choice-terrain-type-plots =
-   .label = Plots
-   .description = Loosely-packed terrain with ponds, cliffs, and forests
+   .label = Gráficos
+   .description = Terreno despreocupado com lagoas, penhascos e florestas
 label-ra-map-generator-choice-terrain-type-plains =
-   .label = Plains
-   .description = Open spaces with sparse trees and cliffs
+   .label = Plantas
+   .description = Espaços abertos com árvores esparsas e falésias
 label-ra-map-generator-choice-terrain-type-parks =
-   .label = Parks
-   .description = Open spaces with light forestry and occasional cliffs
+   .label = Parques
+   .description = Espaços abertos com florestas leves e falésias ocasionais
 label-ra-map-generator-choice-terrain-type-woodlands =
-   .label = Woodlands
-   .description = Moderate forestry with occasional cliffs
+   .label = Madeiras
+   .description = Floresta moderada com penhascos ocasionais
 label-ra-map-generator-choice-terrain-type-overgrown =
-   .label = Overgrown
-   .description = Narrow passages, dense forestry and moderate cliffs
+   .label = Excesso de cultura
+   .description = Passagens estreitas, florestas densas e penhascos moderados
 label-ra-map-generator-choice-terrain-type-rocky =
-   .label = Rocky
-   .description = Moderate cliffs with light forestry
+   .label = Rochoso
+   .description = Precipícios moderados com florestas leves
 label-ra-map-generator-choice-terrain-type-mountains =
-   .label = Mountains
-   .description = Many long cliffs
+   .label = Montanhas
+   .description = Muitos penhascos longos
 label-ra-map-generator-choice-terrain-type-mountain-lakes =
-   .label = Mountain Lakes
-   .description = Lakes and many long cliffs
+   .label = Lagos das Montanhas
+   .description = Lagos e muitos penhascos longos
 label-ra-map-generator-choice-terrain-type-oceanic =
    .label = Oceanic
-   .description = Small islands separated by an ocean
+   .description = Pequenas ilhas separadas por um oceano
 label-ra-map-generator-choice-terrain-type-large-islands =
-   .label = Large Islands
-   .description = Large islands separated by an ocean
+   .label = Ilhas Grandes
+   .description = Grandes ilhas separadas por um oceano
 label-ra-map-generator-choice-terrain-type-continents =
-   .label = Continents
-   .description = Large bodies of land and water
+   .label = Continentes
+   .description = Grandes corpos de terra e água
 label-ra-map-generator-choice-terrain-type-wetlands =
-   .label = Wetlands
-   .description = Loose mixtures of land and water
+   .label = Terras húmidas
+   .description = Misturas soltas de terra e água
 label-ra-map-generator-choice-terrain-type-narrow-wetlands =
-   .label = Narrow Wetlands
-   .description = Tight mixtures of land and water
+   .label = Terras húmidas estreitas
+   .description = Misturas apertadas de terra e água
 
-label-ra-map-generator-option-symmetry = Symmetry
+label-ra-map-generator-option-symmetry = Simetria
 label-ra-map-generator-choice-mirror-none =
-   .label = None
+   .label = Nenhum
 label-ra-map-generator-choice-symmetry-mirror-horizontal =
-   .label = Mirror Horizontal
+   .label = Espelho Horizontal
 label-ra-map-generator-choice-symmetry-mirror-vertical =
-   .label = Mirror Vertical
+   .label = Espelho Vertical
 label-ra-map-generator-choice-symmetry-mirror-diagonal-tl =
-   .label = Mirror Diagonal (Top-Left)
+   .label = Diagonal do Espelho (Top-Esquerda)
 label-ra-map-generator-choice-symmetry-mirror-diagonal-tr =
-   .label = Mirror Diagonal (Top-Right)
+   .label = Diagonal do Espelho (Top- Direita)
 label-ra-map-generator-choice-symmetry-mirror-2-rotations =
-   .label = 2 Rotations
+   .label = 2 Rotações
 label-ra-map-generator-choice-symmetry-mirror-3-rotations =
-   .label = 3 Rotations
+   .label = 3 Rotações
 label-ra-map-generator-choice-symmetry-mirror-4-rotations =
-   .label = 4 Rotations
+   .label = 4 Rotações
 label-ra-map-generator-choice-symmetry-mirror-5-rotations =
-   .label = 5 Rotations
+   .label = 5 Rotações
 label-ra-map-generator-choice-symmetry-mirror-6-rotations =
-   .label = 6 Rotations
+   .label = 6 Rotações
 label-ra-map-generator-choice-symmetry-mirror-7-rotations =
-   .label = 7 Rotations
+   .label = 7 Rotações
 label-ra-map-generator-choice-symmetry-mirror-8-rotations =
-   .label = 8 Rotations
+   .label = 8 Rotações
 
-label-ra-map-generator-option-shape = Boundary Shape
+label-ra-map-generator-option-shape = Forma Frontária
 label-ra-map-generator-choice-shape-square =
-   .label = Rectangle
-   .description = Playable area is the full map
+   .label = Rectângulo
+   .description = Área jogável é o mapa completo
 label-ra-map-generator-choice-shape-circle-mountain =
-   .label = Circle in mountains
-   .description = Playable area is contained within a circular mountain range
+   .label = Círculo nas montanhas
+   .description = Área jogável está contida dentro de uma gama de montanhas circulares
 label-ra-map-generator-choice-shape-circle-water =
-   .label = Circle in water
-   .description = Playable area is a circular island
+   .label = Círculo em água
+   .description = Área jogável é uma ilha circular
 
-label-ra-map-generator-option-players = Players
+label-ra-map-generator-option-players = Jogadores
 
-label-ra-map-generator-option-resources = Resources
+label-ra-map-generator-option-resources = Recursos
 label-ra-map-generator-choice-resources-none =
-   .label = None
+   .label = Nenhum
 label-ra-map-generator-choice-resources-low =
-   .label = Low
+   .label = Baixo
 label-ra-map-generator-choice-resources-medium =
-   .label = Medium
+   .label = Médio
 label-ra-map-generator-choice-resources-high =
-   .label = High
+   .label = Alto
 label-ra-map-generator-choice-resources-very-high =
-   .label = Very High
+   .label = Muito Alto
 label-ra-map-generator-choice-resources-full =
    .label = Oreful
 
-label-ra-map-generator-option-buildings = Tech Structures
+label-ra-map-generator-option-buildings = Estruturas Tecnológicas
 label-ra-map-generator-choice-buildings-none =
-   .label = None
-   .description = No tech structures
+   .label = Nenhum
+   .description = Sem estruturas tecnológicas
 label-ra-map-generator-choice-buildings-standard =
-   .label = Standard
-   .description = Oil Derricks, Hospitals, and Communication Centers
+   .label = Padrão
+   .description = Derricks de óleo, hospitais e centros de comunicação
 label-ra-map-generator-choice-buildings-extra =
    .label = Extra
-   .description = Oil Derricks, Hospitals, Communication Centers, Forward Command Posts
+   .description = Derricks Petróleo, Hospitais, Centros de Comunicação, Postos de Comando Forward
 label-ra-map-generator-choice-buildings-oil-only =
-   .label = Oil Only
-   .description = Oil Derricks only
+   .label = Apenas óleo
+   .description = Apenas Derricks de óleo
 label-ra-map-generator-choice-buildings-oil-rush =
-   .label = Oil Rush
-   .description = Lots of Oil Derricks
+   .label = Correr do Petróleo
+   .description = Muitos Derricks de Óleo
 
-label-ra-map-generator-option-density = Expansion Opportunities
+label-ra-map-generator-option-density = Oportunidades de expansão
 label-ra-map-generator-choice-density-players =
-   .label = Scale with players
+   .label = Escalar com os jogadores
 label-ra-map-generator-choice-density-area-and-players =
-   .label = Scale with size and players
+   .label = Escala com tamanho e jogadores
 label-ra-map-generator-choice-density-area-very-low =
-   .label = Very Low
+   .label = Muito Baixo
 label-ra-map-generator-choice-density-area-low =
-   .label = Low
+   .label = Baixo
 label-ra-map-generator-choice-density-area-medium =
-   .label = Medium
+   .label = Médio
 label-ra-map-generator-choice-density-area-high =
-   .label = High
+   .label = Alto
 label-ra-map-generator-choice-density-area-very-high =
-   .label = Very High
+   .label = Muito Alto
 
-label-ra-map-generator-option-roads = Roads
-label-ra-map-generator-option-deny-walled-areas = Obstruct walled areas
+label-ra-map-generator-option-roads = Estradas
+label-ra-map-generator-option-deny-walled-areas = Áreas de parede obstruídas
 
-label-ra-map-generator-option-civilian-density = Civilian Density
+label-ra-map-generator-option-civilian-density = Densidade Civil
 label-ra-map-generator-choice-civilian-density-default =
-   .label = Default
+   .label = Predefinição
 label-ra-map-generator-choice-civilian-density-none =
-   .label = None
+   .label = Nenhum
 label-ra-map-generator-choice-civilian-density-low =
-   .label = Low
+   .label = Baixo
 label-ra-map-generator-choice-civilian-density-medium =
-   .label = Medium
+   .label = Médio
 label-ra-map-generator-choice-civilian-density-high =
-   .label = High
+   .label = Alto
 label-ra-map-generator-choice-civilian-density-very-high =
-   .label = Very High
+   .label = Muito Alto
 label-ra-map-generator-choice-civilian-density-max =
-   .label = Maximum
+   .label = Máximo

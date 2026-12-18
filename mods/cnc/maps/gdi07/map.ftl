@@ -1,8 +1,8 @@
 ## rules.yaml
 briefing = 
-    Previous mission objective not complete.
-    Airfield was to be targeted. 
+    Objetivo da missão anterior não completo.
+    O aeródromo devia ser alvo.
     
-    New objective:  Build up a base and Destroy remaining Nod structures and units.
+    Novo objetivo: Construir uma base e Destruir estruturas e unidades de Nod restantes.
     
-    Reinforcements will be provided.
+    Serão fornecidos reforços.

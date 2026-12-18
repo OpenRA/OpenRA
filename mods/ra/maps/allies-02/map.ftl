@@ -1,17 +1,17 @@
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
-    .tough = Real tough guy
+    .hard = Difícil
+    .tough = Um tipo muito durão
 
 ## rules.yaml
 briefing = 
-    A critical supply convoy is due through this area in 10 minutes, but Soviet forces have blocked the road in several places.
+    Um comboio de abastecimento crítico é devido através desta área em 10 minutos, mas as forças soviéticas bloquearam a estrada em vários lugares.
     
-    Unless you can clear them out, those supplies will never make it to the front.
+    A menos que os consigas tirar, os mantimentos nunca chegarão à frente.
     
-    The convoy will come from the northwest, and time is short, so work quickly.
+    O comboio virá do noroeste, e o tempo é curto, por isso trabalhem depressa.

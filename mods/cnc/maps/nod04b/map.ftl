@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    A small village friendly to our cause has been increasingly harassed by GDI, and the Brotherhood wishes you to assist them in their efforts.
+    Uma pequena aldeia amiga da nossa causa tem sido cada vez mais assediada pela GDI, e a Irmandade deseja que os ajude nos seus esforços.
     
-    Seek out the enemy village and destroy it. The event will be disguised as a GDI attack.
+    Procure a aldeia inimiga e destrua-a. O evento será disfarçado de ataque GDI.

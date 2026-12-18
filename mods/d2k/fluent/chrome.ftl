@@ -2,64 +2,64 @@
 label-mentat-title = Mentat
 
 ## ingame-menu.yaml
-label-menu-buttons-title = Options
+label-menu-buttons-title = Opções
 
 ## ingame-observer.yaml
-button-observer-widget-options = Options
-label-economy-stats-harvesters-header = Harvesters
-label-economy-stats-carryalls-header = Carryalls
-label-deliver-in-timer = DELIVERY IN: { $time }
+button-observer-widget-options = Opções
+label-economy-stats-harvesters-header = Coletors
+label-economy-stats-carryalls-header = Transportadores aéreos
+label-deliver-in-timer = ENTREGA EM: { $time }
 
 ## ingame-player.yaml
 button-command-bar-force-move =
-    .tooltip = Force Move
+    .tooltip = Forçar a Mover
     .tooltipdesc =
-    Selected units will move to the desired location
-     - Default activity for the target is suppressed
-     - Vehicles will attempt to crush enemies at the target location
-     - Deployed thumpers will undeploy and move to the target location
+    As unidades selecionadas irão mover- se para o local desejado
+     - A atividade padrão para o alvo é suprimida
+     - Veículos tentarão esmagar inimigos no local alvo
+     - Os batedores desempregados vão desembarcar e mover-se para o local alvo
 
-    Left-click icon then right-click on target.
-    Hold <(Alt)> to activate temporarily while commanding units.
+    Clique com o botão esquerdo no ícone e com o direito no alvo.
+    Aguarde <(Alt)> para ativar temporariamente enquanto comanda as unidades.
 
 button-command-bar-force-attack =
-    .tooltip = Force Attack
+    .tooltip = Forçar o Ataque
     .tooltipdesc =
-    Selected units will attack the targeted unit or location
-     - Default activity for the target is suppressed
-     - Allows targeting of own or ally forces
+    Unidades selecionadas atacarão a unidade ou local alvo
+     - A atividade padrão para o alvo é suprimida
+     - Permite atingir forças próprias ou aliadas
 
-    Left-click icon then right-click on target.
-    Hold <(Ctrl)> to activate temporarily while commanding units.
+    Clique com o botão esquerdo no ícone e com o direito no alvo.
+    Mantenha <(Ctrl)> para ativar temporariamente enquanto comanda as unidades.
 
 button-command-bar-guard =
-    .tooltip = Guard
+    .tooltip = Guardar
     .tooltipdesc =
-    Selected units will follow the targeted unit.
+    As unidades selecionadas seguirão a unidade pretendida.
 
-    Left-click icon then right-click on target unit.
+    Clique com o botão esquerdo e clique com o botão direito na unidade de destino.
 
 button-command-bar-deploy =
-    .tooltip = Deploy
+    .tooltip = Ativar
     .tooltipdesc =
-    Selected units will perform their default deploy activity
-     - MCVs will unpack into a Construction Yard
-     - Thumpers will start or stop attracting worms
-     - Devastators will become immobilized and explode
+    As unidades selecionadas irão realizar a sua atividade de implantação por omissão
+     - MCVs vai desfazer as malas em um pátio de construção
+     - Os polegares vão começar ou parar de atrair vermes
+     - Os devastados ficarão imobilizados e explodirão.
 
 
-button-top-buttons-repair-tooltip = Repair
-button-top-buttons-sell-tooltip = Sell
-button-top-buttons-beacon-tooltip = Place Beacon
-button-top-buttons-power-tooltip = Power Down
+button-top-buttons-repair-tooltip = Reparação
+button-top-buttons-sell-tooltip = Vender
+button-top-buttons-beacon-tooltip = Colocar o Beacon
+button-top-buttons-power-tooltip = Desligar
 
-purchase-panel-button-tooltip = Order selected units
-purchase-panel-label-delivery = DELIVERY IN:
+purchase-panel-button-tooltip = Ordenar unidades selecionadas
+purchase-panel-label-delivery = ENTREGA EM:
 
-button-production-types-building-tooltip = Buildings
-button-production-types-infantry-tooltip = Infantry
-button-production-types-vehicle-tooltip = Light Vehicles
-button-production-types-tanks-tooltip = Heavy Vehicles
-button-production-types-aircraft-tooltip = Aircraft
-button-production-types-starport-tooltip = Starport
-button-production-types-upgrade-tooltip = Upgrades
+button-production-types-building-tooltip = Edifícios
+button-production-types-infantry-tooltip = Infantaria
+button-production-types-vehicle-tooltip = Veículos ligeiros
+button-production-types-tanks-tooltip = Veículos pesados
+button-production-types-aircraft-tooltip = Aeronaves
+button-production-types-starport-tooltip = Porto espacial
+button-production-types-upgrade-tooltip = Atualizações

@@ -1,179 +1,179 @@
 ## campaign.lua
-objective-failed = Objective Failed
-objective-completed = Objective Completed
+objective-failed = Objetivo não cumprido
+objective-completed = Objetivo concluído
 
-primary = Primary
-secondary = Secondary
+primary = Primário
+secondary = Secundário
 
-new-primary-objective = New Primary Objective
-new-secondary-objective = New Secondary Objective
+new-primary-objective = Novo Objetivo Primário
+new-secondary-objective = Novo Objetivo Secundário
 
 mentat = Mentat
 
 ## atreides-01ab, atreides03ab, harkonnen-01a, ordos-05
-harvested-resources = Harvested resources: { $harvested }/{ $goal }
-harvest-spice = Harvest { $spice } Solaris worth of Spice.
-not-enough-silos = We don't have enough silo space to store the required amount of Spice!
+harvested-resources = Recursos colhidos: { $harvested }/{ $goal }
+harvest-spice = Colete o equivalente a { $spice } solaris em especiaria.
+not-enough-silos = Não temos espaço suficiente para guardar a quantidade necessária de Especiaria!
 
 ## atreides-01ab, harkonnen-01ab, ordos01ab
-build-concrete = Build a concrete foundation before placing structures.
-build-wind-trap = Build a Wind Trap to generate power.
-build-refinery = Build a Refinery to collect Spice.
-build-silo = Build a Silo to store additional Spice.
+build-concrete = Construir uma base de concreto antes de colocar estruturas.
+build-wind-trap = Construa um coletor de vento para gerar energia.
+build-refinery = Construa uma refinaria para processar a especiaria.
+build-silo = Construa um silo para armazenar mais especiaria.
 
 ## atreides-01ab, ordos01a, ordos-03ab
-eliminate-harkonnen-units-reinforcements = Eliminate all Harkonnen units and reinforcements in the area.
+eliminate-harkonnen-units-reinforcements = Elimine todas as unidades Harkonnen e reforços na área.
 
 ## atreides-02a, atreides-04, atreides-05, ordos-02ab, ordos-03ab, ordos-04, ordos-06a
-harkonnen-annihilated = The Harkonnen have been annihilated!
+harkonnen-annihilated = Os Harkonnen foram aniquilados!
 
 ## atreides-02a, ordos02ab
-destroy-harkonnen-forces = Destroy all Harkonnen forces.
+destroy-harkonnen-forces = Destruam todas as forças Harkonnen.
 
 ## atreides-02b, atreides-03b, harkonnen-05, harkonnen-06ab, harkonnen-08
-ordos-annihilated = The Ordos have been annihilated!
+ordos-annihilated = Os Ordos foram aniquilados!
 
 ## atreides-02b, atreides-03b, harkonnen-03ab, ordos-03a
-upgrade-barracks-light-factory = Upgrade the Barracks and Light Factory to enable advanced unit production.
+upgrade-barracks-light-factory = Aprimore o quartel e a fábrica leve para produzir unidades avançadas.
 
 ## atreides-02b
-eliminate-ordos-units-reinforcements = Eliminate all Ordos forces and reinforcements in the area.
+eliminate-ordos-units-reinforcements = Elimine todas as forças e reforços dos Ordos na região.
 
 ## atreides-04, ordos-04, ordos-06a
-destroy-harkonnen = Destroy the Harkonnen.
+destroy-harkonnen = Destruam os Harkonnen.
 
 ## atreides-04
-fremen-leader = Fremen Leader
-sietch-integrity = Sietch structural integrity: { $integrity }%
-protect-fremen-sietch = Protect the Fremen Sietch.
-keep-sietch-intact = Keep the Sietch { $integrity }% intact!
-fremen-sietch-southeast = Fremen Sietch detected to the southeast.
-harkonnen-units-approaching = Harkonnen units approaching!
-sietch-destroyed = Sietch destroyed!
-fremen-sietch-under-attack = The Fremen Sietch is under attack!
+fremen-leader = Líder Fremen
+sietch-integrity = Integridade estrutural do Sietch: { $integrity }%
+protect-fremen-sietch = Proteja o Sietch dos Fremen.
+keep-sietch-intact = Mantenha { $integrity }% do Sietch intacto!
+fremen-sietch-southeast = Fremen Sietch detectado a sudeste.
+harkonnen-units-approaching = Unidades Harkonnen a aproximar-se!
+sietch-destroyed = Sietch destruído!
+fremen-sietch-under-attack = O Sietch dos Fremen está sob ataque!
 
 ## atreides-05, atreides-06ab harkonnen-06ab, harkonnen09ab
-smugglers-annihilated = The Smugglers have been annihilated!
+smugglers-annihilated = Os contrabandistas foram aniquilados!
 
 ## atreides-05
-incoming-mercenary-force = Hostile mercenary force incoming.
-contraband-has-arrived = The contraband has arrived!
-contraband-confiscated = Contraband has arrived and been confiscated.
-contraband-not-confiscated = The Smuggler contraband has arrived, but confiscation is impossible due to the heavy defenses of the Starport.
-contraband-arrives-in = The contraband arriving in { $time }
-capture-barracks-sietch-tabr = Capture the Barracks at Sietch Tabr.
-annihilate-harkonnen-units-reinforcements = Annihilate all Harkonnen reinforcements.
-capture-smuggler-starport-confiscate-contraband = Capture the Smuggler Starport and
-    confiscate the contraband.
-contraband-approaching-starport-north-in = The contraband is approaching the Starport to the north in { $time }
-starport-destroyed-no-contraband = Starport destroyed! Contraband cannot land.
-do-not-destroy-starport = Do not destroy the Starport!
-defend-captured-starport = Defend the captured Starport.
-do-not-destroy-barracks = Do not destroy the Barracks!
-hostages-released = Hostages released!
-stay-away-from-starport = Stay away from our Starport.
-smuggler-leader = Smuggler Leader.
-were-warned-will-pay = You were warned. Now you will pay.
-destroy-smugglers-mercenaries = Destroy the Smugglers and their mercenaries.
-starport-destroyed = Starport destroyed.
-capture-harkonnen-barracks-release-hostages = Capture the Harkonnen barracks to release the hostages.
-use-engineer-hint = Use engineers to reclaim destroyed vehicles.
+incoming-mercenary-force = Força mercenário hostil a chegar.
+contraband-has-arrived = O contrabando chegou!
+contraband-confiscated = O contrabando chegou e foi confiscado.
+contraband-not-confiscated = O contrabando de contrabandistas chegou, mas o confisco é impossível devido às defesas pesadas do porto espacial.
+contraband-arrives-in = O contrabando chegará em { $time }
+capture-barracks-sietch-tabr = Capture o quartel em Sietch Tabr.
+annihilate-harkonnen-units-reinforcements = Aniquilem todos os reforços Harkonnen.
+capture-smuggler-starport-confiscate-contraband = Capturar o porto espacial Contrabandista e
+    confiscar o contrabando.
+contraband-approaching-starport-north-in = O contrabando chegará ao porto espacial ao norte em { $time }
+starport-destroyed-no-contraband = porto espacial destruído! O contrabando não pode aterrar.
+do-not-destroy-starport = Não destruam o porto espacial!
+defend-captured-starport = Defenda o porto espacial capturado.
+do-not-destroy-barracks = Não destruam os Quarteleiros!
+hostages-released = Reféns libertados!
+stay-away-from-starport = Afasta-te do nosso porto espacial.
+smuggler-leader = Líder Contrabandista.
+were-warned-will-pay = Você foi avisado. Agora vais pagar.
+destroy-smugglers-mercenaries = Destruam os Contrabandistas e os seus mercenários.
+starport-destroyed = porto espacial destruído.
+capture-harkonnen-barracks-release-hostages = Capturar o quartel de Harkonnen para libertar os reféns.
+use-engineer-hint = Use engenheiros para recuperar veículos destruídos.
 
 ## atreides-06ab
-destroy-smugglers = Destroy the Smugglers.
+destroy-smugglers = Destruir os Contrabandistas.
 
 ## atreides-06a
-capture-or-destroy-ordos-starport = Capture or destroy the Ordos Starport.
-ordos-starport-destroyed = Ordos Starport destroyed.
+capture-or-destroy-ordos-starport = Capturar ou destruir o porto espacial Ordos.
+ordos-starport-destroyed = Ordos porto espacial destruído.
 
 ## atreides-06b
-destroy-mercenaries = Destroy Mercenaries.
-destroy-ordos-starport = Destroy Ordos Starport.
+destroy-mercenaries = Destruir Mercenários.
+destroy-ordos-starport = Destruir Ordos porto espacial.
 
 ## atreides-07
-its-a-trap = WARNING: Harkonnen not retreating.  It is a trap!
+its-a-trap = AVISO: Harkonnen não recuando. É uma armadilha!
 
 ## harkonnen-01ab, harkonnen-03ab
-eliminate-atreides-units-reinforcements = Eliminate all Atreides forces and reinforcements in the area.
+eliminate-atreides-units-reinforcements = Elimine todas as forças de Atreides e reforços na área.
 
 ## atreides-06b harkonnen-08
-mercenaries-annihilated = The Mercenaries have been annihilated!
+mercenaries-annihilated = Os Mercenários foram aniquilados!
 
 ## harkonnen-02ab, harkonnen-03ab, harkonnen-04, harkonnen-07, harkonnen-08, harkonnen-09, ordos-05, ordos-06a
-atreides-annihilated = The Atreides have been annihilated!
+atreides-annihilated = Os Atreides foram aniquilados!
 
 ## harkonnen-02ab, harkonnen-03ab, harkonnen-04
-destroy-atreides-forces = Destroy all Atreides forces.
+destroy-atreides-forces = Destruir todas as forças Atreides.
 
 ## harkonnen-04, harkonnen-07, harkonnen-08, harkonnen-09ab, ordos-05, ordos-06a
-destroy-atreides = Destroy the Atreides.
+destroy-atreides = Destrua os Atreides.
 
 ## harkonnen-04
-fremen-annihilated = The Fremen have been annihilated!
-destroy-fremen = Destroy the Fremen.
-fremen-spotted-north-southwest = Fremen concentrations spotted to the north and southwest.
+fremen-annihilated = Os Fremen foram aniquilados!
+destroy-fremen = Destruam os Fremen.
+fremen-spotted-north-southwest = Concentrações de Fremen avistadas para norte e sudoeste.
 
 ## harkonnen-05
-imperial-ships-penetrating-defense-grid = Imperial ships are penetrating the defense grid!
-enemy-carryall-drop-detected = Enemy carryall drop detected!
-keep-modified-outpost-intact = Keep the modified Outpost intact.
-protect-outpost = Protect the Outpost from attack.
+imperial-ships-penetrating-defense-grid = Naves imperiais estão penetrando na grade de defesa!
+enemy-carryall-drop-detected = Inimigo, carga de tudo detectado!
+keep-modified-outpost-intact = Mantenha o posto avançado modificado intacto.
+protect-outpost = Proteger o Posto Avançado do ataque.
 
 ## harkonnen-05, harkonnen-09ab
-destroy-imperial-forces = Destroy the Imperial forces.
+destroy-imperial-forces = Destruam as forças imperiais.
 
 ## harkonnen-05, harkonnen-07, harkonnen-09ab
-emperor-annihilated = The Emperor has been annihilated!
+emperor-annihilated = O Imperador foi aniquilado!
 
 ## harkonnen-05, harkonnen-08, atreides06a
-destroy-ordos = Destroy the Ordos.
+destroy-ordos = Destrua os Ordos.
 
 ## harkonnen-06ab
-ixian-transports-detected = Ixian transports detected.
-capture-destroy-ordos-starport = Capture or destroy the Ordos Starport.
-smuggler-warning-harkonnen = Mind your own business Harkonnen.
-smuggler-warning-ordos = Mind your own business Ordos.
+ixian-transports-detected = Transporte Ixian detectado.
+capture-destroy-ordos-starport = Capturar ou destruir o porto espacial Ordos.
+smuggler-warning-harkonnen = Mete-te na tua vida, Harkonnen.
+smuggler-warning-ordos = Não se intrometam, Ordos.
 
 ## harkonnen-06ab, harkonnen-09ab
-smugglers-now-hostile = The Smugglers are now hostile!
+smugglers-now-hostile = Os contrabandistas são agora hostis!
 
 ## harkonnen-07
-high-tech-factory-neutralized-imperial-reinforcements = High Tech Factory neutralized! Atreides cut off from Imperial reinforcements!
-capture-atreides-construction-yard-south = Capture the Atreides Construction Yard in the south.
-destroy-corrino = Destroy the Corrino.
-destroy-atreides-high-tech-factory-imperial-reinforcements = Destroy the Atreides High Tech Factory to cut them off from Imperial reinforcements.
+high-tech-factory-neutralized-imperial-reinforcements = Fábrica de alta tecnologia neutralizada! Atreides desligados dos reforços Imperiais!
+capture-atreides-construction-yard-south = Capturar o pátio de construção Atreides no sul.
+destroy-corrino = Destrua o Corrino.
+destroy-atreides-high-tech-factory-imperial-reinforcements = Destruir a fábrica de alta tecnologia Atreides para cortá-los de reforços imperiais.
 
 ## harkonnen-08
-atreides-hostile = The Atreides are now hostile!
-ally-mercenaries = Persuade the Mercenaries to fight alongside House Harkonnen.
-mercenary-leader-captured-allied = Leader Captured. The mercenaries have been persuaded to fight with House Harkonnen.
-cannot-stand-harkonnen-must-become-neutral = We cannot stand against the Harkonnen. We must become neutral.
-atreides-commander = Atreides Commander
+atreides-hostile = Os Atreides são agora hostis!
+ally-mercenaries = Convença os Mercenários a lutar ao lado da Casa Harkonnen.
+mercenary-leader-captured-allied = Líder capturado. Os mercenários foram persuadidos a lutar com a Casa Harkonnen.
+cannot-stand-harkonnen-must-become-neutral = Não podemos resistir aos Harkonnen. Temos de nos tornar neutros.
+atreides-commander = Comandante Atreides
 
 ## harkonnen-09ab
-build-deploy-mcv = Build and deploy an MCV to establish a Construction Yard.
-husk-reclaimed-harkonnen = We reclaimed some Atreides wreckage from battle.
-engineers-hint = Our engineers maybe find then useful.
+build-deploy-mcv = Construir e implantar um MCV para estabelecer um estaleiro de construção.
+husk-reclaimed-harkonnen = Recolhemos alguns destroços de Atreides da batalha.
+engineers-hint = Os nossos engenheiros talvez achem então útil.
 
 ## ordos-01ab, ordos-02ab, ordos-03ab, ordos-04, ordos-05
-outpost-not-captured-destroyed = Do not let the Outpost be captured or destroyed.
-capture-smuggler-outpost = Capture the Smuggler Outpost.
-do-not-destroy-outpost = Do not destroy the Outpost!
-warning-large-force-approaching = WARNING: Large enemy force approaching!
+outpost-not-captured-destroyed = Não permitais que o Posto Avançado seja capturado ou destruído.
+capture-smuggler-outpost = Capturar o Posto de Contrabandistas.
+do-not-destroy-outpost = Não destruam o Posto Avançado!
+warning-large-force-approaching = ATENÇÃO: Grande força inimiga se aproximando!
 
 ## ordos-05
-capture-atreides-starport-establish-base = Capture the Atreides Starport and establish a base.
+capture-atreides-starport-establish-base = Capturar o porto espacial Atreides e estabelecer uma base.
 
 ## ordos-06a
-ixian-reinforcements-arrived = Ixian reinforcements have arrived!
-deliveries-arriving-massive-reinforcements = Deliveries are beginning to arrive; massive reinforcements expected!
-initial-reinforcements-arrive-in = Initial reinforcements will arrive in { $time }
-additional-reinforcements-arrive-in = Additional reinforcements will arrive in { $time }
-defend-starport = Defend the Starport.
-ixian-reinforcements-in = The first batch of Ixian reinforcements will arrive in { $time }
-enemy-reinforcements-arrived = Enemy reinforcements have arrived.
+ixian-reinforcements-arrived = Os reforços Ixian chegaram!
+deliveries-arriving-massive-reinforcements = As entregas estão começando a chegar; enormes reforços esperados!
+initial-reinforcements-arrive-in = Os primeiros reforços chegarão em { $time }
+additional-reinforcements-arrive-in = Mais reforços chegarão em { $time }
+defend-starport = Defenda o porto espacial.
+ixian-reinforcements-in = Os primeiros reforços ixianos chegarão em { $time }
+enemy-reinforcements-arrived = Chegaram reforços inimigos.
 
 ## ordos-07, ordos-08, ordos-09a, ordos-09b
-mercenary-leader = Mercenary Leader:
-mercenaries-loses = We're losing too many men!
-mercenaries-become-neutral = We've lost too many men. We must withdraw our support!
+mercenary-leader = Líder Mercenário:
+mercenaries-loses = Estamos a perder muitos homens!
+mercenaries-become-neutral = Perdemos muitos homens. Temos de retirar o nosso apoio!

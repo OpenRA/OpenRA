@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Spice is paramount. The Atreides control it. Capture their Starport and bring in an MCV to start mining.
+    A especiaria é essencial. Os Atreides controlam a produção. Capture o porto espacial deles e traga um veículo de construção móvel para iniciar a extração.
     
-    Combat is costly. Fight only if the Atreides obstruct the flow of spice. Use the minimum amount of funds for defense.
+    O combate é caro. Lute apenas se os Atreides obstruírem o fluxo de especiarias. Use a quantia mínima de fundos para a defesa.
     
-    Mine and store what is needed to pay our debt to the Ixians. Once that amount has been collected, Ordos forces will withdraw.
+    Extraia e armazene o necessário para pagar nossa dívida com os ixianos. Assim que atingir essa quantia, as forças dos Ordos vão se retirar.

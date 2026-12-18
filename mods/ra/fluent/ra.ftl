@@ -3,13 +3,13 @@ mod-title = Red Alert
 mod-windowtitle = OpenRA - Red Alert
 
 ## LogoStripeLoadScreen
-loadscreen-loading = Filling Crates..., Charging Capacitors..., Reticulating Splines..., Planting Trees..., Building Bridges..., Aging Empires..., Compiling EVA..., Constructing Pylons..., Activating Skynet..., Splitting Atoms...
+loadscreen-loading = Enchendo as crateras, carregando os capacitores, reticulando os splines, plantando árvores, construindo pontes, envelhecendo impérios, compilando EVA, construindo Pylons, ativando Skynet, dividindo átomos...
 
 ## Tilesets
-tileset-desert = Desert
-tileset-snow = Snow
-tileset-temperat = Temperate
+tileset-desert = Deserto
+tileset-snow = Neve
+tileset-temperat = Temperado
 tileset-interior = Interior
 
 ## SupportPowerTimerWidget
-support-power-timer = { $player }'s { $support-power }: { $time }
+support-power-timer = { $support-power } de { $player }: { $time }

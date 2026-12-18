@@ -3,11 +3,11 @@ mod-title = Tiberian Sun
 mod-windowtitle = OpenRA - Tiberian Sun
 
 ## LogoStripeLoadScreen
-loadscreen-loading = Updating EVA installation..., Changing perspective...
+loadscreen-loading = Atualizando instalação EVA..., mudando perspectiva...
 
 ## Tilesets
-tileset-snow = Snow
-tileset-temperate = Temperate
+tileset-snow = Neve
+tileset-temperate = Temperar
 
 ## ExitsDebugOverlay
-description-exits-overlay = Displays exits for factories.
+description-exits-overlay = Exibe saídas para fábricas.

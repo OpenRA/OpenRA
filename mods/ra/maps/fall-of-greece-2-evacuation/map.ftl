@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Soviet forces are advancing into rural Athens, threatening the civilian population. Evacuate civilians from each of the four towns to the island in the northeast. 
+    As forças soviéticas avançam para Atenas rural, ameaçando a população civil. Evacuar civis de cada uma das quatro cidades para a ilha no nordeste.
     
-    The civilians are hiding in the town churches, and will only come out once when you enter the town. Get in, get them out, and get them to the island.
+    Os civis estão escondidos nas igrejas da cidade, e só sairão uma vez quando entrarem na cidade. Entra, tira-os e leva-os para a ilha.
     
-    The civilians are your primary objective - removing the Soviet threat is optional.
+    Os civis são o seu objetivo principal. Eliminar a ameaça soviética é opcional.

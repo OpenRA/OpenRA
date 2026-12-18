@@ -1,2 +1,2 @@
 ## rules.yaml
-briefing = Kosygin has indicated that this is the site of Stalin's main atomic weapons plant. Use extreme care in approaching the Soviet base -- we don't know if any atomic bombs are armed. Take the facility offline and destroy any atomic weapons that exist.
+briefing = Kosygin indicou que este é o local da principal fábrica de armas atômicas de Stalin. Não sabemos se há bombas atómicas armadas. Desliguem as instalações e destruam todas as armas atómicas que existam.

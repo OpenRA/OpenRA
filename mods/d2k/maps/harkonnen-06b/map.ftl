@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The weak Ordos are no match for Harkonnen troops. However, smuggled Ixian technologies may upset this balance of power.
+    Os fracos Ordos não são páreos para as tropas Harkonnen. No entanto, tecnologias Ixianas contrabandeadas podem perturbar esse equilíbrio de poder.
     
-    This cannot be allowed to happen. Establish a base on the plain, locate the Ordos Starport and destroy or capture it before the expensive shipments of Ixian weaponry begin to arrive. Time is short - the transports have already entered the system.
+    Isto não pode acontecer. Estabeleça uma base na planície, localize o porto espacial de Ordos e destrua-o ou capture-o antes que os carregamentos caros de armas Ixian comecem a chegar. O tempo é curto - os transportes já entraram no sistema.

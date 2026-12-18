@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Tomorrow, the attack on Germany begins, but today, we must protect our facility from Allied attacks.
+    Amanhã, o ataque à Alemanha começa, mas hoje, temos de proteger as nossas instalações dos ataques aliados.
     
-    Keep the Command Center intact at all costs, and destroy any Allied fortifications you might find.
+    Mantenha o Centro de Comando intacto a qualquer custo, e destrua todas as fortificações aliadas que possa encontrar.

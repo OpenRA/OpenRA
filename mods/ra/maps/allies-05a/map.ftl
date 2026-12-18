@@ -1,19 +1,19 @@
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
-    .tough = Real tough guy
+    .hard = Difícil
+    .tough = Um tipo muito durão
 
 ## rules.yaml
 briefing = 
-    Rescue Tanya.
+    Salva a Tanya.
     
-    Once disguised, your spy can move past any enemy unit, except dogs, without being detected. Direct him into the weapons factory located at a nearby Soviet base where he can hijack a truck and free Tanya.
+    Uma vez disfarçado, seu espião pode passar por qualquer unidade inimiga, exceto cães, sem ser detectado. Dirige-o para a fábrica de armas localizada numa base soviética próxima, onde ele pode sequestrar um caminhão e libertar Tanya.
     
-    With Tanya's help, take out the air defenses on the island so a Chinook can arrive to rescue her.
+    Com a ajuda de Tanya, derrube as defesas aéreas na ilha para que um Chinook possa chegar para resgatá-la.
     
-    Then destroy all remaining Soviet buildings and units.
+    Então destrua todos os edifícios e unidades soviéticos restantes.

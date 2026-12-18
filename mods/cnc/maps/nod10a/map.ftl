@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    GDI is developing an orbital weapon. Our spies have located the R&D center near a large lake.
+    A GDI está a desenvolver uma arma orbital. Nossos espiões localizaram o centro de P&D perto de um grande lago.
     
-    Find the base and use the sniper to take out their lead scientist.
+    Encontrem a base e usem o atirador para destruir o cientista principal.

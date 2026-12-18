@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The native Fremen must be dealt with. Assemble a strike force to lead a sweep through the mountains. Seek out the Fremen hold, and destroy it. If any House responds, destroy it.
+    Os Fremen nativos têm de ser tratados. Reúna uma força de ataque para liderar uma varredura através das montanhas. Procurem os Fremen e destruam-nos. Se alguma Casa responder, destrua-a.
     
-    Tanks have been deployed to grind the Fremen beneath their treads. Demonstrate the power of House Harkonnen.
+    Tanques foram implantados para moer os Fremen por baixo das suas pegadas. Demonstrar o poder da Casa Harkonnen.

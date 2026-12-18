@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    A Soviet convoy of Sarin nerve gas has stopped at a riverside outpost for refuelling. This is a perfect opportunity to destroy the Sarin shipment, and remove the Soviet threat in the area.
+    Um comboio soviético de gás nervoso Sarin parou num posto avançado para reabastecimento. Esta é uma oportunidade perfeita para destruir o carregamento Sarin, e remover a ameaça soviética na área.
     
-    Use your forces to destroy the convoy trucks and the base. It is imperative that none of the convoy trucks escape.
+    Use suas forças para destruir os caminhões do comboio e a base. É imperativo que nenhum dos caminhões do comboio escape.
     
-    The Soviets keep their convoy information in their radar center. If a spy was to infiltrate the facility, it may help us locate the convoy escape routes.
+    Os soviéticos mantêm as informações do comboio no centro de radar. Se um espião se infiltrar nas instalações, pode ajudar-nos a localizar as rotas de fuga do comboio.

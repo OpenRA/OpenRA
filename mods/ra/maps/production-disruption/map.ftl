@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The Soviets are constructing a new class of submarine capable of launching sea-to-ground missiles. We don't need to tell you the devastation these could cause.
+    Os soviéticos estão a construir uma nova classe de submarinos capaz de lançar mísseis de mar para terra. Não precisamos de lhe dizer a devastação que isto pode causar.
     
-    Take a small squad of troops and infiltrate their power grid. Once it's down, reinforcements will follow. Then, head north to destroy the sub pen and prevent further construction of these submarines.
+    Pegue um pequeno esquadrão de tropas e infiltre-se em sua rede de energia. Assim que baixar, os reforços seguirão. Daí, dirija - se para o norte, para destruir a subcaneta e impedir a construção destes submarinos.
     
-    If any are built, they must not escape!
+    Se algum for construído, não deve escapar!

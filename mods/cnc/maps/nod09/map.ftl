@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    GDI is attempting to retake Egypt.
+    A GDI está a tentar retomar o Egipto.
     
-    Use every available resource to stop their advance.
+    Use todos os recursos disponíveis para parar seu avanço.
     
-    The local populace has once again sided with GDI forces, so show no mercy to the villagers.
+    A população local voltou a apoiar-se nas forças da GDI, por isso, não tenham piedade dos aldeões.

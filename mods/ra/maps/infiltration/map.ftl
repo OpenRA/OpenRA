@@ -1,2 +1,2 @@
 ## rules.yaml
-briefing = The Soviets are currently developing a new weapon system at a secret research laboratory. This is a reconnaissance mission. Do not engage until we know what we are up against and wait for reinforcements. Our civilian contacts reported a heavily guarded installation under ruthless command.
+briefing = Os soviéticos estão a desenvolver um novo sistema de armas num laboratório de investigação secreto. Esta é uma missão de reconhecimento. Não se engajem até sabermos o que estamos a enfrentar e esperar por reforços. Os nossos contatos civis relataram uma instalação fortemente vigiada sob um comando cruel.

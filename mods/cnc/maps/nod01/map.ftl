@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    In order for the Brotherhood to gain a foothold, we must begin by eliminating certain elements.
+    Para que a Irmandade possa ter uma base, temos de começar por eliminar certos elementos.
     
-    Nikoomba, the nearby village's leader, is one such element.
+    Nikoomba, o líder da aldeia vizinha, é um desses elementos.
     
-    His views and ours do not coincide.
+    Suas opiniões e as nossas não coincidem.
     
-    He and his whole group must be eliminated.
+    Ele e todo o seu grupo têm de ser eliminados.

@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The last of the Soviet Siberian forces have ventured into the icy wastelands, where they have established a base. Destroy their stronghold so our Allied forces can advance unimpeded on their march to Moscow.
+    A última das forças soviéticas siberianas aventurou-se nas terras geladas, onde estabeleceram uma base. Destruam a fortaleza deles para que as nossas forças aliadas possam avançar sem obstáculos na sua marcha para Moscovo.
     
-    The mission is complete when all Soviet forces and structures are destroyed.
+    A missão está completa quando todas as forças e estruturas soviéticas são destruídas.

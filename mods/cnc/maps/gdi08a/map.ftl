@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    UN Sanctions have cut funding to the Global Defense Initiative, leaving field units helpless.
+    As sanções da ONU cortaram o financiamento para a Iniciativa Global de Defesa, deixando as unidades de campo indefesas.
     
-    Use the repair facility to keep your units in the field long enough to destroy the Nod base in the region.
+    Use a instalação de reparo para manter suas unidades no campo o tempo suficiente para destruir a base Nod na região.
     
-    All Nod units and structures must be destroyed.
+    Todas as unidades e estruturas da Nod devem ser destruídas.

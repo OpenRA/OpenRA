@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    A GDI field base is under attack. They have fended off one attack but will not survive another.
+    Uma base de campo GDI está sob ataque. Eles defenderam um ataque, mas não sobreviverão a outro.
     
-    Move to the base, repair the structures, then launch a strike force to destroy the Nod base in the area.
+    Mova-se para a base, conserte as estruturas e depois lance uma força de ataque para destruir a base Nod na área.
     
-    Destroy all Nod units and structures.
+    Destrua todas as unidades e estruturas da Nod.

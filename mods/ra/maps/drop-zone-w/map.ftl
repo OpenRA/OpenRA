@@ -1,2 +1,2 @@
 ## rules.yaml
-actor-lst-name = Naval Mobile HQ
+actor-lst-name = QG móvel naval

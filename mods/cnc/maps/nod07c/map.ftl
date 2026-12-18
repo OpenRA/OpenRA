@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    GDI has left itself open to the deadliest weapon of all: information.
+    A GDI deixou-se aberta à arma mais mortífera de todas: informação.
     
-    Our spies have informed us that a GDI base in your area houses an advanced attack helicopter, the Orca.
+    Os nossos espiões informaram-nos que uma base GDI na sua área abriga um helicóptero de ataque avançado, o Orca.
     
-    Steal this weapon, then fly to the nearby village and destroy it.
+    Roubar esta arma, depois voar para a aldeia vizinha e destruí-la.
     
-    The attack will be blamed on GDI.
+    O ataque será culpa da GDI.

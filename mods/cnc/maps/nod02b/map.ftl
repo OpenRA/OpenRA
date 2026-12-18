@@ -1,2 +1,2 @@
 ## rules.yaml
-briefing = GDI has kept a stranglehold on Egypt for many years. Establish a forward attack base in the region. Begin by selecting your Mobile Construction Vehicle (MCV) and right-clicking on it to enable base construction. This area contains plenty of Tiberium, so establishing a base should be straightforward.
+briefing = A GDI tem mantido um estrangulamento no Egipto durante muitos anos. Estabelecer uma base de ataque na região. Comece selecionando seu Veículo de Construção Móvel (MCV) e clicando com o botão direito nele para permitir a construção de base. Esta área contém abundância de Tibério, por isso estabelecer uma base deve ser simples.

@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing =
-    The Ordos strength grows in the Funeral Plain - reinforcements are pouring in through the Smuggler base.  Strike the base quickly, before fortifications grow too strong.  Destroy the Starport to cut the Ordos off from re-supply, then eradicate the remaining Ordos forces.
+    A força de Ordos cresce na planície funerária - os reforços estão entrando através da base de contrabandistas. Atacar a base rapidamente, antes que as fortificações cresçam muito forte. Destruir o porto espacial para cortar os Ordos fora do reabastecimento, em seguida, erradicar as forças restantes Ordos.
 
-    Objective: Crush all Ordos forces. Good luck.
+    Objetivo: esmagar todas as forças dos Ordos. Boa sorte.

@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    The Soviet Air Force is conducting air raids on a civilian village.
+    A Força Aérea Soviética está a conduzir ataques aéreos numa aldeia civil.
     
-    We must do everything in our power to stop them!
+    Temos de fazer tudo o que estiver ao nosso alcance para os deter!
     
-    Your job is to establish a base on the mainland ASAP. We can prevent the village's destruction by capturing the enemy's Air Force Headquarters. The enemy base is heavily guarded. You won't have time to build a force big enough to overpower the Soviet defenses. Find a way to sneak in!
+    O seu trabalho é estabelecer uma base no continente o mais rápido possível. Podemos evitar a destruição da aldeia capturando o Quartel-General da Força Aérea do inimigo. A base inimiga está fortemente vigiada. Não terá tempo para construir uma força suficientemente grande para dominar as defesas soviéticas. Encontra uma maneira de te infiltrares!
     
-    Good luck, Commander!
+    Boa sorte, Comandante!

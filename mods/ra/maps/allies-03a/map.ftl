@@ -1,16 +1,16 @@
 ## rules.yaml
 briefing = 
     LANDCOM 16 HQS.
-    TOP SECRET.
-    TO: FIELD COMMANDER A9
+    Top Secret.
+    A: COMANDADOR DE CAMPO A9
     
-    INTELLIGENCE RECON SHOWS HEAVY
-    SOVIET MOVEMENT IN YOUR AREA.
-    NEARBY BRIDGES ARE KEY TO SOVIET
-    ADVANCEMENT. DESTROY ALL BRIDGES
-    ASAP. TANYA WILL ASSIST. KEEP HER
-    ALIVE AT ALL COSTS.
+    RECÔNCE DE INTELIGÊNCIA MOSTRA PESO
+    Movimentos sossegados na sua área.
+    Próximos Bridges são a chave para a salvação.
+    Avançar. DESTRUIR TODAS AS PONTES
+    O mais rápido possível. A Tanya vai ajudar. Fica com ela.
+    Vivo a todos os custos.
     
-    CONFIRMATION CODE 1612.
+    CÓDIGO DE CONFIRMAÇÃO 1612.
     
-    TRANSMISSION ENDS.
+    A transmissão termina.

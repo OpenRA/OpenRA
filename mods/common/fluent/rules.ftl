@@ -1,61 +1,61 @@
 ## Shroud
 checkbox-fog-of-war =
-    .label = Fog of War
-    .description = Line of sight is required to view enemy forces
+    .label = Nevoeiro da Guerra
+    .description = A linha de visão é necessária para ver as forças inimigas
 
 checkbox-explored-map =
-    .label = Explored Map
-    .description = Initial map shroud is revealed
+    .label = Mapa Explorado
+    .description = O mapa inicial é revelado
 
 ## DeveloperMode
 checkbox-debug-menu =
-    .label = Cheats
-    .description = Enables cheats and developer commands
+    .label = Fraudes
+    .description = Ativa fraudes e comandos de desenvolvimento
 
 ## CrateSpawner
 checkbox-crates =
-    .label = Crates
-    .description = Collect crates with units to receive random bonuses or penalties
+    .label = Caixas
+    .description = Colete caixas com unidades para receber bônus aleatórios ou penalidades
 
 ## MapBuildRadius
 checkbox-ally-build-radius =
-    .label = Build Off Allies
-    .description = Allows allies to place structures within your build area
+    .label = Compilar os Aliados
+    .description = Permite que os aliados coloquem estruturas dentro de sua área de construção
 
 checkbox-build-radius =
-    .label = Limit Build Area
-    .description = Limits structure placement to areas around Construction Yards
+    .label = Limitar área de compilação
+    .description = Limita a colocação da estrutura em áreas em torno de estaleiros de construção
 
 ## MapOptions
 checkbox-short-game =
-    .label = Short Game
-    .description = Players are defeated when their bases are destroyed
+    .label = Jogo Curto
+    .description = Os jogadores são derrotados quando as suas bases são destruídas
 
 dropdown-tech-level =
-    .label = Tech Level
-    .description = The units and abilities available to players
+    .label = Nível Técnico
+    .description = As unidades e habilidades disponíveis para os jogadores
 
 ## MapOptions
 dropdown-game-speed =
-    .label = Game Speed
-    .description = Controls the rate at which time passes
+    .label = Velocidade do jogo
+    .description = Controla a taxa de passagem do tempo
 
 ## MapStartingLocations
 checkbox-separate-team-spawns =
-    .label = Separate Team Spawns
-    .description = Players without assigned spawn points start as far as possible from enemy players
+    .label = Equipe separada Spawns
+    .description = Jogadores sem pontos de surgimento atribuídos começam o mais longe possível dos jogadores inimigos
 
 ## SpawnStartingUnits
 dropdown-starting-units =
-    .label = Starting Units
-    .description = The units players start with at the beginning of the game
+    .label = Unidades Iniciantes
+    .description = Os jogadores das unidades começam no início do jogo
 
 ## TimeLimitManager
 dropdown-time-limit =
-    .label = Time Limit
-    .description = The player or team with the highest score at the end of this time wins
+    .label = Prazo
+    .description = O jogador ou equipe com a maior pontuação no final deste tempo ganha
 
 ## Tooltip
 label-tooltip-prefix =
-    .ally = Ally
-    .enemy = Enemy
+    .ally = Aliado
+    .enemy = Inimigo

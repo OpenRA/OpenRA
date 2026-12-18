@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    One of Stalin's top atomic strategists, Vladimir Kosygin, wishes to defect. His knowledge of Stalin's atomic strategies is invaluable to us. We will extract him from the Riga compound where he is stationed.
+    Um dos melhores estrategistas atômicos de Stalin, Vladimir Kosygin, deseja desertar. O seu conhecimento das estratégias atómicas de Estaline é inestimável para nós. Vamos extraí-lo do complexo Riga onde ele está estacionado.
     
-    Use a spy to infiltrate the Soviet command center and contact Kosygin. Once he is out of the building, guide him back to your base any way you can.
+    Use um espião para se infiltrar no centro de comando soviético e contacte o Kosygin. Assim que ele sair do edifício, guie-o de volta à sua base da forma que puder.

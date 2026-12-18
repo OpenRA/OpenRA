@@ -1,8 +1,8 @@
 ## rules.yaml
-actor-4tnk-description = Heavy tank
-    with double barreled gun.
+actor-4tnk-description = Tanque pesado
+    com arma de cano duplo.
 
 actor-slav =
-    .name = Black Hand Rifleman
-    .description = Religious loyalist
-    armed with sniper rifle.
+    .name = Rifleman de Mão Negra
+    .description = Lealista religioso
+    Armado com rifle sniper.

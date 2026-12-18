@@ -1,6 +1,6 @@
 ## rules.yaml
 briefing =
-    The Harkonnen have pulled back.  Now is the time for the decisive blow.  Seek out the cowards and turn their retreat into a rout.  Do not let them consolidate their position.  Our most advanced weaponry is at your disposal for this momentous attack.  Build it and use it well.
+    Os Harkonnen recuaram. Agora é a hora do golpe decisivo. Procurem os covardes e transformem o seu retiro numa derrota. Não os deixem consolidar a sua posição. O nosso armamento mais avançado está à sua disposição para este ataque momentâneo. Construa-o e use-o bem.
 
-    Objective: Destroy House Harkonnen.  Good Luck.
+    Objetivo: Destruir a Casa Harkonnen. Boa sorte.
 

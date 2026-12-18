@@ -1,75 +1,75 @@
 ## world
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
+    .hard = Difícil
 
 ## player
 bot-campaign-ai =
-    .name = Campaign Player AI
+    .name = AI do jogador de campanha
 
 ## campaign-rules.yaml
-actor-crate-name = Crate
+actor-crate-name = Caixa
 
 ## campaign-tooltips.yaml
-actor-technology-center-name = Technology Center
+actor-technology-center-name = Centro de Tecnologia
 
 ## allies-05a, allies-05b, allies-05c, negotiations
-actor-prison-name = Prison
+actor-prison-name = Prisão
 
 ## fall-of-greece-1-personal-war, situation-critical
-actor-strategic-bomber-name = Strategic Bomber
+actor-strategic-bomber-name = Bombardeiro Estratégico
 
 ## fall-of-greece-1-personal-war, mousetrap
 actor-stavros-name = Stavros
 
 ## intervention
-actor-air-force-hq-name = Soviet Air Force HQ
-actor-mainland-name = Reach the mainland
-actor-givefix-name = Weapons Factory or Helipad
+actor-air-force-hq-name = QG da Força Aérea Soviética
+actor-mainland-name = Alcançar o continente
+actor-givefix-name = Fábrica de Armas ou Helipad
 
 ## monster-tank-madness
 actor-demitri-name = Dr. Demitri
 
 actor-5tnk =
-    .name = Super Tank
-    .generic-name = Super Tank
+    .name = Super Tanque
+    .generic-name = Super Tanque
 
-actor-5tnk-husk-name = Husk (Super Tank)
+actor-5tnk-husk-name = Carcaça (Super Tank)
 
 ## mousetrap, situation-critical, soviet-07
-actor-gas-name = Gas
+actor-gas-name = Gás
 
 ## sarin-gas-2-down-under
-actor-officer-name = Officer
+actor-officer-name = Oficial
 
 ## sarin-gas-3-controlled-burn
-actor-sarin-processing-plant-name = Sarin Processing Plant
+actor-sarin-processing-plant-name = Planta de Processamento de Sarin
 
 ## siberian-conflict-1-fresh-tracks
-actor-atomic-material-name = Atomic Material
+actor-atomic-material-name = Material atómico
 
 ## situation-critical
-actor-scientist-name = Scientist
+actor-scientist-name = Cientista
 
 ## soviet-soldier-volkov-n-chitzkoi
 actor-afac =
-    .name = Alloy Facility
-    .generic-name = Alloy Facility
+    .name = Facilidade de Ligamento
+    .generic-name = Facilidade de Ligamento
 
 actor-ccen =
-    .name = Control Center
-    .generic-name = Control Center
+    .name = Centro de Controle
+    .generic-name = Centro de Controle
 
-actor-hgun-name = Heavy Turret Prototype
+actor-hgun-name = Protótipo de torreta pesada
 
 actor-zkoi =
     .name = Chitzkoi
-    .generic-name = Cyborg Dog
+    .generic-name = Cão Cyborg
 
 ## situation-critical, soviet-soldier-volkov-n-chitzkoi
 actor-volk-name = Volkov

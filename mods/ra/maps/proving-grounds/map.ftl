@@ -1,10 +1,10 @@
 ## rules.yaml
-actor-ats-name = Advanced Tactical Submarine
+actor-ats-name = Submarino Tático Avançado
 
 ## rules.yaml
 briefing = 
-    Information on our new Advanced Tactical Submarine was leaked to the Allies and they have invaded our territory, determined to stop us. You must destroy them.
+    A informação sobre o nosso novo submarino tático avançado foi divulgada aos aliados e eles invadiram o nosso território, determinado a deter-nos. Você precisa os destruir.
     
-    Regain control of our bases as they are revealed by the signal flares. Do not let any Allied attacks stop you.
+    Recupere o controle das nossas bases como são reveladas pelos sinalizadores. Não deixes que nenhum ataque aliado te impeça.
     
-    We have received word that a detachment of cruisers is on its way here. Once you recover the sub pen, use the new ATS to prevent the cruisers from destroying our operation.
+    Recebemos notícias de que um destacamento de cruzadores está a caminho daqui. Uma vez que você recuperar a base de submarinos, use o novo ATS para evitar que os cruzadores de destruir nossa operação.

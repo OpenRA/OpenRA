@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Soviet activity in Siberia is increasing. A large shipment of atomic material is on its way through this area, and we need it stopped. Destroy all of the Soviet convoy trucks and prevent the Soviets from furthering their atomic testing.
+    A atividade soviética na Sibéria está aumentando. Um grande carregamento de material atómico está a caminho desta área, e precisamos de o parar. Destruir todos os caminhões de comboios soviéticos e impedir os soviéticos de promover seus testes atômicos.
     
-    Be careful of the convoy truck cargo -- atomic material is highly unstable.
+    Cuidado com a carga do caminhão. O material atómico é altamente instável.
     
-    The mission is complete when all the convoy trucks from each convoy have been destroyed.
+    A missão está completa quando todos os comboios de cada comboio foram destruídos.

@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    GDI has established a prison camp, where they are detaining some of the local political leaders.
+    A GDI estabeleceu um campo de prisioneiros, onde estão a deter alguns dos líderes políticos locais.
     
-    Kane wishes to liberate these victims.
+    Kane deseja libertar estas vítimas.
     
-    Destroy the GDI forces and capture the prison, do not destroy it.
+    Destruir as forças GDI e capturar a prisão, não destruí-lo.

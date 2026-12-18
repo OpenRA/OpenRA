@@ -1,32 +1,32 @@
 ## world
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
+    .hard = Difícil
 
 ## player
 bot-campaign-ai =
-    .name = Campaign Player AI
+    .name = AI do jogador de campanha
 
 ## campaign-maprules.yaml
-actor-moneycrate-name = Money Crate
+actor-moneycrate-name = Crate de dinheiro
 
 ## gdi03, gdi07, gdi08a, gdi08b, gdi09, nod03a, nod03b
-actor-hq-description = Provides an overview of the battlefield.
-      Requires power to operate.
+actor-hq-description = Fornece uma visão geral do campo de batalha.
+      Requer energia para funcionar.
 
 ## gdi08a
-actor-c3-name = Farmer Mike
+actor-c3-name = O agricultor Mike
 
 ## gdi08b
-civilian-killed = Civilian killed.
+civilian-killed = Civis mortos.
 
 ## nod01
 actor-c10-name = Nikoomba
 
 ## nod03a, nod03b
-actor-prison-name = Prison
+actor-prison-name = Prisão

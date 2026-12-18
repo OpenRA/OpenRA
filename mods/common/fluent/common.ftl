@@ -1,885 +1,885 @@
 ## Buttons
-button-cancel = Cancel
-button-retry = Retry
-button-back = Back
-button-continue = Continue
-button-quit = Quit
+button-cancel = Cancelar
+button-retry = Tentar novamente
+button-back = Voltar
+button-continue = Continuar
+button-quit = Sair
 
 ## Server Orders
-notification-custom-rules = This map contains custom rules. Game experience may change.
-notification-two-humans-required = This server requires at least two human players to start a match.
-notification-unknown-server-command = Unknown server command: { $command }.
-notification-admin-start-game = Only the host can start the game.
-notification-no-start-until-required-slots-full = Unable to start the game until required slots are full.
-notification-no-start-without-players = Game cannot start without players.
-notification-insufficient-enabled-spawn-points = Unable to start the game until more spawn points are enabled.
-notification-malformed-command = Malformed { $command } command.
-notification-state-unchanged-ready = Cannot change state when marked as ready.
-notification-invalid-faction-selected = Invalid faction selected: { $faction }.
-notification-state-unchanged-game-started = State cannot be changed once the game has started ({ $command }).
-notification-requires-host = Only the host can do that.
-notification-invalid-bot-slot = Cannot add bots to a slot with another client.
-notification-invalid-bot-type = Invalid bot type.
-notification-admin-change-map = Only the host can change the map.
-notification-player-disconnected = { $player } has disconnected.
-notification-team-player-disconnected = { $player } (Team { $team }) has disconnected.
-notification-observer-disconnected = { $player } (Spectator) has disconnected.
-notification-unknown-map = Map was not found on server.
-notification-searching-map = Searching for map on the Resource Center...
-notification-admin-change-configuration = Only the host can change the configuration.
-notification-changed-map = { $player } changed the map to { $map }.
-notification-hidden-map-has-been-previewed = This generated map has been previewed by the admin during creation.
-notification-you-were-kicked = You have been kicked from the server.
-notification-admin-kicked = { $admin } kicked { $player } from the server.
-notification-kicked = { $player } was kicked from the server.
-notification-temp-ban = { $admin } temporarily banned { $player } from the server.
-notification-admin-transfer-admin = Only admins can transfer admin to another player.
-notification-admin-move-spectators = Only the host can move players to spectators.
-notification-empty-slot = No one in that slot.
-notification-move-spectators = { $admin } moved { $player } to spectators.
-notification-nick-changed = { $player } is now known as { $name }.
-notification-player-dropped = A player has been dropped after timing out.
-notification-connection-problems = { $player } is experiencing connection problems.
-notification-timeout-dropped = { $player } has been dropped after timing out.
+notification-custom-rules = Este mapa contém regras personalizadas. A experiência do jogo pode mudar.
+notification-two-humans-required = Este servidor requer pelo menos dois jogadores humanos para iniciar uma partida.
+notification-unknown-server-command = Comando desconhecido do servidor: { $command }.
+notification-admin-start-game = Só o anfitrião pode iniciar a partida.
+notification-no-start-until-required-slots-full = Não foi possível iniciar o jogo até que os slots necessários estejam cheios.
+notification-no-start-without-players = O jogo não pode começar sem os jogadores.
+notification-insufficient-enabled-spawn-points = Ative mais posições iniciais para iniciar a partida.
+notification-malformed-command = Comando inválido: { $command }.
+notification-state-unchanged-ready = Não é possível alterar o estado quando marcado como pronto.
+notification-invalid-faction-selected = Facção inválida selecionada: { $faction }.
+notification-state-unchanged-game-started = O estado não pode ser alterado uma vez iniciado o jogo ({ $command }).
+notification-requires-host = Só o anfitrião pode fazer isso.
+notification-invalid-bot-slot = Não é possível adicionar bots a um slot com outro cliente.
+notification-invalid-bot-type = Tipo de bot inválido.
+notification-admin-change-map = Apenas a máquina pode mudar o mapa.
+notification-player-disconnected = { $player } se desconectou.
+notification-team-player-disconnected = { $player } (Equipe { $team }) foi desconectado.
+notification-observer-disconnected = { $player } se desconectou.
+notification-unknown-map = O mapa não foi encontrado no servidor.
+notification-searching-map = Procurando por mapa no Centro de Recursos...
+notification-admin-change-configuration = Apenas a máquina pode alterar a configuração.
+notification-changed-map = { $player } mudou o mapa para { $map }.
+notification-hidden-map-has-been-previewed = Este mapa gerado foi visualizado pelo administrador durante a criação.
+notification-you-were-kicked = Você foi expulso do servidor.
+notification-admin-kicked = { $admin } expulsou { $player } do servidor.
+notification-kicked = { $player } foi expulso do servidor.
+notification-temp-ban = { $admin } baniu { $player } temporariamente do servidor.
+notification-admin-transfer-admin = Apenas os administradores podem transferir o administrador para outro jogador.
+notification-admin-move-spectators = Apenas o anfitrião pode mover os jogadores para espectadores.
+notification-empty-slot = Ninguém naquela vaga.
+notification-move-spectators = { $admin } moveu { $player } para os espectadores.
+notification-nick-changed = { $player } é agora conhecido como { $name }.
+notification-player-dropped = Um jogador foi largado após o timing.
+notification-connection-problems = { $player } está tendo problemas de conexão.
+notification-timeout-dropped = { $player } perdeu a conexão por tempo limite.
 notification-timeout-dropped-in =
     { $timeout ->
-        [one] { $player } will be dropped in { $timeout } second.
-       *[other] { $player } will be dropped in { $timeout } seconds.
+        [one] { $player } será desconectado em { $timeout } segundo.
+       *[other] { $player } será desconectado em { $timeout } segundos.
     }
-notification-error-game-started = The game has already started.
-notification-requires-password = Server requires a password.
-notification-incorrect-password = Incorrect password.
-notification-incompatible-mod = Server is running an incompatible mod.
-notification-incompatible-version = Server is running an incompatible version.
-notification-incompatible-protocol = Server is running an incompatible protocol.
-notification-you-were-banned = You have been banned from the server.
-notification-you-were-temp-banned = You have been temporarily banned from the server.
-notification-game-full = The game is full.
-notification-new-admin = { $player } is now the admin.
-notification-invalid-configuration-command = Invalid configuration command.
-notification-admin-option = Only the host can set that option.
-notification-error-number-teams = Could not parse the number of teams: { $raw }.
-notification-admin-kick = Only the host can kick players.
-notification-kick-self = The host cannot kick themselves.
-notification-kick-none = No one in that slot.
-notification-no-kick-game-started = Only spectators and defeated players can be kicked after the game has started.
-notification-admin-clear-spawn = Only admins can clear spawn points.
-notification-spawn-occupied = You cannot occupy the same spawn point as another player.
-notification-spawn-locked = The spawn point is locked to another player slot.
-notification-admin-lobby-info = Only the host can set lobby info.
-notification-invalid-lobby-info = Invalid lobby info sent.
-notification-player-color-terrain = Color was adjusted to be less similar to the terrain.
-notification-player-color-player = Color was adjusted to be less similar to another player.
-notification-invalid-player-color = Unable to determine a valid player color. A random color has been selected.
-notification-invalid-error-code = Failed to parse error message.
-notification-master-server-connected = Master server communication established.
-notification-master-server-error = Master server communication failed.
-notification-game-offline = Game has not been advertised online.
-notification-no-port-forward = Server port is not accessible from the internet.
-notification-blacklisted-server-name = Server name contains a blacklisted word.
-notification-requires-authentication = Server requires players to have an OpenRA forum account.
-notification-no-permission-to-join = You do not have permission to join this server.
-notification-slot-closed = Your slot was closed by the host.
+notification-error-game-started = O jogo já começou.
+notification-requires-password = O servidor requer uma senha.
+notification-incorrect-password = Senha incorreta.
+notification-incompatible-mod = O servidor está executando um mod incompatível.
+notification-incompatible-version = O servidor está executando uma versão incompatível.
+notification-incompatible-protocol = O servidor está a executar um protocolo incompatível.
+notification-you-were-banned = Você foi banido do servidor.
+notification-you-were-temp-banned = Você foi temporariamente banido do servidor.
+notification-game-full = O jogo está cheio.
+notification-new-admin = { $player } é agora o administrador.
+notification-invalid-configuration-command = Comando de configuração inválido.
+notification-admin-option = Somente a máquina pode definir essa opção.
+notification-error-number-teams = Não foi possível analisar o número de equipes: { $raw }.
+notification-admin-kick = Só o anfitrião pode expulsar os jogadores.
+notification-kick-self = O anfitrião não pode se expulsar.
+notification-kick-none = Ninguém naquela vaga.
+notification-no-kick-game-started = Apenas espectadores e jogadores derrotados podem ser expulsos após o jogo ter começado.
+notification-admin-clear-spawn = Apenas os administradores podem liberar posições iniciais.
+notification-spawn-occupied = Você não pode ocupar a mesma posição inicial que outro jogador.
+notification-spawn-locked = Esta posição inicial está reservada para outra vaga.
+notification-admin-lobby-info = Só a máquina pode definir as informações do lobby.
+notification-invalid-lobby-info = Informação de lobby inválida enviada.
+notification-player-color-terrain = A cor foi ajustada para ser menos semelhante ao terreno.
+notification-player-color-player = A cor foi ajustada para ser menos semelhante a outro jogador.
+notification-invalid-player-color = Não foi possível determinar uma cor válida do jogador. Foi selecionada uma cor aleatória.
+notification-invalid-error-code = Não foi possível processar a mensagem de erro.
+notification-master-server-connected = Comunicação do servidor principal estabelecida.
+notification-master-server-error = A comunicação do servidor principal falhou.
+notification-game-offline = O jogo não foi anunciado online.
+notification-no-port-forward = A porta do servidor não é acessível a partir da internet.
+notification-blacklisted-server-name = O nome do servidor contém uma palavra na lista negra.
+notification-requires-authentication = O servidor requer que os jogadores tenham uma conta no fórum OpenRA.
+notification-no-permission-to-join = Você não tem permissão para se juntar a este servidor.
+notification-slot-closed = A sua vaga foi fechada pelo anfitrião.
 
 ## ServerOrders, UnitOrders
-notification-joined = { $player } has joined the game.
-notification-lobby-disconnected = { $player } has left.
+notification-joined = { $player } se juntou ao jogo.
+notification-lobby-disconnected = { $player } saiu da sala.
 
 ## UnitOrders
-notification-game-has-started = The game has started.
-notification-game-paused = The game has been paused by { $player }.
-notification-game-unpaused = The game has been un-paused by { $player }.
+notification-game-has-started = O jogo começou.
+notification-game-paused = O jogo foi pausado por { $player }.
+notification-game-unpaused = { $player } retomou a partida.
 
 ## Server
-notification-game-started = Game started.
+notification-game-started = O jogo começou.
 
 ## PlayerMessageTracker
 notification-chat-temp-disabled =
     { $remaining ->
-        [one] Chat is disabled. Please try again in { $remaining } second.
-       *[other] Chat is disabled. Please try again in { $remaining } seconds.
+        [one] Chat desativado. Tente novamente em { $remaining } segundo.
+       *[other] Chat desativado. Tente novamente em { $remaining } segundos.
     }
 
 ## VoteKickTracker
-notification-unable-to-start-a-vote = Unable to start a vote.
-notification-insufficient-votes-to-kick = Insufficient votes to kick player { $kickee }.
-notification-kick-already-voted = You have already voted.
-notification-vote-kick-started = Player { $kicker } has started a vote to kick player { $kickee }.
-notification-vote-kick-in-progress = { $percentage }% of players have voted to kick player { $kickee }.
-notification-vote-kick-ended = Vote to kick player { $kickee } has failed.
+notification-unable-to-start-a-vote = Não foi possível iniciar uma votação.
+notification-insufficient-votes-to-kick = Votos insuficientes para expulsar o jogador { $kickee }.
+notification-kick-already-voted = Já votou.
+notification-vote-kick-started = Jogador { $kicker } começou uma votação para expulsar o jogador { $kickee }.
+notification-vote-kick-in-progress = { $percentage }% dos jogadores votaram para expulsar o jogador { $kickee }.
+notification-vote-kick-ended = A votação para expulsar { $kickee } falhou.
 
 ## ActorEditLogic
-label-duplicate-actor-id = Duplicate Actor ID
-label-actor-id = Enter an Actor ID
-label-actor-owner = Owner
+label-duplicate-actor-id = Identificador do ator duplicado
+label-actor-id = Digite um ID do ator
+label-actor-owner = Proprietário
 
 ## ActorSelectorLogic
-label-actor-type = Type: { $actorType }
+label-actor-type = Tipo: { $actorType }
 
 ## CommonSelectorLogic
 options-common-selector =
-    .search-results = Search Results
-    .all = All
-    .multiple = Multiple
-    .none = None
+    .search-results = Resultados da Pesquisa
+    .all = Tudo
+    .multiple = Múltiplo
+    .none = Nenhum
 
 ## SaveMapLogic
-label-unpacked-map = unpacked
+label-unpacked-map = desembalado
 
 dialog-save-map-failed =
-    .title = Failed to save map
-    .prompt = See debug.log for details.
+    .title = Falha ao salvar o mapa
+    .prompt = Veja debug.log para detalhes.
     .confirm = OK
 
 dialog-overwrite-map-failed =
-    .title = Warning
-    .prompt = By saving you will overwrite
-    an already existing map.
-    .confirm = Save
+    .title = Atenção
+    .prompt = Ao salvar você irá sobrescrever
+    um mapa já existente.
+    .confirm = Salvar
 
 dialog-overwrite-map-outside-edit =
-    .title = Warning
-    .prompt = The map has been edited from outside the editor.
-    By saving you may overwrite progress.
-    .confirm = Save
+    .title = Atenção
+    .prompt = O mapa foi editado de fora do editor.
+    Ao salvar você pode substituir o progresso.
+    .confirm = Salvar
 
-notification-save-current-map = Saved current map.
+notification-save-current-map = O mapa atual foi salvo.
 
 ## GameInfoLogic
 menu-game-info =
-    .objectives = Objectives
-    .briefing = Briefing
-    .options = Options
-    .debug = Cheats
-    .chat = Chat
+    .objectives = Objetivos
+    .briefing = Resumo
+    .options = Opções
+    .debug = Fraudes
+    .chat = Conversar
 
 ## GameInfoObjectivesLogic, GameInfoStatsLogic
-label-mission-in-progress = In progress
-label-mission-accomplished = Accomplished
-label-mission-failed = Failed
+label-mission-in-progress = Em curso
+label-mission-accomplished = Realizado
+label-mission-failed = Falhou
 
 ## GameInfoStatsLogic
-label-mute-player = Mute this player
-label-unmute-player = Unmute this player
-button-kick-player = Kick this player
-button-vote-kick-player = Vote to kick this player
+label-mute-player = Mudar este jogador
+label-unmute-player = Desativar este jogador
+button-kick-player = Expulsar este jogador
+button-vote-kick-player = Vote para expulsar este jogador
 
 dialog-kick =
-    .title = Kick { $player }?
-    .prompt = This player will not be able to rejoin the game.
-    .confirm = Kick
+    .title = Expulsar { $player }?
+    .prompt = Este jogador não será capaz de voltar ao jogo.
+    .confirm = Expulsar
 
 dialog-vote-kick =
-    .title = Vote to kick { $player }?
-    .prompt = This player will not be able to rejoin the game.
+    .title = Vote para expulsar { $player }?
+    .prompt = Este jogador não será capaz de voltar ao jogo.
     .prompt-break-bots =
     { $bots ->
-        [one] Kicking the game admin will also kick 1 bot.
-       *[other] Kicking the game admin will also kick { $bots } bots.
+        [one] Expulsar o administrador do jogo também vai expulsar 1 bot.
+       *[other] Expulsar o administrador do jogo também irá expulsar { $bots } Bots.
     }
-    .vote-start = Start Vote
-    .vote-for = Vote For
-    .vote-against = Vote Against
-    .vote-cancel = Abstain
+    .vote-start = Iniciar a Votação
+    .vote-for = Votação
+    .vote-against = Votar contra
+    .vote-cancel = Abstêm-se
 
-notification-vote-kick-disabled = Vote kick is disabled on this server.
+notification-vote-kick-disabled = Este servidor não permite expulsão por votação.
 
 ## GameTimerLogic
-label-paused = Paused
-label-max-speed = Max Speed
-label-replay-speed = { $percentage }% Speed
-label-replay-complete = { $percentage }% complete
+label-paused = Pausa
+label-max-speed = Velocidade Máxima
+label-replay-speed = Velocidade: { $percentage }%
+label-replay-complete = { $percentage }% completo
 
 ## LobbyLogic, InGameChatLogic
-label-chat-disabled = Chat Disabled
+label-chat-disabled = Bate- papo Desativado
 label-chat-availability =
     { $seconds ->
-        [one] Chat available in { $seconds } second...
-       *[other] Chat available in { $seconds } seconds...
+        [one] Chat disponível em { $seconds } segundo...
+       *[other] Chat disponível em { $seconds } segundos...
     }
 
 ## LobbyLogic, ServerListLogic
-label-bot-player = AI Player
+label-bot-player = Leitor de IA
 
 ## LobbyLogic
 notification-lobby-option = { $name }: { $value }.
-notification-lobby-option-changed = { $name } changed to { $value }.
-notification-map-bots-disabled = Bots have been disabled on this map.
+notification-lobby-option-changed = { $name } alterado para { $value }.
+notification-map-bots-disabled = Os bots foram desativados neste mapa.
 
 ## IngameMenuLogic
 menu-ingame =
-    .leave = Leave
-    .abort = Abort Mission
-    .restart = Restart
-    .surrender = Surrender
-    .load-game = Load Game
-    .save-game = Save Game
-    .music = Music
-    .settings = Settings
-    .return-to-map = Return to map
-    .resume = Resume
-    .save-map = Save Map
-    .exit-map = Exit Map Editor
+    .leave = Sair
+    .abort = Interromper a Missão
+    .restart = Reiniciar
+    .surrender = Rendição
+    .load-game = Carregar jogo
+    .save-game = Salvar jogo
+    .music = Música
+    .settings = Configurações
+    .return-to-map = Voltar ao mapa
+    .resume = Continuar
+    .save-map = Salvar mapa
+    .exit-map = Sair do Editor de Mapas
 
 dialog-leave-mission =
-    .title = Leave Mission
-    .prompt = Leave this game and return to the menu?
-    .confirm = Leave
-    .cancel = Stay
+    .title = Deixar a Missão
+    .prompt = Deixar este jogo e voltar ao menu?
+    .confirm = Sair
+    .cancel = Fica
 
 dialog-restart-mission =
-    .title = Restart
-    .prompt = Are you sure you want to restart?
-    .confirm = Restart
-    .cancel = Stay
+    .title = Reiniciar
+    .prompt = Tem certeza de que deseja reiniciar?
+    .confirm = Reiniciar
+    .cancel = Fica
 
 dialog-surrender =
-    .title = Surrender
-    .prompt = Are you sure you want to surrender?
-    .confirm = Surrender
-    .cancel = Stay
+    .title = Rendição
+    .prompt = Tens a certeza que queres render-te?
+    .confirm = Rendição
+    .cancel = Fica
 
 dialog-error-max-player =
-    .title = Error: Max player count exceeded
-    .prompt = There are too many players defined ({ $players }/{ $max }).
-    .confirm = Back
+    .title = Erro: O número máximo de jogadores foi excedido
+    .prompt = Há muitos jogadores definidos ({ $players }/{ $max }).
+    .confirm = Voltar
 
 dialog-exit-map-editor =
-    .title = Exit Map Editor
-    .prompt-unsaved = Exit and lose all unsaved changes?
-    .prompt-deleted = The map may have been deleted outside the editor
-    .confirm-anyway = Exit anyway
-    .confirm = Exit
+    .title = Sair do Editor de Mapas
+    .prompt-unsaved = Sair e perder todas as mudanças não salvas?
+    .prompt-deleted = O mapa pode ter sido apagado fora do editor
+    .confirm-anyway = Sair de qualquer maneira
+    .confirm = Sair
 
 dialog-play-map-warning =
-    .title = Warning
-    .prompt = The map may have been deleted or contains
-    errors that prevent it from being loaded.
-    .cancel = Okay
+    .title = Atenção
+    .prompt = O mapa pode ter sido apagado ou contém
+    erros que o impedem de ser carregado.
+    .cancel = Está bem
 
 dialog-exit-to-map-editor =
-    .title = Leave Mission
-    .prompt = Leave this game and return to the editor?
-    .confirm = Back To Editor
-    .cancel = Stay
+    .title = Deixar a Missão
+    .prompt = Deixar este jogo e voltar para o editor?
+    .confirm = Voltar ao Editor
+    .cancel = Fica
 
 ## IngamePowerBarLogic
 ## IngamePowerCounterLogic
-label-power-usage = Power Usage: { $usage }/{ $capacity }
-label-infinite-power = Infinite
+label-power-usage = Utilização de Energia: { $usage }/{ $capacity }
+label-infinite-power = Infinito
 
 ## IngameSiloBarLogic
 ## IngameCashCounterLogic
-label-silo-usage = Silo Usage: { $usage }/{ $capacity }
+label-silo-usage = Utilização do Silo: { $usage }/{ $capacity }
 
 ## ObserverShroudSelectorLogic
 options-shroud-selector =
-    .all-players = All Players
-    .disable-shroud = Disable Shroud
-    .other = Other
+    .all-players = Todos os Jogadores
+    .disable-shroud = Desativar o Sudário
+    .other = Outros
 
 ## ObserverStatsLogic
 options-observer-stats =
-    .none = Information: None
-    .basic = Basic
-    .economy = Economy
-    .production = Production
-    .support-powers = Support Powers
-    .combat = Combat
-    .army = Army
-    .earnings-graph = Earnings (graph)
-    .army-graph = Army (graph)
+    .none = Informação: Nenhuma
+    .basic = Básico
+    .economy = Economia
+    .production = Produção
+    .support-powers = Poderes de apoio
+    .combat = Combate
+    .army = Exército
+    .earnings-graph = Lucros (gráfico)
+    .army-graph = Exército (gráfico)
 
 ## WorldTooltipLogic
-label-unrevealed-terrain = Unrevealed Terrain
+label-unrevealed-terrain = Terreno não revelado
 
 ## KickClientLogic
 dialog-kick-client =
-    .prompt = Kick { $player }?
+    .prompt = Expulsar { $player }?
 
 ## KickSpectatorsLogic
 dialog-kick-spectators =
     .prompt =
     { $count ->
-        [one] Are you sure you want to kick one spectator?
-       *[other] Are you sure you want to kick { $count } spectators?
+        [one] Quer expulsar um espectador?
+       *[other] Quer expulsar { $count } espectadores?
     }
 
 ## LobbyLogic
 options-slot-admin =
-    .add-bots = Add
-    .remove-bots = Remove
-    .configure-bots = Configure Bots
-    .teams-count = { $count } Teams
-    .humans-vs-bots = Humans vs Bots
-    .free-for-all = Free for all
-    .configure-teams = Configure Teams
+    .add-bots = Adicionar
+    .remove-bots = Remover
+    .configure-bots = Configurar os Bots
+    .teams-count = { $count } Equipes
+    .humans-vs-bots = Humanos contra Bots
+    .free-for-all = Livre para todos
+    .configure-teams = Configurar as Equipes
 
 ## LobbyLogic, InGameChatLogic
-button-general-chat = All
-button-team-chat = Team
+button-general-chat = Tudo
+button-team-chat = Equipe
 
 ## LobbyOptionsLogic, MissionBrowserLogic
-label-not-available = Not Available
+label-not-available = Não Disponível
 
 ## LobbyUtils
 options-lobby-slot =
-    .slot = Slot
-    .open = Open
-    .closed = Closed
+    .slot = Fenda
+    .open = Abrir
+    .closed = Fechado
     .bots = Bots
-    .bots-disabled = Bots Disabled
+    .bots-disabled = Bots Desabilitados
 
 ## MapPreviewLogic
-label-connecting = Connecting...
-label-downloading-map = Downloading { $size } kB
-label-downloading-map-progress = Downloading { $size } kB ({ $progress }%)
-button-retry-install = Retry Install
-button-retry-search = Retry Search
+label-connecting = Conectando...
+label-downloading-map = Baixando { $size } kB
+label-downloading-map-progress = Baixando { $size } kB ({ $progress }%)
+button-retry-install = Repetir a Instalação
+button-retry-search = Repetir a Pesquisa
 ## also MapChooserLogic
-label-created-by = Created by { $author }
+label-created-by = Criado por { $author }
 
 ## SpawnSelectorTooltipLogic
-label-disabled-spawn = Disabled spawn { $spawn }
-label-available-spawn = Available spawn { $spawn }
-label-spawn-name = Spawn { $spawn }
-label-team-spawn = Team { $team }  Spawn { $spawn }
+label-disabled-spawn = Posição inicial { $spawn } desativada
+label-available-spawn = Posição inicial { $spawn } disponível
+label-spawn-name = Posição inicial { $spawn }
+label-team-spawn = Equipe { $team }  Posição inicial { $spawn }
 
 ## DisplaySettingsLogic
 options-camera =
-    .close = Close
-    .medium = Medium
-    .far = Far
-    .furthest = Furthest
+    .close = Fechar
+    .medium = Médio
+    .far = Longe
+    .furthest = Mais longe
 
 options-display-mode =
-    .windowed = Windowed
-    .legacy-fullscreen = Fullscreen (Legacy)
-    .fullscreen = Fullscreen
+    .windowed = Janela
+    .legacy-fullscreen = Ecrã completo (Legado)
+    .fullscreen = Ecrã completo
 
-label-video-display-index = Display { $number }
+label-video-display-index = Visualização { $number }
 
 options-status-bars =
-    .standard = Standard
-    .show-on-damage = Show On Damage
-    .always-show = Always Show
+    .standard = Padrão
+    .show-on-damage = Mostrar os Danos
+    .always-show = Mostrar Sempre
 
 options-target-lines =
-    .automatic = Automatic
+    .automatic = Automático
     .manual = Manual
-    .disabled = Disabled
+    .disabled = Desativado
 
-checkbox-frame-limiter = Enable Frame Limiter ({ $fps } FPS)
+checkbox-frame-limiter = Limitar taxa de quadros ({ $fps } FPS)
 
 ## HotkeysSettingsLogic
-label-original-notice = The default is "{ $key }"
-label-duplicate-notice = This is already used for "{ $key }" in the { $context } context
-hotkey-context-any = Any
+label-original-notice = O padrão é "{ $key }"
+label-duplicate-notice = Já usado para "{ $key }" no contexto { $context }
+hotkey-context-any = Qualquer
 
 ## GameplaySettingsLogic
 auto-save-interval =
-    .disabled = Disabled
+    .disabled = Desativado
     .options =
         { $seconds ->
-            [one] 1 second
-           *[other] { $seconds } seconds
+            [one] 1 segundo
+           *[other] { $seconds } segundos
         }
     .minute-options =
         { $minutes ->
-            [one] 1 minute
-           *[other] { $minutes } minutes
+            [one] 1 minuto
+           *[other] { $minutes } minutos
         }
 
-auto-save-max-file-number = { $saves } saves
+auto-save-max-file-number = { $saves } jogos salvos
 
 ## InputSettingsLogic
 options-mouse-scroll-type =
-    .disabled = Disabled
-    .standard = Standard
-    .inverted = Inverted
+    .disabled = Desativado
+    .standard = Padrão
+    .inverted = Invertida
     .joystick = Joystick
 
 ## InputSettingsLogic, IntroductionPromptLogic
 options-control-scheme =
-    .classic = Classic
-    .modern = Modern
-    .otherrts = Other RTS
+    .classic = Classico
+    .modern = Moderno
+    .otherrts = Outros RTS
 
 ## SettingsLogic
 dialog-settings-save =
-    .title = Restart Required
-    .prompt = Some changes will not be applied until
-    the game is restarted.
-    .cancel = Continue
+    .title = Reiniciar necessário
+    .prompt = Algumas alterações não serão aplicadas até
+    o jogo é reiniciado.
+    .cancel = Continuar
 
 dialog-settings-restart =
-    .title = Restart Now?
-    .prompt = Some changes will not be applied until
-    the game is restarted. Restart now?
-    .confirm = Restart Now
-    .cancel = Restart Later
+    .title = Reiniciar agora?
+    .prompt = Algumas alterações não serão aplicadas até
+    o jogo é reiniciado. Recomeçar agora?
+    .confirm = Reiniciar agora
+    .cancel = Reiniciar mais tarde
 
 dialog-settings-reset =
-    .title = Reset { $panel }
-    .prompt = Are you sure you want to reset
-    all settings in this panel?
-    .confirm = Reset
-    .cancel = Cancel
+    .title = Redefinir { $panel }
+    .prompt = Tem certeza de que deseja reiniciar
+    todas as configurações neste painel?
+    .confirm = Redefinir
+    .cancel = Cancelar
 
 ## AssetBrowserLogic
-label-all-packages = All Packages
-label-length-in-seconds = { $length } sec
+label-all-packages = Todos os Pacotes
+label-length-in-seconds = { $length } s
 
 ## ConnectionLogic
-label-connecting-to-endpoint = Connecting to { $endpoint }...
-label-could-not-connect-to-target = Could not connect to { $target }
-label-unknown-error = Unknown error
-label-password-required = Password Required
-label-connection-failed = Connection Failed
-notification-mod-switch-failed = Failed to switch mod.
+label-connecting-to-endpoint = Conectando a { $endpoint }...
+label-could-not-connect-to-target = Não foi possível conectar-se a { $target }
+label-unknown-error = Erro desconhecido
+label-password-required = Senha Necessária
+label-connection-failed = Falha na conexão
+notification-mod-switch-failed = Não foi possível mudar de mod.
 
 ## GameSaveBrowserLogic
 dialog-rename-save =
-    .title = Rename Save
-    .prompt = Enter a new file name:
-    .confirm = Rename
+    .title = Renomear jogo salvo
+    .prompt = Digite um novo nome de arquivo:
+    .confirm = Renomear
 
 dialog-delete-save =
-    .title = Delete selected game save?
-    .prompt = Delete '{ $save }'.
-    .confirm = Delete
+    .title = Excluir o jogo selecionado salvar?
+    .prompt = Apagar '{ $save }'.
+    .confirm = Apagar
 
 dialog-delete-all-saves =
-    .title = Delete all game saves?
+    .title = Apagar todas as gravações do jogo?
     .prompt =
     { $count ->
-        [one] Delete { $count } save.
-       *[other] Delete { $count } saves.
+        [one] Excluir { $count } jogo salvo.
+       *[other] Excluir { $count } jogos salvos.
     }
-    .confirm = Delete All
+    .confirm = Apagar Tudo
 
-notification-save-deletion-failed = Failed to delete save file '{ $savePath }'. See the logs for details.
+notification-save-deletion-failed = Não foi possível apagar o jogo salvo '{ $savePath }'. Veja os registros para mais detalhes.
 
 dialog-overwrite-save =
-    .title = Overwrite saved game?
-    .prompt = Overwrite { $file }?
-    .confirm = Overwrite
+    .title = Sobrescrever o jogo salvo?
+    .prompt = Sobrescrever { $file }?
+    .confirm = Sobrescrever
 
 ## MainMenuLogic
-label-loading-news = Loading news
-label-news-retrieval-failed = Failed to retrieve news: { $message }
-label-news-parsing-failed = Failed to parse news: { $message }
-label-author-datetime = by { $author } at { $datetime }
+label-loading-news = Carregando notícias
+label-news-retrieval-failed = Falha ao obter as notícias: { $message }
+label-news-parsing-failed = Não foi possível processar as notícias: { $message }
+label-author-datetime = por { $author } às { $datetime }
 
 ## MapChooserLogic
-label-all-maps = All Maps
-label-no-matches = No matches
+label-all-maps = Todos os Mapas
+label-no-matches = Sem correspondências
 label-player-count =
     { $players ->
-        [one] { $players } Player
-       *[other] { $players } Players
+        [one] { $players } Jogador
+       *[other] { $players } Jogadores
     }
-label-map-size-huge = Huge
-label-map-size-large = Large
-label-map-size-medium = Medium
-label-map-size-small = Small
+label-map-size-huge = Grande
+label-map-size-large = Grande
+label-map-size-medium = Médio
+label-map-size-small = Pequeno
 label-map-searching-count =
     { $count ->
-        [one] Searching the OpenRA Resource Center for { $count } map...
-       *[other] Searching the OpenRA Resource Center for { $count } maps...
+        [one] Pesquisando o Centro de Recursos OpenRA para { $count } mapa...
+       *[other] Pesquisando o Centro de Recursos OpenRA para { $count } mapas...
     }
 label-map-unavailable-count =
     { $count ->
-        [one] { $count } map was not found on the OpenRA Resource Center
-       *[other] { $count } maps were not found on the OpenRA Resource Center
+        [one] { $count } mapa não foi encontrado no OpenRA Resource Center
+       *[other] { $count } mapas não foram encontrados no OpenRA Resource Center
     }
 
-notification-map-deletion-failed = Failed to delete map '{ $map }'. See the debug.log file for details.
+notification-map-deletion-failed = Não foi possível apagar o mapa '{ $map }'. Veja o arquivo debug.log para mais detalhes.
 
 dialog-delete-map =
-    .title = Delete map
-    .prompt = Delete the map '{ $title }'?
-    .confirm = Delete
+    .title = Apagar mapa
+    .prompt = Apagar o mapa '{ $title }'?
+    .confirm = Apagar
 
 dialog-delete-all-maps =
-    .title = Delete maps
-    .prompt = Delete all maps on this page?
-    .confirm = Delete
+    .title = Apagar os mapas
+    .prompt = Excluir todos os mapas nesta página?
+    .confirm = Apagar
 
 options-order-maps =
-    .player-count = Players
-    .title = Title
-    .date = Date
-    .size = Size
+    .player-count = Jogadores
+    .title = Título
+    .date = Data
+    .size = Tamanho
 
-button-mapchooser-system-maps-tab = Official Maps
-button-mapchooser-remote-maps-tab = Server Maps
-button-mapchooser-user-maps-tab = Custom Maps
-button-mapchooser-generated-maps-tab = Generate Map
+button-mapchooser-system-maps-tab = Mapas Oficiais
+button-mapchooser-remote-maps-tab = Mapas do Servidor
+button-mapchooser-user-maps-tab = Mapas Personalizados
+button-mapchooser-generated-maps-tab = Gerar o Mapa
 
 ## MissionBrowserLogic
 dialog-no-video =
-    .title = Video not installed
+    .title = Vídeo não instalado
     .prompt =
-        The game videos can be installed from the
-        "Manage Content" menu.
-    .cancel = Back
+        Os vídeos do jogo podem ser instalados a partir do
+        Menu "Gerenciar Conteúdo".
+    .cancel = Voltar
 
 dialog-cant-play-video =
-    .title = Unable to play video
-    .prompt = Something went wrong during video playback.
-    .cancel = Back
+    .title = Não foi possível reproduzir o vídeo
+    .prompt = Algo correu mal durante a reprodução de vídeo.
+    .cancel = Voltar
 
 ## MusicPlayerLogic
-label-sound-muted = Audio has been muted in settings.
-label-no-song-playing = No song is playing
+label-sound-muted = O áudio foi silenciado nas configurações.
+label-no-song-playing = Nenhuma canção está tocando
 
 ## MuteHotkeyLogic
-label-audio-muted = Audio muted.
-label-audio-unmuted = Audio unmuted.
+label-audio-muted = O áudio está mudo.
+label-audio-unmuted = Áudio não mutado.
 
 ## PlayerProfileLogic
-label-loading-player-profile = Loading player profile...
-label-loading-player-profile-failed = Failed to load player profile.
+label-loading-player-profile = Carregando o perfil do jogador...
+label-loading-player-profile-failed = Falha ao carregar o perfil do jogador.
 
 ## ProductionTooltipLogic, EncyclopediaLogic
-label-requires = Requires { $prerequisites }.
+label-requires = Requer { $prerequisites }.
 
 ## ReplayBrowserLogic
-label-duration = Duration: { $time }
+label-duration = Duração: { $time }
 
 options-replay-type =
-    .singleplayer = Singleplayer
-    .multiplayer = Multiplayer
+    .singleplayer = Um jogador
+    .multiplayer = Multijogador
 
 options-winstate =
-    .victory = Victory
-    .defeat = Defeat
+    .victory = Vitória
+    .defeat = Derrotar
 
 options-save-type =
-    .autosave = Autosave
-    .manual = Manual save
+    .autosave = Salvar automaticamente
+    .manual = Gravação manual
 
 options-replay-date =
-    .today = Today
-    .last-week = Last 7 days
-    .last-fortnight = Last 14 days
-    .last-month = Last 30 days
+    .today = Hoje
+    .last-week = Últimos 7 dias
+    .last-fortnight = Últimos 14 dias
+    .last-month = Últimos 30 dias
 
 options-replay-duration =
-    .very-short = Under 5 min
-    .short = Short (10 min)
-    .medium = Medium (30 min)
-    .long = Long (60+ min)
+    .very-short = Menos de 5 min
+    .short = Curto (10 min)
+    .medium = Médio (30 min)
+    .long = Longo (60+ min)
 
 dialog-rename-replay =
-    .title = Rename Replay
-    .prompt = Enter a new file name:
-    .confirm = Rename
+    .title = Mudar o Nome da Repetição
+    .prompt = Digite um novo nome de arquivo:
+    .confirm = Renomear
 
 dialog-delete-replay =
-    .title = Delete selected replay?
-    .prompt = Delete replay { $replay }?
-    .confirm = Delete
+    .title = Apagar a repetição selecionada?
+    .prompt = Apagar a repetição { $replay }?
+    .confirm = Apagar
 
 dialog-delete-all-replays =
-    .title = Delete all selected replays?
+    .title = Apagar todas as repetições selecionadas?
     .prompt =
     { $count ->
-        [one] Delete { $count } replay.
-       *[other] Delete { $count } replays.
+        [one] Excluir { $count } replay.
+       *[other] Excluir { $count } replays.
     }
-    .confirm = Delete All
+    .confirm = Apagar Tudo
 
-notification-replay-deletion-failed = Failed to delete replay file '{ $file }'. See the debug.log file for details.
+notification-replay-deletion-failed = Não foi possível apagar o arquivo de repetição '{ $file }'. Veja o arquivo debug.log para mais detalhes.
 
 ## ReplayUtils
--incompatible-replay-recorded = It was recorded with
+-incompatible-replay-recorded = Foi salvo com
 
 dialog-incompatible-replay =
-    .title = Incompatible Replay
-    .prompt = Replay metadata could not be read.
+    .title = Repetição Incompatível
+    .prompt = Não foi possível reproduzir metadados.
     .confirm = OK
-    .prompt-unknown-version = { -incompatible-replay-recorded } an unknown version.
-    .prompt-unknown-mod = { -incompatible-replay-recorded } an unknown mod.
-    .prompt-unavailable-mod = { -incompatible-replay-recorded } an unavailable mod: { $mod }.
-    .prompt-incompatible-version = { -incompatible-replay-recorded } an incompatible version:
+    .prompt-unknown-version = { -incompatible-replay-recorded } uma versão desconhecida.
+    .prompt-unknown-mod = { -incompatible-replay-recorded } um mod desconhecido.
+    .prompt-unavailable-mod = { -incompatible-replay-recorded } um mod não disponível: { $mod }.
+    .prompt-incompatible-version = { -incompatible-replay-recorded } Uma versão incompatível:
     { $version }.
-    .prompt-unavailable-map = { -incompatible-replay-recorded } an unavailable map:
+    .prompt-unavailable-map = { -incompatible-replay-recorded } um mapa não disponível:
     { $map }.
 
 # SelectUnitsByTypeHotkeyLogic
-nothing-selected = Nothing selected.
+nothing-selected = Nada selecionado.
 
 ## SelectUnitsByTypeHotkeyLogic, SelectAllUnitsHotkeyLogic
 selected-units-across-screen =
     { $units ->
-        [one] Selected one unit across screen.
-       *[other] Selected { $units } units across screen.
+        [one] Uma unidade selecionada na tela.
+       *[other] { $units } unidades selecionadas na tela.
     }
 
 selected-units-across-map =
     { $units ->
-        [one] Selected one unit across map.
-       *[other] Selected { $units } units across map.
+        [one] Uma unidade selecionada no mapa.
+       *[other] { $units } unidades selecionadas no mapa.
     }
 
 ## ServerCreationLogic
-label-internet-server-nat-A = Internet Server (UPnP/NAT-PMP
-label-internet-server-nat-B-enabled = Enabled
-label-internet-server-nat-B-not-supported = Not Supported
-label-internet-server-nat-B-disabled = Disabled
+label-internet-server-nat-A = Servidor de Internet (UPnP/NAT- PMP
+label-internet-server-nat-B-enabled = Ativado
+label-internet-server-nat-B-not-supported = Não Suportado
+label-internet-server-nat-B-disabled = Desativado
 label-internet-server-nat-C = ):
 
-label-local-server = Local Server:
+label-local-server = Servidor local:
 
 dialog-server-creation-failed =
-    .prompt = Could not listen on port { $port }.
-    .prompt-port-used = Check if the port is already being used.
-    .prompt-error = Error is: "{ $message }" ({ $code }).
-    .title = Server Creation Failed
-    .cancel = Back
+    .prompt = Não foi possível abrir a porta { $port }.
+    .prompt-port-used = Verifique se a porta já está sendo usada.
+    .prompt-error = Erro é: "{ $message }" ({ $code }).
+    .title = Falha na criação do servidor
+    .cancel = Voltar
 
 ## ServerListLogic
 label-players-online-count =
     { $players ->
-        [one] { $players } Player Online
-       *[other] { $players } Players Online
+        [one] { $players } Jogador Online
+       *[other] { $players } Jogadores Online
     }
 
-label-search-status-failed = Failed to query server list.
-label-search-status-no-games = No games found. Try changing filters.
-label-no-server-selected = No Server Selected
+label-search-status-failed = Não foi possível consultar a lista de servidores.
+label-search-status-no-games = Não foram encontrados jogos. Tenta mudar os filtros.
+label-no-server-selected = Nenhum Servidor Selecionado
 
-label-map-status-searching = Searching...
-label-map-classification-unknown = Unknown Map
+label-map-status-searching = A procurar...
+label-map-classification-unknown = Mapa Desconhecido
 
 label-players-count =
     { $players ->
-        [0] No Players
-        [one] One Player
-       *[other] { $players } Players
+        [0] Sem Jogadores
+        [one] Um Jogador
+       *[other] { $players } Jogadores
     }
 
 label-bots-count =
     { $bots ->
-        [0] No Bots
-        [one] One Bot
+        [0] Sem Bots
+        [one] Um Bot
        *[other] { $bots } Bots
     }
 
 ## ServerListLogic, ReplayBrowserLogic, ObserverShroudSelectorLogic
-label-players = Players
+label-players = Jogadores
 
 ## ServerListLogic, GameInfoStatsLogic
-label-spectators = Spectators
+label-spectators = Espectadores
 label-spectators-count =
     { $spectators ->
-        [0] No Spectators
-        [one] One Spectator
-       *[other] { $spectators } Spectators
+        [0] Sem Espectadores
+        [one] Um Espectador
+       *[other] { $spectators } Espectadores
     }
 
 ## ServerlistLogic, GameInfoStatsLogic, ObserverShroudSelectorLogic, ReplayBrowserLogic
-label-team-name = Team { $team }
-label-no-team = No Team
+label-team-name = Equipe { $team }
+label-no-team = Sem Equipe
 
-label-playing = Playing
-label-waiting = Waiting
+label-playing = Reproduzindo
+label-waiting = Esperando
 
 label-other-players-count =
     { $players ->
-        [one] One other player
-       *[other] { $players } other players
+        [one] Um outro jogador
+       *[other] { $players } outros jogadores
     }
 
 label-in-progress-for =
     { $minutes ->
-        [0] In progress for less than a minute.
-        [one] In progress for { $minutes } minute.
-       *[other] In progress for { $minutes } minutes.
+        [0] Em progresso por menos de um minuto.
+        [one] Em curso para { $minutes } Um minuto.
+       *[other] Em curso para { $minutes } minutos.
     }
 
-label-password-protected = Password protected
-label-waiting-for-players = Waiting for players
-label-server-shutting-down = Server shutting down
-label-unknown-server-state = Unknown server state
+label-password-protected = Protegido por senha
+label-waiting-for-players = À espera de jogadores
+label-server-shutting-down = Servidor desligando
+label-unknown-server-state = Estado desconhecido do servidor
 
 ## Game
-notification-saved-screenshot = Saved screenshot { $filename }
+notification-saved-screenshot = Imagem salva { $filename }
 
 ## ChatCommands
-notification-invalid-command = { $name } is not a valid command.
+notification-invalid-command = { $name } não é um comando válido.
 
 ## DebugMenuLogic
-tooltip-debug-command = Cheat command: { $command }
+tooltip-debug-command = Comando de trapaça: { $command }
 
 ## DebugVisualizationCommands
-description-combat-geometry = toggles combat geometry overlay.
-description-render-geometry = toggles render geometry overlay.
-description-screen-map-overlay = toggles screen map overlay.
-description-depth-buffer = toggles depth buffer overlay.
-description-actor-tags-overlay = toggles actor tags overlay.
+description-combat-geometry = comuta a sobreposição da geometria de combate.
+description-render-geometry = comuta para renderizar sobreposição de geometria.
+description-screen-map-overlay = comuta a sobreposição do mapa do tela.
+description-depth-buffer = desativa a sobreposição do buffer de profundidade.
+description-actor-tags-overlay = comuta a sobreposição das etiquetas do ator.
 
 ## DevCommands
-notification-invalid-cash-amount = Invalid cash amount.
-description-toggle-visibility = toggles visibility checks and minimap.
-description-give-cash = gives the default or specified amount of money.
-description-give-cash-all = gives the default or specified amount of money to all players and AI.
-description-instant-building = toggles instant building.
-description-build-anywhere = toggles the ability to build anywhere.
-description-unlimited-power = toggles infinite power.
-description-enable-tech = toggles the ability to build everything.
-description-fast-charge = toggles near-instant support power charging.
-description-dev-cheat-all = toggles all cheats and gives you some cash for your trouble.
-description-dev-crash = crashes the game.
-description-levelup-actor = adds a specified number of levels to the selected actors.
-description-player-experience = adds a specified amount of player experience to the local player.
-description-power-outage = causes a 5-second power outage for the local player.
-description-grow-resources = grows resources on the map.
-description-clear-shroud = reveals the entire map.
-description-reset-shroud = hides the entire map.
-description-heal-selected-actors = heals selected actors.
-description-kill-selected-actors = kills selected actors.
-description-dispose-selected-actors = disposes selected actors.
+notification-invalid-cash-amount = Montante em dinheiro inválido.
+description-toggle-visibility = comuta as verificações de visibilidade e o minimap.
+description-give-cash = dá o valor padrão ou especificado de dinheiro.
+description-give-cash-all = dá a quantidade padrão ou especificada de dinheiro para todos os jogadores e IA.
+description-instant-building = alterna o edifício instantâneo.
+description-build-anywhere = comuta a capacidade de construir em qualquer lugar.
+description-unlimited-power = comuta o poder infinito.
+description-enable-tech = desativa a capacidade de construir tudo.
+description-fast-charge = alternâncias quase instantâneas de carga de energia de suporte.
+description-dev-cheat-all = Alterna todos os batoteiros e dá-lhe algum dinheiro para o seu problema.
+description-dev-crash = Estraga o jogo.
+description-levelup-actor = adiciona um número específico de níveis aos atores selecionados.
+description-player-experience = adiciona uma quantidade especificada de experiência do jogador ao jogador local.
+description-power-outage = causa uma queda de 5 segundos para o jogador local.
+description-grow-resources = cresce recursos no mapa.
+description-clear-shroud = revela todo o mapa.
+description-reset-shroud = esconde o mapa inteiro.
+description-heal-selected-actors = cura os actores selecionados.
+description-kill-selected-actors = mata actores selecionados.
+description-dispose-selected-actors = Disponibiliza os actores selecionados.
 
 ## DevCommands, DebugVisualizationCommands, CustomTerrainDebugOverlay, ActorMapOverlay, CellTriggerOverlay, ExitsDebugOverlayManager, HierarchicalPathFinderOverlay, PathFinderOverlay, TerrainGeometryOverlay
-notification-cheats-disabled = Cheats are disabled.
+notification-cheats-disabled = As fraudes estão desativadas.
 
 ## HelpCommands
-notification-available-commands = Here are the available commands:
-description-no-description = no description available.
-description-help-description = provides useful info about various commands.
+notification-available-commands = Aqui estão os comandos disponíveis:
+description-no-description = Nenhuma descrição disponível.
+description-help-description = fornece informações úteis sobre vários comandos.
 
 ## PlayerCommands
-description-pause-description = pause or unpause the game.
-description-surrender-description = self-destruct everything and lose the game.
+description-pause-description = pause ou despause o jogo.
+description-surrender-description = autodestruir tudo e perder o jogo.
 
 ## DeveloperMode, GainsExperience, PowerManager
-notification-cheat-used = Cheat used: { $cheat } by { $player }{ $suffix }.
+notification-cheat-used = Trapaça usada: { $cheat } por { $player }{ $suffix }.
 
 ## DeveloperMode, DebugVisualizationCommands, CustomTerrainDebugOverlay, ActorMapOverlay, CellTriggerOverlay, ExitsDebugOverlayManager, HierarchicalPathFinderOverlay, PathFinderOverlay, TerrainGeometryOverlay
-notification-cheat-enabled = Cheat enabled: { $cheat } by { $player }.
-notification-cheat-disabled = Cheat disabled: { $cheat } by { $player }.
+notification-cheat-enabled = Trapaça ativada: { $cheat } por { $player }.
+notification-cheat-disabled = Trapaça desativada: { $cheat } por { $player }.
 
 ## CustomTerrainDebugOverlay
-description-custom-terrain-debug-overlay = toggles the custom terrain debug overlay.
+description-custom-terrain-debug-overlay = comuta a sobreposição de depuração personalizada do terreno.
 
 ## CellTriggerOverlay
-description-cell-triggers-overlay = toggles the script triggers overlay.
+description-cell-triggers-overlay = comuta o script ativa a sobreposição.
 
 ## HierarchicalPathFinderOverlay
-description-hpf-debug-overlay = toggles the hierarchical pathfinder overlay.
+description-hpf-debug-overlay = desativa a sobreposição hierárquica do localizador de caminhos.
 
 ## PathFinderOverlay
-description-path-debug-overlay = toggles a visualization of path searching.
+description-path-debug-overlay = comuta uma visualização da busca de caminhos.
 
 ## TerrainGeometryOverlay
-description-terrain-geometry-overlay = toggles the terrain geometry overlay.
+description-terrain-geometry-overlay = desativa a sobreposição da geometria do terreno.
 
 ## ActorMapOverlay
-description-actor-map-overlay = toggles the actor map overlay.
+description-actor-map-overlay = comuta a sobreposição do mapa do ator.
 
 ## MapOptions, MissionBrowserLogic
 options-game-speed =
-    .slowest = Slowest
-    .slower = Slower
+    .slowest = Mais lento
+    .slower = Mais lento
     .normal = Normal
-    .fast = Fast
-    .faster = Faster
-    .fastest = Fastest
+    .fast = Rápido
+    .faster = Mais rápido
+    .fastest = Mais rápido
 
 ## TimeLimitManager
 options-time-limit =
-    .no-limit = No limit
+    .no-limit = Sem limite
     .options =
         { $minutes ->
-            [one] { $minutes } minute
-           *[other] { $minutes } minutes
+            [one] { $minutes } minuto
+           *[other] { $minutes } minutos
         }
 
-notification-time-limit-expired = Time limit has expired.
+notification-time-limit-expired = O prazo expirou.
 
 ## EditorActorBrush
-notification-added-actor = Added { $name } ({ $id })
+notification-added-actor = Adicionado { $name } ({ $id })
 
 ## EditorCopyPasteBrush
-notification-copied-tiles = Copied { $tiles } tiles
-notification-copied-actors = Copied { $actors } actors
-notification-copied-tiles-actors = Copied { $tiles } tiles and { $actors } actors
+notification-copied-tiles = Copiado { $tiles } blocos
+notification-copied-actors = Copiado { $actors } atores
+notification-copied-tiles-actors = Copiado { $tiles } peças e { $actors } atores
 
 ## EditorDefaultBrush
-notification-selected-area = Selected area { $x },{ $y } ({ $width },{ $height })
-notification-removed-area = Removed area { $x },{ $y } ({ $width },{ $height })
-notification-selected-actor = Selected actor { $id }
-notification-cleared-selection = Cleared selection
-notification-removed-actor = Removed { $name } ({ $id })
-notification-removed-resource = Removed { $type }
-notification-moved-actor = Moved { $id } from { $x1 },{ $y1 } to { $x2 },{ $y2 }
+notification-selected-area = Área selecionada { $x },{ $y } ({ $width },{ $height })
+notification-removed-area = Área removida { $x },{ $y } ({ $width },{ $height })
+notification-selected-actor = Ator selecionado { $id }
+notification-cleared-selection = Seleção compensada
+notification-removed-actor = Removido { $name } ({ $id })
+notification-removed-resource = Removido { $type }
+notification-moved-actor = Movido { $id } de { $x1 },{ $y1 } para { $x2 },{ $y2 }
 
 ## EditorResourceBrush
 notification-added-resource =
     { $count ->
-       [one] Added one cell of { $type }
-      *[other] Added { $count } cells of { $type }
+       [one] Adicionado uma célula de { $type }
+      *[other] Adicionado { $count } Células de { $type }
     }
 
 ## EditorTileBrush
-notification-added-tile = Added tile { $id }
-notification-filled-tile = Filled with tile { $id }
+notification-added-tile = Adicionado ladrilho { $id }
+notification-filled-tile = Cheio de azulejos { $id }
 
 ## EditorMarkerLayerBrush
 notification-added-marker-tiles-markers =
-    .red = red
-    .orange = orange
-    .yellow = yellow
-    .green = green
-    .cyan = cyan
-    .blue = blue
-    .purple = purple
+    .red = vermelho
+    .orange = laranja
+    .yellow = amarelo
+    .green = Verde
+    .cyan = ciano
+    .blue = azul
+    .purple = roxo
     .magenta = magenta
 notification-added-marker-tiles =
     { $count ->
-       [one] Added { $type } marker tile
-      *[other] Added { $count } { $type } marker tiles
+       [one] Adicionado { $type } ladrilho marcador
+      *[other] Adicionado { $count } { $type } ladrilhos de marcadores
     }
 notification-removed-marker-tiles =
     { $count ->
-       [one] Removed marker tile
-      *[other] Removed { $count } marker tiles
+       [one] Tile de marcadores removido
+      *[other] Removido { $count } ladrilhos de marcadores
     }
 notification-cleared-selected-marker-tiles =
     { $count ->
-       [one] Cleared { $type } marker tile
-      *[other] Cleared { $count } { $type } marker tiles
+       [one] Compensado { $type } ladrilho marcador
+      *[other] Compensado { $count } { $type } ladrilhos de marcadores
     }
-notification-cleared-all-marker-tiles = Cleared { $count } marker tiles
+notification-cleared-all-marker-tiles = Compensado { $count } ladrilhos de marcadores
 
 ## EditorActionManager
-notification-opened = Opened
+notification-opened = Aberto
 
 ## MapOverlaysLogic
 mirror-mode =
-    .none = None
-    .flip = Flip
-    .rotate = Rotate
+    .none = Nenhum
+    .flip = Inverter
+    .rotate = Rodar
 
 ## ActorEditLogic
-notification-edited-actor = Edited { $name } ({ $id })
-notification-edited-actor-id = Edited { $name } ({ $old-id }-> { $new-id })
+notification-edited-actor = Editada { $name } ({ $id })
+notification-edited-actor-id = Editada { $name } ({ $old-id }-> { $new-id })
 
 ## ConquestVictoryConditions, StrategicVictoryConditions
-notification-player-is-victorious = { $player } is victorious.
-notification-player-is-defeated = { $player } is defeated.
+notification-player-is-victorious = { $player } venceu.
+notification-player-is-defeated = { $player } foi derrotado.
 
 ## OrderManager
-notification-desync-compare-logs = Out of sync in frame { $frame }.
-    Compare syncreport.log with other players.
+notification-desync-compare-logs = Fora de sincronia no quadro { $frame }.
+    Compare o syncreport.log com outros jogadores.
 
 ## WidgetUtils
-label-win-state-won = Won
-label-win-state-lost = Lost
-label-client-state-disconnected = Gone
+label-win-state-won = Vencedo
+label-win-state-lost = Perdido
+label-client-state-disconnected = Foi-se
 
 ## Player
 enumerated-bot-name =
@@ -894,17 +894,17 @@ keycode-modifier =
     .ctrl = Ctrl
     .meta = Meta
     .cmd = Cmd
-    .shift = Shift
-    .none = None
+    .shift = Deslocar
+    .none = Nenhum
 
 ## KeycodeExts
 keycode =
-    .unknown = Undefined
-    .return = Return
-    .escape = Escape
+    .unknown = Indefinida
+    .return = Retorno
+    .escape = Escapar
     .backspace = Backspace
-    .tab = Tab
-    .space = Space
+    .tab = Página
+    .space = Espaço
     .exclaim = !
     .quotedbl = "
     .hash = #
@@ -983,38 +983,38 @@ keycode =
     .f11 = F11
     .f12 = F12
     .printscreen = PrintScreen
-    .scrolllock = ScrollLock
-    .pause = Pause
-    .insert = Insert
-    .home = Home
+    .scrolllock = Deslocar-se
+    .pause = Pausa
+    .insert = Inserir
+    .home = Principal
     .pageup = PageUp
-    .delete = Delete
-    .end = End
+    .delete = Apagar
+    .end = Fim
     .pagedown = PageDown
-    .right = Right
-    .left = Left
-    .down = Down
-    .up = Up
+    .right = Certo
+    .left = Esquerda
+    .down = Descer
+    .up = Subir
     .numlockclear = Numlock
-    .kp_divide = Keypad /
-    .kp_multiply = Keypad *
-    .kp_minus = Keypad -
-    .kp_plus = Keypad +
-    .kp_enter = Keypad Enter
-    .kp_1 = Keypad 1
-    .kp_2 = Keypad 2
-    .kp_3 = Keypad 3
-    .kp_4 = Keypad 4
-    .kp_5 = Keypad 5
-    .kp_6 = Keypad 6
-    .kp_7 = Keypad 7
-    .kp_8 = Keypad 8
-    .kp_9 = Keypad 9
-    .kp_0 = Keypad 0
-    .kp_period = Keypad .
-    .application = Application
-    .power = Power
-    .kp_equals = Keypad =
+    .kp_divide = Teclado /
+    .kp_multiply = Teclado *
+    .kp_minus = Teclado -
+    .kp_plus = Teclado +
+    .kp_enter = Teclado Enter
+    .kp_1 = Teclado 1
+    .kp_2 = Teclado 2
+    .kp_3 = Teclado 3
+    .kp_4 = Teclado 4
+    .kp_5 = Teclado 5
+    .kp_6 = Teclado 6
+    .kp_7 = Teclado 7
+    .kp_8 = Teclado 8
+    .kp_9 = Teclado 9
+    .kp_0 = Teclado 0
+    .kp_period = Teclado.
+    .application = Aplicação
+    .power = Energia
+    .kp_equals = Teclado =
     .f13 = F13
     .f14 = F14
     .f15 = F15
@@ -1027,127 +1027,127 @@ keycode =
     .f22 = F22
     .f23 = F23
     .f24 = F24
-    .execute = Execute
-    .help = Help
+    .execute = Executar
+    .help = Ajuda
     .menu = Menu
-    .select = Select
-    .stop = Stop
-    .again = Again
-    .undo = Undo
-    .cut = Cut
-    .copy = Copy
-    .paste = Paste
-    .find = Find
-    .mute = Mute
+    .select = Selecionar
+    .stop = Parar
+    .again = Outra vez
+    .undo = Desfazer
+    .cut = Cortar
+    .copy = Copiar
+    .paste = Colar
+    .find = Procurar
+    .mute = Mudo
     .volumeup = VolumeUp
     .volumedown = VolumeDown
-    .kp_comma = Keypad ,
-    .kp_equalsas400 = Keypad (AS400)
+    .kp_comma = Teclado,
+    .kp_equalsas400 = Teclado (AS400)
     .alterase = AltErase
     .sysreq = SysReq
-    .cancel = Cancel
-    .clear = Clear
-    .prior = Prior
-    .return2 = Return
-    .separator = Separator
-    .out = Out
+    .cancel = Cancelar
+    .clear = Limpar
+    .prior = Anterior
+    .return2 = Retorno
+    .separator = Separador
+    .out = Sair
     .oper = Oper
-    .clearagain = Clear / Again
+    .clearagain = Limpar / Novamente
     .crsel = CrSel
     .exsel = ExSel
-    .kp_00 = Keypad 00
-    .kp_000 = Keypad 000
-    .thousandsseparator = ThousandsSeparator
-    .decimalseparator = DecimalSeparator
-    .currencyunit = CurrencyUnit
-    .currencysubunit = CurrencySubUnit
-    .kp_leftparen = Keypad (
-    .kp_rightparen = Keypad )
-    .kp_leftbrace = Keypad {"{"}
-    .kp_rightbrace = Keypad {"}"}
-    .kp_tab = Keypad Tab
-    .kp_backspace = Keypad Backspace
-    .kp_a = Keypad A
-    .kp_b = Keypad B
-    .kp_c = Keypad C
-    .kp_d = Keypad D
-    .kp_e = Keypad E
-    .kp_f = Keypad F
-    .kp_xor = Keypad XOR
-    .kp_power = Keypad ^
-    .kp_percent = Keypad %
-    .kp_less = Keypad <
-    .kp_greater = Keypad >
-    .kp_ampersand = Keypad &
-    .kp_dblampersand = Keypad &&
-    .kp_verticalbar = Keypad |
-    .kp_dblverticalbar = Keypad ||
-    .kp_colon = Keypad :
-    .kp_hash = Keypad #
-    .kp_space = Keypad Space
-    .kp_at = Keypad @
-    .kp_exclam = Keypad !
-    .kp_memstore = Keypad MemStore
+    .kp_00 = Teclado 00
+    .kp_000 = Teclado 000
+    .thousandsseparator = Separador de Milhares
+    .decimalseparator = Separador Decimal
+    .currencyunit = MoedaUnit
+    .currencysubunit = MoedaSubUnit
+    .kp_leftparen = Teclado (
+    .kp_rightparen = Teclado )
+    .kp_leftbrace = Teclado numérico {"{"}
+    .kp_rightbrace = Teclado numérico {"}"}
+    .kp_tab = Página do Teclado
+    .kp_backspace = Espaço de Volta do Teclado
+    .kp_a = Teclado A
+    .kp_b = Teclado B
+    .kp_c = Teclado C
+    .kp_d = Teclado D
+    .kp_e = Teclado E
+    .kp_f = Teclado F
+    .kp_xor = Teclado XOR
+    .kp_power = Teclado^
+    .kp_percent = Teclado %
+    .kp_less = Teclado <
+    .kp_greater = Teclado >
+    .kp_ampersand = Teclado &
+    .kp_dblampersand = Teclado &&
+    .kp_verticalbar = Teclado
+    .kp_dblverticalbar = Teclado
+    .kp_colon = Teclado :
+    .kp_hash = Teclado #
+    .kp_space = Espaço de teclado
+    .kp_at = Teclado @
+    .kp_exclam = Teclado!
+    .kp_memstore = MemStore
     .kp_memrecall = Keypad MemRecall
-    .kp_memclear = Keypad MemClear
-    .kp_memadd = Keypad MemAdd
-    .kp_memsubtract = Keypad MemSubtract
-    .kp_memmultiply = Keypad MemMultiply
-    .kp_memdivide = Keypad MemDivide
-    .kp_plusminus = Keypad +/-
-    .kp_clear = Keypad Clear
-    .kp_clearentry = Keypad ClearEntry
-    .kp_binary = Keypad Binary
-    .kp_octal = Keypad Octal
-    .kp_decimal = Keypad Decimal
-    .kp_hexadecimal = Keypad Hexadecimal
-    .lctrl = Left Ctrl
-    .lshift = Left Shift
-    .lalt = Left Alt
-    .lgui = Left GUI
-    .rctrl = Right Ctrl
-    .rshift = Right Shift
-    .ralt = Right Alt
-    .rgui = Right GUI
-    .mode = ModeSwitch
-    .audionext = AudioNext
+    .kp_memclear = MemClear do Teclado
+    .kp_memadd = MemAdicionar Teclado
+    .kp_memsubtract = Subtrair o Teclado Mem
+    .kp_memmultiply = MemMultiply
+    .kp_memdivide = Teclado MemDivide
+    .kp_plusminus = Teclado +/-
+    .kp_clear = Teclado Limpar
+    .kp_clearentry = Teclado LimparEntry
+    .kp_binary = Binário do Teclado
+    .kp_octal = Octal do Teclado
+    .kp_decimal = Teclado Decimal
+    .kp_hexadecimal = Teclado Hexadecimal
+    .lctrl = Ctrl Esquerda
+    .lshift = Deslocamento da Esquerda
+    .lalt = Alt Esquerda
+    .lgui = GUI esquerda
+    .rctrl = Ctrl Direita
+    .rshift = Deslocamento da Direita
+    .ralt = Alt à Direita
+    .rgui = Interface gráfica direita
+    .mode = ModoSwitch
+    .audionext = ÁudioSeguinte
     .audioprev = AudioPrev
     .audiostop = AudioStop
-    .audioplay = AudioPlay
+    .audioplay = Reprodução de Áudio
     .audiomute = AudioMute
     .mediaselect = MediaSelect
     .www = WWW
-    .mail = Mail
-    .calculator = Calculator
-    .computer = Computer
-    .ac_search = AC Search
-    .ac_home = AC Home
-    .ac_back = AC Back
-    .ac_forward = AC Forward
-    .ac_stop = AC Stop
-    .ac_refresh = AC Refresh
-    .ac_bookmarks = AC Bookmarks
-    .brightnessdown = BrightnessDown
-    .brightnessup = BrightnessUp
+    .mail = Correio
+    .calculator = Calculadora
+    .computer = Computador
+    .ac_search = Pesquisa AC
+    .ac_home = AC Principal
+    .ac_back = AC Voltar
+    .ac_forward = AC Avançar
+    .ac_stop = Parada AC
+    .ac_refresh = Atualizar AC
+    .ac_bookmarks = Favoritos AC
+    .brightnessdown = BrilhoAbaixo
+    .brightnessup = BrilhoCima
     .displayswitch = DisplaySwitch
     .kbdillumtoggle = KBDIllumToggle
     .kbdillumdown = KBDIllumDown
-    .kbdillumup = KBDIllumUp
-    .eject = Eject
-    .sleep = Sleep
+    .kbdillumup = KBDIlumUp
+    .eject = Ejetar
+    .sleep = Dormir
     .mouse4 = Mouse 4
     .mouse5 = Mouse 5
 
 ## MapGeneratorToolLogic
-notification-map-generator-generated = Generated using { $name }
+notification-map-generator-generated = Gerado usando { $name }
 
 dialog-notification-map-generator-failed =
-    .title = Map generation failed
-    .prompt = See debug.log for details.
-    .cancel = Dismiss
+    .title = A geração do mapa falhou
+    .prompt = Veja debug.log para detalhes.
+    .cancel = Demitir
 
 ## EditorTilingPathBrush
-notification-tiling-path-started = Started tiling path
-notification-tiling-path-updated = Updated tiling path
-notification-tiling-path-reset = Discarded tiling path
-notification-tiling-path-painted = Painted tiling path
+notification-tiling-path-started = Iniciada a localização do tiling
+notification-tiling-path-updated = Caminho atualizado para o tiling
+notification-tiling-path-reset = Caminho de revestimento descartado
+notification-tiling-path-painted = Caminho de revestimento pintado

@@ -1,46 +1,46 @@
 ## modcontent|content.yaml
-label-content-panel-title = Manage Content
-label-package-template-required = Required
-button-package-template-download = Download
-label-package-template-installed = Installed
-label-package-template-requires-source = Requires Disc
-button-content-panel-check-source = Detect Disc or Installation
-label-source-tooltip-description = Content available from:
-button-package-download-panel-retry = Retry
-label-content-prompt-panel-title = Install Content
-button-content-prompt-panel-advanced = Advanced Install
-button-content-prompt-panel-quick = Quick Install
+label-content-panel-title = Gerenciar conteúdo
+label-package-template-required = Necessário
+button-package-template-download = Baixar
+label-package-template-installed = Instalado
+label-package-template-requires-source = Requer disco
+button-content-panel-check-source = Detectar o Disco ou Instalação
+label-source-tooltip-description = Conteúdo disponível em:
+button-package-download-panel-retry = Tentar novamente
+label-content-prompt-panel-title = Instalar conteúdo
+button-content-prompt-panel-advanced = Instalação Avançada
+button-content-prompt-panel-quick = Instalação Rápida
 
 ## DownloadPackageLogic
-label-downloading = Downloading { $title }
-label-fetching-mirror-list = Fetching list of mirrors...
-label-downloading-from = Downloading from { $host } { $received } { $suffix }
-label-downloading-from-progress = Downloading from { $host } { $received } / { $total } { $suffix } ({ $progress }%)
-label-unknown-host = unknown host
-label-download-failed = Download failed
-label-verifying-archive = Verifying archive...
-label-archive-validation-failed = Archive validation failed
-label-extracting-archive = Extracting...
-label-extracting-archive-entry = Extracting { $entry }
-label-archive-extraction-failed = Archive extraction failed
-label-mirror-selection-failed = Online mirror is not available. Please install from an original disc.
+label-downloading = Baixando { $title }
+label-fetching-mirror-list = Buscando servidores...
+label-downloading-from = Baixando de { $host } { $received } { $suffix }
+label-downloading-from-progress = Baixando de { $host } { $received } / { $total } { $suffix } ({ $progress }%)
+label-unknown-host = máquina desconhecida
+label-download-failed = A transferência falhou
+label-verifying-archive = Verificando o arquivo...
+label-archive-validation-failed = A validação do arquivo falhou
+label-extracting-archive = Extraindo...
+label-extracting-archive-entry = Extração { $entry }
+label-archive-extraction-failed = A extração do arquivo falhou
+label-mirror-selection-failed = O espelho online não está disponível. Por favor instale a partir de um disco original.
 
 ## InstallFromSourceLogic
-label-detecting-sources = Detecting drives
-label-checking-sources = Checking Sources
-label-searching-source-for = Searching for { $title }
-label-content-package-installation = Select which content packages you want to install:
-label-game-sources = Game Sources
-label-digital-installs = Digital Installs
-label-game-content-not-found = Game Content Not Found
-label-alternative-content-sources = Please insert or install one of the following content sources:
-label-installing-content = Installing Content
-label-copying-filename = Copying { $filename }
-label-copying-filename-progress = Copying { $filename } ({ $progress }%)
-label-installation-failed = Installation Failed
-label-check-install-log = Refer to install.log in the logs directory for details.
-label-extracting-filename = Extracting { $filename }
-label-extracting-filename-progress = Extracting { $filename } ({ $progress }%)
+label-detecting-sources = Detecção de unidades
+label-checking-sources = Verificando as Fontes
+label-searching-source-for = Pesquisando { $title }
+label-content-package-installation = Selecione quais pacotes de conteúdo você deseja instalar:
+label-game-sources = Fontes do Jogo
+label-digital-installs = Instalações digitais
+label-game-content-not-found = Conteúdo do Jogo Não Encontrado
+label-alternative-content-sources = Introduza ou instale uma das seguintes fontes de conteúdo:
+label-installing-content = Instalando Conteúdo
+label-copying-filename = Copiando { $filename }
+label-copying-filename-progress = Copiando { $filename } ({ $progress }%)
+label-installation-failed = Falha na instalação
+label-check-install-log = Consulte install.log na pasta de registros para mais detalhes.
+label-extracting-filename = Extraindo { $filename }
+label-extracting-filename-progress = Extraindo { $filename } ({ $progress }%)
 
 ## ModContentLogic
-button-manual-install = Manual Install
+button-manual-install = Instalação manual

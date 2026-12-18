@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    There is a special cargo that needs to be transported to a nearby Soviet base in the northeast.
+    Há uma carga especial que precisa ser transportada para uma base soviética próxima no nordeste.
     
-    Make sure the trucks reach their destination intact. Along the way, there is a bridge which the Allies have likely destroyed.
+    Certifique-se de que os caminhões cheguem intactos ao seu destino. Ao longo do caminho, há uma ponte que os Aliados provavelmente destruíram.
     
-    Use the Naval options at your disposal. Our attack subs will make short work of any Allied boats you discover.
+    Use as opções navais à sua disposição. Os nossos submarinos de ataque vão fazer pouco trabalho de todos os barcos aliados que descobrirem.

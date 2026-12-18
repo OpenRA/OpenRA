@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The Smugglers at Sietch Tabr must be neutralized. Capture the Outpost where their families have taken shelter as insurance. The children's lives will assure the loyalties of their fathers. Use an Engineer to enter and capture the building.
+    Os contrabandistas do Sietch Tabr devem ser neutralizados. Capturar o posto avançado onde as suas famílias se abrigaram como seguro. A vida das crianças assegurará a lealdade dos pais. Use um engenheiro para entrar e capturar o edifício.
     
-    The Smugglers' new partners, the Harkonnen, may attempt to intervene. Harkonnen firepower is great, but we have recently acquired tanks that may counter this.
+    Os novos parceiros dos contrabandistas, os Harkonnen, podem tentar intervir. O poder de fogo dos Harkonnen é óptimo, mas recentemente adquirimos tanques que podem contrariar isto.
     
-    Ensure our investment is used wisely.
+    Certifique-se de que o nosso investimento é usado sabiamente.

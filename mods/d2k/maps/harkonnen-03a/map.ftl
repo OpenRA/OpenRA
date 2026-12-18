@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Attack and destroy the Atreides base at Sietch Tabr. Strike hard and eliminate all resistance.
+    Atacar e destruir a base Atreides em Sietch Tabr. Ataque forte e eliminar toda a resistência.
     
-    Heavier Quad vehicles have been made available for this assault - upgrade your Light Factory to access them.
+    Veículos pesados quadriciclo foram disponibilizados para este assalto - atualizar sua fábrica leve para acessá-los.

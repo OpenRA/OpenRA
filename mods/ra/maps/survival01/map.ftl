@@ -1,12 +1,12 @@
 ## rules.yaml
 briefing = 
     LANDCOM 66 HQS.
-    TOP SECRET.
-    TO: FIELD COMMANDER A34
+    Top Secret.
+    A: COMANDADOR DE CAMPO A34
     
-    SOVIETS HAVE LAUNCHED HEAVY ATTACKS ON OUR POSITION.
-     SURVIVE AND HOLD THE BASE UNTIL OUR FRENCH ALLIES ARRIVE.
+    Os soviéticos lançaram ataques pesados à nossa posição.
+     Sobreviver e manter a base até que os nossos aliados franceses cheguem.
     
-    CONFIRMATION CODE 5593.
+    CÓDIGO DE CONFIRMAÇÃO 5593.
     
-    TRANSMISSION ENDS.
+    A transmissão termina.

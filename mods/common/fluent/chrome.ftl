@@ -1,753 +1,753 @@
 ## assetbrowser.yaml
-label-assetbrowser-title = Asset Browser
-label-assetbrowser-source-selector-desc = Select asset source
-dropdownbutton-assetbrowser-source-selector = Folders
-dropdownbutton-assetbrowser-asset-types-dropdown = Asset types
-label-assetbrowser-filename-desc = Filter by name
-label-assetbrowser-sprite-scale = Scale:
-label-assetbrowser-palette-desc = Palette:
-label-assetbrowser-sprite-bg-error = Error displaying file. See assetbrowser.log for details.
+label-assetbrowser-title = Explorar recursos
+label-assetbrowser-source-selector-desc = Selecionar a fonte do ativo
+dropdownbutton-assetbrowser-source-selector = Pastas
+dropdownbutton-assetbrowser-asset-types-dropdown = Tipos de ativos
+label-assetbrowser-filename-desc = Filtrar pelo nome
+label-assetbrowser-sprite-scale = Escala:
+label-assetbrowser-palette-desc = Paleta:
+label-assetbrowser-sprite-bg-error = Erro ao mostrar o arquivo. Veja assetbrowser.log para mais detalhes.
 
 ## color-picker.yaml
-button-color-chooser-random = Random
-button-color-chooser-store = Store
-button-color-chooser-mixer-tab = Mixer
-button-color-chooser-palette-tab = Palette
-label-preset-header = Preset Colors
-label-custom-header = Custom Colors
+button-color-chooser-random = Aleatório
+button-color-chooser-store = Armazenar
+button-color-chooser-mixer-tab = Mistura
+button-color-chooser-palette-tab = Paleta
+label-preset-header = Cores Predefinidas
+label-custom-header = Cores Personalizadas
 
 ## confirmation-dialogs.yaml
-button-prompt-confirm = Confirm
-button-prompt-other = Restart
+button-prompt-confirm = Confirmar
+button-prompt-other = Reiniciar
 button-text-input-prompt-accept = OK
 
 ## connection.yaml
-label-connectionfailed-panel-password = Password:
-button-connectionfailed-panel-abort = Abort
-label-connecting-panel-title = Connecting
-button-connecting-panel-abort = Abort
-label-connection-switchmod-panel-title = Switch Mod
-label-connection-switchmod-panel-desc = This server is running a different mod:
-label-connection-switchmod-panel-desc2 = Switch mods and join server?
-button-connection-switchmod-panel-switch = Switch
-button-connection-switchmod-panel-abort = Abort
+label-connectionfailed-panel-password = Senha:
+button-connectionfailed-panel-abort = Interromper
+label-connecting-panel-title = Conectando
+button-connecting-panel-abort = Interromper
+label-connection-switchmod-panel-title = Trocar de mod
+label-connection-switchmod-panel-desc = Este servidor está executando um mod diferente:
+label-connection-switchmod-panel-desc2 = Trocar de mod e entrar no servidor?
+button-connection-switchmod-panel-switch = Mudar
+button-connection-switchmod-panel-abort = Interromper
 
 ## credits.yaml
 label-openra = OpenRA
-label-credits-title = Credits
+label-credits-title = Créditos
 
 ## editor.yaml
-label-new-map-bg-title = New Map
-label-new-map-bg-tileset = Environment:
-label-new-map-bg-width = Width:
-label-new-map-bg-height = Height:
-button-new-map-bg-create = Create
+label-new-map-bg-title = Novo mapa
+label-new-map-bg-tileset = Ambiente:
+label-new-map-bg-width = Largura:
+label-new-map-bg-height = Altura:
+button-new-map-bg-create = Criar
 
-label-save-map-panel-heading = Save Map
-label-save-map-panel-title = Title:
-label-save-map-panel-author = Author:
-label-save-map-panel-visibility = Visibility:
-dropdownbutton-save-map-panel-visibility-dropdown = Map Visibility
-label-save-map-panel-directory = Directory:
-label-save-map-panel-filename = Filename:
-button-save-map-panel = Save
+label-save-map-panel-heading = Salvar mapa
+label-save-map-panel-title = Título:
+label-save-map-panel-author = Autor:
+label-save-map-panel-visibility = Visibilidade:
+dropdownbutton-save-map-panel-visibility-dropdown = Visibilidade do Mapa
+label-save-map-panel-directory = Pasta:
+label-save-map-panel-filename = Nome do arquivo:
+button-save-map-panel = Salvar
 label-actor-edit-panel-id = ID
 button-container-ok = OK
-label-tiles-bg-search = Search:
-label-bg-filter = Filter:
-label-actors-bg-search = Search:
-label-actor-bg-owner = Owner:
-label-area-selection = Area Selection
-label-area-info = Area Info
+label-tiles-bg-search = Procurar:
+label-bg-filter = Filtro:
+label-actors-bg-search = Procurar:
+label-actor-bg-owner = Proprietário:
+label-area-selection = Seleção da Área
+label-area-info = Informações da Área
 label-selected-area-diagonal = Diagonal:
-label-selected-area-resources = Resources:
-label-selection-filters = Filters
-label-filter-terrain = Terrain
-label-filter-resources = Resources
-label-filter-actors = Actors
-label-tool-bg-category = Tool:
-button-marker-tiles-clear-current = Clear Current
-button-marker-tiles-clear-all = Clear All
-label-marker-layer-num-sides = Number of Sides
-label-marker-alpha = Tile Alpha
-label-marker-mirror-mode = Mirror Mode
-label-marker-axis-angle = Axis Angle
-button-map-generator-generate = Generate
-button-map-generator-generate-random = Generate Random
-label-tiling-path-type-start = Start type
-label-tiling-path-type-inner = Inner type
-label-tiling-path-type-end = End type
-label-tiling-path-deviation = Deviation limit
-checkbox-tiling-path-allow-end-deviation = Allow end point deviation
-checkbox-tiling-path-closed-loops = Loops use only inner types
-button-tiling-path-reverse = Reverse path
-button-tiling-path-reset = Discard path
-button-tiling-path-randomize = Re-randomize tiling
-button-tiling-path-paint = Paint tiling to map
+label-selected-area-resources = Recursos:
+label-selection-filters = Filtros
+label-filter-terrain = Terreno
+label-filter-resources = Recursos
+label-filter-actors = Atores
+label-tool-bg-category = Ferramenta:
+button-marker-tiles-clear-current = Limpar atual
+button-marker-tiles-clear-all = Limpar Tudo
+label-marker-layer-num-sides = Número de Lados
+label-marker-alpha = Tile Alfa
+label-marker-mirror-mode = Modo de Espelho
+label-marker-axis-angle = Ângulo do Eixo
+button-map-generator-generate = Gerar
+button-map-generator-generate-random = Gerar Aleatório
+label-tiling-path-type-start = Tipo de início
+label-tiling-path-type-inner = Tipo interno
+label-tiling-path-type-end = Tipo de fim
+label-tiling-path-deviation = Limite de desvio
+checkbox-tiling-path-allow-end-deviation = Permitir o desvio do ponto final
+checkbox-tiling-path-closed-loops = Loops usam apenas tipos internos
+button-tiling-path-reverse = Caminho inverso
+button-tiling-path-reset = Desativar a localização
+button-tiling-path-randomize = Re-randomizar a cobertura
+button-tiling-path-paint = Pintar o tiling para mapear
 
-button-map-editor-tab-container-select-tooltip = Selection
-button-map-editor-tab-container-tiles-tooltip = Tiles
-button-map-editor-tab-container-overlays-tooltip = Overlays
-button-map-editor-tab-container-actors-tooltip = Actors
-button-map-editor-tab-container-tools-tooltip = Tools
-button-map-editor-tab-container-history-tooltip = History
+button-map-editor-tab-container-select-tooltip = Seleção
+button-map-editor-tab-container-tiles-tooltip = Blocos
+button-map-editor-tab-container-overlays-tooltip = Sobreposições
+button-map-editor-tab-container-actors-tooltip = Atores
+button-map-editor-tab-container-tools-tooltip = Ferramentas
+button-map-editor-tab-container-history-tooltip = Histórico
 
 button-delete-area =
-    .label = Delete
-    .tooltip = Remove everything in the selected area
+    .label = Apagar
+    .tooltip = Remover tudo na área selecionada
 
 button-delete-actor =
-    .label = Delete
-    .tooltip = Remove the selected actor
+    .label = Apagar
+    .tooltip = Remover o ator selecionado
 
 button-editor-world-root-options =
     .label = Menu
     .tooltip = Menu
 
-button-editor-world-root-copy-tooltip = Copy the selected area
+button-editor-world-root-copy-tooltip = Copiar a área selecionada
 
-button-editor-world-root-paste-tooltip = Paste the saved area
+button-editor-world-root-paste-tooltip = Colar a área salva
 
-button-editor-world-root-undo-tooltip = Undo last step
+button-editor-world-root-undo-tooltip = Desfazer o último passo
 
-button-editor-world-root-redo-tooltip = Redo last step
+button-editor-world-root-redo-tooltip = Refazer o último passo
 
-dropdownbutton-editor-world-root-overlay-button = Overlays
-button-select-categories-buttons-all = All
-button-select-categories-buttons-none = None
+dropdownbutton-editor-world-root-overlay-button = Sobreposições
+button-select-categories-buttons-all = Tudo
+button-select-categories-buttons-none = Nenhum
 
-label-tool-marker-tiles = Marker Tiles
-label-tool-tiling-path = Path Tiler
+label-tool-marker-tiles = Tiles de Marcação
+label-tool-tiling-path = Ladrilho de Localização
 
 ## gamesave-browser.yaml
-label-gamesave-browser-panel-load-title = Load game
-label-gamesave-browser-panel-save-title = Save Game
-button-gamesave-browser-panel-delete-all = Delete All
-button-gamesave-browser-panel-delete = Delete
-button-gamesave-browser-panel-rename = Rename
-button-gamesave-browser-panel-load = Load
-button-gamesave-browser-panel-save = Save
-label-gamesave-browser-panel-no-save-selected = Select a savegame to overwrite it or type a new savegame name
+label-gamesave-browser-panel-load-title = Carregar jogo
+label-gamesave-browser-panel-save-title = Salvar jogo
+button-gamesave-browser-panel-delete-all = Apagar Tudo
+button-gamesave-browser-panel-delete = Apagar
+button-gamesave-browser-panel-rename = Renomear
+button-gamesave-browser-panel-load = Carregar
+button-gamesave-browser-panel-save = Salvar
+label-gamesave-browser-panel-no-save-selected = Escolha um jogo salvo para substituir ou digite um novo nome.
 
 ## load-game-browser.yaml
-label-load-game-browser-panel-title = Load Game
-label-load-game-browser-panel-choose-save = Choose Save
-label-load-game-browser-panel-incompatible-title = Incompatible Savegame
-label-load-game-browser-panel-incompatible-a = This savegame is not compatible
-label-load-game-browser-panel-incompatible-b = with this version of OpenRA
-label-load-game-browser-panel-human-player = Player
-button-load-game-browser-panel-load = Load
-tooltip-savegame-date-created = Date Created
-tooltip-savegame-map = Map
-tooltip-savegame-duration = Duration
-tooltip-savegame-players = Number of players
+label-load-game-browser-panel-title = Carregar jogo
+label-load-game-browser-panel-choose-save = Escolher jogo salvo
+label-load-game-browser-panel-incompatible-title = Jogo salvo incompatível
+label-load-game-browser-panel-incompatible-a = Este jogo salvo não é compatível
+label-load-game-browser-panel-incompatible-b = com esta versão do OpenRA
+label-load-game-browser-panel-human-player = Jogador
+button-load-game-browser-panel-load = Carregar
+tooltip-savegame-date-created = Data de Criação
+tooltip-savegame-map = Mapa
+tooltip-savegame-duration = Duração
+tooltip-savegame-players = Número de jogadores
 
 ## ingame-chat.yaml, ingame-infochat.yaml
 button-chat-chrome-mode =
-    .label = Team
-    .tooltip = Toggle chat mode
+    .label = Equipe
+    .tooltip = Alternar o modo de conversação
 
 ## ingame-debug-hpf.yaml
-dropdownbutton-hpf-overlay-locomotor = Select Locomotor
-dropdownbutton-hpf-overlay-check = Select BlockedByActor
+dropdownbutton-hpf-overlay-locomotor = Selecionar o Locomotor
+dropdownbutton-hpf-overlay-check = Selecionar BloqueadoPorActor
 
 ## ingame-infoobjectives.yaml
-label-mission-objectives = Mission:
+label-mission-objectives = Missão:
 
 ## ingame-infoscripterror.yaml
-label-script-error-panel-desc-a = The map script has encountered a fatal error
-label-script-error-panel-desc-b = The details of the error have been saved to lua.log in the logs directory.
-label-script-error-panel-desc-c = Please send this file to the map author so that they can fix this issue.
+label-script-error-panel-desc-a = O programa do mapa encontrou um erro fatal
+label-script-error-panel-desc-b = Os detalhes do erro foram salvos para lua.log no diretório logs.
+label-script-error-panel-desc-c = Por favor, envie este arquivo para o autor do mapa para que possam corrigir este problema.
 
 ## ingame-infostats.yaml
-label-mission-objective = Mission:
-checkbox-stats-objective = Destroy all opposition!
-label-stats-player = Player
-label-stats-faction = Faction
-label-stats-score = Score
-label-stats-actions = Actions
+label-mission-objective = Missão:
+checkbox-stats-objective = Destruam toda a oposição!
+label-stats-player = Jogador
+label-stats-faction = Facção
+label-stats-score = Pontuação
+label-stats-actions = Ações
 
 ## ingame-menu.yaml
-label-menu-buttons-title = Options
+label-menu-buttons-title = Opções
 
 ## lobby-kickdialogs.yaml
-label-kick-client-dialog-text-a = You may also apply a temporary ban, preventing
-label-kick-client-dialog-text-b = them from joining for the remainder of this game.
-checkbox-kick-client-dialog-prevent-rejoining = Temporarily Ban
-button-kick-client-dialog = Kick
-label-kick-spectators-dialog-title = Kick Spectators
-button-kick-spectators-dialog-ok = Ok
-label-force-start-dialog-title = Start Game?
-label-force-start-dialog-text-a = One or more players are not yet ready.
-label-force-start-dialog-text-b = Are you sure that you want to force start the game?
-label-kick-warning-a = One or more clients are missing the selected
-label-kick-warning-b = map, and will be kicked from the server.
-button-force-start-dialog-start = Start
+label-kick-client-dialog-text-a = Você pode impedir que o jogador volte
+label-kick-client-dialog-text-b = até o fim desta partida.
+checkbox-kick-client-dialog-prevent-rejoining = Banimento temporário
+button-kick-client-dialog = Expulsar
+label-kick-spectators-dialog-title = Expulsar espectadores
+button-kick-spectators-dialog-ok = OK
+label-force-start-dialog-title = Começar o jogo?
+label-force-start-dialog-text-a = Um ou mais jogadores ainda não estão prontos.
+label-force-start-dialog-text-b = Tens a certeza que queres forçar o jogo?
+label-kick-warning-a = Um ou mais jogadores não têm o mapa
+label-kick-warning-b = selecionado e serão expulsos do servidor.
+button-force-start-dialog-start = Iniciar
 
 ## lobby-mappreview.yaml
-label-map-incompatible-status-a = This map is not compatible
-label-map-incompatible-status-b = with this version of OpenRA
-label-map-validating-status = Validating...
-label-map-generating-status = Generating...
-button-map-download-available-install = Install Map
-button-map-preview-update = Update Map
-button-map-update-download-available-install = Install Map
-label-map-preview-searching = Searching OpenRA Resource Center...
-label-map-unavailable-a = This map was not found on the
-label-map-unavailable-b = OpenRA Resource Center
-label-map-generation-error-a = This map was generated with an
-label-map-generation-error-b = incompatible version
-label-map-preview-error = An error occurred during installation
-label-map-update-available-a = A new version of the map
-label-map-update-available-b = was found on your computer
+label-map-incompatible-status-a = Este mapa não é compatível
+label-map-incompatible-status-b = com esta versão do OpenRA
+label-map-validating-status = Validando...
+label-map-generating-status = Gerando...
+button-map-download-available-install = Instalar o Mapa
+button-map-preview-update = Atualizar mapa
+button-map-update-download-available-install = Instalar o Mapa
+label-map-preview-searching = Pesquisando o Centro de Recursos OpenRA...
+label-map-unavailable-a = Este mapa não foi encontrado no
+label-map-unavailable-b = Centro de Recursos OpenRA
+label-map-generation-error-a = Este mapa foi gerado com
+label-map-generation-error-b = Versão incompatível
+label-map-preview-error = Ocorreu um erro durante a instalação
+label-map-update-available-a = Uma nova versão do mapa
+label-map-update-available-b = foi encontrado no seu computador
 
 ## lobby-music.yaml
 label-music-controls-volume = Volume:
 
 ## lobby-music.yaml, lobby.yaml, mainmenu.yaml
-label-music-title = Music
+label-music-title = Música
 
 ## lobby-music.yaml, musicplayer.yaml
-label-music-controls-length = Length
-checkbox-music-controls-shuffle = Shuffle
-checkbox-music-controls-loop = Loop
-label-container-title = Track
-label-no-music-title = Music Not Installed
-label-no-music-desc-a = The game music can be installed
-label-no-music-desc-b = from the "Manage Content" menu.
+label-music-controls-length = Comprimento
+checkbox-music-controls-shuffle = Embaralhar
+checkbox-music-controls-loop = Repetir
+label-container-title = Faixa
+label-no-music-title = Música Não Instalada
+label-no-music-desc-a = A música do jogo pode ser instalada
+label-no-music-desc-b = do menu "Manage Content".
 
 ## ingame-observer.yaml
-button-replay-pause-tooltip = Pause
-button-replay-play-tooltip = Play
+button-replay-pause-tooltip = Pausa
+button-replay-play-tooltip = Jogar
 
 button-replay-slow =
-    .tooltip = Slow speed
+    .tooltip = Velocidade lenta
     .label = 50%
 
 button-replay-regular =
-    .tooltip = Regular speed
+    .tooltip = Velocidade regular
     .label = 100%
 
 button-replay-fast =
-    .tooltip = Fast speed
+    .tooltip = Velocidade rápida
     .label = 200%
 
 button-replay-maximum =
-    .tooltip = Maximum speed
+    .tooltip = Velocidade máxima
     .label = MAX
 
-label-basic-stats-player-header = Player
-label-basic-stats-cash-header = Cash
-label-basic-stats-power-header = Power
-label-basic-stats-kills-header = Kills
-label-basic-stats-deaths-header = Deaths
-label-basic-stats-assets-destroyed-header = Destroyed
-label-basic-stats-assets-lost-header = Lost
-label-basic-stats-experience-header = Score
+label-basic-stats-player-header = Jogador
+label-basic-stats-cash-header = Dinheiro
+label-basic-stats-power-header = Energia
+label-basic-stats-kills-header = Mata
+label-basic-stats-deaths-header = Mortes
+label-basic-stats-assets-destroyed-header = Destruídos
+label-basic-stats-assets-lost-header = Perdido
+label-basic-stats-experience-header = Pontuação
 label-basic-stats-actions-min-header = APM
-label-economy-stats-player-header = Player
-label-economy-stats-cash-header = Cash
-label-economy-stats-income-header = Income
-label-economy-stats-assets-header = Assets
-label-economy-stats-earned-header = Earned
-label-economy-stats-spent-header = Spent
-label-production-stats-player-header = Player
-label-production-stats-header = Production
-label-support-powers-player-header = Player
-label-support-powers-header = Support Powers
-label-army-player-header = Player
-label-army-header = Army
-label-combat-stats-player-header = Player
-label-combat-stats-assets-destroyed-header = Destroyed
-label-combat-stats-assets-lost-header = Lost
-label-combat-stats-units-killed-header = U. Killed
-label-combat-stats-units-dead-header = U. Lost
-label-combat-stats-buildings-killed-header = B. Killed
-label-combat-stats-buildings-dead-header = B. Lost
-label-combat-stats-army-value-header = Army Value
-label-combat-stats-vision-header = Vision
+label-economy-stats-player-header = Jogador
+label-economy-stats-cash-header = Dinheiro
+label-economy-stats-income-header = Receitas
+label-economy-stats-assets-header = Ativo
+label-economy-stats-earned-header = Ganhos
+label-economy-stats-spent-header = Gastado
+label-production-stats-player-header = Jogador
+label-production-stats-header = Produção
+label-support-powers-player-header = Jogador
+label-support-powers-header = Poderes de apoio
+label-army-player-header = Jogador
+label-army-header = Exército
+label-combat-stats-player-header = Jogador
+label-combat-stats-assets-destroyed-header = Destruídos
+label-combat-stats-assets-lost-header = Perdido
+label-combat-stats-units-killed-header = U. Mortos
+label-combat-stats-units-dead-header = U. Perdido
+label-combat-stats-buildings-killed-header = B. Mortos
+label-combat-stats-buildings-dead-header = B. Perdido
+label-combat-stats-army-value-header = Valor do Exército
+label-combat-stats-vision-header = Visão
 
 ## ingame-observer.yaml, ingame-player.yaml
-label-mute-indicator = Audio Muted
-button-top-buttons-options-tooltip = Options
+label-mute-indicator = Mutado de Áudio
+button-top-buttons-options-tooltip = Opções
 
 ## ingame-player.yaml
 supportpowers-support-powers-palette =
     .ready = READY
-    .hold = ON HOLD
+    .hold = CONSERVAR
 
 button-command-bar-attack-move =
-    .tooltip = Attack Move
+    .tooltip = Attack Mover
     .tooltipdesc =
-    Selected units will move to the desired location
-    and attack any enemies they encounter en route.
+    As unidades selecionadas irão mover- se para o local desejado
+    e atacar todos os inimigos que encontrarem no caminho.
 
-    Hold <(Ctrl)> while targeting to order an Assault Move
-    that attacks any units or structures encountered en route.
+    Manter <(Ctrl)> enquanto se dirige para ordenar um movimento de assalto
+    que ataca quaisquer unidades ou estruturas encontradas a caminho.
 
-    Left-click icon then right-click on target location.
+    Clique com o botão esquerdo e clique com o botão direito no local de destino.
 
 button-command-bar-guard =
-    .tooltip = Guard
+    .tooltip = Guardar
     .tooltipdesc =
-    Selected units will follow the targeted unit.
+    As unidades selecionadas seguirão a unidade pretendida.
 
-    Left-click icon then right-click on target unit.
+    Clique com o botão esquerdo e clique com o botão direito na unidade de destino.
 
 button-command-bar-scatter =
-    .tooltip = Scatter
+    .tooltip = Espalhar
     .tooltipdesc =
-    Selected units will stop their current activity
-    and move to a nearby location.
+    Unidades selecionadas irão parar sua atividade atual
+    e mudar para um local próximo.
 
-    Acts immediately on selected units.
+    Atua imediatamente em unidades selecionadas.
 
 button-command-bar-stop =
-    .tooltip = Stop
+    .tooltip = Parar
     .tooltipdesc =
-    Selected units will stop their current activity.
-    Selected buildings will reset their rally point.
+    Unidades selecionadas irão parar sua atividade atual.
+    Os edifícios selecionados irão reiniciar o seu ponto de rali.
 
-    Acts immediately on selected targets.
+    Atua imediatamente sobre alvos selecionados.
 
 button-command-bar-queue-orders =
-    .tooltip = Waypoint Mode
+    .tooltip = Modo de ponto de caminho
     .tooltipdesc =
-    Use Waypoint Mode to give multiple linking commands
-    to the selected units. Units will execute the commands
-    immediately upon receiving them.
+    Usar o Modo de Ponto de Caminho para dar vários comandos de ligação
+    às unidades selecionadas. As unidades executarão os comandos
+    imediatamente após recebê-los.
 
-    Left-click icon then give commands in the game world.
-    Hold <(Shift)> to activate temporarily while commanding units.
+    Clique com o botão esquerdo e dê comandos no mundo do jogo.
+    Segure <(Shift)> para ativar temporariamente enquanto comanda as unidades.
 
 button-stance-bar-attackanything =
-    .tooltip = Attack Anything Stance
+    .tooltip = Atacar qualquer coisa
     .tooltipdesc =
-    Set the selected units to Attack Anything stance:
-     - Units will attack enemy units and structures on sight
-     - Units will pursue attackers across the battlefield
+    Defina as unidades selecionadas para a posição Attack Anything:
+     - Unidades atacarão unidades e estruturas inimigas à vista.
+     - As unidades perseguirão atacantes pelo campo de batalha.
 
 button-stance-bar-defend =
-    .tooltip = Defend Stance
+    .tooltip = Defender o Estância
     .tooltipdesc =
-    Set the selected units to Defend stance:
-     - Units will attack enemy units on sight
-     - Units will not move or pursue enemies
+    Define as unidades selecionadas para defender a posição:
+     - Unidades atacarão unidades inimigas à vista.
+     - As unidades não se moverão nem perseguirão inimigos
 
 button-stance-bar-returnfire =
-    .tooltip = Return Fire Stance
+    .tooltip = Devolver o Poder de Fogo
     .tooltipdesc =
-    Set the selected units to Return Fire stance:
-     - Units will retaliate against enemies that attack them
-     - Units will not move or pursue enemies
+    Define as unidades selecionadas para a posição Return Fire:
+     - As unidades vão retaliar contra inimigos que os atacam.
+     - As unidades não se moverão nem perseguirão inimigos
 
 button-stance-bar-holdfire =
-    .tooltip = Hold Fire Stance
+    .tooltip = Suspenda a posição de fogo
     .tooltipdesc =
-    Set the selected units to Hold Fire stance:
-     - Units will not fire upon enemies
-     - Units will not move or pursue enemies
+    Defina as unidades selecionadas para manter a posição de fogo:
+     - As unidades não dispararão contra inimigos.
+     - As unidades não se moverão nem perseguirão inimigos
 
 productionpalette-sidebar-production-palette =
     .ready = READY
-    .hold = ON HOLD
+    .hold = CONSERVAR
 
-button-production-types-scroll-up-tooltip = Scroll up
-button-production-types-scroll-down-tooltip = Scroll down
+button-production-types-scroll-up-tooltip = Rolar para cima
+button-production-types-scroll-down-tooltip = Deslocar para baixo
 
 ## lobby-options.yaml
-label-lobby-options-bin-title = Map Options
+label-lobby-options-bin-title = Opções do Mapa
 
 ## lobby-players.yaml
-label-lobby-players-name = Name
-label-lobby-players-color = Color
-label-lobby-players-faction = Faction
-label-lobby-players-team = Team
-label-lobby-players-handicap = Handicap
-label-lobby-players-spawn = Spawn
-label-lobby-players-ready = Ready
-dropdownbutton-lobby-players-handicap-tooltip = A handicap decreases the combat effectiveness of the player's forces
-button-lobby-players-join = Play in this slot
-label-lobby-players-spectator = Spectator
-checkbox-lobby-players-new-spectator-toggle = Allow Spectators?
-button-lobby-players-spectate = Spectate
+label-lobby-players-name = Nome
+label-lobby-players-color = Cor
+label-lobby-players-faction = Facção
+label-lobby-players-team = Equipe
+label-lobby-players-handicap = Desvantagem
+label-lobby-players-spawn = Posição inicial
+label-lobby-players-ready = Pronto
+dropdownbutton-lobby-players-handicap-tooltip = Uma desvantagem diminui a eficácia de combate das forças do jogador
+button-lobby-players-join = Jogar nesta posição
+label-lobby-players-spectator = Espectador
+checkbox-lobby-players-new-spectator-toggle = Permitir Espectadores?
+button-lobby-players-spectate = Assistir
 
 ## lobby-servers.yaml
-image-lobby-servers-bin-password-protected-tooltip = Requires Password
-image-lobby-servers-bin-requires-authentication-tooltip = Requires OpenRA forum account
-dropdownbutton-lobby-servers-bin-filters = Filter Games
+image-lobby-servers-bin-password-protected-tooltip = Requer senha
+image-lobby-servers-bin-requires-authentication-tooltip = Requer conta do fórum OpenRA
+dropdownbutton-lobby-servers-bin-filters = Filtrar Jogos
 
 ## lobby-servers.yaml, multiplayer-browser.yaml
-label-container-server = Server
-label-container-players = Players
-label-container-location = Location
-label-container-status = Status
-label-notice-container-outdated-version = You are running an outdated version of OpenRA. Download the latest version from www.openra.net
-label-notice-container-unknown-version = You are running an unrecognized version of OpenRA. Download the latest version from www.openra.net
-label-notice-container-playtest-available = A preview of the next OpenRA release is available for testing. Download the playtest from www.openra.net
+label-container-server = Servidor
+label-container-players = Jogadores
+label-container-location = Localização
+label-container-status = Estado
+label-notice-container-outdated-version = Você está executando uma versão desatualizada do OpenRA. Baixe a versão mais recente de www.openra.net
+label-notice-container-unknown-version = Você está executando uma versão não reconhecida do OpenRA. Baixe a versão mais recente de www.openra.net
+label-notice-container-playtest-available = Uma pré-visualização da próxima versão do OpenRA está disponível para testes. Baixar o playtest de www.openra.net
 
 ## lobby.yaml
-dropdownbutton-server-lobby-slots = Slot Admin
-button-server-lobby-reset-options = Reset Defaults
-button-skirmish-tabs-players-tab = Players
-button-skirmish-tabs-options-tab = Options
-button-multiplayer-tabs-players-tab = Players
-button-multiplayer-tabs-options-tab = Options
-button-multiplayer-tabs-servers-tab = Servers
-button-server-lobby-changemap = Change Map
+dropdownbutton-server-lobby-slots = Administrador de Fenda
+button-server-lobby-reset-options = Restaurar padrões
+button-skirmish-tabs-players-tab = Jogadores
+button-skirmish-tabs-options-tab = Opções
+button-multiplayer-tabs-players-tab = Jogadores
+button-multiplayer-tabs-options-tab = Opções
+button-multiplayer-tabs-servers-tab = Servidores
+button-server-lobby-changemap = Mudar mapa
 
 button-lobbychat-chat-mode =
-    .label = Team
-    .tooltip = Toggle chat mode
+    .label = Equipe
+    .tooltip = Alternar o modo de conversação
 
-button-server-lobby-start-game = Start Game
-button-server-lobby-disconnect = Leave Game
+button-server-lobby-start-game = Iniciar partida
+button-server-lobby-disconnect = Deixar o Jogo
 
 ## mainmenu-prompts.yaml
-label-mainmenu-introduction-prompt-title = Establishing Battlefield Control
-label-mainmenu-introduction-prompt-desc-a = Welcome back Commander! Initialize combat parameters using the options below.
-label-mainmenu-introduction-prompt-desc-b = Additional options can be configured later from the Settings menu.
-label-mainmenu-system-info-prompt-title = Establishing Battlefield Control
-label-mainmenu-system-info-prompt-text-a = We would like to collect some system details that will help us optimize OpenRA.
-label-mainmenu-system-info-prompt-text-b = With your permission, the following anonymous data will be sent each game launch:
-checkbox-mainmenu-system-info-prompt-sysinfo = Send System Information
+label-mainmenu-introduction-prompt-title = Preparando o campo de batalha
+label-mainmenu-introduction-prompt-desc-a = Bem-vindo de volta, comandante! Escolha as opções de combate abaixo.
+label-mainmenu-introduction-prompt-desc-b = Você pode ajustar outras opções depois em Configurações.
+label-mainmenu-system-info-prompt-title = Preparando o campo de batalha
+label-mainmenu-system-info-prompt-text-a = Gostaríamos de coletar alguns detalhes do sistema que nos ajudarão a otimizar o OpenRA.
+label-mainmenu-system-info-prompt-text-b = Com sua permissão, os seguintes dados anônimos serão enviados a cada lançamento do jogo:
+checkbox-mainmenu-system-info-prompt-sysinfo = Enviar informações do sistema
 
 ## mainmenu-prompts.yaml, settings-display.yaml, settings-gameplay.yaml
-label-profile-section-header = Profile
-label-player-container = Player Name:
-label-playercolor-container-color = Preferred Color:
-label-display-section-header = Display
-label-battlefield-camera-dropdown = Battlefield Camera:
-label-ui-scale-dropdown = UI Scale:
-checkbox-cursordouble-container = Increase Cursor Size
+label-profile-section-header = Perfil
+label-player-container = Nome do jogador:
+label-playercolor-container-color = Cor Preferida:
+label-display-section-header = Visualização
+label-battlefield-camera-dropdown = Câmera de campo de batalha:
+label-ui-scale-dropdown = Escala de UI:
+checkbox-cursordouble-container = Aumentar o Tamanho do Cursor
 
 ## mainmenu-prompts.yaml, settings-input.yaml
-label-input-section-header = Input
-label-mouse-control-container = Control Scheme:
-label-mouse-control-desc-classic-selection = - Select units using the <Left> mouse button
-label-mouse-control-desc-classic-commands = - Command units using the <Left> mouse button
-label-mouse-control-desc-classic-orders = - Confirm orders using the <Left> mouse button
-label-mouse-control-desc-classic-buildings = - Place structures using the <Left> mouse button
-label-mouse-control-desc-classic-support = - Target support powers using the <Left> mouse button
-label-mouse-control-desc-classic-zoom = - Zoom the battlefield using the <Scroll Wheel>
-label-mouse-control-desc-classic-zoom-modifier = - Zoom the battlefield using <MODIFIER + Scroll Wheel>
-label-mouse-control-desc-classic-scroll-right = - Pan the battlefield using the <Right> mouse button
-label-mouse-control-desc-classic-scroll-middle = - Pan the battlefield using the <Middle> mouse button
-label-mouse-control-desc-classic-edgescroll = or by moving the cursor to the edge of the screen
-label-mouse-control-desc-otherrts-selection = - Select units using the <Left> mouse button
-label-mouse-control-desc-otherrts-commands = - Command units using the <Right> mouse button
-label-mouse-control-desc-otherrts-orders = - Confirm orders using the <Left> mouse button
-label-mouse-control-desc-otherrts-buildings = - Place structures using the <Left> mouse button
-label-mouse-control-desc-otherrts-support = - Target support powers using the <Left> mouse button
-label-mouse-control-desc-otherrts-zoom = - Zoom the battlefield using the <Scroll Wheel>
-label-mouse-control-desc-otherrts-zoom-modifier = - Zoom the battlefield using <MODIFIER + Scroll Wheel>
-label-mouse-control-desc-otherrts-scroll-right = - Pan the battlefield using the <Right> mouse button
-label-mouse-control-desc-otherrts-scroll-middle = - Pan the battlefield using the <Middle> mouse button
-label-mouse-control-desc-otherrts-edgescroll = or by moving the cursor to the edge of the screen
-label-mouse-control-desc-modern-selection = - Select units using the <Left> mouse button
-label-mouse-control-desc-modern-commands = - Command units using the <Right> mouse button
-label-mouse-control-desc-modern-orders = - Confirm orders using the <Right> mouse button
-label-mouse-control-desc-modern-buildings = - Place structures using the <Left> mouse button
-label-mouse-control-desc-modern-support = - Target support powers using the <Left> mouse button
-label-mouse-control-desc-modern-zoom = - Zoom the battlefield using the <Scroll Wheel>
-label-mouse-control-desc-modern-zoom-modifier = - Zoom the battlefield using <MODIFIER + Scroll Wheel>
-label-mouse-control-desc-modern-scroll-right = - Pan the battlefield using the <Right> mouse button
-label-mouse-control-desc-modern-scroll-middle = - Pan the battlefield using the <Middle> mouse button
-label-mouse-control-desc-modern-edgescroll = or by moving the cursor to the edge of the screen
-checkbox-edgescroll-container = Screen Edge Panning
+label-input-section-header = Entrada
+label-mouse-control-container = Esquema de controle:
+label-mouse-control-desc-classic-selection = - Selecione unidades com o botão <esquerdo> do mouse
+label-mouse-control-desc-classic-commands = - Dê ordens com o botão <esquerdo> do mouse
+label-mouse-control-desc-classic-orders = - Confirme ordens com o botão <esquerdo> do mouse
+label-mouse-control-desc-classic-buildings = - Posicione estruturas com o botão <esquerdo> do mouse
+label-mouse-control-desc-classic-support = - Selecione o alvo do poder de apoio com o botão <esquerdo>
+label-mouse-control-desc-classic-zoom = - Ajuste o zoom com a <roda do mouse>
+label-mouse-control-desc-classic-zoom-modifier = - Ajuste o zoom com <MODIFIER + roda do mouse>
+label-mouse-control-desc-classic-scroll-right = - Mova a câmera com o botão <direito> do mouse
+label-mouse-control-desc-classic-scroll-middle = - Mova a câmera com o botão <central> do mouse
+label-mouse-control-desc-classic-edgescroll = ou leve o cursor até a borda da tela
+label-mouse-control-desc-otherrts-selection = - Selecione unidades com o botão <esquerdo> do mouse
+label-mouse-control-desc-otherrts-commands = - Dê ordens com o botão <direito> do mouse
+label-mouse-control-desc-otherrts-orders = - Confirme ordens com o botão <esquerdo> do mouse
+label-mouse-control-desc-otherrts-buildings = - Posicione estruturas com o botão <esquerdo> do mouse
+label-mouse-control-desc-otherrts-support = - Selecione o alvo do poder de apoio com o botão <esquerdo>
+label-mouse-control-desc-otherrts-zoom = - Ajuste o zoom com a <roda do mouse>
+label-mouse-control-desc-otherrts-zoom-modifier = - Ajuste o zoom com <MODIFIER + roda do mouse>
+label-mouse-control-desc-otherrts-scroll-right = - Mova a câmera com o botão <direito> do mouse
+label-mouse-control-desc-otherrts-scroll-middle = - Mova a câmera com o botão <central> do mouse
+label-mouse-control-desc-otherrts-edgescroll = ou leve o cursor até a borda da tela
+label-mouse-control-desc-modern-selection = - Selecione unidades com o botão <esquerdo> do mouse
+label-mouse-control-desc-modern-commands = - Dê ordens com o botão <direito> do mouse
+label-mouse-control-desc-modern-orders = - Confirme ordens com o botão <direito> do mouse
+label-mouse-control-desc-modern-buildings = - Posicione estruturas com o botão <esquerdo> do mouse
+label-mouse-control-desc-modern-support = - Selecione o alvo do poder de apoio com o botão <esquerdo>
+label-mouse-control-desc-modern-zoom = - Ajuste o zoom com a <roda do mouse>
+label-mouse-control-desc-modern-zoom-modifier = - Ajuste o zoom com <MODIFIER + roda do mouse>
+label-mouse-control-desc-modern-scroll-right = - Mova a câmera com o botão <direito> do mouse
+label-mouse-control-desc-modern-scroll-middle = - Mova a câmera com o botão <central> do mouse
+label-mouse-control-desc-modern-edgescroll = ou leve o cursor até a borda da tela
+checkbox-edgescroll-container = Ecrã de contorno
 
 ## mainmenu.yaml
 label-main-menu-title = OpenRA
-label-singleplayer-title = Singleplayer
+label-singleplayer-title = Um jogador
 button-extras-title = Extras
-button-main-menu-content = Manage Content
-button-singleplayer-menu-skirmish = Skirmish
-button-singleplayer-menu-load = Load
+button-main-menu-content = Gerenciar conteúdo
+button-singleplayer-menu-skirmish = Escaramuça
+button-singleplayer-menu-load = Carregar
 button-extras-menu-replays = Replays
-label-map-editor-title = Map Editor
-button-extras-menu-assetbrowser = Asset Browser
-button-map-editor-new-map = New Map
-button-map-editor-load-map = Load Map
-dropdownbutton-news-bg-button = Battlefield News
-label-update-notice-a = You are running an outdated version of OpenRA.
-label-update-notice-b = Download the latest version from www.openra.net
+label-map-editor-title = Editor de mapas
+button-extras-menu-assetbrowser = Explorar recursos
+button-map-editor-new-map = Novo mapa
+button-map-editor-load-map = Carregar mapa
+dropdownbutton-news-bg-button = Notícias do front
+label-update-notice-a = Você está executando uma versão desatualizada do OpenRA.
+label-update-notice-b = Baixe a versão mais recente de www.openra.net
 
 ## mainmenu.yaml, missionbrowser.yaml
-label-missions-title = Missions
+label-missions-title = Missões
 
 ## mainmenu.yaml, multiplayer-browser.yaml
-label-multiplayer-title = Multiplayer
+label-multiplayer-title = Multijogador
 
 ## mainmenu.yaml, settings.yaml
-button-settings-title = Settings
+button-settings-title = Configurações
 
 ## map-chooser.yaml
-label-mapchooser-panel-title = Choose Map
-label-filter-order-controls-desc = Filter:
-label-filter-order-controls-desc-joiner = in
-label-filter-order-controls-orderby = Order by:
-button-mapchooser-panel-randommap = Random Map
-button-mapchooser-panel-delete-map = Delete Map
-button-mapchooser-panel-delete-all-maps = Delete All Maps
-button-mapchooser-panel-ok = Ok
+label-mapchooser-panel-title = Escolher o Mapa
+label-filter-order-controls-desc = Filtro:
+label-filter-order-controls-desc-joiner = em
+label-filter-order-controls-orderby = Ordenar por:
+button-mapchooser-panel-randommap = Mapa aleatório
+button-mapchooser-panel-delete-map = Excluir mapa
+button-mapchooser-panel-delete-all-maps = Apagar Todos os Mapas
+button-mapchooser-panel-ok = OK
 
-label-mapchooser-random-map-title = Random Map
-label-mapchooser-random-map-generating = Generating...
-label-mapchooser-random-map-error = Map Generation Failed
-button-mapchooser-random-map-generate = Generate
-label-mapchooser-random-map-tileset = Environment:
-label-mapchooser-random-map-size = Map Size:
-label-mapchooser-random-map-preview-visibility = Preview Visibility:
-label-mapchooser-random-map-preview-visibility-all = Visible To Everyone
-label-mapchooser-random-map-preview-visibility-mapchooser = Map Chooser Only
-label-mapchooser-random-map-preview-visibility-none = Hidden
-label-mapchooser-random-map-error-desc = Adjust the settings or try again.
+label-mapchooser-random-map-title = Mapa aleatório
+label-mapchooser-random-map-generating = Gerando...
+label-mapchooser-random-map-error = Falha na geração do mapa
+button-mapchooser-random-map-generate = Gerar
+label-mapchooser-random-map-tileset = Ambiente:
+label-mapchooser-random-map-size = Tamanho do mapa:
+label-mapchooser-random-map-preview-visibility = Visibilidade de Antevisão:
+label-mapchooser-random-map-preview-visibility-all = Visível para todos
+label-mapchooser-random-map-preview-visibility-mapchooser = Apenas o Selector do Mapa
+label-mapchooser-random-map-preview-visibility-none = Escondida
+label-mapchooser-random-map-error-desc = Ajuste as configurações ou tente novamente.
 
 ## missionbrowser.yaml
-button-missionbrowser-panel-start-briefing-video = Watch Briefing
-button-missionbrowser-panel-stop-briefing-video = Stop Briefing
-button-missionbrowser-panel-start-info-video = Watch Info Video
-button-missionbrowser-panel-stop-info-video = Stop Info Video
-button-missionbrowser-panel-play = Play
-button-missionbrowser-panel-mission-info = Mission Info
-button-missionbrowser-panel-mission-options = Options
+button-missionbrowser-panel-start-briefing-video = Ver instruções
+button-missionbrowser-panel-stop-briefing-video = Parar instruções
+button-missionbrowser-panel-start-info-video = Assista ao vídeo de informações
+button-missionbrowser-panel-stop-info-video = Parar o Vídeo Info
+button-missionbrowser-panel-play = Jogar
+button-missionbrowser-panel-mission-info = Informações da Missão
+button-missionbrowser-panel-mission-options = Opções
 dropdown-missionbrowser-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
-dropdown-missionbrowser-gamespeed = Speed:
+dropdown-missionbrowser-gamespeed = Velocidade:
 label-missionbrowser-normal-difficulty = Normal
 
 ## multiplayer-browser.yaml
-image-multiplayer-panel-password-protected-tooltip = Requires Password
-image-multiplayer-panel-requires-authentication-tooltip = Requires OpenRA forum account
-button-selected-server-join = Join
-dropdownbutton-multiplayer-panel-filters = Filter Games
-button-multiplayer-panel-directconnect = Direct IP
-button-multiplayer-panel-create = Create
+image-multiplayer-panel-password-protected-tooltip = Requer senha
+image-multiplayer-panel-requires-authentication-tooltip = Requer conta do fórum OpenRA
+button-selected-server-join = Entrar
+dropdownbutton-multiplayer-panel-filters = Filtrar Jogos
+button-multiplayer-panel-directconnect = IP direto
+button-multiplayer-panel-create = Criar
 
 ## multiplayer-browserpanels.yaml
-checkbox-multiplayer-filter-panel-waiting-for-players = Waiting
-checkbox-multiplayer-filter-panel-empty = Empty
-checkbox-multiplayer-filter-panel-password-protected = Protected
-checkbox-multiplayer-filter-panel-already-started = Started
-checkbox-multiplayer-filter-panel-incompatible-version = Incompatible
+checkbox-multiplayer-filter-panel-waiting-for-players = Esperando
+checkbox-multiplayer-filter-panel-empty = Vazio
+checkbox-multiplayer-filter-panel-password-protected = Protegido
+checkbox-multiplayer-filter-panel-already-started = Iniciado
+checkbox-multiplayer-filter-panel-incompatible-version = Incompatível
 
 ## multiplayer-createserver.yaml
-label-multiplayer-createserver-panel-title = Create Server
-label-multiplayer-createserver-panel-server-name = Server Name:
-label-multiplayer-createserver-panel-password = Password:
-label-multiplayer-createserver-panel-after-password = (optional)
-label-multiplayer-createserver-panel-listen-port = Port:
-checkbox-multiplayer-createserver-panel-advertise = Advertise Online
-label-notices-lan-advertising = - Game will be advertised to the Local Area Network only.
-label-notices-lan-firewall = - You must manually configure your firewall to allow connections.
-label-notices-lan-portforward-a = - Players can connect using Direct IP from the Internet if you
-label-notices-lan-portforward-b = manually configure port forwarding on your router.
-label-notices-no-upnp-advertising = - Game will be advertised to the Local Area Network and Internet.
-label-notices-no-upnp-firewall = - You must manually configure your firewall to allow connections.
-label-notices-no-upnp-portforward-a = - You must manually configure your router to allow and forward
-label-notices-no-upnp-portforward-b = connections to your local IP and Port.
-label-notices-no-upnp-settings-a = - You can enable UPnP/NAT-PMP (if supported by your router)
-label-notices-no-upnp-settings-b = in the Advanced tab of the settings menu.
-label-notices-upnp-advertising = - Game will be advertised to the Local Area Network and Internet.
-label-notices-upnp-firewall = - You must manually configure your firewall to allow connections.
-label-notices-upnp-portforward-a = - Game will automatically configure port forwarding.
-label-notices-upnp-settings-a = - You can disable UPnP/NAT-PMP in the settings menu.
-button-multiplayer-createserver-panel-change-map = Change Map
-button-multiplayer-createserver-panel-create = Create
+label-multiplayer-createserver-panel-title = Criar servidor
+label-multiplayer-createserver-panel-server-name = Nome do Servidor:
+label-multiplayer-createserver-panel-password = Senha:
+label-multiplayer-createserver-panel-after-password = (facultativo)
+label-multiplayer-createserver-panel-listen-port = Porta:
+checkbox-multiplayer-createserver-panel-advertise = Anunciar Online
+label-notices-lan-advertising = - O jogo será anunciado apenas para a Rede de Área Local.
+label-notices-lan-firewall = - Você deve configurar manualmente seu firewall para permitir conexões.
+label-notices-lan-portforward-a = - Os jogadores podem conectar-se usando IP direto da Internet se você
+label-notices-lan-portforward-b = configurar manualmente o encaminhamento de portas no seu router.
+label-notices-no-upnp-advertising = - O jogo será anunciado para a Rede de Área Local e Internet.
+label-notices-no-upnp-firewall = - Você deve configurar manualmente seu firewall para permitir conexões.
+label-notices-no-upnp-portforward-a = - Você deve configurar manualmente seu roteador para permitir e encaminhar
+label-notices-no-upnp-portforward-b = conexões para o seu IP e porta local.
+label-notices-no-upnp-settings-a = - Você pode habilitar UPnP/NAT-PMP (se suportado pelo seu roteador)
+label-notices-no-upnp-settings-b = na página Avançado do menu de configurações.
+label-notices-upnp-advertising = - O jogo será anunciado para a Rede de Área Local e Internet.
+label-notices-upnp-firewall = - Você deve configurar manualmente seu firewall para permitir conexões.
+label-notices-upnp-portforward-a = - O jogo irá configurar automaticamente o encaminhamento da porta.
+label-notices-upnp-settings-a = - Você pode desativar UPnP/NAT-PMP no menu de configurações.
+button-multiplayer-createserver-panel-change-map = Mudar mapa
+button-multiplayer-createserver-panel-create = Criar
 
 ## multiplayer-directconnect.yaml
-label-directconnect-panel-title = Connect to Server
-label-directconnect-panel-address = Server Address:
+label-directconnect-panel-title = Conectar ao servidor
+label-directconnect-panel-address = Endereço do servidor:
 label-directconnect-panel-port = :
-button-directconnect-panel-join = Join
+button-directconnect-panel-join = Entrar
 
 ## playerprofile.yaml
-label-profile-link-desc-a = Link to a forum account to identify
-label-profile-link-desc-b = yourself to other players, join private
-label-profile-link-desc-c = servers, and display badges.
-button-profile-link = Link to an OpenRA forum account
-button-profile-unlink = Unlink
-label-checking-fingerprint-desc-a = Querying account details from
-label-checking-fingerprint-desc-b = the OpenRA forum...
-label-connection-error-desc-a = Failed to connect to the OpenRA forum.
-label-connection-error-desc-b = Please check your internet connection.
+label-profile-link-desc-a = Link para uma conta do fórum para identificar
+label-profile-link-desc-b = você mesmo para outros jogadores, junte-se privado
+label-profile-link-desc-c = servidores e crachás de exibição.
+button-profile-link = Link para uma conta do fórum OpenRA
+button-profile-unlink = Desvincular conta
+label-checking-fingerprint-desc-a = Consultar detalhes da conta
+label-checking-fingerprint-desc-b = o fórum OpenRA...
+label-connection-error-desc-a = Não foi possível ligar- se ao fórum OpenRA.
+label-connection-error-desc-b = Por favor, verifique sua conexão com a internet.
 
 ## replaybrowser.yaml
-label-replaybrowser-panel-title = Replay Viewer
-label-filters-title = Filter
-label-filters-flt-name-desc = Name:
-label-filters-flt-gametype-desc = Type:
-dropdownbutton-filters-any = Any
-label-filters-flt-date-desc = Date:
-label-filters-flt-duration-desc = Duration:
-label-filters-flt-mapname-desc = Map:
-label-filters-flt-player-desc = Player:
-dropdownbutton-filters-flt-player = Anyone
-label-filters-flt-outcome-desc = Outcome:
-label-filters-flt-faction-desc = Faction:
-button-filters-flt-reset = Reset Filters
-label-management-manage-title = Manage
-button-management-mng-rensel = Rename
-button-management-mng-delsel = Delete
-button-management-mng-delall = Delete All
-checkbox-load-game-filters = Filters
-label-replay-list-container-replaybrowser-title = Choose Replay
-button-replaybrowser-panel-watch = Watch
+label-replaybrowser-panel-title = Visualizador de replays
+label-filters-title = Filtro
+label-filters-flt-name-desc = Nome:
+label-filters-flt-gametype-desc = Tipo:
+dropdownbutton-filters-any = Qualquer
+label-filters-flt-date-desc = Data:
+label-filters-flt-duration-desc = Duração:
+label-filters-flt-mapname-desc = Mapa:
+label-filters-flt-player-desc = Jogador:
+dropdownbutton-filters-flt-player = Qualquer um
+label-filters-flt-outcome-desc = Resultado:
+label-filters-flt-faction-desc = Facção:
+button-filters-flt-reset = Limpar filtros
+label-management-manage-title = Gerenciar
+button-management-mng-rensel = Renomear
+button-management-mng-delsel = Apagar
+button-management-mng-delall = Apagar Tudo
+checkbox-load-game-filters = Filtros
+label-replay-list-container-replaybrowser-title = Escolher replay
+button-replaybrowser-panel-watch = Assistir
 
 ## settings-advanced.yaml
-label-network-section-header = Advanced
-checkbox-nat-discovery-container = Enable UPnP/NAT-PMP Discovery
-checkbox-fetch-news-container = Fetch Community News
-checkbox-perfgraph-container = Show Performance Graph
-checkbox-check-version-container = Check for Updates
-checkbox-perftext-container = Show Performance Text
-checkbox-sendsysinfo-container = Send System Information
-label-sendsysinfo-checkbox-container-desc = Your Operating System, OpenGL and .NET runtime versions, and language settings will be sent along with an anonymous ID to help prioritize future development.
-checkbox-enable-discord-service-container = Enable Discord Rich Presence
-label-debug-section-header = Developer
-label-debug-hidden-container-a = Additional developer-specific options can be enabled via the
+label-network-section-header = Avançado
+checkbox-nat-discovery-container = Ativar a Descoberta UPnP/NAT- PMP
+checkbox-fetch-news-container = Obter Notícias da Comunidade
+checkbox-perfgraph-container = Mostrar Gráfico de Desempenho
+checkbox-check-version-container = Verificar as Atualizações
+checkbox-perftext-container = Mostrar o Texto de Desempenho
+checkbox-sendsysinfo-container = Enviar informações do sistema
+label-sendsysinfo-checkbox-container-desc = Seu sistema operacional, OpenGL e versões de tempo de execução .NET e configurações de idioma serão enviados junto com um ID anônimo para ajudar a priorizar o desenvolvimento futuro.
+checkbox-enable-discord-service-container = Ativar a Presença Rica da Discórdia
+label-debug-section-header = Desenvolvimento
+label-debug-hidden-container-a = Opções adicionais específicas do desenvolvedor podem ser habilitadas através da
 label-debug-hidden-container-b = Debug.DisplayDeveloperSettings setting or launch flag
-checkbox-botdebug-container = Show Bot Debug Messages
-checkbox-checkbotsync-container = Check Sync around BotModule Code
-checkbox-luadebug-container = Show Map Debug Messages
-checkbox-checkunsynced-container = Check Sync around Unsynced Code
-checkbox-replay-commands-container = Enable Debug Commands in Replays
-checkbox-perflogging-container = Enable Tick Performance Logging
+checkbox-botdebug-container = Mostrar as Mensagens de Depuração de Bots
+checkbox-checkbotsync-container = Verificar Sincronização em torno do código BotModule
+checkbox-luadebug-container = Mostrar as Mensagens de Depuração do Mapa
+checkbox-checkunsynced-container = Verificar Sincronização em torno de Código Não Sincronizado
+checkbox-replay-commands-container = Ativar os Comandos de Depuração em Repetições
+checkbox-perflogging-container = Ativar o Registo do Desempenho de Marcas
 
 ## settings-audio.yaml
-label-audio-section-header = Audio
-label-no-audio-device-container = Audio controls require an active sound device
-checkbox-cash-ticks-container = Cash Ticks
-checkbox-mute-sound-container = Mute Sound
-label-sound-volume-container = Sound Volume:
+label-audio-section-header = Áudio
+label-no-audio-device-container = Os controles de áudio requerem um dispositivo de som ativo
+checkbox-cash-ticks-container = Tiques em Dinheiro
+checkbox-mute-sound-container = Som mudo
+label-sound-volume-container = Volume de som:
 
 checkbox-mute-background-music-container =
-    .label = Mute Menu Music
-    .tooltip = Mute background music when no specific track is playing
+    .label = Música do Menu Mudo
+    .tooltip = Mude a música de fundo quando nenhuma faixa específica estiver tocando
 
-label-music-title-volume-container = Music Volume:
-label-audio-device-container = Audio Device:
-label-video-volume-container = Video Volume:
-label-restart-required-container-audio-desc = Device changes will be applied after the game is restarted
+label-music-title-volume-container = Volume de Música:
+label-audio-device-container = Dispositivo de áudio:
+label-video-volume-container = Volume de Vídeo:
+label-restart-required-container-audio-desc = As alterações do dispositivo serão aplicadas após o jogo ser reiniciado
 
 ## settings-gameplay.yaml
-label-gameplay-section-header = Gameplay
-label-auto-save-interval = Auto-save frequency:
-label-auto-save-max-file-number = Auto-save limit:
-checkbox-hide-replay-chat-container = Hide Chat in Replays
+label-gameplay-section-header = Jogo
+label-auto-save-interval = Salvar automaticamente a cada:
+label-auto-save-max-file-number = Limite de salvamento automático:
+checkbox-hide-replay-chat-container = Ocultar bate- papo em repetições
 
-label-forum-profile-section-header = OpenRA Forum Account
-label-forum-profile-description = Link a forum account to identify yourself to other players, join private servers, and display badges.
-label-forum-profile-checking-fingerprint = Querying account details from the OpenRA forum...
-label-forum-profile-connection-error = Failed to connect to the OpenRA forum.
+label-forum-profile-section-header = Conta do Fórum OpenRA
+label-forum-profile-description = Conecte uma conta no fórum para se identificar com outros jogadores, entre em servidores privados e mostre crachás.
+label-forum-profile-checking-fingerprint = Consultando detalhes da conta no fórum OpenRA...
+label-forum-profile-connection-error = Não foi possível ligar- se ao fórum OpenRA.
 
 label-forum-profile-result-unlinked =
-   Your password is used to add an authentication key
-   to your OpenRA forum account. It will not be saved.
+   Sua senha é usada para adicionar uma chave de autenticação
+   para a sua conta no fórum OpenRA. Não será salvo.
 label-forum-profile-result-linked =
-   Authentication keys can be managed and revoked
-   from your User Control Panel on the OpenRA forum.
+   Chaves de autenticação podem ser gerenciadas e revogadas
+   a partir do seu Painel de Controle do Usuário no fórum OpenRA.
 label-forum-profile-result-auth-failure =
-   Authentication failed. Please check your username
-   and password and try again.
+   A autenticação falhou. Verifique por favor o seu nome de usuário
+   e senha e tente novamente.
 label-forum-profile-result-login-attempts =
-   You have exceeded the allowed number of login
-   attempts. Please try again later.
-label-forum-profile-result-banned = You have been banned from the OpenRA forum.
-label-forum-profile-result-connection-failed = Failed to connect to the OpenRA forum.
-label-forum-profile-result-error = An error has occurred. Please try again.
+   Você ultrapassou o número permitido de login
+   Tentativas. Por favor, tente de novo mais tarde.
+label-forum-profile-result-banned = Você foi banido do fórum OpenRA.
+label-forum-profile-result-connection-failed = Não foi possível ligar- se ao fórum OpenRA.
+label-forum-profile-result-error = Ocorreu um erro. Por favor, tente de novo.
 
-label-forum-profile-username = Username:
-label-forum-profile-password = Password:
-button-forum-profile-link = Link Account
-button-forum-profile-unlink = Unlink Account
-button-forum-profile-retry = Retry
-button-forum-visit-forum = Visit Forum
+label-forum-profile-username = Usuário:
+label-forum-profile-password = Senha:
+button-forum-profile-link = Vincular conta
+button-forum-profile-unlink = Desvincular a Conta
+button-forum-profile-retry = Tentar novamente
+button-forum-visit-forum = Visitar fórum
 
 ## settings-display.yaml
-label-target-lines-dropdown-container = Target Lines:
-label-status-bar-dropdown-container-bars = Status Bars:
+label-target-lines-dropdown-container = Linhas- Alvo:
+label-status-bar-dropdown-container-bars = Barras de Estado:
 
 checkbox-player-stance-colors-container =
-    .label = Player Relationship Colors
-    .tooltip = Change player colors based on relationship (own, enemy, ally, neutral)
+    .label = Cores do relacionamento do jogador
+    .tooltip = Mudar as cores do jogador com base na relação (próprio, inimigo, aliado, neutro)
 
 checkbox-ui-feedback-container =
-    .label = Show UI Feedback Notifications
-    .tooltip = Show transient text notifications for UI events
+    .label = Mostrar as Notificações de Feedback da UI
+    .tooltip = Mostrar notificações de texto transitórias para eventos de UI
 
 checkbox-transients-container =
-    .label = Show Game Event Notifications
-    .tooltip = Show transient text notifications for game events
+    .label = Mostrar as Notificações do Evento do Jogo
+    .tooltip = Mostrar as notificações de texto transitórias para os eventos do jogo
 
-checkbox-pause-shellmap-container = Pause Menu Background
-label-video-section-header = Video
-label-video-mode-dropdown-container = Video Mode:
-dropdownbutton-video-mode-dropdown-container = Windowed
-label-window-resolution-container-size = Window Size:
+checkbox-pause-shellmap-container = Pausar o Fundo do Menu
+label-video-section-header = Vídeo
+label-video-mode-dropdown-container = Modo de Vídeo:
+dropdownbutton-video-mode-dropdown-container = Janela
+label-window-resolution-container-size = Tamanho da janela:
 label-window-resolution-container-x = x
-label-resolution-preset = Presets:
-dropdownbutton-resolution-select-preset = Select a preset
-label-display-selection-container = Select Display:
-dropdownbutton-display-selection-container-dropdown = Standard
-checkbox-vsync-container = Enable VSync
-checkbox-frame-limit-gamespeed-container = Limit framerate to game tick rate
-label-gl-profile-dropdown-container = OpenGL Profile:
-label-restart-required-container-video-desc = Display and OpenGL changes require restart
+label-resolution-preset = Predefinições:
+dropdownbutton-resolution-select-preset = Selecionar uma predefinição
+label-display-selection-container = Selecionar visualização:
+dropdownbutton-display-selection-container-dropdown = Padrão
+checkbox-vsync-container = Ativar o VSync
+checkbox-frame-limit-gamespeed-container = Limitar a taxa de quadros para a taxa de tiquetaque do jogo
+label-gl-profile-dropdown-container = Perfil do OpenGL:
+label-restart-required-container-video-desc = As alterações de visualização e OpenGL requerem reiniciar
 
 ## settings-hotkeys.yaml
-hotkey-group-game-commands = Game Commands
-hotkey-group-viewport-commands = Viewport Commands
-hotkey-group-observer-replay-commands = Observer / Replay Commands
-hotkey-group-unit-commands = Unit Commands
-hotkey-group-unit-stance-commands = Unit Stance Commands
-hotkey-group-production-commands = Production Commands
-hotkey-group-support-power-commands = Support Power Commands
-hotkey-group-music-commands = Music Commands
-hotkey-group-chat-commands = Chat Commands
-hotkey-group-control-groups = Control Groups
-hotkey-group-editor-commands = Editor Commands
-label-hotkeys-panel-filter-input = Filter by name:
-label-hotkeys-panel-context-dropdown = Context:
-label-hotkey-empty-list-message = No hotkeys match the filter criteria.
-label-notices-readonly-notice = This hotkey cannot be modified
-button-hotkey-remap-dialog-override = Override
+hotkey-group-game-commands = Comandos de Jogo
+hotkey-group-viewport-commands = Comandos do Viewport
+hotkey-group-observer-replay-commands = Comandos de Observador / Repetição
+hotkey-group-unit-commands = Comandos de Unidade
+hotkey-group-unit-stance-commands = Comandos de posição da unidade
+hotkey-group-production-commands = Comandos de Produção
+hotkey-group-support-power-commands = Comandos de Poder de Suporte
+hotkey-group-music-commands = Comandos de Música
+hotkey-group-chat-commands = Comandos de bate- papo
+hotkey-group-control-groups = Grupos de Controle
+hotkey-group-editor-commands = Comandos do Editor
+label-hotkeys-panel-filter-input = Filtro pelo nome:
+label-hotkeys-panel-context-dropdown = Contexto:
+label-hotkey-empty-list-message = Nenhuma tecla de atalho corresponde aos critérios do filtro.
+label-notices-readonly-notice = Esta tecla de atalho não pode ser modificada
+button-hotkey-remap-dialog-override = Substituir
 
 button-hotkey-remap-dialog-clear =
-    .label = Clear
-    .tooltip = Unbind the hotkey
+    .label = Limpar
+    .tooltip = Desligar a tecla de atalho
 
 button-hotkey-remap-dialog-reset =
-    .label = Reset
-    .tooltip = Reset to default
+    .label = Redefinir
+    .tooltip = Reiniciar para o padrão
 
 ## settings-input.yaml
-label-zoom-modifier-container = Zoom Modifier:
-checkbox-alternate-scroll-container = Alternate Mouse Panning
-checkbox-lockmouse-container = Lock Mouse to Window
-label-mouse-scroll-type-container = Pan Behaviour:
-label-scrollspeed-slider-container-scroll-speed = Pan Speed:
-label-zoomspeed-slider-container-zoom-speed = Zoom Speed:
-label-ui-scrollspeed-slider-container-scroll-speed = UI Scroll Speed:
+label-zoom-modifier-container = Modificador de zoom:
+checkbox-alternate-scroll-container = Paneamento Alternativo do Rato
+checkbox-lockmouse-container = Bloquear o Mouse para a Janela
+label-mouse-scroll-type-container = Comportamento Pan:
+label-scrollspeed-slider-container-scroll-speed = Velocidade da Pan:
+label-zoomspeed-slider-container-zoom-speed = Velocidade de zoom:
+label-ui-scrollspeed-slider-container-scroll-speed = Rolagem da interface:
 
 ## settings.yaml
-button-settings-panel-reset = Reset
-button-panel-gameplay = Gameplay
-button-panel-input = Input
-button-panel-display = Display
-button-panel-audio = Audio
-button-panel-hotkeys = Hotkeys
-button-panel-advanced = Advanced
+button-settings-panel-reset = Redefinir
+button-panel-gameplay = Jogo
+button-panel-input = Entrada
+button-panel-display = Visualização
+button-panel-audio = Áudio
+button-panel-hotkeys = Atalhos
+button-panel-advanced = Avançado
 
 ## tooltips.yaml
-label-latency-tooltip-prefix = Latency:
-label-anonymous-player-tooltip-name = Anonymous Player
+label-latency-tooltip-prefix = Latência:
+label-anonymous-player-tooltip-name = Jogador Anônimo
 label-bot-player-tooltip-name = Bot
-label-bot-managed-by-tooltip = Bot managed by { $name }
-label-game-admin = Game Admin
+label-bot-managed-by-tooltip = Bot gerenciado por { $name }
+label-game-admin = Administrador do Jogo
 
 ## gamesave-loading.yaml
-label-gamesave-loading-screen-title = Loading Saved Game
-label-gamesave-loading-screen-desc = Press Escape to cancel loading and return to the main menu
+label-gamesave-loading-screen-title = Carregando o Jogo Salvo
+label-gamesave-loading-screen-desc = Pressione Escapar para cancelar o carregamento e retornar ao menu principal

@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    Infiltrate the Imperial Basin and build up our forces until they are strong enough to eradicate the local Harkonnen presence.
+    Infiltrar-se na Bacia Imperial e construir as nossas forças até que sejam fortes o suficiente para erradicar a presença local de Harkonnen.
     
-    The Harkonnen are reinforcing their troops by air, so be on your guard. Use the Outpost's radar to detect attacks from unexpected quarters.
+    Os Harkonnen estão a reforçar as suas tropas por via aérea, por isso fiquem atentos. Use o radar do Posto Avançado para detectar ataques de quartos inesperados.
     
-    Be careful when mining the Spice. Spice mounds grow out of the sand. While a vital source of Spice, Spice mounds can damage or destroy any unit that blunders into them.
+    Tenha cuidado ao minerar o Especiaria. Montes de especiarias crescem da areia. Enquanto uma fonte vital de especiaria, especiaria montículos podem danificar ou destruir qualquer unidade que se desvaneça neles.
     
-    Good luck.
+    Boa sorte.

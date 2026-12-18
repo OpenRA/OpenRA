@@ -1,26 +1,26 @@
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .hard4p = Hard (4P)
+    .hard4p = Difícil (4P)
     .normal3p = Normal (3P)
-    .easy2p = Easy (2P)
-    .veryeasy1p = Very Easy (1P)
-    .endless = Endless mode
-    .tough = Real tough guy
+    .easy2p = Fácil (2P)
+    .veryeasy1p = Muito Fácil (1P)
+    .endless = Modo sem fim
+    .tough = Um tipo muito durão
 
-actor-mobiletent-name = Mobile Tent
+actor-mobiletent-name = Tenda móvel
 
 actor-sniper =
-    .name = Sniper
-    .description = Elite sniper infantry unit.
-    Can detect cloaked units.
-      Strong vs Infantry
-      Weak vs Vehicles, Aircraft
+    .name = Atirador
+    .description = Unidade de infantaria de elite.
+    Pode detectar unidades camufladas.
+      Forte contra infantaria
+      Fraco contra veículos, aeronave
 
-actor-mig-bomber-name = MiG Bomber
+actor-mig-bomber-name = Bombardeiro MiG
 
 ## rules.yaml
 bot-lonestarai-name = Lonestar AI
-actor-powerproxy-parabombs-description = A MiG bomber drops a load of parachuted bombs on your target.
+actor-powerproxy-parabombs-description = Um bombardeiro MiG atira uma carga de bombas de pára-quedas para o seu alvo.

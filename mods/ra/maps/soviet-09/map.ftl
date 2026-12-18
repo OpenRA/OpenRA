@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The Allied forces have intercepted and destroyed a convoy that carried parts for our secret weapon. One truck remains, but they have captured that last truck and its cargo.
+    As forças aliadas interceptaram e destruíram um comboio que transportava peças para a nossa arma secreta. Resta um caminhão, mas capturaram o último caminhão e a sua carga.
     
-    This is not acceptable! You are to destroy that truck before the Allies leave the area with it.
+    Isto não é aceitável! Destrua aquele caminhão antes que os Aliados saiam da área com ele.

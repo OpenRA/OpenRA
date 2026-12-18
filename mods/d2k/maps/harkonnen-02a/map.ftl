@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Strengthen your forces at our mining camp in the Imperial Basin. The Atreides must be punished for their insolence. Teach them the consequences of opposing House Harkonnen.
+    Fortaleça suas forças no nosso campo de mineração na Bacia Imperial. Os Atreides devem ser punidos pela sua insolência. Ensinem-lhes as consequências da oposição à Casa Harkonnen.
     
-    Our radar will help you find your targets.
+    O nosso radar vai ajudar-te a encontrar os teus alvos.

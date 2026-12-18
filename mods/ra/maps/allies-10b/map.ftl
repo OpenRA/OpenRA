@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Now that the complex has been infiltrated, the launch control centers must be deactivated. Get your engineers to the control centers and deactivate them before the missiles reach their targets.
+    Agora que o complexo foi infiltrado, os centros de controle de lançamento devem ser desativados. Leve seus engenheiros para os centros de controle e desative-os antes que os mísseis atinjam seus alvos.
     
-    Enemy technicians can help in locating the control centers if they are kept alive.
+    Técnicos inimigos podem ajudar na localização dos centros de controle se forem mantidos vivos.

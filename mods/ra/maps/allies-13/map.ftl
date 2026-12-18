@@ -1,10 +1,10 @@
 ## rules.yaml
 briefing = 
     LANDCOM 16 HQS.
-    TOP SECRET.
-    TO: FIELD COMMANDER A9
+    Top Secret.
+    A: COMANDADOR DE CAMPO A9
     
-    CONGRATULATIONS. CAPTURING TECH CENTERS HAS REVEALED AN UNDERGROUND WEAPONS FACILITY. PLACE EXPLOSIVE CHARGES ON ALL GENERATORS. RESULTING EXPOSIONS SHOULD DESTROY FACILITY.
-    GET OUT BEFORE NERVE GAS IS USED.
+    Parabéns. Os centros de tecnologia de captura revelaram uma estrutura de armas subterrâneas. Coloca cargas explosivas em todos os geradores. RESULTANDO EXPOSÕES DEVEM DESTRUIR A FACILIDADE.
+    Sai antes que o gás nervoso seja usado.
     
-    TRANSMISSION ENDS.
+    A transmissão termina.

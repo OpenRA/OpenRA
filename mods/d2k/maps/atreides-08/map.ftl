@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing =
-    Although the battle was costly, the Emperor was forced to retreat.  Use this respite from Imperial assault to annihilate the Ordos.  Do not stop until all Ordos are dead and their base destroyed.
+    A batalha custou caro, mas o imperador foi obrigado a recuar. Aproveite a pausa no ataque imperial para aniquilar os Ordos. Não pare até eliminar todos os Ordos e destruir a base deles.
 
-    Once a Palace is constructed, Fremen can be summoned and will fight alongside House Atreides.  Use their desert skills wisely.
+    Uma vez construído um Palácio, Fremen pode ser convocado e lutará ao lado da Casa Atreides. Usem sabiamente as suas habilidades no deserto.
 
-    Objective: Destroy all forces that oppose you. Good luck.
+    Objetivo: Destruir todas as forças que se opõem a você. Boa sorte.

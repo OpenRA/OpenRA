@@ -1,6 +1,6 @@
 ## rules.yaml
 briefing =
-    The arrival of the Imperial forces has thrown our troops into disarray. Our base of operations has been divided. Only two Atreides enclaves have survived the confusion of the initial assault. Rally our troops, regroup and engage the combined Harkonnen and Imperial forces. Our last chance for victory rests with you. Long live the fighters!
+    A chegada das forças imperiais descontroleu as nossas tropas. A nossa base de operações foi dividida. Apenas dois Atreides enclaves sobreviveram à confusão do ataque inicial. Reúna as nossas tropas, reagrupem-se e ataquem as forças combinadas Harkonnen e Imperial. A nossa última oportunidade de vitória depende de ti. Vida longa aos lutadores!
 
-    Objective: Eliminate everyone! Good luck.
+    Objetivo: Eliminar todos! Boa sorte.
 

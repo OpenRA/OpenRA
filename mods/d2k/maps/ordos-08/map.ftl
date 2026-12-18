@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing =
-    The Atreides and Harkonnen are supported by our deceitful Emperor.  They shelter in the ridges to the East.  Our mercenaries will engage them. Again, the hired soldiers will desert if they sustain too many casualties.  Watch for their treachery. With or without them, House Ordos must triumph.
+    Os Atreides e Harkonnen são apoiados pelo nosso enganoso Imperador. Eles abrigam-se nos cumes para o leste. Os nossos mercenários vão engajá-los. Mais uma vez, os soldados contratados desertarão se suportarem muitas baixas. Cuidado com a traição deles. Com ou sem eles, a Casa Ordos deve triunfar.
 
-    Spies report increasing Atreides troop movements in the region. Use the information wisely.
+    Os espiões relatam o aumento dos movimentos das tropas Atreides na região. Use a informação com sabedoria.
 
-    Objective:  Eradicate all hostile forces. That is the mission. 
+    Objetivo: Erradicar todas as forças hostis. Essa é a missão.
