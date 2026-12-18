@@ -82,6 +82,9 @@ build-adv-comm = Build an Advanced Communications Center.
 ## gdi14
 destroy-convoy = Destroy all vehicles in the Nod convoy.
 
+## gdi15a
+destroy-temple = Destroy the Temple of Nod.
+
 ## nod01
 destroy-gdi-troops-area = Destroy all GDI troops in the area.
 kill-nikoomba = Kill Nikoomba.
