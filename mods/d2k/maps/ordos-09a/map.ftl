@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing =
-    Three weakened armies remain standing in the way of our success.  All must be destroyed to complete the victory of House Ordos.
+    Três exércitos enfraquecidos ainda estão no nosso caminho. Destrua todos eles para garantir a vitória da Casa Ordos.
     
-    Objective:  Finish it. That is the mission.
+    Objetivo: Terminá-lo. Essa é a missão.

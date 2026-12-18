@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    Bring the Atreides forces up to combat strength - quickly. Guard against surprise attacks and ensure Spice production.
+    Traga as forças Atreides para cima para combater a força - rapidamente. Proteja-se contra ataques surpresa e garantir a produção de especiaria.
     
-    The Ordos forces are lightly armored but numerous. To combat them, you are authorized to produce Quads, which have a greater anti-vehicle capability than Trikes. Upgrade your Light Factories to allow production of these units.
+    Os Ordos têm tropas numerosas, mas com pouca blindagem. Para enfrentá-las, você pode produzir quadriciclos, mais eficazes contra veículos que os triciclos. Aprimore suas fábricas leves para liberar a produção dessas unidades.
     
-    Meet any aggression with overwhelming force.
+    Enfrentar qualquer agressão com força esmagadora.
     
-    Good luck.
+    Boa sorte.

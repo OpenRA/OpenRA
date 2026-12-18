@@ -1,19 +1,19 @@
 ## rules.yaml
 notification-ironcurtain =
-    .charging = Iron curtain charging.
-    .ready = Iron curtain ready.
+    .charging = Cortina de ferro a carregar.
+    .ready = Cortina de ferro pronta.
 
-actor-mnlyr-name = Bomber
+actor-mnlyr-name = Bombardeiro
 
 actor-minvv =
-    .description = Bomb which explodes after 8 seconds
-    .name = Bomb
+    .description = Bomba que explode após 8 segundos
+    .name = Bomba
 
 ## rules.yaml
 actor-player =
-    .chronoshiftpower-name = Chronoshift
-    .chronoshiftpower-description = Teleport a group of vehicles across
-    the map.
-    .grantexternalconditionpower-ironcurtain-name = Invulnerability
-    .grantexternalconditionpower-ironcurtain-description = Makes a unit invulnerable
-    for 3 seconds.
+    .chronoshiftpower-name = Cronoshift
+    .chronoshiftpower-description = Teletransportar um grupo de veículos através
+    O mapa.
+    .grantexternalconditionpower-ironcurtain-name = Invulnerabilidade
+    .grantexternalconditionpower-ironcurtain-description = Torna invulnerável uma unidade
+    durante 3 segundos.

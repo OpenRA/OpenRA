@@ -1,2 +1,2 @@
 ## rules.yaml
-actor-oilb-husk-name = Husk (Oil Derrick)
+actor-oilb-husk-name = Carcaça (Petróleo Derrick)

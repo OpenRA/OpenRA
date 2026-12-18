@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The Starport must be protected. All other efforts are secondary. No House will be allowed to interfere with the arrival of our Ixian weaponry.
+    O porto espacial tem de ser protegido. Todos os outros esforços são secundários. Nenhuma Casa será autorizada a interferir com a chegada das nossas armas Ixianas.
     
-    Once we possess this illegal technology, we will confuse and crush our opponents. Until then, survive.
+    Uma vez que possuímos esta tecnologia ilegal, vamos confundir e esmagar os nossos adversários. Até lá, sobrevive.

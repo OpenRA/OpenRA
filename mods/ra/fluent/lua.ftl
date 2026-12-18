@@ -1,463 +1,463 @@
 ## campaign.lua
-objective-failed = Objective Failed
-objective-completed = Objective Completed
+objective-failed = Objetivo não cumprido
+objective-completed = Objetivo concluído
 
-primary = Primary
-secondary = Secondary
+primary = Primário
+secondary = Secundário
 
-new-primary-objective = New Primary Objective
-new-secondary-objective = New Secondary Objective
+new-primary-objective = Novo Objetivo Primário
+new-secondary-objective = Novo Objetivo Secundário
 
 ## allies-01, allies-03, allies-05abc, evacuation, personal-war
 tanya = Tanya
 
 ## allies-01
-extract-einstein-helicopter = Wait for the helicopter and extract Einstein.
-find-einstein = Find Einstein.
-einstein-survive = Einstein must survive.
-protect-civilians = Protect all civilians.
+extract-einstein-helicopter = Espere pelo helicóptero e extraia Einstein.
+find-einstein = Encontra o Einstein.
+einstein-survive = Einstein tem de sobreviver.
+protect-civilians = Protejam todos os civis.
 
 ## allies-01, allies-03, allies-05abc, evacuation, negotiations
-tanya-rules-of-engagement = Commander, I require your direct orders to fire under the rules of engagement!
+tanya-rules-of-engagement = Comandante, exijo as suas ordens directas para disparar sob as regras de combate!
 
 # allies-01, allies-05abc, evacuation
-tanya-survive = Tanya must survive.
+tanya-survive = A Tanya tem de sobreviver.
 
 ## allies-02, soviet-06
-escort-convoy = Escort the convoy.
+escort-convoy = Acompanhem o comboio.
 
 ## allies-02
-convoy-arrived = The Convoy has arrived!
-secure-convoy = Secure the convoy's path.
-eliminate-soviets = Eliminate the entire Soviet presence in this area.
+convoy-arrived = Chegou o comboio!
+secure-convoy = Protejam o caminho do comboio.
+eliminate-soviets = Elimine toda a presença soviética nesta área.
 
 ## allies-03a
-destroy-oilpumps = Destroy all Soviet oil pumps.
+destroy-oilpumps = Destruir todas as bombas de óleo soviéticas.
 
 ## allies-03b
-find-lost-tanks = Find our lost tanks.
+find-lost-tanks = Encontrem os nossos tanques perdidos.
 
 ## allies-03ab
-destroy-bridges = Destroy all bridges.
-free-prisoners = Free all Allied soldiers and keep them alive.
+destroy-bridges = Destruam todas as pontes.
+free-prisoners = Libertem todos os soldados aliados e mantenham-nos vivos.
 
 ## allies-04
-destroy-soviet-units-buildings = Destroy all Soviet units and buildings in this region.
-destroy-convoys = Eliminate all passing Soviet convoys.
+destroy-soviet-units-buildings = Destruir todas as unidades e edifícios soviéticos nesta região.
+destroy-convoys = Elimine todos os comboios soviéticos que passam.
 
 ## allies-05a
-extract-transport = Get all your forces aboard the transport.
+extract-transport = Ponham todas as vossas forças a bordo do transporte.
 
 ## allies-05abc, proving-grounds
-battlefield-control = Battlefield Control
+battlefield-control = Controle de Campo de Batalha
 
 # allies-05abc
-spy = Spy
-disguise-spy = Commander! You have to disguise me in order to get through the enemy patrols.
-skip-heroics = Good work! But next time, skip the heroics!
-rescue-tanya = Rescue Tanya.
-eliminate-soviet-units = Eliminate all Soviet units in this area.
-infiltrate-warfactory = Infiltrate the Soviet War Factory.
-destroy-sam-sites-blocker = Destroy all four SAM Sites blocking
-    our reinforcements' helicopter from landing.
+spy = Espião
+disguise-spy = Comandante! Têm de me disfarçar para passar pelas patrulhas inimigas.
+skip-heroics = Bom trabalho! Mas da próxima vez, deixa de ser heróico!
+rescue-tanya = Salva a Tanya.
+eliminate-soviet-units = Elimine todas as unidades soviéticas nesta área.
+infiltrate-warfactory = Infiltrar-se na Fábrica de Guerra Soviética.
+destroy-sam-sites-blocker = Destruir todos os quatro locais SAM bloqueando
+    O helicóptero dos nossos reforços da aterragem.
 
 # allies-06ab
-soviet-tech-centers-discovered = Soviet tech center coordinates discovered.
-destroy-soviet-buildings-units = Destroy all Soviet buildings and units in the area.
-do-not-capture-tech-centers = Do not capture the tech centers! Infiltrate one with a spy.
-infiltrate-tech-center-spy = Infiltrate one of the Soviet tech centers with a spy.
-capture-radar-shore = Capture the Radar Dome near the shore.
-build-naval-yard-redeploy-mcv = Secure a foothold and build a Naval Yard.
-    Redeploy the MCV if needed.
+soviet-tech-centers-discovered = Coordenadas do centro técnico soviético descobertas.
+destroy-soviet-buildings-units = Destruir todos os edifícios e unidades soviéticas na área.
+do-not-capture-tech-centers = Não capturem os centros técnicos! Infiltra-te num com um espião.
+infiltrate-tech-center-spy = Infiltrar um dos centros de tecnologia soviéticos com um espião.
+capture-radar-shore = Capturar a Cúpula Radar perto da costa.
+build-naval-yard-redeploy-mcv = Protejam uma base e construam um estaleiro naval.
+    Redeploy o MCV, se necessário.
 
 # allies-07
-enemy-approaching = Enemy approaching.
-soviet-armored-battalion-arrives-in = Soviet armored battalion arrives in { $time }
-destroy-all-soviet-sub-pens = Destroy all Soviet Submarine Pens.
-clear-area-all-subs = Clear the area of all Submarine activity.
+enemy-approaching = Inimigo a aproximar-se.
+soviet-armored-battalion-arrives-in = O batalhão blindado soviético chegará em { $time }
+destroy-all-soviet-sub-pens = Destrua todas as bases de submarinos soviéticas.
+clear-area-all-subs = Limpem a área de toda a atividade submarina.
 
 ## allies-07, soviet-05
-capture-radar-dome = Capture the Radar Dome.
+capture-radar-dome = Capturar a Cúpula Radar.
 
 ## soviet-04ab, soviet-05
-defeat-allied-forces = Defeat the Allied forces.
+defeat-allied-forces = Derrote as forças aliadas.
 
 ## allies-08a
-evacuate-scientists-from-west-island = Evacuate all scientists from the island to
-    the west.
+evacuate-scientists-from-west-island = Evacuar todos os cientistas da ilha para
+    O oeste.
 
 ## allies-08b
-evacuate-scientists-from-east-island = Evacuate all scientists from the island to
-    the east.
+evacuate-scientists-from-east-island = Evacuar todos os cientistas da ilha para
+    a leste.
 
 ## allies-08ab
-experiment-successful = The experiment is a success!
-chronosphere-experiment-completes-in = Chronosphere experiment completes in { $time }
-defend-chronosphere-tech-center = Defend the Chronosphere and Technology Center
-    at all costs.
-chronosphere-needs-power = The Chronosphere must have power when the
-    timer runs out.
+experiment-successful = A experiência é um sucesso!
+chronosphere-experiment-completes-in = A experiência da Cronosfera completa-se em { $time }
+defend-chronosphere-tech-center = Defenda o Centro de Cronosfera e Tecnologia
+    a todo o custo.
+chronosphere-needs-power = A Cronosfera deve ter poder quando o
+    O temporizador acaba.
 
 ## allies09a
-extract-kosygin = Extract Kosygin and
-    get him back to your base.
-infiltrate-soviet-command-center-contact-kosygin = Infiltrate the Soviet Command Center and
-    contact Kosygin.
-kosygin-must-survive = Kosygin must survive.
+extract-kosygin = Extrair Kosygin e
+    Levem-no de volta para a vossa base.
+infiltrate-soviet-command-center-contact-kosygin = Infiltrar o Centro de Comando Soviético e
+    Contacta o Kosygin.
+kosygin-must-survive = O Kosygin tem de sobreviver.
 
 ## allies-10a
-we-are-too-late = We're too late!
-incoming-transmission-capitalized = INCOMING TRANSMISSION.
-deactivate-four-missiles = Commander, we are tracking four missiles. They must be deactivated! We are scrambling a team to assault the missile control bunker. Clear the way and capture the enemy command center. Hurry!
-capture-enemy-command-center = Capture the enemy Command Center. Hurry!
-disable-atomic-weapons = Find a way to take the atomic weapons offline.
+we-are-too-late = Chegamos tarde demais!
+incoming-transmission-capitalized = Transmissão a chegar.
+deactivate-four-missiles = Comandante, estamos a seguir quatro mísseis. Têm de ser desativados! Estamos a recrutar uma equipe para atacar o abrigo de controle de mísseis. Abram caminho e capturem o centro de comando inimigo. Depressa!
+capture-enemy-command-center = Capturem o Centro de Comando inimigo. Depressa!
+disable-atomic-weapons = Encontra uma maneira de desligar as armas atómicas.
 
 ## allies-10b
-nuclear-missile-deactivated = Nuclear missile deactivated.
-reach-target-in = Nuclear missiles will reach their targets in { $time }
-get-engineers-to-consoles = Get your engineers to each launch control center.
-spare-the-scientists = Spare the scientists; they are more valuable as
-    prisoners of war.
+nuclear-missile-deactivated = Míssil nuclear desativado.
+reach-target-in = Mísseis nucleares atingirão os seus alvos em { $time }
+get-engineers-to-consoles = Leve seus engenheiros para cada centro de controle de lançamento.
+spare-the-scientists = Poupe os cientistas; eles são mais valiosos como
+    Prisioneiros de guerra.
 
 ## allies-13
-place-explosive-charges = Place explosive charges on all generators.
-steal-supplies = Secure the base's supply cache.
-explosive-charge-placed = Explosive charge placed.
-engineer = Engineer
-old-flametowers = Commander, the flame towers in this base are older models. We should be able to get closer.
-be-sneaky = Be careful, we don't want to alert these guys.
-soldier = Soldier
+place-explosive-charges = Coloque cargas explosivas em todos os geradores.
+steal-supplies = Protejam o depósito de suprimentos da base.
+explosive-charge-placed = Carga explosiva colocada.
+engineer = Engenheiro
+old-flametowers = Comandante, as torres de fogo nesta base são modelos mais antigos. Devemos ser capazes de chegar mais perto.
+be-sneaky = Cuidado, não queremos alertar estes tipos.
+soldier = Soldado
 
 ## ant-01
-allied-forces-have-arrived = Allied forces have arrived!
-defend-outpost-until-reinforcements-arrive = Defend the outpost until reinforcements arrive.
-reinforcements-arrive-in = Reinforcements arrive in { $time }
-find-outpost = Find the outpost.
+allied-forces-have-arrived = As forças aliadas chegaram!
+defend-outpost-until-reinforcements-arrive = Defenda o posto avançado até chegarem reforços.
+reinforcements-arrive-in = Reforços chegarão em { $time }
+find-outpost = Encontrem o posto avançado.
 
 ## ants-03
-gas-every-ant-nest = Gas every ant nest.
-kill-every-ant-above-ground = Kill every ant lurking above ground.
+gas-every-ant-nest = Gasear cada ninho de formigas.
+kill-every-ant-above-ground = Matem todas as formigas à espreita.
 
 ## evacuation
-allied-reinforcements-arrive-in = Allied reinforcements arrive in { $time }
-wait-for-helicopter-extract-einstein = Wait for a helicopter at the LZ and extract Einstein.
-keep-einstein-alive-at-all-costs = Keep Einstein alive at all costs.
-find-einstein-crashed-helicopter = Find Einstein's crashed helicopter.
-destroy-sam-sites = Destroy the SAM sites.
-hold-position-protect-base = Hold your position and protect the base.
-do-not-lose-more-than = Do not lose more than { $units } units.
-take-out-the-soviet-power-grid = Disable the Soviet power grid.
+allied-reinforcements-arrive-in = Reforços aliados chegarão em { $time }
+wait-for-helicopter-extract-einstein = Espere por um helicóptero no LZ e extraia Einstein.
+keep-einstein-alive-at-all-costs = Mantenha Einstein vivo a todo o custo.
+find-einstein-crashed-helicopter = Encontra o helicóptero do Einstein.
+destroy-sam-sites = Destruir os locais de SAM.
+hold-position-protect-base = Mantenham a posição e protejam a base.
+do-not-lose-more-than = Não perca mais do que { $units } unidades.
+take-out-the-soviet-power-grid = Desativar a rede de energia soviética.
 
 ## exodus
-units-evacuated = { $evacuated } / { $threshold } units evacuated.
-evacuate-units = Evacuate { $threshold } units.
-destroy-nearby-soviet-airbases = Destroy the nearby Soviet airbases.
-evacuate-at-least-one-gap-generator = Save at least one Mobile Gap Generator.
-transferring-funds = Transferring funds.
-co-commander-missing = Co-Commander is missing
+units-evacuated = { $evacuated } / { $threshold } unidades evacuadas.
+evacuate-units = Evacuar { $threshold } unidades.
+destroy-nearby-soviet-airbases = Destruam as bases aéreas soviéticas próximas.
+evacuate-at-least-one-gap-generator = Salve pelo menos um Gerador de Gap móvel.
+transferring-funds = Transferência de fundos.
+co-commander-missing = Falta o co- comando
 
 ## fall-of-greece-01-personal-war
-civilians-manual-targeting = Commander, there are several civilians in the area.
-    We need you to designate targets.
-soviet-aircraft-armor-moving-in = Alfa Niner this is Lima One Six. Be advised, Soviet aircraft and armor are moving into your AO.
-headquarters = Headquarters
-extraction-point-compromised-evacuate-base = Extraction point compromised. Evacuate the base!
-new-extraction-point-northwest = New extraction point has been setup to the northwest.
-stalin-will-pay = Stalin will pay for what he has done today!
-    I will bury him with my own hands!
+civilians-manual-targeting = Comandante, há vários civis na área.
+    Precisamos que designe alvos.
+soviet-aircraft-armor-moving-in = Alfa Niner daqui Lima Um Seis. Atenção, aviões soviéticos e armaduras estão a mover-se para o vosso AO.
+headquarters = Sede
+extraction-point-compromised-evacuate-base = Ponto de extração comprometido. Evacuem a base!
+new-extraction-point-northwest = O novo ponto de extração foi montado a noroeste.
+stalin-will-pay = Estaline pagará pelo que fez hoje!
+    Vou enterrá-lo com as minhas próprias mãos!
 stavros = Stavros
-keep-stavros-tanya-alive = Keep Stavros and Tanya alive.
-get-tanya-stavros-helicopter = Get Stavros and Tanya to the extraction helicopter.
+keep-stavros-tanya-alive = Mantém o Stavros e a Tanya vivos.
+get-tanya-stavros-helicopter = Leva o Stavros e a Tanya para o helicóptero de extração.
 
 ## fall-of-greece-2-evacuation
-civilians-evacuated = { $evacuated } / { $threshold } civilians evacuated
-chinook-assist-evacuation = Alfa Niner this is Pegasus. We are on site and ready to assist with the evacuation.
-chinook-pilot = Chinook pilot
-rescue-civilians-island-shelter-easy = Evacuate at least half of the civilians to the island
-    shelter.
-rescue-civilians-island-shelter-normal = Evacuate at least three-quarters of the civilians to
-    the island shelter.
-rescue-civilians-island-shelter-hard = Evacuate all civilians to the island shelter.
-clear-enemy-submarines = Clear the area of enemy submarine activity.
+civilians-evacuated = { $evacuated } / { $threshold } civis evacuados
+chinook-assist-evacuation = Alfa Niner, daqui Pegasus. Estamos no local e prontos para ajudar na evacuação.
+chinook-pilot = Piloto Chinook
+rescue-civilians-island-shelter-easy = Evacuar pelo menos metade dos civis para a ilha
+    abrigo.
+rescue-civilians-island-shelter-normal = Evacuar pelo menos três quartos dos civis para
+    O abrigo da ilha.
+rescue-civilians-island-shelter-hard = Evacuem todos os civis para o abrigo da ilha.
+clear-enemy-submarines = Limpem a área de atividade do submarino inimigo.
 
 ## fort-lonestar
-no-more-waves = The onslaught is almost over! No more waves remain.
-defend-fort-lonestar = Defend Fort Lonestar at all costs!
-lonestar-ai-sold-its-walls = Lonestar AI { $id } sold its walls for better combat performance.
+no-more-waves = O ataque está quase a acabar! Não restam mais ondas.
+defend-fort-lonestar = Defenda o Forte Lonestar a todo o custo!
+lonestar-ai-sold-its-walls = Lonestar AI { $id } vendeu suas paredes para melhor desempenho de combate.
 
 ## in-the-nick-of-time
-friendlies-coming-out = Friendlies coming out!
-medic = Medic
-get-scientists-evacuation-point = Commander, we're detecting Soviet transports headed your way. Get the scientists back to the extraction point in the southeast!
+friendlies-coming-out = Amigos a sair!
+medic = Médico
+get-scientists-evacuation-point = Comandante, estamos a detectar transportes soviéticos a ir na sua direcção. Leve os cientistas de volta para o ponto de extração no sudeste!
 landcom-16-capitalized = LANDCOM 16
-scientists-killed-in-command-center = The scientists were in the Command Center!
-chronosphere-explodes-in = Chronosphere explodes in { $time }
-rescue-scientists-extraction-point = Rescue the scientists and escort them back to the
-    extraction point.
+scientists-killed-in-command-center = Os cientistas estavam no Centro de Comando!
+chronosphere-explodes-in = A Cronosfera explode em { $time }
+rescue-scientists-extraction-point = Resgatar os cientistas e escoltá-los de volta para o
+    Ponto de extração.
 
 ## in-the-nick-of-time, situation-critical, soviet-07
-too-late = We're too late!
+too-late = Chegamos tarde demais!
 
 ## infiltration
-secure-laboratory-guards = Eliminate the guards to secure the laboratory.
-destroy-remaining-soviet-presence = Destroy the remaining Soviet presence.
-infiltrate-laboratory = Infiltrate the laboratory with a spy undetected.
-secure-lab-in = Secure lab in: { $time }
-soviet-research-lab-not-secured-in-time = The Soviet research laboratory was not secured in time.
+secure-laboratory-guards = Elimine os guardas para proteger o laboratório.
+destroy-remaining-soviet-presence = Destruir a presença soviética restante.
+infiltrate-laboratory = Infiltrar-se no laboratório com um espião sem ser detectado.
+secure-lab-in = Proteja o laboratório em { $time }
+soviet-research-lab-not-secured-in-time = O laboratório de pesquisa soviético não foi seguro a tempo.
 
 ## intervention
-percentage-village-destroyed = { $percentage }% of the village destroyed.
-save-village = Save the village.
-mcv-main-island = Get your MCV to the main island.
-capture-air-force-hq = Find and capture the enemy Air Force HQ.
+percentage-village-destroyed = { $percentage }% da aldeia destruída.
+save-village = Salvem a aldeia.
+mcv-main-island = Leve o seu MCV para a ilha principal.
+capture-air-force-hq = Encontrem e capturem o QG inimigo da Força Aérea.
 
 ## monster-tank-madness
-find-demitri = Find Dr. Demitri. He is likely hiding in the village
-    to the far south.
-reprogram-super-tanks = Reprogram the Super Tanks by infiltrating
-    the Soviet Radar Dome with a spy.
-defend-outpost = Defend and repair our outpost.
-super-tank-self-destruct-t-minus-3 = In 3 minutes the super tanks will self-destruct.
-evacuate-demitri = Evacuate Dr. Demitri with the helicopter waiting
-    at our outpost.
-super-tank-self-destruct-in = The Super Tanks will self-destruct in { $time }
-super-tanks-destroyed = The Super Tanks have been destroyed!
-eliminate-super-tanks = Destroy all remaining Super Tanks.
-steal-money-outpost = Use the Thief to steal funds from the nearby outpost.
-cross-river = Secure transportation to the mainland.
-find-outpost-and-repair = Find our outpost and start repairs.
-evacuate-civilian-hospital = Evacuate all civilians from the hospital.
-demitri-extracted-super-tanks-destroyed = Dr. Demitri has been safely extracted, and the Super Tanks have been dealt with.
+find-demitri = Encontra o Dr. Demitri, provavelmente está escondido na aldeia.
+    para o extremo sul.
+reprogram-super-tanks = Reprogramar os Super Tanques infiltrando-se
+    O Domo Radar Soviético com um espião.
+defend-outpost = Defender e reparar o nosso posto avançado.
+super-tank-self-destruct-t-minus-3 = Em 3 minutos, os super tanques vão autodestruir-se.
+evacuate-demitri = Evacuem o Dr. Demitri com o helicóptero à espera.
+    no nosso posto avançado.
+super-tank-self-destruct-in = Os supertanques vão se autodestruir em { $time }
+super-tanks-destroyed = Os Super Tanques foram destruídos!
+eliminate-super-tanks = Destruir todos os Super Tanques restantes.
+steal-money-outpost = Usa o ladrão para roubar fundos do posto avançado.
+cross-river = Transporte seguro para o continente.
+find-outpost-and-repair = Encontre o nosso posto avançado e comece a reparar.
+evacuate-civilian-hospital = Evacuem todos os civis do hospital.
+demitri-extracted-super-tanks-destroyed = O Dr. Demitri foi extraído em segurança e os Super Tanques foram tratados.
 
 ## mousetrap
-all-engineers-killed = All engineers have been killed.
-kill-stavros = Kill Stavros.
-sabotage-facility = Sabotage the facility using our engineers.
+all-engineers-killed = Todos os engenheiros foram mortos.
+kill-stavros = Mata o Stavros.
+sabotage-facility = Sabotar as instalações usando os nossos engenheiros.
 
 ## negotiations
-all-hostages-killed = All hostages were killed.
-church-destroyed = The church was destroyed.
-free-hostages = Find and rescue the hostages.
-get-hostages-to-church = Get the hostages to the church.
-signal-for-reinforcements = Signal for reinforcements at the drop-off point.
-guide-thank-you = Thank you! I'll help you get into town!
-guide-follow-me = Follow me!
-guide-patrol-coming = Uh oh, a patrol is coming this way.
-guide-come-this-way = Come this way! Hurry!
-guide-safe-to-move = It's safe now. Let's go.
-hostage-dies-in = Hostage dies in { $time }
-keep-all-hostages-alive = Keep all hostages alive.
+all-hostages-killed = Todos os reféns foram mortos.
+church-destroyed = A igreja foi destruída.
+free-hostages = Encontrar e resgatar os reféns.
+get-hostages-to-church = Levem os reféns para a igreja.
+signal-for-reinforcements = Sinal para reforços no ponto de entrega.
+guide-thank-you = Obrigado! Eu ajudo-te a chegar à cidade!
+guide-follow-me = Sigam-me!
+guide-patrol-coming = Uma patrulha está a vir para aqui.
+guide-come-this-way = Venham por aqui! Depressa!
+guide-safe-to-move = Agora é seguro. Vamos.
+hostage-dies-in = Refém morre em { $time }
+keep-all-hostages-alive = Mantenha todos os reféns vivos.
 
 ## production-disruption, shock-therapy
-capture-enemy-radar-dome = Capture the enemy Radar Dome.
+capture-enemy-radar-dome = Capturar o inimigo Radar Dome.
 
 ## production-disruption
-destroy-escaping-submarine = Destroy the submarine before it escapes!
-submarine-escapes = The submarine is heading for open sea!
-submarine-construction-complete-in = Submarine construction complete in { $time }
-destroy-soviet-sub-pen = Destroy the Soviet Submarine Pen.
-power-down-tesla-coils = Cut power to the Tesla Coils.
+destroy-escaping-submarine = Destrua o submarino antes que ele escape!
+submarine-escapes = O submarino vai para o mar aberto!
+submarine-construction-complete-in = Submarino pronto em { $time }
+destroy-soviet-sub-pen = Destrua a base de submarinos soviética.
+power-down-tesla-coils = Cortar a energia para as bobinas de Tesla.
 
 # proving-grounds
-tech-center-survive = The Tech Center must survive.
-regain-control-of-our-naval-base = Regain control of our naval base.
-capture-airfield-before-cruisers = Capture an Airfield before Cruisers arrive.
-wipe-out-intruders-with-new-submarines = Wipe out the Allied intruders with the
-  help of our new submarines.
-naval-base-destroyed = The naval base has been destroyed!
-our-tech-center-destroyed = Our Tech Center has been destroyed!
-our-tech-center-captured = Our Tech Center has been captured!
-cruisers-arrive-in = Cruisers arrive in { $time }
-cruisers-arrived = Cruisers have arrived!
-scouts-mark-the-way-to-bases = Scouts will mark the way to our bases. Find their flares.
-mining-outpost-reached = Mining outpost reached.
-vehicle-depot-reached = Vehicle depot reached. Airfields marked.
-airfields-reached = Airfields reached. Proceed to the final flare.
-unauthorized-naval-units = Unauthorized naval units have entered the area!
-protect-our-tech-center-at-all-costs = Protect our Tech Center at all costs!
+tech-center-survive = O Centro Técnico tem de sobreviver.
+regain-control-of-our-naval-base = Recupera o controle da nossa base naval.
+capture-airfield-before-cruisers = Capturar um aeródromo antes dos Cruisers chegarem.
+wipe-out-intruders-with-new-submarines = Eliminar os intrusos aliados com o
+  A ajuda dos nossos novos submarinos.
+naval-base-destroyed = A base naval foi destruída!
+our-tech-center-destroyed = O nosso Centro Técnico foi destruído!
+our-tech-center-captured = O nosso Centro Técnico foi capturado!
+cruisers-arrive-in = Os cruzadores chegarão em { $time }
+cruisers-arrived = Os cruzadores chegaram!
+scouts-mark-the-way-to-bases = Os escuteiros marcarão o caminho para as nossas bases. Encontrem os sinalizadores deles.
+mining-outpost-reached = O posto avançado de mineração chegou.
+vehicle-depot-reached = O depósito do veículo foi atingido. Campos de aviação marcados.
+airfields-reached = Os aeródromos chegaram. Prossigam para o último sinal.
+unauthorized-naval-units = Unidades navais não autorizadas entraram na área!
+protect-our-tech-center-at-all-costs = Proteja nosso Centro Técnico a qualquer custo!
 
 ## sarin-gas-1-crackdown, soviet09
-convoy-truck-escaping = Convoy truck attempting to escape!
+convoy-truck-escaping = Um caminhão a tentar fugir!
 
 ## sarin-gas-1-crackdown
-prevent-soviet-trucks-escaping = Prevent the Soviet convoy trucks from escaping.
-clear-sector-soviet-presence = Clear the sector of all Soviet presence.
-infiltrate-radar-reveal-escape-routes = Infiltrate the Soviet Radar Dome to reveal convoy
-    escape routes.
+prevent-soviet-trucks-escaping = Impedir que os comboios soviéticos fujam.
+clear-sector-soviet-presence = Limpar o setor de toda a presença soviética.
+infiltrate-radar-reveal-escape-routes = Infiltrar-se na Cúpula de Radar Soviética para revelar o comboio
+    rotas de fuga.
 
 ## sarin-gas-2-down-under, situation-critical
-scientist = Scientist
+scientist = Cientista
 
 ## sarin-gas-2-down-under
-flame-turret-deactivated = Flame Turret deactivated.
-console = Console
-sarin-dispenser-activated = Sarin Nerve Gas dispensers activated.
-tesla-coil-deactivated = Tesla Coil deactivated.
-tesla-coil-activated = Initialising Tesla Coil defense.
-prisoners-escaping = Warning, prisoners are attempting to escape!
-intercom = Intercom
-hurry-base-compromised = The base is compromised. We have to hurry the execution!
-soviet-officer = Soviet Officer
-prepare-to-fire = Prepare to Fire!
-fire = Fire!
-thanks-for-rescue = Thanks for the rescue!
-move-nuclear-outside = The Soviets have an unstable nuclear device stored here
-    - help me move it out of the facility!
-exit-clear-hopefully = I hope the exit is clear!
-reach-eastern-exit = Reach the eastern facility exit.
-free-tanya-keep-alive = Free Tanya and keep her alive.
-kill-soviet-officers-scientists = Kill all Soviet officers and scientists.
-steal-soviet-mammoth-tank = Steal a Soviet Mammoth Tank.
-no-casualties = Ensure no soldier or civilian
-    under your command is lost.
+flame-turret-deactivated = Torre de Chamas desativada.
+console = Consola
+sarin-dispenser-activated = Dispensadores de gás Sarin Nerve ativados.
+tesla-coil-deactivated = Tesla Coil desativado.
+tesla-coil-activated = Inicializando defesa da Tesla Coil.
+prisoners-escaping = Atenção, os prisioneiros estão a tentar escapar!
+intercom = Interfone
+hurry-base-compromised = A base está comprometida. Temos de apressar a execução!
+soviet-officer = Oficial Soviético
+prepare-to-fire = Preparem-se para disparar!
+fire = Fogo!
+thanks-for-rescue = Obrigado pelo resgate!
+move-nuclear-outside = Os soviéticos têm um dispositivo nuclear instável guardado aqui.
+    - Ajuda-me a tirá-lo das instalações!
+exit-clear-hopefully = Espero que a saída esteja livre!
+reach-eastern-exit = Chegue à saída das instalações a leste.
+free-tanya-keep-alive = Libertem a Tanya e mantenham-na viva.
+kill-soviet-officers-scientists = Matem todos os oficiais soviéticos e cientistas.
+steal-soviet-mammoth-tank = Roubar um tanque de mamute soviético.
+no-casualties = Certifique-se de que nenhum soldado ou civil
+    sob o seu comando está perdido.
 
 ## sarin-gas-3-controlled-burn
-capture-sarin-plants-intact = Capture all Sarin processing plants intact.
-destroy-enemy-compound = Destroy the enemy compound.
-cut-power-east = Cut the power to the eastern base.
+capture-sarin-plants-intact = Capturar todas as plantas de processamento Sarin intactas.
+destroy-enemy-compound = Destrua o complexo inimigo.
+cut-power-east = Cortem a energia para a base oriental.
 
 ## shock-therapy
-destroy-opposition = Destroy all who oppose us.
+destroy-opposition = Destrua todos os que se opõem a nós.
 
 ## siberian-conflict-1-fresh-tracks
-first-trucks-entering = First trucks entering your AO.
-first-trucks-arrive-in = First trucks arrive in { $time }
-destroy-soviet-convoy = Destroy all Soviet convoy trucks.
-destroy-bridges-slow-convoy = Demolish the nearby bridges to slow down
-    the convoys.
+first-trucks-entering = Primeiros caminhões a entrar no teu BO.
+first-trucks-arrive-in = Os primeiros caminhões chegarão em { $time }
+destroy-soviet-convoy = Destruam todos os caminhões soviéticos.
+destroy-bridges-slow-convoy = Demolir as pontes próximas para abrandar
+    Os comboios.
 
 ## siberian-conflict-3-wasteland, negotiations
-destroy-soviet-units-infrastructure = Destroy all Soviet units and structures.
+destroy-soviet-units-infrastructure = Destruam todas as unidades e estruturas soviéticas.
 
 ## situation-critical
-plans-stolen-erase-data = Plans stolen; erasing all data.
-software-update-failed-manual-targets = IFF software update failed. Manual target input is required.
+plans-stolen-erase-data = Planos roubados; apagar todos os dados.
+software-update-failed-manual-targets = A atualização de software do IFF falhou. É necessária a entrada manual do alvo.
 volkov = Volkov
-missiles-launch-in = Missiles launch in { $time }
-kill-power = Bring the base to low power. Volkov will arrive
-    once the defenses are down.
-infiltrate-bio-weapons-lab-scientist = Infiltrate the bio-weapons lab with the scientist.
-destroy-bio-weapons-lab-missile-silos = Destroy the bio-weapons lab and the missile silos.
-destroy-all-sam-sites-strategic-bombers = Destroy all SAM sites on the island.
-    Our strategic bombers will finish the rest.
+missiles-launch-in = Lançamento dos mísseis em { $time }
+kill-power = Ponham a base em baixa potência. Volkov vai chegar.
+    Assim que as defesas baixarem.
+infiltrate-bio-weapons-lab-scientist = Infiltrar o laboratório de armas biológicas com o cientista.
+destroy-bio-weapons-lab-missile-silos = Destrua o laboratório de armas biológicas e os silos de mísseis.
+destroy-all-sam-sites-strategic-bombers = Destruir todos os locais de SAM na ilha.
+    Os nossos bombardeiros estratégicos vão acabar com o resto.
 
 ## situation-critical, soviet-10
-run-for-it = RUN FOR IT!
+run-for-it = Corram!
 
 ## situation-critical, soviet-soldier-volkov-n-chitzkoi
-volkov-survive = Volkov must survive.
+volkov-survive = O Volkov tem de sobreviver.
 
 ## soviet-01
-raze-village = Raze the village.
+raze-village = Arrasa a aldeia.
 
 ## soviet-02ab, soviet-08a, soviet-11
-protect-command-center = Protect the Command Center.
-destroy-allied-units-structures = Destroy all Allied units and structures.
+protect-command-center = Protejam o Centro de Comando.
+destroy-allied-units-structures = Destruam todas as unidades e estruturas aliadas.
 
 ## soviet-03
-kill-enemy-spy = Kill the enemy spy.
-clear-farm-reinforcements = Clear the nearby farm for reinforcements.
-scavenge-civilian-buildings = Scavenge civilian buildings for supplies.
-time-remaining = Time Remaining: { $time }
+kill-enemy-spy = Matem o espião inimigo.
+clear-farm-reinforcements = Limpem a quinta vizinha para reforços.
+scavenge-civilian-buildings = Arrumar edifícios civis para abastecimento.
+time-remaining = Tempo restante: { $time }
 
 ## soviet-04ab, soviet-08ab, soviet-10
-destroy-radar-dome-reinforcements = Destroy the Allied Radar Dome to prevent
-    reinforcements.
+destroy-radar-dome-reinforcements = Destruir a Cúpula de Radar Aliada para prevenir
+    Reforços.
 
 ## soviet05
-allied-mcv-island = Allied MCV detected moving towards the island.
-defend-radar-dome = Defend the Radar Dome.
-allied-expansion-movement-detected = Allied MCV movement detected.
-coordinates-allied-expansion-discovered = Allied expansion base discovered.
+allied-mcv-island = MCV Aliado detectou se movendo em direção à ilha.
+defend-radar-dome = Defenda a Cúpula Radar.
+allied-expansion-movement-detected = Movimento MCV aliado detectado.
+coordinates-allied-expansion-discovered = A base de expansão aliada foi descoberta.
 
 ## soviet06ab
-destroy-capture-radar-dome-reinforcements = Destroy or capture the Allied Radar Dome to stop
-    enemy reinforcements.
-keep-trucks-alive = Keep all trucks alive.
+destroy-capture-radar-dome-reinforcements = Destruir ou capturar a Cúpula de Radar Aliada para parar
+    Reforços inimigos.
+keep-trucks-alive = Mantenham todos os caminhões vivos.
 
 ## soviet07
-deactivate-security-system = Deactivate the security system.
-rescue-engineers = Rescue the engineers.
-engineers-coolant-station = Get the engineers to the coolant stations.
-engineer-reprogram-security = Use an Engineer to reprogram the security system.
-engineer-reactor-core = Get an Engineer to the reactor core.
-free-dogs = Free the dogs.
-time-until-meltdown = Time until Meltdown: { $time }
+deactivate-security-system = Desativar o sistema de segurança.
+rescue-engineers = Resgatem os engenheiros.
+engineers-coolant-station = Leve os engenheiros para as estações de refrigeração.
+engineer-reprogram-security = Use um engenheiro para reprogramar o sistema de segurança.
+engineer-reactor-core = Chamem um engenheiro para o núcleo do reator.
+free-dogs = Libertem os cães.
+time-until-meltdown = Tempo até a fusão do núcleo: { $time }
 
 ## soviet-08ab
-destroy-allied-sympathizers-village = Destroy the village of Allied sympathizers.
+destroy-allied-sympathizers-village = Destruir a aldeia dos simpatizantes Aliados.
 
 ## soviet-09
-truck-stopped-near-allied-base = Commander, the truck has stopped at a nearby Allied base.
-    Radio intercepts indicate the truck has orders to flee if any Soviet units approach.
+truck-stopped-near-allied-base = Comandante, o caminhão parou numa base próxima dos Aliados.
+    Intercepções de rádio indicam que o caminhão tem ordens para fugir se alguma unidade soviética se aproximar.
 
-destroy-stolen-convoy-truck = Destroy the stolen convoy truck
-    - don't let it escape.
-defend-forward-command-center = Defend our forward Command Center.
+destroy-stolen-convoy-truck = Destruir o caminhão roubado
+    - não o deixes escapar.
+defend-forward-command-center = Defenda o nosso Centro de Comando.
 
 ## soviet-10
-convoy-commander = Convoy commander
-we-are-surrounded = We are surrounded!
-corridor-closes-in = Corridor closes in { $time }
-escort-convoy-mountain-pass = Escort the convoy through the mountain pass.
-protect-every-truck = Ensure no truck is lost.
-save-migs = Do not squander any of our new MiG aircraft.
+convoy-commander = Comandante da escolta
+we-are-surrounded = Estamos cercados!
+corridor-closes-in = O corredor fechará em { $time }
+escort-convoy-mountain-pass = Escolte o comboio pela passagem da montanha.
+protect-every-truck = Assegure-se de que nenhum caminhão está perdido.
+save-migs = Não desperdices nenhum dos nossos novos aviões MiG.
 
 ## soviet-11b
-destroy-allied-naval-base = Destroy the Allied naval base.
+destroy-allied-naval-base = Destruir a base naval aliada.
 
 ## soviet-13a, soviet13b
-chrono-trap-triggered = We failed to disable the trap!
-destroy-allied-radar-sites = Destroy the Allied radar sites before approaching
-    the Chronosphere.
-capture-the-chronosphere = Capture the Chronosphere.
+chrono-trap-triggered = Não desativamos a armadilha!
+destroy-allied-radar-sites = Destruir os radares aliados antes de se aproximar
+    a Cronosfera.
+capture-the-chronosphere = Capturar a Cronosfera.
 
 ## soviet-soldier-volkov-n-chitzkoi
-destroy-control-center = Destroy the Control Center.
-tank-division-must-not-be-destroyed = Your tank division must not be destroyed before
-    the alloy facility is dealt with.
-keep-chitzkoi-alive = Keep Chitzkoi Alive.
-destroy-alloy-facility = Destroy the alloy facility.
-heavy-turret-control-destroyed = Excellent! The heavy turret control center is destroyed;
-    now we can deal with the alloy facility.
-rebuild-chitzkoi = We can rebuild Chitzkoi - we have the technology.
+destroy-control-center = Destruam o Centro de Controle.
+tank-division-must-not-be-destroyed = Sua divisão de tanques não deve ser destruída antes.
+    A instalação de liga é tratada.
+keep-chitzkoi-alive = Mantenha Chitzkoi vivo.
+destroy-alloy-facility = Destrua a instalação de liga.
+heavy-turret-control-destroyed = Excelente! O centro de controle da torre pesada é destruído;
+    Agora podemos lidar com a instalação da liga.
+rebuild-chitzkoi = Podemos reconstruir Chitzkoi - temos a tecnologia.
 
 ## survival01
-french-reinforcements-arrive-in = French reinforcements arrive in { $time }
-french-allies-arrived = Our French allies have arrived!
-takeover-reinforcements-kill-remaining-soviet-forces = Take command of French reinforcements and
-    kill all remaining Soviet forces.
-takeover-reinforcements-dismantle-soviet-base = Use French reinforcements to dismantle the nearby Soviet base.
-enforce-position-hold-until-reinforcements = Hold your position and withstand the onslaught
-    until reinforcements arrive.
-destroy-two-sams-before-reinforcements = Destroy the two SAM sites before reinforcements
-    arrive.
-soviets-blocking-gps = The Soviets are blocking our GPS - we need to investigate their new technology.
-capture-hold-soviet-airbase-northeast = Capture and hold the Soviet airbase
-    in the northeast.
-french-survived-dismantled-soviet-presence = The French forces have survived and dismantled the Soviet presence!
-kill-remaining-soviet-forces = Kill all remaining Soviet forces.
-dismantle-nearby-soviet-base = Dismantle the nearby Soviet base.
+french-reinforcements-arrive-in = Reforços franceses chegarão em { $time }
+french-allies-arrived = Os nossos aliados franceses chegaram!
+takeover-reinforcements-kill-remaining-soviet-forces = Assuma o comando dos reforços franceses e
+    Matem todas as forças soviéticas que restam.
+takeover-reinforcements-dismantle-soviet-base = Use reforços franceses para desmantelar a próxima base soviética.
+enforce-position-hold-until-reinforcements = Mantenha sua posição e resistir ao ataque
+    Até que cheguem reforços.
+destroy-two-sams-before-reinforcements = Destruir os dois locais de SAM antes dos reforços
+    Chegar.
+soviets-blocking-gps = Os soviéticos estão a bloquear o nosso GPS. Temos de investigar a nova tecnologia deles.
+capture-hold-soviet-airbase-northeast = Capturar e manter a base aérea soviética
+    no nordeste.
+french-survived-dismantled-soviet-presence = As forças francesas sobreviveram e desmantelaram a presença soviética!
+kill-remaining-soviet-forces = Matem todas as forças soviéticas restantes.
+dismantle-nearby-soviet-base = Desmantele a base soviética nas proximidades.
 
 ## survival02
-destroy-all-soviet-forces = Destroy all Soviet forces in the area.
-soviet-reinforcements-arrive-in = Soviet reinforcements arrive in { $time }
-reinforced-position-initiate-counter-attack = Excellent work Commander! We have reinforced our position enough to launch a counter-attack.
-incoming-report = Incoming Report
-destroy-remaining-soviet-forces-area = Destroy the remaining Soviet forces in the area.
-soviet-reinforcements-arrived = Soviet reinforcements have arrived!
-repair-bridges-for-reinforcement = Commander! The Soviets destroyed the bridges to cut off our reinforcements. Repair them for additional support.
-repair-two-southern-bridges = Repair the two southern bridges.
-enforce-position-hold-out-onslaught = Fortify your position and hold off the onslaught.
-remaining-soviet-presence-destroyed = We have destroyed the remaining Soviet presence!
-soviet-reinforcements-approaching = Soviet reinforcements are approaching!
+destroy-all-soviet-forces = Destruam todas as forças soviéticas na área.
+soviet-reinforcements-arrive-in = Reforços soviéticos chegarão em { $time }
+reinforced-position-initiate-counter-attack = Excelente trabalho, Comandante! Reforçámos a nossa posição o suficiente para lançar um contra-ataque.
+incoming-report = Relatório Recebido
+destroy-remaining-soviet-forces-area = Destruir as forças soviéticas restantes na área.
+soviet-reinforcements-arrived = Chegaram reforços soviéticos!
+repair-bridges-for-reinforcement = Comandante! Os soviéticos destruíram as pontes para cortar os nossos reforços. Conserte-os para suporte adicional.
+repair-two-southern-bridges = Consertar as duas pontes do sul.
+enforce-position-hold-out-onslaught = Fortaleça a sua posição e evite o ataque.
+remaining-soviet-presence-destroyed = Destruímos a presença soviética restante!
+soviet-reinforcements-approaching = Os reforços soviéticos aproximam-se!
 
 ## top-o-the-world
-supply-truck-waystation = Bring the supply truck to the waystation.
-waystation-must-not-be-destroyed = The waystation must not be destroyed.
-destroy-aa-guns-enable-air-support = Destroy all the AA Guns to enable air support.
-find-destroy-bridge-stop-allied-reinforcements = Find and destroy the bridge the Allies are using
-    to bring reinforcements into the area.
-air-support-t-minus-3 = Very good, Comrade General! Our air units are en route
-    and should reach your area in approximately three minutes.
-allied-ground-reinforcements-stopped = This should stop the Allied forces from getting further ground reinforcements.
+supply-truck-waystation = Tragam o caminhão de abastecimento para a estação de viagens.
+waystation-must-not-be-destroyed = A estação de caminhos não deve ser destruída.
+destroy-aa-guns-enable-air-support = Destruir todas as armas AA para permitir o suporte aéreo.
+find-destroy-bridge-stop-allied-reinforcements = Encontrar e destruir a ponte que os aliados estão usando
+    para trazer reforços para a área.
+air-support-t-minus-3 = Muito bem, camarada general! As nossas unidades aéreas estão a caminho.
+    e deve chegar à sua área em aproximadamente três minutos.
+allied-ground-reinforcements-stopped = Isto deve impedir que as forças aliadas obtenham reforços terrestres.

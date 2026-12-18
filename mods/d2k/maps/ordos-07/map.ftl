@@ -1,6 +1,6 @@
 ## rules.yaml
 briefing =
-    Our hired mercenaries will counter the numerical superiority of the Atreides and Imperial forces.
-    They fight for money but they are a fragile investment.  Defend their base and protect their forces as they attack - or they will desert our cause.
+    Os nossos mercenários contratados vão contra a superioridade numérica dos Atreides e das forças imperiais.
+    Eles lutam por dinheiro, mas são um investimento frágil. Defendam a sua base e protejam as suas forças enquanto atacam ou abandonarão a nossa causa.
 
-    Objective: Destroy the Emperor - and his Atreides lap dogs. That is the mission.
+    Objetivo: Destruir o Imperador - e seus cães de colo Atreides. Essa é a missão.

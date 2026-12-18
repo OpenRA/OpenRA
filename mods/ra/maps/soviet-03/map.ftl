@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    A spy who compromised the security of a northern sarin gas site has been traced back to Lund, Sweden, by Nadia's intelligence groups.
+    Um espião que comprometeu a segurança de um sítio de gás sarin do norte foi localizado em Lund, Suécia, pelos grupos de inteligência da Nadia.
     
-    He has been marked for death and a squad of Soviet troops has been dispatched to to hunt him down.
+    Ele foi marcado para a morte e um esquadrão de tropas soviéticas foi enviado para caçá-lo.

@@ -1,814 +1,814 @@
 ## player.yaml
 options-tech-level =
-    .low = Low
-    .medium = Medium
-    .no-powers = No Superpowers
-    .unrestricted = Unrestricted
+    .low = Baixo
+    .medium = Médio
+    .no-powers = Sem Superpoderes
+    .unrestricted = Sem restrições
 
 checkbox-automatic-concrete =
-    .label = Automatic Concrete
-    .description = Concrete foundations are automatically laid under buildings
+    .label = Concreto Automático
+    .description = Fundações de concreto são automaticamente colocadas em edifícios
 
-notification-insufficient-funds = Insufficient funds.
-notification-new-construction-options = New construction options.
-notification-cannot-deploy-here = Cannot deploy here.
-notification-low-power = Low power.
-notification-base-under-attack = Base under attack.
-notification-ally-under-attack = Our ally is under attack.
-notification-harvester-under-attack = Harvester under attack.
-notification-silos-needed = Silos needed.
-notification-no-room-for-new-unit = No room for new unit.
-notification-cannot-build-here = Cannot build here.
-notification-one-of-our-buildings-has-been-captured = One of our buildings has been captured.
+notification-insufficient-funds = Fundos insuficientes.
+notification-new-construction-options = Novas opções de construção.
+notification-cannot-deploy-here = Não é possível implantar aqui.
+notification-low-power = Baixa potência.
+notification-base-under-attack = Base sob ataque.
+notification-ally-under-attack = O nosso aliado está sob ataque.
+notification-harvester-under-attack = Coletor sob ataque.
+notification-silos-needed = Os Silos precisavam.
+notification-no-room-for-new-unit = Não há espaço para nova unidade.
+notification-cannot-build-here = Não é possível construir aqui.
+notification-one-of-our-buildings-has-been-captured = Um dos nossos edifícios foi capturado.
 
 ## world.yaml
-notification-game-saved = Game saved.
+notification-game-saved = Jogo salvo.
 
 dropdown-map-worms =
-    .label = Worms
-    .description = Worms roam the map, devouring unprepared forces
+    .label = Vermes
+    .description = Vermes vagam pelo mapa, devorando forças despreparadas
 
 options-starting-units =
-    .mcv-only = MCV Only
-    .light-support = Light Support
-    .heavy-support = Heavy Support
-    .carryall = MCV + Carryall
+    .mcv-only = Apenas MCV
+    .light-support = Suporte à luz
+    .heavy-support = Suporte pesado
+    .carryall = MCV + transportador aéreo
 
-resource-spice = Spice
+resource-spice = Especiaria
 
 faction-random =
-    .name = Any
-    .description = Random House
-    A random house is chosen at the start of the game
+    .name = Qualquer
+    .description = Casa aleatória
+    Uma casa aleatória é escolhida no início do jogo
 
 faction-atreides =
     .name = Atreides
-    .description = House Atreides
-    The noble Atreides, from the water world of Caladan,
-    rely on their Ornithopters to ensure air superiority.
-    They have allied themselves with the Fremen, the fearsome
-    native warriors of Dune who can move undetected in battle.
+    .description = Casa Atreides
+    O nobre Atreides, do mundo da água de Caladan,
+    contar com os seus Ornithopters para garantir a superioridade do ar.
+    Eles se aliaram aos Fremen, os temíveis
+    guerreiros nativos de Dune que podem mover-se sem serem detectados em batalha.
 
-    Faction Variations:
-        - Combat Tanks are balanced in terms of speed and durability
+    Variações de Facção:
+        - Tanques de combate são equilibrados em termos de velocidade e durabilidade
 
-    Special Units:
-        - Grenadier
+    Unidades especiais:
+        - Granada
         - Fremen
-        - Sonic Tank
+        - Tanque Sonic
 
-    Superweapon:
-        - Airstrike
+    Super-arma:
+        - Ataque aéreo
 
 faction-harkonnen =
     .name = Harkonnen
-    .description = House Harkonnen
-    The evil Harkonnen will stop at nothing to gain control of the spice.
-    They rely on brute force and atomic weapons to achieve their goals:
-    wealth, and the destruction of House Atreides.
+    .description = Casa Harkonnen
+    O mal Harkonnen não vai parar em nada para ganhar o controle da especiaria.
+    Eles dependem de força bruta e armas atômicas para alcançar seus objetivos:
+    A riqueza e a destruição da Casa Atreides.
 
-    Faction Variations:
-        - Combat Tanks are more durable but move at a slower speed
+    Variações de Facção:
+        - Tanques de combate são mais duráveis, mas movem-se a uma velocidade mais lenta
 
-    Special Units:
+    Unidades especiais:
         - Sardaukar
-        - Devastator
+        - Devastador
 
-    Superweapon:
-        - Death Hand Missile
+    Super-arma:
+        - Míssil da Mão Mortal
 
 faction-ordos =
     .name = Ordos
-    .description = House Ordos
-    From the icy world of Sigma Draconis IV, the insidious Ordos are known for
-    their wealth, greed, and treachery. They often turn to mercenaries, sabotage,
-    and forbidden Ixian technologies to gain the upper hand.
+    .description = Casa Ordos
+    Do mundo gelado de Sigma Draconis IV, os Ordos insidiosos são conhecidos por
+    a sua riqueza, ganância e traição. Muitas vezes recorrem a mercenários, sabotagem,
+    e proibiu que as tecnologias Ixianas ganhassem vantagem.
 
-    Faction Variations:
-        - Trikes are replaced by Raider Trikes
-        - Combat Tanks are faster but less durable
+    Variações de Facção:
+        - triciclos são substituídos por Raider triciclos
+        - Tanques de combate são mais rápidos, mas menos duráveis
 
-    Special Units:
-        - Raider Trike
-        - Stealth Raider Trike
-        - Saboteur
-        - Deviator
+    Unidades especiais:
+        - Raider triciclo
+        - Tricotação furtiva de Raider
+        - Sabotador
+        - Desviador
 
 faction-corrino =
     .name = Corrino
 
 faction-mercenaries =
-    .name = Mercenaries
+    .name = Mercenários
 
 faction-smugglers =
-    .name = Smugglers
+    .name = Contrabandistas
 
 faction-fremen =
     .name = Fremen
 
-map-generator-d2k = Map Generator
-map-generator-clear = Clear Terrain
+map-generator-d2k = Gerador de mapas
+map-generator-clear = Limpar o Terreno
 
 ## defaults.yaml
-notification-unit-lost = Unit lost.
-notification-unit-promoted = Unit promoted.
-notification-enemy-building-captured = Enemy building captured.
-notification-primary-building-selected = Primary building selected.
+notification-unit-lost = Unidade perdida.
+notification-unit-promoted = Unidade promovida.
+notification-enemy-building-captured = Edifício inimigo capturado.
+notification-primary-building-selected = Edifício primário selecionado.
 
 ## aircraft.yaml
 actor-carryall-reinforce =
-    .name = Carryall
+    .name = Transportador aéreo
     .description =
-    Large winged, planet-bound ship
-    Automatically lifts harvesters to and from Spice fields.
-    Lifts vehicles to Repair Pads when ordered to.
+    Grande nave alada, com destino ao planeta
+    Levanta automaticamente coletores de e para os campos de especiaria.
+    Leva veículos para plataforma de repaross quando ordenado.
 
 actor-carryall-encyclopedia =
-    Automatically transport Harvesters between the Spice Fields and Refineries. They can also pick up units and deliver them to the Repair Pad when ordered to.
+    Transporte automático de coletores entre os Campos Especiarias e Refinarias. Eles também podem pegar unidades e entregá-los para o plataforma de reparos quando ordenado.
 
-    The Carryall is a lightly armored transport aircraft. It is vulnerable to missiles and can only be hit by anti-aircraft weapons.
+    O transportador aéreo é um avião de transporte levemente blindado. É vulnerável aos mísseis e só pode ser atingido por armas antiaéreas.
 
-actor-frigate-name = Frigate
+actor-frigate-name = Fragata
 
 actor-ornithopter =
-    .name = Ornithopter
+    .name = Ornitóptero
     .encyclopedia =
-    The fastest aircraft on Dune, it is lightly armored and capable of dropping 500 lb bombs. Highly effective against infantry and lightly armored targets, with the ability to damage other armor types.
+    O avião mais rápido em Dune, é levemente blindado e capaz de lançar bombas de 500 lb. Altamente eficaz contra a infantaria e alvos levemente blindados, com a capacidade de danificar outros tipos de armadura.
 
-actor-ornithopter-husk-name = Ornithopter
-actor-carryall-husk-name = Carryall
-actor-carryall-huskvtol-name = Carryall
+actor-ornithopter-husk-name = Ornitóptero
+actor-carryall-husk-name = Transportador aéreo
+actor-carryall-huskvtol-name = Transportador aéreo
 
 ## arrakis.yaml
-notification-worm-attack = Worm attack.
-notification-worm-sign = Worm sign.
+notification-worm-attack = Ataque de minhoca.
+notification-worm-sign = Sinal de minhoca.
 
-actor-spicebloom-spawnpoint-name = Spice Bloom spawnpoint
-actor-spicebloom-name = Spice Bloom
-actor-sandworm-name = Sandworm
+actor-spicebloom-spawnpoint-name = Ponto de erupção de especiaria
+actor-spicebloom-name = Especiaria Bloom
+actor-sandworm-name = Verme-de-areia
 actor-sietch-name = Fremen Sietch
 
 ## defaults.yaml
-meta-vehicle-generic-name = Unit
-meta-husk-generic-name = Destroyed Unit
-meta-aircrafthusk-generic-name = Unit
-meta-infantry-generic-name = Unit
-meta-plane-generic-name = Unit
-meta-building-generic-name = Structure
+meta-vehicle-generic-name = Unidade
+meta-husk-generic-name = Unidade Destruída
+meta-aircrafthusk-generic-name = Unidade
+meta-infantry-generic-name = Unidade
+meta-plane-generic-name = Unidade
+meta-building-generic-name = Estrutura
 
 ## husks.yaml
-actor-mcv-husk-name = Mobile Construction Vehicle (Destroyed)
-actor-harvester-husk-name = Spice Harvester (Destroyed)
-actor-siege-tank-husk-name = Siege Tank (Destroyed)
-actor-missile-tank-husk-name = Missile Tank (Destroyed)
-actor-sonic-tank-husk-name = Sonic Tank (Destroyed)
-actor-devastator-husk-name = Devastator (Destroyed)
-actor-deviator-husk-name = Deviator (Destroyed)
-meta-combat-tank-husk-name = Combat Tank (Destroyed)
+actor-mcv-husk-name = Veículo de construção móvel (destruído)
+actor-harvester-husk-name = Coletor de especiarias (destruída)
+actor-siege-tank-husk-name = Tanque de cerco (destruído)
+actor-missile-tank-husk-name = Tanque de mísseis (destruído)
+actor-sonic-tank-husk-name = Tanque Sonic (destruído)
+actor-devastator-husk-name = Devastador (destruído)
+actor-deviator-husk-name = Desviador (destruído)
+meta-combat-tank-husk-name = Tanque de combate (destruído)
 
 ## infantry.yaml
 actor-light-inf =
-    .name = Light Infantry
+    .name = Infantaria ligeira
     .description =
-    General-purpose infantry.
-      Strong vs Infantry
-      Weak vs Tanks and Artillery
+    Infantaria de uso geral.
+      Forte contra infantaria
+      Fraco contra tanques e artilharia
     .encyclopedia =
-    Lightly armored foot soldiers, equipped with 9mm RP assault rifles. They are effective against infantry and lightly armored vehicles.
+    Soldados levemente blindados, equipados com espingardas de assalto RP de 9mm. Eles são eficazes contra a infantaria e veículos levemente blindados.
 
-    Light Infantry are resistant to missiles and large-caliber guns, but are very vulnerable to high-explosives, fire, and small arms.
+    A infantaria leve é resistente a mísseis e armas de grande calibre, mas são muito vulneráveis a altos explosivos, fogo e armas de pequeno calibre.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Small
-        - Vision: Very small
-        - Strong vs Light Infantry, Trooper, Missile tank, Deviator
-        - Weak vs Combat tank, Siege tank, Grenadier, Trike, Sonic Tank
+        - Raio de Explosão: Pequeno
+        - Visão: Muito pequena
+        - Forte contra Infantaria Leve, Trooper, tanque de mísseis, Desviador
+        - Tanque de combate fraco vs, tanque de cerco, Grenadier, triciclo, Tanque Sonic
 
 actor-engineer =
-    .name = Engineer
+    .name = Engenheiro
     .description =
-    Infiltrates and captures enemy
-    structures.
-      Strong vs Buildings
-      Weak vs Everything
-      Repairs damaged cliffs
+    Infiltra e captura o inimigo
+    estruturas.
+      Forte contra edifícios
+      Fraco contra tudo
+      Reparos de penhascos danificados
     .encyclopedia =
-    Can be used to capture enemy buildings.
+    Pode ser usado para capturar edifícios inimigos.
 
-    Engineers are resistant to anti-tank weaponry but are very vulnerable to high-explosives, fire, and small arms.
+    Os engenheiros são resistentes ao armamento antitanque, mas são muito vulneráveis a explosivos, fogo e armas pequenas.
 
-    Engineer can reactivate destroyed husk to barely functional state. This allow send husk to nearest repair pad for full repair.
+    O engenheiro pode reativar a casca destruída para um estado pouco funcional. Isto permite enviar casca para a almofada de reparo mais próxima para reparo completo.
 
 actor-trooper =
-    .name = Trooper
+    .name = Soldado pesado
     .description =
-    Anti-tank infantry.
-      Strong vs Tanks
-      Weak vs Infantry and Artillery
+    Infantaria anti-tanque.
+      Forte contra tanques
+      Fraco contra infantaria e artilharia
     .encyclopedia =
-    Armed with wire-guided, armor-piercing missile warheads, Troopers are very effective against vehicles and buildings but struggle against infantry.
+    Armados com ogivas de mísseis com fios e perfurantes, os soldados são muito eficazes contra veículos e edifícios, mas lutam contra a infantaria.
 
-    Troopers are resistant to anti-tank weaponry but very vulnerable to high-explosives, fire and bullet weapons.
+    Os soldados são resistentes ao armamento antitanque, mas muito vulneráveis a armas de alta explosão, fogo e bala.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Medium
-        - Vision: Small
-        - Strong vs  Combat tank, Missile tank, Quad, Trike, Deviator, Buildings, Defenses
-        - Weak vs Siege tank, Light Infantry, Grenadier, Sonic Tank
+        - Raio de Explosão: Médio
+        - Visão: Pequeno
+        - Tanque de combate forte vs, tanque de mísseis, Quad, triciclo, Desviador, Edifícios, Defesas
+        - Tanque fraco contra cerco, Infantaria Leve, Granadeiros, Tanque Sonic
 
 actor-thumper =
-    .name = Thumper Infantry
+    .name = Infantaria do Tambor
     .description =
-    Attracts nearby worms when deployed.
-      Unarmed
+    Atrai vermes próximos quando implantados.
+      Sem armas
     .encyclopedia =
-    Deploys a loud hammering device that draws Sandworms to the area.
+    Lança um dispositivo de martelar alto que atrai vermes de areia para a área.
 
 actor-fremen =
     .name = Fremen
     .description =
-    Elite infantry unit with assault rifles and rockets.
-      Strong vs Infantry and Vehicles
-      Weak vs Artillery
-      Special Ability: Invisibility
+    Unidade de infantaria de elite com espingardas e foguetes.
+      Forte contra infantaria e veículos
+      Fraco contra artilharia
+      Capacidade especial: Invisibilidade
     .encyclopedia =
-    The native desert warriors of Dune, armed with 10mm Assault Rifles and Rockets. Their firepower is equally effective against infantry and vehicles.
+    Os guerreiros nativos do deserto de Dune, armados com 10 milímetros de assalto Rifles e foguetes. Seu poder de fogo é igualmente eficaz contra a infantaria e veículos.
 
-    Fremen units are very vulnerable to high-explosive and bullet weapons.
+    As unidades Fremen são muito vulneráveis a armas de alta explosão e balas.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Medium
-        - Vision: Small
-        - Strong vs Quad, Trike, Missile tank, Combat tank, Devastator Buildings, Defenses
-        - Weak vs Siege tank, Light Infantry, Grenadier, Sonic Tank
+        - Raio de Explosão: Médio
+        - Visão: Pequeno
+        - Forte contra Quad, triciclo, tanque de mísseis, tanque de combate, Edifícios Devastador, Defesas
+        - Tanque fraco contra cerco, Infantaria Leve, Granadeiros, Tanque Sonic
 
 actor-grenadier =
-    .name = Grenadier
+    .name = Granadeiro
     .description =
-    Infantry with grenades.
-      Strong vs Buildings and Infantry
-      Weak vs Vehicles
+    Infantaria com granadas.
+      Forte contra edifícios e infantaria
+      Fraco contra veículos
     .encyclopedia =
-    An infantry artillery unit strong against buildings. They have a chance of exploding when killed, so should not be grouped together.
+    Uma unidade de artilharia de infantaria forte contra edifícios. Eles têm uma chance de explodir quando mortos, por isso não devem ser agrupados.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Large
-        - Vision: Small
-        - Strong vs Light Infantry, Trike, Missile tank, Combat tank, Buildings, Defenses
-        - Weak vs Siege tank, Combat tank, Sonic Tank, Devastator
+        - Raio de Explosão: Grande
+        - Visão: Pequeno
+        - Forte contra a infantaria leve, triciclo, tanque de mísseis, tanque de combate, edifícios, defesas
+        - Tanque fraco contra cerco, tanque de combate, tanque Sonic, Devastator
 
 actor-sardaukar =
     .name = Sardaukar
     .description =
-    Elite Corrino assault infantry.
-      Strong vs Infantry and Vehicles
-      Weak vs Artillery
+    Elite Corrino assalto infantaria.
+      Forte contra infantaria e veículos
+      Fraco contra artilharia
     .encyclopedia =
-    Powerful heavy troopers equipped with a machine gun that is effective against infantry and a rocket launcher for targeting vehicles. When crushed Unit Explode and damage vehicle above him.
+    Poderosos soldados pesados equipados com uma metralhadora que é eficaz contra a infantaria e um lançador de foguetes para direcionar veículos. Quando esmagada Unidade Explodir e danificar veículo acima dele.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Large
-        - Vision: Small
-        - Strong vs  Trike, Quad, Missile tank, Combat tank, Buildings, Defenses
-        - Weak vs Siege tank, Sonic Tank, Grenadier, Tank Crush
+        - Raio de Explosão: Grande
+        - Visão: Pequeno
+        - Forte contra triciclo, Quad, tanque de mísseis, tanque de combate, edifícios, defesas
+        - Tanque fraco contra cerco, Tanque Sonic, Grenadier, Esmagamento Tanque
 
 actor-mpsardaukar-description =
-    Elite Harkonnen assault infantry.
-      Strong vs Infantry and Vehicles
-      Weak vs Artillery
+    Elite Harkonnen assalto infantaria.
+      Forte contra infantaria e veículos
+      Fraco contra artilharia
 
 actor-saboteur =
-    .name = Saboteur
+    .name = Sabotador
     .description =
-    Sneaky infantry with explosives.
-    Turns invisible for a limited time.
-      Strong vs Buildings, Vehicles
-      Weak vs Everything
-      Special Ability: Destroys buildings and vehicles
+    Infantaria astuta com explosivos.
+    Torna-se invisível por um tempo limitado.
+      Forte contra edifícios, veículos
+      Fraco contra tudo
+      Habilidade especial: Destrui edifícios e veículos
     .encyclopedia =
-    A specialized military unit of House Ordos, capable of demolishing enemy buildings and vehicles upon entry, but dying in the resulting explosion. It can activate self destruction and damage near by enemy units.
+    Uma unidade militar especializada de House Ordos, capaz de demolir edifícios e veículos inimigos ao entrar, mas morrendo na explosão resultante. Pode ativar a auto-destruição e os danos perto das unidades inimigas.
 
-    The Saboteur is resistant to anti-tank weaponry, but very vulnerable to high-explosives, fire, and bullet weapons.
+    O Sabotador é resistente a armas antitanque, mas muito vulnerável a explosivos, fogo e armas de bala.
 
 actor-nsfremen-description =
-    Elite infantry unit with assault rifles and rockets.
-      Strong vs Infantry and Vehicles
-      Weak vs Artillery
+    Unidade de infantaria de elite com espingardas e foguetes.
+      Forte contra infantaria e veículos
+      Fraco contra artilharia
 
 ## misc.yaml
-actor-crate-name = Crate
-actor-mpspawn-name = (multiplayer starting point)
-actor-waypoint-name = (waypoint for scripted behavior)
-actor-camera-name = (reveals area to owner)
-actor-wormspawner-name = (worm spawning location)
+actor-crate-name = Caixa
+actor-mpspawn-name = (ponto de partida multijogador)
+actor-waypoint-name = (ponto de passagem para o comportamento scripted)
+actor-camera-name = (área de entrega ao proprietário)
+actor-wormspawner-name = (local de surgimento do verme)
 
 actor-upgrade-conyard =
-    .name = Construction Yard Upgrade
+    .name = Melhoria do pátio de construção
     .description =
-    Unlocks additional construction options:
-    - Large Concrete Slab
-    - Rocket Turret
+    Desbloqueia opções de construção adicionais:
+    - Laje de betão grande
+    - Torre de Foguete
 
 actor-upgrade-barracks =
-    .name = Barracks Upgrade
+    .name = Actualização de Barraques
     .description =
-    Unlocks additional infantry:
-    - Trooper
-    - Engineer
-    - Thumper Infantry
+    Desbloqueia a infantaria adicional:
+    - Soldado
+    - Engenheiro
+    - Infantaria do Tambor
 
-    Required to unlock faction-specific infantry:
-    - Atreides: Grenadier
+    Necessário para desbloquear a infantaria específica da fação:
+    - Atreides: Granada
     - Harkonnen: Sardaukar
 
 actor-upgrade-light =
-    .name = Light Factory Upgrade
+    .name = Actualização da Fábrica de Luz
     .description =
-    Unlocks additional light units:
-    - Missile Quad
+    Desbloqueia unidades luminosas adicionais:
+    - Míssil Quad
 
-    Required to unlock a faction-specific light unit:
-    - Ordos: Stealth Raider Trike
+    É necessário desbloquear uma unidade luminosa específica da fação:
+    - Ordos: Tricotação furtiva de Raider
 
 actor-upgrade-heavy =
-    .name = Heavy Factory Upgrade
+    .name = Atualização de Fábrica Pesada
     .description =
-    Unlocks additional construction options:
-    - IX Research Center
+    Desbloqueia opções de construção adicionais:
+    - IX Centro de Investigação
 
-    Unlocks additional heavy units:
-    - Siege Tank
-    - Missile Tank
+    Desbloqueia unidades pesadas adicionais:
+    - Tanque de cerco
+    - Tanque de mísseis
     - MCV
 
 actor-upgrade-hightech =
-    .name = High Tech Factory Upgrade
+    .name = Atualização da fábrica de alta tecnologia
     .description =
-    Unlocks the Atreides Air Strike superweapon.
+    Desbloqueia a super arma Atreides Air Strike.
 
 actor-deathhand =
-    .name = Death Hand
+    .name = Mão da Morte
     .encyclopedia =
-    Armed with atomic cluster munitions, it detonates above its target, inflicting great damage over a wide area.
+    Armado com munições atómicas, detona acima do alvo, causando grandes danos numa vasta área.
 
 ## structures.yaml
-notification-construction-complete = Construction complete.
-notification-unit-ready = Unit ready.
-notification-repairing = Repairing.
-notification-unit-repaired = Unit repaired.
-notification-select-target = Select target.
-notification-missile-launch-detected = Missile launch detected.
-notification-airstrike-ready = Airstrike ready.
-notification-building-lost = Building lost.
-notification-reinforcements-have-arrived = Reinforcements have arrived.
-notification-death-hand-missile-prepping = Death Hand missile prepping.
-notification-death-hand-missile-ready = Death Hand missile ready.
-notification-fremen-ready = Fremen ready.
-notification-saboteur-ready = Saboteur ready.
+notification-construction-complete = Construção completa.
+notification-unit-ready = Unidade pronta.
+notification-repairing = A reparar.
+notification-unit-repaired = Unidade reparada.
+notification-select-target = Selecione o alvo.
+notification-missile-launch-detected = Lançamento de mísseis detectado.
+notification-airstrike-ready = Ataque aéreo pronto.
+notification-building-lost = Edifício perdido.
+notification-reinforcements-have-arrived = Chegaram reforços.
+notification-death-hand-missile-prepping = Mísseis da Mão Mortal a preparar-se.
+notification-death-hand-missile-ready = Mísseis da Mão Mortal prontos.
+notification-fremen-ready = Fremen pronto.
+notification-saboteur-ready = Sabotador pronto.
 
 meta-concrete =
-    .generic-name = Structure
+    .generic-name = Estrutura
     .description =
-    Provides a strong foundation that
-    protects against terrain damage.
+    Fornece uma base forte que
+    protege contra danos no terreno.
 
 actor-concrete-a =
-    .name = Concrete Slab
+    .name = Slab de betão
     .encyclopedia =
-    Buildings not constructed on a Concrete Slab will sustain ongoing damage from the harsh desert environment of Dune. While repairs are possible, placing structures on concrete prevents continuous weathering.
+    Edifícios não construídos em um Slab de Concreto irão suportar danos contínuos do duro ambiente desértico de Dune. Embora os reparos sejam possíveis, a colocação de estruturas no concreto impede o intemperismo contínuo.
 
-    Concrete is vulnerable to most weapons and cannot be repaired once damaged.
+    O concreto é vulnerável à maioria das armas e não pode ser reparado uma vez danificado.
 
-actor-concrete-b-name = Large Concrete Slab
+actor-concrete-b-name = Laje de betão grande
 
 actor-construction-yard =
-    .name = Construction Yard
-    .description = Produces structures.
+    .name = Pátio de construção
+    .description = Produz estruturas.
     .encyclopedia =
-    Serving as the foundation of any base built on Arrakis, the Construction Yard produces a small amount of power and enables the construction of new structures. Protect this structure! It is critical to the success of your base.
+    Servindo como base de qualquer base construída em Arrakis, o pátio de construção produz uma pequena quantidade de energia e permite a construção de novas estruturas. Protejam esta estrutura! É fundamental para o sucesso da sua base.
 
-    Construction yards are fairly strong, but vulnerable to all weapons to varying degrees.
+    Os estaleiros de construção são bastante fortes, mas vulneráveis a todas as armas em graus variados.
 
 actor-wind-trap =
-    .name = Wind Trap
+    .name = Coletor de vento
     .description =
-    Supplies power to other
-    structures.
+    Fornecimento de energia a outros
+    estruturas.
     .encyclopedia =
-    Produces power and water for your base. Large, above-ground ducts funnel wind currents underground into massive turbines, which drive power generators and humidity extractors.
+    Produz energia e água para a sua base. Grandes dutos acima do solo fundem correntes de vento subterrâneas em turbinas maciças, que impulsionam geradores de energia e extratores de umidade.
 
-    Wind Traps are vulnerable to most weapons.
+    Coletores de vento são vulneráveis à maioria das armas.
 
 actor-barracks =
-    .name = Barracks
-    .description = Trains infantry.
+    .name = Quartel
+    .description = Infantaria de comboios.
     .encyclopedia =
-    Required for producing and training light infantry units, it can be upgraded to train advanced infantry in later missions.
+    Necessário para produzir e treinar unidades de infantaria leve, ele pode ser atualizado para treinar infantaria avançada em missões posteriores.
 
-    Barracks are vulnerable to most weapons.
+    Os quartéis são vulneráveis à maioria das armas.
 
 actor-refinery =
-    .name = Spice Refinery
+    .name = Refinaria de especiaria
     .description =
-    Harvesters unload Spice here
-    for processing.
+    Os coletores descarregam a especiaria aqui
+    para processamento.
     .encyclopedia =
-    The basis of all Spice production on Dune. Harvesters transport mined Spice to the Refinery where it is converted into credits. Refined Spice is automatically distributed to Silos and Refineries for storage. Each refinery can store Spice. A Spice Harvester is delivered by Carryall once a Refinery is built.
+    A base de toda a produção de especiaria em Dune. Os coletores transportam a especiaria extraída para a Refinaria, onde é convertido em créditos. A especiaria refinada é automaticamente distribuído para Silos e Refinarias para armazenamento. Cada refinaria pode armazenar especiaria. Um coletor de especiaria é entregue pelo transportador aéreo uma vez que uma refinaria é construída.
 
-    Refineries are vulnerable to most weapons.
+    As refinarias são vulneráveis à maioria das armas.
 
 actor-silo =
     .name = Silo
-    .description = Stores excess harvested Spice.
+    .description = Armazena o excesso de especiarias colhidas.
     .encyclopedia =
-    Store mined Spice. Any surplus from Refineries is evenly distributed among all available Silos. If storage capacity is exceeded, excess Spice is lost. Destroyed or captured Silos redistribute their contents, provided there is sufficient space.
+    Armazena a especiaria extraída. Qualquer excedente das refinarias é uniformemente distribuído entre todos os Silos disponíveis. Se a capacidade de armazenamento for excedida, o excesso de Especiaria é perdido. Os Silos destruídos ou capturados redistribuem o seu conteúdo, desde que haja espaço suficiente.
 
-    The Spice Silo is vulnerable to most weapons.
+    O Silo Especiaria é vulnerável à maioria das armas.
 
 actor-light-factory =
-    .name = Light Factory
-    .description = Produces light vehicles.
+    .name = Fábrica de Luz
+    .description = Produz veículos leves.
     .encyclopedia =
-    Required to produce small, lightly armored combat vehicles. It can be upgraded in later missions to manufacture more advanced light vehicles.
+    Necessário produzir veículos de combate pequenos e levemente blindados. Ele pode ser atualizado em missões posteriores para fabricar veículos leves mais avançados.
 
-    A Light Factory is vulnerable to most weapons.
+    Uma Fábrica de Luz é vulnerável à maioria das armas.
 
 actor-heavy-factory =
-    .name = Heavy Factory
-    .description = Produces heavy vehicles.
+    .name = Fábrica Pesada
+    .description = Produz veículos pesados.
     .encyclopedia =
-    Enables the construction of heavy vehicles such as Harvesters and Combat Tanks. With upgrades, it unlocks advanced vehicles, though some may require additional buildings.
+    Permite a construção de veículos pesados, como coletores e tanques de combate. Com upgrades, ele desbloqueia veículos avançados, embora alguns possam exigir edifícios adicionais.
 
-    The Heavy Factory is vulnerable to most weapons.
+    A Fábrica Pesada é vulnerável à maioria das armas.
 
 actor-outpost =
-    .name = Outpost
+    .name = Posto avançado
     .description =
-    Provides a radar map of the battlefield.
-    Requires power to operate.
-    Detects stealth units.
+    Fornece um mapa do campo de batalha.
+    Requer energia para funcionar.
+    Detecta unidades furtivas.
     .encyclopedia =
-    Once enough power is available, the Radar Outpost activates, providing a radar map.
+    Uma vez disponível energia suficiente, o Posto Avançado de Radar ativa-se, fornecendo um mapa de radar.
 
-    The Radar Outpost is vulnerable to most weapons.
+    O Posto Avançado Radar é vulnerável à maioria das armas.
 
 actor-starport =
-    .name = Starport
-    .description = Dropzone for quick reinforcements, at a price.
+    .name = Porto espacial
+    .description = Gota para reforços rápidos, a um preço.
     .encyclopedia =
-    Unlocks intergalactic trade with the CHOAM Merchants' Guild, where vehicles and airborne units can be purchased at varying rates. This facility is essential for acquiring units from the Guild.
+    Desbloqueia o comércio intergaláctico com a Associação de Mercadores da CHOAM, onde veículos e unidades aéreas podem ser comprados a taxas variáveis. Esta instalação é essencial para a aquisição de unidades da Guild.
 
-    Even with heavy armor, the Starport is vulnerable to most weapons.
+    Mesmo com armadura pesada, o porto espacial é vulnerável à maioria das armas.
 
 actor-wall =
-    .name = Concrete Wall
-    .generic-name = Structure
-    .description = Stops units and blocks enemy fire.
+    .name = Muro de concreto
+    .generic-name = Estrutura
+    .description = Para unidades e bloqueia fogo inimigo.
     .encyclopedia =
-    The most effective defensive barriers on Dune, blocking tank fire and impeding unit movement.
+    As barreiras defensivas mais eficazes em Dune, bloqueando o fogo do tanque e impedindo o movimento da unidade.
 
-    Walls can only be damaged by explosive weapons, missiles and shells. Similar to Concrete Slabs, they cannot be repaired once damaged.
+    As paredes só podem ser danificadas por armas explosivas, mísseis e cartuchos. Semelhante ao concreto Slabs, eles não podem ser reparados uma vez danificados.
 
 actor-medium-gun-turret =
-    .name = Gun Turret
+    .name = Torre de Armas
     .description =
-    Defensive structure. Detects stealth units.
-      Strong vs Light vehicles
-      Medium vs Infantry
-      Weak vs Tanks and Aircraft
+    Estrutura defensiva. Detecta unidades furtivas.
+      Forte contra blindagem leves
+      Média contra Infantaria
+      Fraco contra tanques e aeronaves
     .encyclopedia =
-    A medium-range weapon that is effective against all types of vehicle, particularly heavily armored ones. It automatically fires upon any enemy unit within its range and requires power to operate.
+    Uma arma de médio alcance que é eficaz contra todos os tipos de veículos, particularmente fortemente blindados. Dispara automaticamente sobre qualquer unidade inimiga dentro do seu alcance e requer poder para operar.
 
-    The Gun Turret is resistant to small arms and explosive weapons, but vulnerable to missiles and heavy explosives.
+    A Torre de Armas é resistente a armas de pequeno calibre e explosivos, mas vulnerável a mísseis e explosivos pesados.
 
 actor-large-gun-turret =
-    .name = Rocket Turret
+    .name = Torre de Foguete
     .description =
-    Defensive structure. Detects stealth units.
-    Requires power to operate.
-      Strong vs Tanks, Aircraft, Moving targets
-      Weak vs Infantry
+    Estrutura defensiva. Detecta unidades furtivas.
+    Requer energia para funcionar.
+      Forte contra tanques, aeronave, alvos em movimento
+      Fraco contra infantaria
     .encyclopedia =
-    An enhanced defensive structure with a longer range and faster rate of fire than the Gun Turret. Its advanced targeting system requires power to operate.
+    Uma estrutura defensiva reforçada com uma maior faixa e velocidade de fogo mais rápida do que a Torre de Armas. Seu sistema avançado de mira requer energia para operar.
 
-    The Rocket Turret is resistant to firearms and explosive weapons, but vulnerable to missiles and high-caliber guns.
+    A Torre de Foguetes é resistente a armas de fogo e armas explosivas, mas vulnerável a mísseis e armas de alto calibre.
 
 actor-repair-pad =
-    .name = Repair Pad
+    .name = Plataforma de reparos
     .description =
-    Repairs vehicles.
-    Allows MCVs to be built.
+    Repara veículos.
+    Permite que MCVs sejam construídos.
     .encyclopedia =
-    Repairs units for a fraction of their production cost.
+    Repara unidades por uma fração de seu custo de produção.
 
-    The Repair Pad is vulnerable to most weapons.
+    O plataforma de reparos é vulnerável à maioria das armas.
 
 actor-high-tech-factory =
-    .name = High Tech Factory
-    .description = Unlocks advanced technology.
-    .airstrikepower-name = Air Strike
-    .airstrikepower-description = Ornithopters bomb the target.
+    .name = Fábrica de alta tecnologia
+    .description = Desbloqueia tecnologia avançada.
+    .airstrikepower-name = Ataque aéreo
+    .airstrikepower-description = Os ornitópteros bombardeiam o alvo.
     .encyclopedia =
-    Produces airborne units, and is required to build Carryalls. House Atreides can upgrade this facility to build Ornithopters for air strikes in later missions.
+    Produz unidades aéreas, e é necessário para construir transportador aéreos. A Casa Atreides pode atualizar esta instalação para construir Ornithopters para ataques aéreos em missões posteriores.
 
-    The High Tech Factory is vulnerable to most weapons.
+    A High Tech Factory é vulnerável à maioria das armas.
 
 actor-research-centre =
-    .name = IX Research Center
-    .description = Unlocks advanced tanks.
+    .name = IX Centro de Investigação
+    .description = Desbloqueia tanques avançados.
     .encyclopedia =
-    Provides technology upgrades for both structures and vehicles. This facility is required to develop advanced special weapons and prototypes.
+    Fornece melhorias tecnológicas para ambas as estruturas e veículos. Esta instalação é necessária para desenvolver armas e protótipos especiais avançados.
 
-    The IX Research Center is vulnerable to most weapons.
+    O IX Centro de Investigação é vulnerável à maioria das armas.
 
 actor-palace =
-    .name = Palace
-    .description = Unlocks elite infantry and weapons.
+    .name = Palácio
+    .description = Desbloqueia a infantaria de elite e armas.
     .encyclopedia =
-    Serves as the command center once built, offering additional options and special weapons.
+    Serve como o centro de comando uma vez construído, oferecendo opções adicionais e armas especiais.
 
-    Even with heavy armor, the Palace is vulnerable to most weapons.
-    .nukepower-name = Death Hand
-    .nukepower-description = Launches an atomic missile at a target location.
-    .produceactorpower-fremen-name = Recruit Fremen
-    .produceactorpower-fremen-description = Elite infantry unit with assault rifles and rockets.
-      Strong vs Infantry and Vehicles
-      Weak vs Artillery
-      Special Ability: Invisibility
-    .produceactorpower-saboteur-name = Recruit Saboteur
-    .produceactorpower-saboteur-description = Sneaky infantry with explosives.
-    Can be deployed to become invisible for a limited time.
-      Strong vs Buildings
-      Weak vs Everything
-      Special Ability: Destroys buildings
+    Mesmo com armadura pesada, o Palácio é vulnerável à maioria das armas.
+    .nukepower-name = Mão da Morte
+    .nukepower-description = Lança um míssil atómico no local do alvo.
+    .produceactorpower-fremen-name = Recrutar Fremen
+    .produceactorpower-fremen-description = Unidade de infantaria de elite com espingardas e foguetes.
+      Forte contra infantaria e veículos
+      Fraco contra artilharia
+      Capacidade especial: Invisibilidade
+    .produceactorpower-saboteur-name = Sabotador de Recrutamento
+    .produceactorpower-saboteur-description = Infantaria astuta com explosivos.
+    Pode ser implantado para se tornar invisível por um tempo limitado.
+      Forte contra edifícios
+      Fraco contra tudo
+      Habilidade especial: Destrui edifícios
 
 ## vehicles.yaml
 actor-mcv =
-    .name = Mobile Construction Vehicle
+    .name = Veículo de construção móvel
     .description =
-    Deploys into a Construction Yard.
-      Unarmed
+    Coloca-se num estaleiro de construção.
+      Sem armas
     .encyclopedia =
-    Must be driven to an area where it can be deployed. After finding a suitable rock surface, the MCV can be transformed into a Construction Yard.
+    Deve ser levado para uma área onde possa ser implantado. Depois de encontrar uma superfície de rocha adequada, o MCV pode ser transformado em um estaleiro de construção.
 
-    MCVs are resistant to bullets and light-explosives. They are vulnerable to missiles and high-caliber guns.
+    MCVs são resistentes a balas e explosivos de luz. São vulneráveis a mísseis e armas de alto calibre.
 
 actor-harvester =
-    .name = Spice Harvester
+    .name = Coletor de especiaria
     .description =
-    Collects Spice for processing.
-      Unarmed
+    Coleta Especiaria para processamento.
+      Sem armas
     .encyclopedia =
-    Resistant to bullets, and to some degree, high explosives. They are vulnerable to missiles and high-caliber guns.
+    Resistente a balas, e até certo ponto, explosivos altos. São vulneráveis a mísseis e armas de alto calibre.
 
-    A Harvester is included with a Refinery.
+    Uma Coletor está incluída com uma Refinaria.
 
 actor-trike =
-    .name = Trike
+    .name = Triciclo
     .description =
-    Fast scout.
-      Strong vs Infantry
-      Weak vs Tanks
+    Vestígio rápido.
+      Forte contra infantaria
+      Fraco contra tanques
     .encyclopedia =
-    Lightly armored, three-wheeled vehicles armed with heavy machine guns, effective against infantry and lightly armored vehicles.
+    Veículos levemente blindados, de três rodas armados com metralhadoras pesadas, eficazes contra infantaria e veículos levemente blindados.
 
-    Trikes are vulnerable to most weapons, high-caliber guns are slightly less effective against them.
+    triciclos são vulneráveis à maioria das armas, armas de alto calibre são ligeiramente menos eficazes contra eles.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Small
-        - Vision: Large
-        - Strong vs Light Infantry, Trooper, Missile tank, Deviator
-        - Weak vs Combat tank, Siege tank, Grenadier, Sardaukars
+        - Raio de Explosão: Pequeno
+        - Visão: Grande
+        - Forte contra Infantaria Leve, Trooper, tanque de mísseis, Desviador
+        - Tanque fraco contra combate, tanque de cerco, Grenadier, Sardaukars
 
-    Tip: Trike have 0.5 range advantage against light infantry. Move them back as soon as light infantry come too close.
+    Dica: triciclo tem 0,5 vantagem de alcance contra infantaria leve. Levem-nos para trás assim que a infantaria se aproximar.
 
 actor-quad =
-    .name = Missile Quad
+    .name = Quadriciclo lança-mísseis
     .description =
-    Missile Scout.
-      Strong vs Vehicles
-      Weak vs Infantry, Tanks
+    Escoteiro de Mísseis.
+      Forte contra veículos
+      Fraco contra infantaria, tanques
     .encyclopedia =
-    Superior to the Trike in both armor and firepower, the Quad is a four-wheeled vehicle firing armor-piercing rockets. It is effective against most vehicles.
+    Superior ao triciclo em armadura e poder de fogo, o quadriciclo é um veículo de quatro rodas disparando foguetes perfurantes. É eficaz contra a maioria dos veículos.
 
-    Quads are resistant to bullets and, to a lesser degree, explosives. They are vulnerable to missiles and high-caliber guns.
+    quadriciclos são resistentes a balas e, em menor grau, explosivos. São vulneráveis a mísseis e armas de alto calibre.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Medium
-        - Vision: Medium
-        - Strong vs  Siege tanks, Sonic Tanks, Buildings.
-        - Weak vs Combat tanks, Troopers, Missile tanks
+        - Raio de Explosão: Médio
+        - Visão: Médio
+        - Tanques Fortes contra Cerco, Tanques Sónicos, Edifícios.
+        - Tanques de combate fracos vs, soldados, tanques de mísseis
 
-    Tip: Quad Has big inaccuracy against moving targets. Get as close to the target as possible to get maximum damage.
+    Dica: quadriciclo tem grande imprecisão contra alvos em movimento. Aproxima-te o mais possível do alvo para obteres o máximo de danos.
 
 actor-siege-tank =
-    .name = Siege Tank
+    .name = Tanque de cerco
     .description =
-    Siege Artillery.
-      Strong vs Infantry and Buildings
-      Weak vs Tanks
+    Artilharia de cerco.
+      Forte contra infantaria e edifícios
+      Fraco contra tanques
     .encyclopedia =
-    Incredibly effective against infantry and lightly armored vehicles, but struggles against heavily armored targets. It has a long firing range.
+    Incrivelmente eficaz contra a infantaria e veículos levemente blindados, mas luta contra alvos fortemente blindados. Tem um longo alcance de tiro.
 
-    Siege Tanks are resistant to bullets, and to some degree, explosives. They are vulnerable to missiles and high-caliber guns.
+    Tanques de cerco são resistentes a balas, e até certo ponto, explosivos. São vulneráveis a mísseis e armas de alto calibre.
 
-    Big loads of high explosive shells are reason of big explosion after vehicle is destroyed
+    Grandes cargas de bombas explosivas são motivo de grande explosão após o veículo ser destruído.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Large
-        - Vision: Large
-        - Strong vs any Infantry, Trike, Deviator
-        - Weak vs Combat tank, Quad, Missile tank
+        - Raio de Explosão: Grande
+        - Visão: Grande
+        - Forte contra qualquer Infantaria, triciclo, Desviador
+        - Tanque fraco contra combate, Quad, tanque de mísseis
 
-    Tip: Siege tank can shoot beyound they vision range.
+    Dica: Tanque de cerco pode atirar beyound eles alcance de visão.
 
 actor-missile-tank =
-    .name = Missile Tank
+    .name = Tanque de Mísseis
     .description =
-    Rocket Artillery.
-      Strong vs Vehicles, Buildings and Aircraft
-      Weak vs Infantry
+    Artilharia de Foguetes.
+      Forte contra veículos, edifícios e aeronaves
+      Fraco contra infantaria
     .encyclopedia =
-    Shoots down aircraft and is effective against most targets, except infantry.
+    Abate aviões e é eficaz contra a maioria dos alvos, exceto infantaria.
 
-    Missile Tanks are vulnerable to most weapons, high-caliber guns are slightly less effective.
+    Os tanques de mísseis são vulneráveis à maioria das armas, armas de alto calibre são ligeiramente menos eficazes.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Medium
-        - Vision: Large
-        - Strong vs Combat tank, Devastator, Quad
-        - Weak vs any Infantry type, Trike, Stealth Raider
+        - Raio de Explosão: Médio
+        - Visão: Grande
+        - Tanque Forte contra Combate, Devastator, Quad
+        - Fraco contra qualquer tipo de infantaria, triciclo, Stealth Raider
 
-    Tip: Missile tank can shoot beyond they vision range.
+    Dica: O tanque de mísseis pode disparar além do alcance da visão.
 
 
 actor-sonic-tank =
-    .name = Sonic Tank
+    .name = Tanque Sonic
     .description =
-    Fires sonic shocks.
-      Strong vs Infantry and Vehicles
-      Weak vs Tanks, Rocket Artillery
+    Dispara choques sónicos.
+      Forte contra infantaria e veículos
+      Fraco contra tanques, artilharia de foguetes
     .encyclopedia =
-    Most effective against infantry and lightly armored vehicles, but weaker against armored targets.
+    Mais eficaz contra a infantaria e veículos levemente blindados, mas mais fraco contra alvos blindados.
 
-    Its sonic waves damage all units in their path.
+    As suas ondas sonoras danificam todas as unidades no seu caminho.
 
-    Resistant to bullets and small-explosives, but vulnerable to missiles and high-caliber guns.
+    Resistente a balas e pequenos explosivos, mas vulnerável a mísseis e armas de alto calibre.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Very large
-        - Vision: Medium
-        - Strong: any Infantry, Siege tank, Missile tank, Deviator
-        - Weak vs Combat tank, Quad, Devastator
+        - Raio de explosão: Muito grande
+        - Visão: Médio
+        - Forte: qualquer Infantaria, tanque de cerco, tanque de mísseis, Desviador
+        - Tanque fraco contra combate, Quad, Devastator
 
-    Tip: Sonic wave strength increase with range. Try shoot at maximum range to get maximum damage.
+    Dica: A força da onda Sonic aumenta com o intervalo. Tente disparar ao alcance máximo para obter o máximo de danos.
 
 actor-devastator =
-    .name = Devastator
+    .name = Devastador
     .description =
-    Super Heavy Tank.
-      Strong vs Tanks
-      Weak vs Rocket Artillery
+    Tanque Super Pesado.
+      Forte contra tanques
+      Fraco contra rocket
     .encyclopedia =
-    As the most powerful tank on Dune, the Devastator is slow but highly effective against most units. It fires dual plasma charges and can self-destruct on command, damaging nearby units and structures.
+    Como o tanque mais poderoso em Dune, o Devastator é lento, mas altamente eficaz contra a maioria das unidades. Dispara cargas de plasma duplas e pode autodestruir-se ao comando, danificando unidades e estruturas próximas.
 
-    Resistant to bullets and high explosives, but vulnerable to missiles and high-caliber guns.
+    Resistente a balas e explosivos, mas vulnerável a mísseis e armas de alto calibre.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Large
-        - Vision: Medium
-        - Strong: Combat tank, Siege tank, Light infantry, Sonic Tank
-        - Weak vs Troopers, Missile tank, Deviator
+        - Raio de Explosão: Grande
+        - Visão: Médio
+        - Forte: Tanque de combate, tanque de cerco, infantaria leve, tanque Sonic
+        - Fraco contra Troopers, tanque de mísseis, Desviador
 
-    Tip: Devastator is vulnerable against lots of Troopers. Use selfdestruct instead.
+    Dica: Devastator é vulnerável contra muitos soldados. Em vez disso, usa a autodestruição.
 
 actor-raider =
-    .name = Raider Trike
+    .name = Triciclo de ataque
     .description =
-    Improved Scout.
-      Strong vs Infantry and Light Vehicles
-      Weak vs Tanks
+    Melhorou o Scout.
+      Forte contra infantaria e leves
+      Fraco contra tanques
     .encyclopedia =
-    Raider Trikes, upgraded by House Ordos, have enhanced firepower, speed, and armor. Equipped with dual 20mm cannons, they are strong against infantry and lightly armored vehicles.
+    Os Raider triciclos, atualizados pela House Ordos, têm maior poder de fogo, velocidade e armadura. Equipados com canhões duplos de 20mm, eles são fortes contra infantaria e veículos levemente blindados.
 
-    Raiders are vulnerable to most weapons, though high-caliber guns (combat tanks) are slightly less effective against them.
+    Os assaltantes são vulneráveis à maioria das armas, embora as armas de alto calibre (tanques de combate) sejam um pouco menos eficazes contra eles.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: small
-        - Vision: Large
-        - Strong vs Light Infantry, Trooper, Missile tank, Deviator, Trike
-        - Weak vs Combat tank, Siege tank, Grenadier, Sardaukars, Quad
+        - Raio de explosão: pequeno
+        - Visão: Grande
+        - Infantaria Forte contra Luz, Trooper, tanque de mísseis, Desviador, triciclo
+        - Tanque fraco contra combate, tanque de cerco, Grenadier, Sardaukars, Quad
 
 actor-stealth-raider =
-    .name = Stealth Raider Trike
+    .name = triciclo de Raider Stealth
     .description =
-    Invisible Raider Trike.
-      Strong vs Infantry and Light Vehicles
-      Weak vs Tanks
+    triciclo Raider Invisível.
+      Forte contra infantaria e leves
+      Fraco contra tanques
     .encyclopedia =
-    A cloaked version of the Raider, good for stealth attacks. It uncloaks when it fires its machine guns.
+    Uma versão camuflada do Raider, boa para ataques furtivos. Descasca quando dispara as suas metralhadoras.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Small
-        - Vision: Large
-        - Strong vs Light Infantry, Trooper, Missile tank, Deviator, Trike
-        - Weak vs Combat tank, Siege tank, Grenadier, Sardaukars
+        - Raio de Explosão: Pequeno
+        - Visão: Grande
+        - Infantaria Forte contra Luz, Trooper, tanque de mísseis, Desviador, triciclo
+        - Tanque fraco contra combate, tanque de cerco, Grenadier, Sardaukars
 
-    Tip: Siege and Missile tanks can shoot beyound they vision. Use Stealth raider to extend they vision so they can shoot at maximum range.
+    Dica: Tanques de cerco e mísseis podem atirar beyound eles visão. Use o Raider Stealth para estender sua visão para que possam atirar ao alcance máximo.
 
 actor-deviator =
-    .name = Deviator
+    .name = Desviador
     .description =
-    Fires a warhead that changes the
-    allegiance of enemy vehicles.
+    Dispara uma ogiva que muda o
+    A lealdade dos veículos inimigos.
     .encyclopedia =
-    Fires missiles that release a silicon cloud, temporarily altering the allegiance of targeted vehicles. Personnel are only slightly affected by the cloud.
+    Dispara mísseis que libertam uma nuvem de silício, alterando temporariamente a lealdade de veículos visados. O pessoal é apenas ligeiramente afetado pela nuvem.
 
-    The Deviator is vulnerable to most weapons, high-caliber guns are slightly less effective.
+    O Desviador é vulnerável à maioria das armas, armas de alto calibre são ligeiramente menos eficazes.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: Small
-        - Vision: Medium
-        - Strong vs Combat tank,  Quad, Devastator, Missile tank
-        - Weak vs any infantry, Missile tank, Sonic Tank, Trike
+        - Raio de Explosão: Pequeno
+        - Visão: Médio
+        - Tanque de combate forte vs, Quad, Devastator, tanque de mísseis
+        - Fraco contra qualquer infantaria, tanque de mísseis, tanque Sonic, triciclo
 
-    Tip: Deviator reload time is very long. You Hold fire for some Deviators in your mix to always have missile ready when opportunity rise.
+    Dica: O tempo de recarga do desviador é muito longo. Você segura fogo para alguns desviadores em sua mistura para sempre ter mísseis prontos quando a oportunidade subir.
 
 
 meta-combat-tank-description =
-    Main Battle Tank.
-      Strong vs Tanks
-      Weak vs Infantry
+    Tanque de batalha principal.
+      Forte contra tanques
+      Fraco contra infantaria
 
 actor-combat-tank-a =
-    .name = Atreides Combat Tank
+    .name = Tanque de combate Atreides
     .encyclopedia =
-    Effective against most vehicles but less suited against lightly armored targets.
+    Eficaz contra a maioria dos veículos, mas menos adequado contra alvos levemente blindados.
 
-    Resistant to bullets and heavy explosives, but vulnerable to missiles and high-caliber guns. Atreides Combat Tank is good compromise between mobility and Armor with slight range advantage.
+    Resistente a balas e explosivos pesados, mas vulnerável a mísseis e armas de alto calibre. Atreides Combat Tank é um bom compromisso entre mobilidade e Armor com leve vantagem de alcance.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: medium
-        - Vision: Medium
-        - Strong vs Combat tank, Siege tank, Quad, Sonic Tank
-        - Weak vs Trooper, Missile tank, Devastator, Deviator
+        - Raio de explosão: meio
+        - Visão: Médio
+        - Tanque de combate forte vs, tanque de cerco, Quad, Tanque Sonic
+        - Fraco contra Trooper, tanque de mísseis, Devastator, Desviador
 
-    Atreides tank bonus: better range
+    Bônus do tanque Atreides: melhor alcance
 
 actor-combat-tank-h =
-    .name = Harkonnen Combat Tank
+    .name = Tanque de combate Harkonnen
     .encyclopedia =
-    Effective against most vehicles but less suited against lightly armored targets.
+    Eficaz contra a maioria dos veículos, mas menos adequado contra alvos levemente blindados.
 
-    Stronger than its counterparts, but also slower and with lower rate of fire.
+    Mais forte do que os seus homólogos, mas também mais lento e com menor taxa de fogo.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: medium
-        - Vision: Medium
-        - Strong vs Combat tank, Siege tank, Quad, Sonic Tank
-        - Weak vs Trooper, Missile tank, Devastator, Deviator
+        - Raio de explosão: meio
+        - Visão: Médio
+        - Tanque de combate forte vs, tanque de cerco, Quad, Tanque Sonic
+        - Fraco contra Trooper, tanque de mísseis, Devastator, Desviador
 
-    Harkonnen tank bonus: Stronger Armor
+    Bônus do tanque Harkonnen: Armadura mais forte
 
 actor-combat-tank-o =
-    .name = Ordos Combat Tank
+    .name = Tanque de combate Ordos
     .encyclopedia =
-    Effective against most vehicles but less suited against lightly armored targets.
+    Eficaz contra a maioria dos veículos, mas menos adequado contra alvos levemente blindados.
 
-    The fastest variant of Combat Tank, but also the weakest. Best rate of fire than its counterparts.
+    A variante mais rápida do Tanque de Combate, mas também a mais fraca. Melhor taxa de fogo do que os seus homólogos.
 
-    Summary:
+    Resumo:
 
-        - Explosion Radius: medium
-        - Vision: Medium
-        - Strong vs Combat tank, Siege tank, Quad, Sonic Tank
-        - Weak vs Trooper, Missile tank, Devastator, Deviator
+        - Raio de explosão: meio
+        - Visão: Médio
+        - Tanque de combate forte vs, tanque de cerco, Quad, Tanque Sonic
+        - Fraco contra Trooper, tanque de mísseis, Devastator, Desviador
 
-    Ordos tank bonus: rate of fire
+    Bónus de tanque Ordos: taxa de incêndio
 
 meta-destroyabletile =
-    .generic-name = Passage (destroyable)
-    .name = Passage (destroyable)
+    .generic-name = Passagem (destrutível)
+    .name = Passagem (destrutível)
 
 meta-destroyedtile =
-    .generic-name = Passage (repairable)
-    .name = Passage (repairable)
+    .generic-name = Passagem (reparável)
+    .name = Passagem (reparável)
 
 ## ai.yaml
 bot-omnius =
@@ -821,93 +821,93 @@ bot-gladius =
     .name = Gladius
 
 ## map-generators.yaml
-label-random-map = Random Map
-label-clear-map-generator-option-tile = Tile
+label-random-map = Mapa aleatório
+label-clear-map-generator-option-tile = Bloco
 label-clear-map-generator-choice-tile-sand =
-   .label = Sand
+   .label = Areia
 label-clear-map-generator-choice-tile-concrete =
-   .label = Concrete
+   .label = Concreto
 label-clear-map-generator-choice-tile-dune =
-   .label = Dune
+   .label = Duna
 label-clear-map-generator-choice-tile-rock =
-   .label = Rock
+   .label = Rocha
 label-clear-map-generator-choice-tile-platform =
-   .label = Platform
+   .label = Plataforma
 
-label-d2k-map-generator-option-seed = Seed
-label-d2k-map-generator-option-terrain-type = Terrain Type
+label-d2k-map-generator-option-seed = Sementes
+label-d2k-map-generator-option-terrain-type = Tipo de terreno
 label-d2k-map-generator-choice-terrain-type-rocky =
-   .label = Rocky
+   .label = Rochoso
 label-d2k-map-generator-choice-terrain-type-rough =
-   .label = Rough
+   .label = Difícil
 label-d2k-map-generator-choice-terrain-type-flat =
-   .label = Flat
+   .label = Plana
 label-d2k-map-generator-choice-terrain-type-pockets =
-   .label = Pockets
-label-d2k-map-generator-option-players = Players
+   .label = Bolsos
+label-d2k-map-generator-option-players = Jogadores
 
-label-d2k-map-generator-option-symmetry = Symmetry
+label-d2k-map-generator-option-symmetry = Simetria
 label-d2k-map-generator-choice-mirror-none =
-   .label = None
+   .label = Nenhum
 label-d2k-map-generator-choice-symmetry-mirror-horizontal =
-   .label = Mirror Horizontal
+   .label = Espelho Horizontal
 label-d2k-map-generator-choice-symmetry-mirror-vertical =
-   .label = Mirror Vertical
+   .label = Espelho Vertical
 label-d2k-map-generator-choice-symmetry-mirror-diagonal-tl =
-   .label = Mirror Diagonal (Top-Left)
+   .label = Diagonal do Espelho (Top-Esquerda)
 label-d2k-map-generator-choice-symmetry-mirror-diagonal-tr =
-   .label = Mirror Diagonal (Top-Right)
+   .label = Diagonal do Espelho (Top- Direita)
 label-d2k-map-generator-choice-symmetry-mirror-2-rotations =
-   .label = 2 Rotations
+   .label = 2 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-3-rotations =
-   .label = 3 Rotations
+   .label = 3 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-4-rotations =
-   .label = 4 Rotations
+   .label = 4 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-5-rotations =
-   .label = 5 Rotations
+   .label = 5 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-6-rotations =
-   .label = 6 Rotations
+   .label = 6 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-7-rotations =
-   .label = 7 Rotations
+   .label = 7 Rotações
 label-d2k-map-generator-choice-symmetry-mirror-8-rotations =
-   .label = 8 Rotations
+   .label = 8 Rotações
 
-label-d2k-map-generator-option-resources = Resources
+label-d2k-map-generator-option-resources = Recursos
 label-d2k-map-generator-choice-resources-none =
-   .label = None
+   .label = Nenhum
 label-d2k-map-generator-choice-resources-low =
-   .label = Low
+   .label = Baixo
 label-d2k-map-generator-choice-resources-medium =
-   .label = Medium
+   .label = Médio
 label-d2k-map-generator-choice-resources-high =
-   .label = High
+   .label = Alto
 label-d2k-map-generator-choice-resources-very-high =
-   .label = Very High
+   .label = Muito Alto
 label-d2k-map-generator-choice-resources-full =
-   .label = Full
+   .label = Completo
 
-label-d2k-map-generator-option-worms = Worms
+label-d2k-map-generator-option-worms = Vermes
 label-d2k-map-generator-choice-worms-none =
-   .label = None
+   .label = Nenhum
 label-d2k-map-generator-choice-worms-low =
-   .label = Low
+   .label = Baixo
 label-d2k-map-generator-choice-worms-medium =
-   .label = Medium
+   .label = Médio
 label-d2k-map-generator-choice-worms-high =
-   .label = High
+   .label = Alto
 
-label-d2k-map-generator-option-density = Density
+label-d2k-map-generator-option-density = Densidade
 label-d2k-map-generator-choice-density-players =
-   .label = Scale with players
+   .label = Escalar com os jogadores
 label-d2k-map-generator-choice-density-area-and-players =
-   .label = Scale with size and players
+   .label = Escala com tamanho e jogadores
 label-d2k-map-generator-choice-density-area-very-low =
-   .label = Very Low
+   .label = Muito Baixo
 label-d2k-map-generator-choice-density-area-low =
-   .label = Low
+   .label = Baixo
 label-d2k-map-generator-choice-density-area-medium =
-   .label = Medium
+   .label = Médio
 label-d2k-map-generator-choice-density-area-high =
-   .label = High
+   .label = Alto
 label-d2k-map-generator-choice-density-area-very-high =
-   .label = Very High
+   .label = Muito Alto

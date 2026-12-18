@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    We've lost contact with one of our outposts. Before it went offline, we received a brief communique about giant ants. We're unsure what to make of this report, so we need you to investigate.  
+    Perdemos o contato com um dos nossos postos avançados. Antes de ficar offline, recebemos um breve comunicado sobre formigas gigantes. Não sabemos o que fazer com este relatório, por isso precisamos que investigue.
     
-    Scout the area, bring the outpost back online, and report your findings. If there is a threat, reinforcements will be sent in to help you.  
+    Vigia a área, liga o posto avançado e informa as tuas descobertas. Se houver uma ameaça, serão enviados reforços para ajudá-lo.
     
-    Keep the base operational and maintain radio contact -- losing this outpost again is not an option.
+    Manter a base operacional e manter o contato via rádio -- perder este posto avançado novamente não é uma opção.

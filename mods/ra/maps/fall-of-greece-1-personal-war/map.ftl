@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    With the fighting fast approaching Athens, Stavros insists on surveying the damage in his hometown in Greece.
+    Com a rápida aproximação de Atenas, Stavros insiste em examinar os danos em sua cidade natal na Grécia.
     
-    You must escort Stavros through the town to a nearby friendly outpost. Once you reach it, evacuate him to safety.
+    Você deve escoltar Stavros através da cidade para um posto avançado amigável nas proximidades. Assim que o alcançarem, evacuem-no para um lugar seguro.
     
-    If anything should happen, get Stavros to safety by any means necessary. He must be kept alive.
+    Se acontecer alguma coisa, leve o Stavros para um lugar seguro, por qualquer meio necessário. Ele deve ser mantido vivo.

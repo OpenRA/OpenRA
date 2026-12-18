@@ -1,11 +1,11 @@
 ## rules.yaml
 briefing = 
-    Dr. Demitri, creator of a Soviet Super Tank, wants to defect.
+    O Dr. Demitri, criador de um Super Tanque Soviético, quer desertar.
     
-    We planned to extract him while the Soviets were testing their new weapon, but something has gone wrong.
+    Planeámos extraí-lo enquanto os soviéticos testavam a sua nova arma, mas algo correu mal.
     
-    The Super Tanks are out of control, and Demitri is missing -- likely hiding in the village to the far south.
+    Os Super Tanques estão fora de controle, e Demitri está desaparecido -- provavelmente escondido na aldeia ao extremo sul.
     
-    Find our outpost and start repairs on it, then find and evacuate Demitri.
+    Encontrem o nosso posto avançado e comecem a reparar, depois encontrem e evacuem o Demitri.
     
-    As for the tanks, we can reprogram them. Send a spy into the Soviet radar dome in the NE, turning the tanks on their creators.
+    Quanto aos tanques, podemos reprogramá-los. Envie um espião para a cúpula de radar soviética no NE, transformando os tanques em seus criadores.

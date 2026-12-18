@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    There have been reports of strange creatures in this area.
+    Há relatos de criaturas estranhas nesta área.
     
-    Take your units to investigate and report back your findings.
+    Levem as vossas unidades para investigar e reportem as vossas descobertas.

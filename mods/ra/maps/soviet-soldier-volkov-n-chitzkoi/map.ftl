@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The Allies have stolen a new armor plating from us. With it, they can make structures nearly invulnerable. Their processing plant must be destroyed.
+    Os Aliados roubaram-nos uma armadura nova. Com ela, podem tornar as estruturas quase invulneráveis. A sua fábrica de processamento tem de ser destruída.
     
-    For this critical mission, we are allowing you access to Soldier Volkov. Use him and his cybernetic dog to sabotage the Allied control center, allowing our units in the southeast access to the alloy facility.
+    Para esta missão crítica, estamos a permitir-lhe o acesso ao soldado Volkov. Usem-no e ao seu cão cibernético para sabotar o centro de controle dos Aliados, permitindo que as nossas unidades no sudeste acedam às instalações da liga.
     
-    The mission is a success when Volkov destroys the control center, and our units destroy the alloy facility.
+    A missão é um sucesso quando Volkov destrói o centro de controle, e nossas unidades destruir a instalação de liga.

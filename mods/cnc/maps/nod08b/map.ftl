@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Given our limited number of troops, you must make use of all available resources.
+    Dado o nosso número limitado de tropas, você deve fazer uso de todos os recursos disponíveis.
     
-    Find the abandoned GDI base in the area and bring it back online. Once operational, use GDI's own weapons against them.
+    Encontra a base de GDI abandonada na área e liga-a de novo. Quando estiver operacional, use as armas da GDI contra eles.
     
-    Ensure that no GDI forces survive.
+    Certifiquem-se de que nenhuma força GDI sobreviva.

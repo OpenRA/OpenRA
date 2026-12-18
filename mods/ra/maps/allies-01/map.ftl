@@ -1,11 +1,11 @@
 ## rules.yaml
 briefing = 
-    Rescue Einstein from the Headquarters inside the Soviet complex.
+    Resgate Einstein no quartel-general do complexo soviético.
     
-    Once found, evacuate him via helicopter from the signal flare's location.
+    Depois de encontrá-lo, leve-o de helicóptero a partir do ponto marcado pelo sinalizador.
     
-    Einstein and Tanya must be kept alive at all costs.
+    Einstein e Tanya devem ser mantidos vivos a todo o custo.
     
-    Beware the Soviet's Tesla Coils.
+    Cuidado com as bobinas de Tesla soviéticas.
     
-    Direct Tanya to destroy the westmost power plants to take them offline.
+    Ordene que Tanya destrua as usinas mais a oeste para desativar as bobinas.

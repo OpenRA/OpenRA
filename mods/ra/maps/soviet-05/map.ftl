@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Khalkis island contains a large quantity of ore that we need.
+    A ilha de Khalkis contém uma grande quantidade de minério de que precisamos.
     
-    The Allies are well aware of our plans, and intend to establish their own base there. See to it that they fail.
+    Os Aliados estão bem cientes dos nossos planos, e pretendem estabelecer a sua própria base lá. Certifica-te de que eles falham.
     
-    Additionally, capture their radar center so we can track Allied activity in the area.
+    Além disso, capturem o centro de radar deles para podermos localizar a atividade dos Aliados na área.

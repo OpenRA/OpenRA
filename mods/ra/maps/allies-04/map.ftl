@@ -1,17 +1,17 @@
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
-    .tough = Real tough guy
+    .hard = Difícil
+    .tough = Um tipo muito durão
 
 ## rules.yaml
 briefing = 
-    Soviet forces are trying to retake the pass you cleared for our convoys.
+    As forças soviéticas estão a tentar retomar o passe que desembaraçou para os nossos comboios.
     
-    Don't let this happen. Hold the pass and prevent the Soviets from taking this vital area.
+    Não deixes que isto aconteça. Segure o passe e impeça os soviéticos de tomar esta área vital.
     
-    Destroy all Soviet units and buildings in this region.
+    Destruir todas as unidades e edifícios soviéticos nesta região.

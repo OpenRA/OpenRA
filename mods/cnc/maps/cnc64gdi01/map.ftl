@@ -1,2 +1,2 @@
 ## rules.yaml
-briefing = Nod is experimenting on civilians with Tiberium. Use the commando to take out the SAM sites surrounding the drop-off area. Once the SAM sites are neutralized, you will be able to call in an airstrike. Take out the Obelisk and an MCV will be delivered to help you locate and destroy the biochem facility.
+briefing = A Nod está a fazer experiências em civis com o Tibério. Use o comando para eliminar os locais de SAM que rodeiam a área de entrega. Assim que os locais da SAM forem neutralizados, poderás chamar um ataque aéreo. Retire o Obelisco e um MCV será entregue para ajudá-lo a localizar e destruir as instalações de bioquímica.

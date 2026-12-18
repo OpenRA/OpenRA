@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Our latest technology, the Chronosphere, is housed in this research station. The timer represents the appointed time for the completion of a vital experiment. The Soviets have learned of this and are moving in. 
+    Nossa mais recente tecnologia, a Cronosfera, está alojada nesta estação de pesquisa. O temporizador representa o tempo indicado para a conclusão de uma experiência vital. Os soviéticos souberam disto e estão a mudar-se.
     
-    Protect the Chronosphere and the Advanced-Tech research center. Make sure the base is fully powered at the appointed time. If not, all will be lost!
+    Proteja a Cronosfera e o Centro de Pesquisa de Tecnologia Avançada. Certifique-se de que a base está totalmente alimentada no momento indicado. Se não, tudo estará perdido!

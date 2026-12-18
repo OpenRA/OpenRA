@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Priority one is to establish a base and get your spy into one of the Soviet Tech Centers across the gulf.
-    Data on the Iron Curtain is in there and we need it.
+    A prioridade é estabelecer uma base e colocar o seu espião num dos Centros de Tecnologia Soviéticos através do Golfo.
+    Os dados da Cortina de Ferro estão lá e precisamos deles.
     
-    Once you get the data, complete your mission...
-    Wipe out everything.
+    Assim que tiveres os dados, completa a tua missão...
+    Apaga tudo.

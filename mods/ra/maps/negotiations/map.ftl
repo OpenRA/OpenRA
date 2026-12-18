@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    A Soviet force has holed up in a small town, threatening to kill a hostage every few minutes until their demands are met. We do not negotiate with terrorists -- explain this to them.
+    Uma força soviética tem-se escondido numa pequena cidade, ameaçando matar um refém a cada poucos minutos até que as suas exigências sejam satisfeitas. Nós não negociamos com terroristas -- explique isso para eles.
     
-    Locate the hostages, free as many of them as you can, and get them safely to a nearby abandoned church. Once done, return to your drop-off point, signal for reinforcements, and finish off the Soviet forces.
+    Localize os reféns, liberte o máximo que puder, e leve-os em segurança para uma igreja abandonada. Uma vez feito, volte ao seu ponto de entrega, sinalize para reforços, e acabe com as forças soviéticas.

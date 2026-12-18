@@ -1,8 +1,8 @@
 ## hotkeys.yaml
-hotkey-description-productiontypebuilding = Building Tab
-hotkey-description-productiontypedefense = Defense Tab
-hotkey-description-productiontypeinfantry = Infantry Tab
-hotkey-description-productiontypevehicle = Vehicle Tab
-hotkey-description-productiontypeaircraft = Aircraft Tab
-hotkey-description-productiontypenaval = Naval Tab
-hotkey-description-powerdown = Power-down mode
+hotkey-description-productiontypebuilding = Página de Construção
+hotkey-description-productiontypedefense = Página de Defesa
+hotkey-description-productiontypeinfantry = Página de Infantaria
+hotkey-description-productiontypevehicle = Tabulação do Veículo
+hotkey-description-productiontypeaircraft = Tabulação de Aeronaves
+hotkey-description-productiontypenaval = Tabuleiro Naval
+hotkey-description-powerdown = Modo de desligamento

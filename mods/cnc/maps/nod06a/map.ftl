@@ -1,12 +1,12 @@
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
-    .tough = Real tough guy
+    .hard = Difícil
+    .tough = Um tipo muito durão
 
 ## rules.yaml
-briefing = GDI has imported a Nuclear Detonator in an attempt to sway a few local political leaders. Infiltrate the base and steal the detonator. A chopper will be sent to meet you at a designated landing zone. Look for the landing flare once you have stolen the device.
+briefing = A GDI importou um Detonador Nuclear numa tentativa de influenciar alguns líderes políticos locais. Infiltrar a base e roubar o detonador. Um helicóptero será enviado para o encontrar numa zona de aterragem designada. Procure o sinalizador de aterragem depois de ter roubado o dispositivo.

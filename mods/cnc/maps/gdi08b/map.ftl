@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Dr. Mobius is setting up a Hospital to treat civilians in the region who are falling ill from Tiberium exposure.
+    O Dr. Mobius está a criar um hospital para tratar civis na região que estão a adoecer devido à exposição ao Tibério.
     
-    Protect Mobius and the civilians.
+    Proteger Mobius e os civis.
     
-    Eliminate Nod presence in the area.
+    Elimine a presença da Nod na região.

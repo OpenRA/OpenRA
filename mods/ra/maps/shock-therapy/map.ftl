@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    A small border town has been voicing support for the Allied cause. These people are no longer Soviets, but enemies to our great empire. As enemies, they must be destroyed.
+    Uma pequena cidade fronteiriça tem estado a dar apoio à causa aliada. Estas pessoas já não são soviéticas, mas inimigas do nosso grande império. Como inimigos, eles devem ser destruídos.
     
-    Take Stalin's elite shock troopers and demonstrate the iron might of the Soviet army. No doubt, the rabble will seek help from the meagre Allied prescence in the area.
+    Pegue os soldados de choque de elite de Stalin e demonstre o poder de ferro do exército soviético. Sem dúvida, a ralé procurará ajuda da pobre prescência aliada na área.
     
-    Whatever pathetic support they can muster, it will not be enough. Crush them -- let nothing stand in your way.
+    Qualquer apoio patético que possam reunir, não será suficiente. Esmagá-los - não deixe nada ficar no seu caminho.

@@ -1,19 +1,19 @@
 ## world
 dropdown-difficulty =
-    .label = Difficulty
-    .description = The difficulty of the mission
+    .label = Dificuldade
+    .description = A dificuldade da missão
 
 options-difficulty =
-    .easy = Easy
+    .easy = Fácil
     .normal = Normal
-    .hard = Hard
+    .hard = Difícil
 
 ## player
 bot-campaign-ai =
-    .name = Campaign Player AI
+    .name = AI do jogador de campanha
 
 ## campaign-tooltips.yaml
-neutral-prefix = Neutral
+neutral-prefix = Neutro
 
 ## harkonnen-05, ordos-04
-actor-outpost-modified-name = Modified Outpost
+actor-outpost-modified-name = Posto Avançado Modificado

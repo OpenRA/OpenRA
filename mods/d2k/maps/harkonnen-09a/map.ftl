@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Only the Atreides and Imperial forces now remain. The Sardaukar, still scattered from their long march from the North, cannot amass their forces to attack. Only the destruction of the Emperor's base encampment will stop the flow of Imperial forces.
+    Só restam os Atreides e as forças imperiais. Os Sardaukar, ainda dispersos de sua longa marcha do Norte, não podem reunir suas forças para atacar. Só a destruição do acampamento da base do Imperador irá parar o fluxo das forças imperiais.
     
-    Once this has been accomplished, turn on the Atreides and annihilate them. Claim Arrakis for House Harkonnen!
+    Depois disso, volte-se contra os Atreides e aniquile-os. Conquiste Arrakis para a Casa Harkonnen!

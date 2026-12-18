@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Our scouts have discovered the hidden Fremen base. The Harkonnen blockade of the Fremen must be broken.
+    Os nossos batedores descobriram a base secreta dos Fremen. O bloqueio Harkonnen dos Fremen deve ser quebrado.
     
-    Powerful Harkonnen forces to the South are massing for an assault on the Fremen. Heavy forces have been allocated to you to smash through the Harkonnen fortifications and come to the aid of the Fremen.
+    Forças poderosas de Harkonnen para o Sul estão a reunir-se para um ataque aos Fremen. Forças pesadas foram alocadas para destruir as fortificações Harkonnen e vir em auxílio dos Fremen.
     
-    Good luck.
+    Boa sorte.

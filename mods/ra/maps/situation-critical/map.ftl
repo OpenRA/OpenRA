@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    A radical faction of our forces has stolen a biological weapon, threatening to use it on Allied emplacements. Since the weapon is highly unstable, it could destroy us all if released. 
+    Uma facção radical das nossas forças roubou uma arma biológica, ameaçando usá-la em posições aliadas. Como a arma é altamente instável, pode destruir-nos a todos se for libertada.
     
-    The facility must be destroyed, but the weapon must be neutralized first. Destroy the island's defenses, then use Volkov to assist our scientist in reaching the bio-research center. If either are killed before the weapon is neutralized, the mission is a failure.
+    As instalações devem ser destruídas, mas a arma deve ser neutralizada primeiro. Destruir as defesas da ilha, em seguida, usar Volkov para ajudar o nosso cientista em alcançar o centro de bio-pesquisa. Se ambos forem mortos antes da arma ser neutralizada, a missão é um fracasso.
     
-    Once the scientist completes his mission, destroy the base.
+    Assim que o cientista completar a sua missão, destrua a base.

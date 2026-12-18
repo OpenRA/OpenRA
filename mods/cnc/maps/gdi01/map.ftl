@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    Use the units provided to protect the Mobile Construction Vehicle (MCV).
+    Use as unidades fornecidas para proteger o Veículo de Construção Móvel (MCV).
     
-    Deploy the MCV by left-clicking to select it, then right-clicking on it to deploy.
+    Implantar o MCV clicando com o botão esquerdo do mouse para selecioná-lo, em seguida, clique com o botão direito sobre ele para implantar.
     
-     Start your base construction with a Power Plant.
+     Inicie a construção da sua base com uma Central de Energia.
     
-    Once you have built up a sizeable force, search out and destroy all enemy Nod units in the surrounding area.
+    Uma vez que você tenha construído uma força considerável, procure e destrua todas as unidades inimigas Nod na área circundante.

@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    Your target is the Atreides High Tech Factory, the weak link in the Duke's plan to combine forces with Imperial Troops. Without this facility, the Imperial Carryalls will soon fall into disrepair and be unable to ferry further reinforcements to the battle.
+    O vosso alvo é a Fábrica de Alta Tecnologia Atreides, o elo fraco no plano do Duque para combinar forças com tropas Imperiais. Sem esta instalação, os transportador aéreos Imperiais logo cairão em desânimo e não poderão transportar mais reforços para a batalha.
     
-    The Atreides force is large and well-fortified - a frontal assault will fail. However, one Construction Yard to the West of their position is isolated and lightly defended. A small strike force has been airlifted deep into enemy territory. Capture the Construction Yard and use it against the Atreides.
+    A força Atreides é grande e bem fortificada - um ataque frontal falhará. No entanto, um estaleiro de construção a oeste de sua posição é isolado e levemente defendido. Uma pequena força de ataque foi transportada para o território inimigo. Capturar o estaleiro de construção e usá-lo contra os Atreides.

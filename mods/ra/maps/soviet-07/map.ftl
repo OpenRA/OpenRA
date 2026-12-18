@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The Allies have infiltrated one of our nuclear reactors! They have tampered with the core so that a meltdown is imminent within 30 minutes. They must not succeed!
+    Os Aliados se infiltraram em um dos nossos reatores nucleares! Sabotaram o núcleo e ele vai derreter em 30 minutos. Precisamos impedir isso!
     
-    Enter the base and find any remaining technicians. Guide them to the 4 coolant stations so they can activate them, then activate the main computer. The security systems have been armed so beware.
+    Entre na base e encontre quaisquer técnicos restantes. Guie-os para as 4 estações de refrigeração para que possam ativá-los e, em seguida, ativar o computador principal. Os sistemas de segurança foram armados, por isso cuidado.
     
-    Kill any Allies you find.
+    Matem todos os aliados que encontrarem.

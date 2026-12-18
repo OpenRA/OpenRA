@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    Nod is moving to capture and hold a civilian town.
+    A Nod avança para capturar e ocupar uma cidade civil.
     
-    Your mission is to reach the town first and hold off Nod forces until GDI reinforcements arrive.
+    A vossa missão é chegar à cidade primeiro e deter as forças de Nod até chegarem reforços GDI.
     
-    All invading Nod units must be destroyed.
+    Todas as unidades Nod invasoras devem ser destruídas.

@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    You must defend a Soviet convoy that is moving through Allied occupied territory. Using the new MIG jet and a compliment of Yaks, get the convoy through the area intact.
+    Você deve defender um comboio soviético que está se movendo através do território ocupado aliado. Usando o novo jato MIG e um elogio de Yaks, leve o comboio através da área intacta.
     
-    Be careful -- your resources for this mission are very limited. If at least one truck makes it through to the other side, the mission will be a success.
+    Tenha cuidado -- seus recursos para esta missão são muito limitados. Se pelo menos um caminhão chegar ao outro lado, a missão será um sucesso.

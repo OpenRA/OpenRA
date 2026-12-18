@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    Take out the Nod turrets along the shore so Gunboats can approach the Nod base.
+    Derrube as torres de Nod ao longo da costa para que os Gunboats possam se aproximar da base de Nod.
     
-    The Nod base must be destroyed.
+    A base de Nod deve ser destruída.
     
-    If Gunboats can get in, they should be able to destroy the base with ease.
+    Se os Gunboats conseguirem entrar, devem ser capazes de destruir a base com facilidade.
     
-    Keep an eye out for the new weapon rumored to be under development.
+    Fiquem de olho na nova arma que se diz estar em desenvolvimento.

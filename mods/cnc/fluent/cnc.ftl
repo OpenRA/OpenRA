@@ -3,10 +3,10 @@ mod-title = Tiberian Dawn
 mod-windowtitle = OpenRA - Tiberian Dawn
 
 ## CncLoadScreen
-loadscreen-loading = Loading
+loadscreen-loading = Carregando
 
 ## Tilesets
-tileset-desert = Desert
-tileset-snow = Snow
-tileset-temperat = Temperate
-tileset-winter = Winter
+tileset-desert = Deserto
+tileset-snow = Neve
+tileset-temperat = Temperado
+tileset-winter = Inverno

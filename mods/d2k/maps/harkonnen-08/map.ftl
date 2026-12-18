@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The Ordos continue to grow in strength, thanks to their acquisition of new weaponry. The Ordos know that the wrath of the Harkonnen will soon fall upon them, and have allied with the Atreides.
+    Os Ordo continuam a crescer em força, graças à aquisição de novas armas. Os Ordos sabem que a ira dos Harkonnen logo cairá sobre eles, e se aliaram com os Atreides.
     
-    This will not protect them from our Atomics. Eliminate any Atreides you encounter, but focus upon the Ordos as the main target. Smash their army, burn their structures and bring back the spoils to decorate the walls of the Palace! Capturing or destroying the Ordos Palace will show the Atreides the true might of House of Harkonnen and throw the Ordos alliance into disarray.
+    Isto não os protegerá dos nossos Atomics. Elimine qualquer Atreides que encontrar, mas concentre-se nos Ordos como alvo principal. Esmaguem seu exército, queimem suas estruturas e tragam de volta os despojos para decorar as paredes do Palácio! Capturar ou destruir o Palácio de Ordos mostrará aos Atreides o verdadeiro poder da Casa de Harkonnen e lançará a aliança de Ordos em desordem.
     
-    Our scouts report a Mercenary leader inspecting a nearby Heavy Factory. If you can capture the Heavy Factory, the Mercenaries may be persuaded to join our cause. The mercenaries receive reinforcements via the Starport, so this must remain in their possession for them to be of any use.
+    Os nossos batedores reportam um líder Mercenário a inspecionar uma Fábrica Pesada nas proximidades. Se conseguires capturar a Fábrica Pesada, os Mercenários podem ser persuadidos a juntarem-se à nossa causa. Os mercenários recebem reforços através do porto espacial, por isso isto deve permanecer em sua posse para que eles sejam de qualquer uso.

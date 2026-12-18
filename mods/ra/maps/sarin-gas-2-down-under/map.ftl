@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    We've traced the convoy's route to an underground facility. We suspect that this is a hidden access point to the Soviets' main Sarin plant.
+    Rastreamos a rota do comboio até uma instalação subterrânea. Suspeitamos que este é um ponto de acesso oculto à principal fábrica de Sarin dos soviéticos.
     
-    Lead your troops through the tunnels and remove any opposition you encounter. Be careful -- the Soviets are conducting all kinds of research here, and we don't know what they might use against you.
+    Lidere as suas tropas através dos túneis e remova qualquer oposição que encontre. Tenha cuidado -- os soviéticos estão conduzindo todo tipo de pesquisa aqui, e nós não sabemos o que eles podem usar contra você.
     
-    Use spies to scout and infiltrate factories to steal vehicles.
+    Use espiões para explorar e infiltrar fábricas para roubar veículos.
     
-    The mission is complete when your forces reach the far exit of the facility.
+    A missão está completa quando as vossas forças chegarem à saída das instalações.

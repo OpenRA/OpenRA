@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    The Harkonnen have been hindering Spice production. Inefficiency cannot be tolerated. They must be eliminated.
+    Os Harkonnen têm impedido a produção de especiaria. A ineficiência não pode ser tolerada. Têm de ser eliminados.
     
-    New and more powerful weapons are available - Quads. Powerful weapons ensure victory.
+    Armas novas e mais poderosas estão disponíveis - quadriciclos. Armas poderosas garantem a vitória.

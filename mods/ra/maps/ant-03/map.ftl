@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The source of the ants' activity has been pinpointed to this area, we suspect that their nests are here -- they must be destroyed!
+    A fonte da atividade das formigas foi identificada nesta área, suspeitamos que seus ninhos estão aqui -- elas devem ser destruídas!
     
-    A team of civilian specialists is en-route to your location. Use them to gas all the ant nests and exterminate any ants that you encounter.
+    Uma equipe de especialistas civis está a caminho da sua localização. Use-os para abastecer todos os ninhos de formigas e exterminar todas as formigas que encontrar.
     
-    Be careful -- these creatures can chew through anything. Good luck.
+    Cuidado, estas criaturas podem mastigar qualquer coisa. Boa sorte.

@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    The situation is critical! The Soviets have taken over a small research base in the north. During the conflict, a chronosphere was badly damaged. We fear it could explode.
+    A situação é crítica! Os soviéticos tomaram uma pequena base de pesquisa no norte. Durante o conflito, uma cronosfera foi gravemente danificada. Temo que possa explodir.
     
-    Inside the base is a group of scientists that were captured during the takeover. They must be rescued before the chronosphere explodes. Fight your way back into the base and retrieve them.
+    Dentro da base está um grupo de cientistas que foram capturados durante a aquisição. Eles devem ser resgatados antes que a cronosfera exploda. Lute de volta para a base e recuperá-los.
     
-    Be careful -- there is only one way in and out of the base, a lone bridge. It must be protected to ensure evacuation.
+    Cuidado, só há uma maneira de entrar e sair da base, uma ponte solitária. Deve ser protegida para garantir a evacuação.

@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    The Allied base in this region is proving to be problematic.
+    A base aliada nesta região está a revelar-se problemática.
     
-    Your mission is to take it out, so that we can move forces through this area.
+    A vossa missão é destruí-la, para que possamos mover forças através desta área.
     
-    As long as they have communications they will be able to call upon heavy reinforcements.
+    Enquanto tiverem comunicações, poderão recorrer a reforços pesados.
     
-    Destroy their communications, and the Allies should be easy to remove.
+    Destruam as suas comunicações, e os Aliados devem ser fáceis de remover.

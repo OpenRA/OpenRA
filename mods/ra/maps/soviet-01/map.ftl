@@ -1,5 +1,5 @@
 ## rules.yaml
 briefing = 
-    A pitiful excuse for resistance has barricaded itself in this village.
+    Uma desculpa lamentável para a resistência barricou-se nesta aldeia.
     
-    Stalin has decided to make an example of them. Kill them all and destroy their homes. You will have Yak aircraft to use to teach these rebels a lesson.
+    Estaline decidiu fazer deles um exemplo. Matem-nos a todos e destruam as suas casas. Terás aviões Yak para usar para ensinar uma lição a estes rebeldes.

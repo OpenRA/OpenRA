@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    We have detected Allied activity on Elba island. The Allies plan to use this island to stage an attack on the Soviet Empire.
+    Detectamos atividade Aliada na ilha de Elba. Os Aliados planeiam usar esta ilha para atacar o Império Soviético.
     
-    You must ensure that the island ceases to be under Allied control. Destroy all Allied units on and around the island.
+    Tem de garantir que a ilha deixe de estar sob o controle dos Aliados. Destruam todas as unidades aliadas na ilha e à volta dela.
     
-    The local population has been aiding the Allies as well. There is only one punishment for helping the enemy - Death.
+    A população local também tem ajudado os Aliados. Só há um castigo para ajudar o inimigo: a morte.

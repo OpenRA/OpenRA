@@ -1,9 +1,9 @@
 ## rules.yaml
 briefing = 
-    The Brotherhood has located a huge field of Tiberium in the area.
+    A Irmandade tem localizado um enorme campo de Tibério na área.
     
-    The nearby village has laid claim to the field.
+    A aldeia vizinha reclamou o campo.
     
-    Eliminate the villagers, to prevent any risk of infection to our workers.
+    Eliminar os aldeões, para evitar qualquer risco de infecção para os nossos trabalhadores.
     
-    GDI forces are reported to be minimal, so their elimination is of secondary importance.
+    As forças do GDI são relatadas como mínimas, de modo que sua eliminação é de importância secundária.

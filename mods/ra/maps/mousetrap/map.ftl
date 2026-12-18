@@ -1,7 +1,7 @@
 ## rules.yaml
 briefing = 
-    A longtime thorn in our side, the Greek commander Stavros, has finally been cornered. He has taken refuge in an underground bunker full of his Chronosphere technology. Prove to him that no Allied tricks can stop the wrath of the Soviet Union. Track him down, and eliminate him.
+    Um espinho de longa data no nosso lado, o comandante grego Stavros, foi finalmente encurralado. Refugiou-se num bunker subterrâneo cheio de tecnologia Cronosfera. Prove-lhe que nenhum truque aliado pode parar a ira da União Soviética. Encontrem-no e eliminem-no.
     
-    Return with results -- we do not want to hear of his escape... only the creative manner of his demise.
+    Regressem com resultados, não queremos ouvir a sua fuga, apenas a forma criativa da sua morte.
     
-    We have provided you with engineers that, given the opportunity, can use Chronosphere technology. Do not squander them.
+    Nós lhe fornecemos engenheiros que, dada a oportunidade, podem usar a tecnologia Chronosfera. Não os desperdices.
