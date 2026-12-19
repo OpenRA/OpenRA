@@ -96,6 +96,11 @@ Actors:
 		Owner: GDI
 		Facing: 256
 		SubCell: 1
+	Harvester: harv
+		Location: 28,41
+		Owner: GDI
+		Facing: 128
+		Health: 45
 	waypoint27: waypoint
 		Location: 27,51
 		Owner: Neutral
@@ -138,6 +143,7 @@ Actors:
 	Refinery: proc
 		Location: 30,38
 		Owner: GDI
+		FreeActor: False
 	Barracks: pyle
 		Location: 34,43
 		Owner: GDI
