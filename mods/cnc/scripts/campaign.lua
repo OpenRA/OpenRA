@@ -174,12 +174,15 @@ MoveAndIdle = function(actors, waypoints)
 	end)
 end
 
-Searches = 0
+local Searches = 0
 --- Get the position of a hostile, mobile actor that is distant from anti-air sites.
 ---@param player player Player to be targeted.
+---@param list? actor[] Enemy units that may be used as a target.
 ---@return wpos|nil target The chosen airstrike position, if any.
-GetAirstrikeTarget = function(player)
-	local list = player.GetGroundAttackers()
+GetAirstrikeTarget = function(player, list)
+	list = list or Utils.Where(player.GetGroundAttackers(), function(a)
+		return not a.HasProperty("IsCloaked") or not a.IsCloaked
+	end)
 
 	if #list == 0 then
 		return
@@ -195,7 +198,7 @@ GetAirstrikeTarget = function(player)
 		return target
 	elseif Searches < 6 then
 		Searches = Searches + 1
-		return GetAirstrikeTarget(player)
+		return GetAirstrikeTarget(player, list)
 	else
 		Searches = 0
 		return nil
