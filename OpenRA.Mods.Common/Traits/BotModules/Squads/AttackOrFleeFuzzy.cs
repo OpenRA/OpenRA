@@ -12,7 +12,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using AI.Fuzzy.Library;
 using OpenRA.Mods.Common.Warheads;
 using OpenRA.Traits;
 
@@ -20,166 +19,20 @@ namespace OpenRA.Mods.Common.Traits.BotModules.Squads
 {
 	sealed class AttackOrFleeFuzzy
 	{
-		static readonly string[] DefaultRulesNormalOwnHealth =
-		[
-			"if ((OwnHealth is Normal) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and ((RelativeAttackPower is Weak) or (RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Attack"
-		];
+		public static readonly AttackOrFleeFuzzy Default = new(false);
+		public static readonly AttackOrFleeFuzzy Rush = new(true);
+		readonly bool rush;
+		readonly Lock assessmentLock = new();
 
-		static readonly string[] DefaultRulesInjuredOwnHealth =
-		[
-			"if ((OwnHealth is Injured) " +
-			"and (EnemyHealth is NearDead) " +
-			"and ((RelativeAttackPower is Weak) or (RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Attack",
-
-			"if ((OwnHealth is Injured) " +
-			"and ((EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and ((RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Attack",
-
-			"if ((OwnHealth is Injured) " +
-			"and ((EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and (RelativeAttackPower is Weak) " +
-			"and (RelativeSpeed is Slow)) " +
-			"then AttackOrFlee is Attack",
-
-			"if ((OwnHealth is Injured) " +
-			"and ((EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and (RelativeAttackPower is Weak) " +
-			"and ((RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Flee",
-
-			"if ((OwnHealth is Injured) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and ((RelativeAttackPower is Weak) or (RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and (RelativeSpeed is Slow)) " +
-			"then AttackOrFlee is Attack"
-		];
-
-		static readonly string[] DefaultRulesNearDeadOwnHealth =
-		[
-			"if ((OwnHealth is NearDead) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured)) " +
-			"and ((RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal))) " +
-			"then AttackOrFlee is Attack",
-
-			"if ((OwnHealth is NearDead) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured)) " +
-			"and (RelativeAttackPower is Weak) " +
-			"and ((RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Flee",
-
-			"if ((OwnHealth is NearDead) " +
-			"and (EnemyHealth is Normal) " +
-			"and (RelativeAttackPower is Weak) " +
-			"and ((RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Flee",
-
-			"if (OwnHealth is NearDead) " +
-			"and (EnemyHealth is Normal) " +
-			"and ((RelativeAttackPower is Equal) or (RelativeAttackPower is Strong)) " +
-			"and (RelativeSpeed is Fast) " +
-			"then AttackOrFlee is Flee",
-
-			"if (OwnHealth is NearDead) " +
-			"and (EnemyHealth is Injured) " +
-			"and (RelativeAttackPower is Equal) " +
-			"and (RelativeSpeed is Fast) " +
-			"then AttackOrFlee is Flee"
-		];
-
-		public static readonly AttackOrFleeFuzzy Default = new(null, null, null);
-		public static readonly AttackOrFleeFuzzy Rush = new(
-		[
-			"if ((OwnHealth is Normal) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and (RelativeAttackPower is Strong) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Attack",
-
-			"if ((OwnHealth is Normal) " +
-			"and ((EnemyHealth is NearDead) or (EnemyHealth is Injured) or (EnemyHealth is Normal)) " +
-			"and ((RelativeAttackPower is Weak) or (RelativeAttackPower is Equal)) " +
-			"and ((RelativeSpeed is Slow) or (RelativeSpeed is Equal) or (RelativeSpeed is Fast))) " +
-			"then AttackOrFlee is Flee"
-		], null, null);
-
-		readonly Lock fuzzyEngineLock = new();
-		readonly MamdaniFuzzySystem fuzzyEngine = new();
-
-		public AttackOrFleeFuzzy(
-			IEnumerable<string> rulesForNormalOwnHealth,
-			IEnumerable<string> rulesForInjuredOwnHealth,
-			IEnumerable<string> rulesForNeadDeadOwnHealth)
-		{
-			lock (fuzzyEngineLock)
-			{
-				var playerHealthFuzzy = new FuzzyVariable("OwnHealth", 0.0, 100.0);
-				playerHealthFuzzy.Terms.Add(new FuzzyTerm("NearDead", new TrapezoidMembershipFunction(0, 0, 20, 40)));
-				playerHealthFuzzy.Terms.Add(new FuzzyTerm("Injured", new TrapezoidMembershipFunction(30, 50, 50, 70)));
-				playerHealthFuzzy.Terms.Add(new FuzzyTerm("Normal", new TrapezoidMembershipFunction(50, 80, 100, 100)));
-				fuzzyEngine.Input.Add(playerHealthFuzzy);
-
-				var enemyHealthFuzzy = new FuzzyVariable("EnemyHealth", 0.0, 100.0);
-				enemyHealthFuzzy.Terms.Add(new FuzzyTerm("NearDead", new TrapezoidMembershipFunction(0, 0, 20, 40)));
-				enemyHealthFuzzy.Terms.Add(new FuzzyTerm("Injured", new TrapezoidMembershipFunction(30, 50, 50, 70)));
-				enemyHealthFuzzy.Terms.Add(new FuzzyTerm("Normal", new TrapezoidMembershipFunction(50, 80, 100, 100)));
-				fuzzyEngine.Input.Add(enemyHealthFuzzy);
-
-				var relativeAttackPowerFuzzy = new FuzzyVariable("RelativeAttackPower", 0.0, 1000.0);
-				relativeAttackPowerFuzzy.Terms.Add(new FuzzyTerm("Weak", new TrapezoidMembershipFunction(0, 0, 70, 90)));
-				relativeAttackPowerFuzzy.Terms.Add(new FuzzyTerm("Equal", new TrapezoidMembershipFunction(85, 100, 100, 115)));
-				relativeAttackPowerFuzzy.Terms.Add(new FuzzyTerm("Strong", new TrapezoidMembershipFunction(110, 150, 150, 1000)));
-				fuzzyEngine.Input.Add(relativeAttackPowerFuzzy);
-
-				var relativeSpeedFuzzy = new FuzzyVariable("RelativeSpeed", 0.0, 1000.0);
-				relativeSpeedFuzzy.Terms.Add(new FuzzyTerm("Slow", new TrapezoidMembershipFunction(0, 0, 70, 90)));
-				relativeSpeedFuzzy.Terms.Add(new FuzzyTerm("Equal", new TrapezoidMembershipFunction(85, 100, 100, 115)));
-				relativeSpeedFuzzy.Terms.Add(new FuzzyTerm("Fast", new TrapezoidMembershipFunction(110, 150, 150, 1000)));
-				fuzzyEngine.Input.Add(relativeSpeedFuzzy);
-
-				var attackOrFleeFuzzy = new FuzzyVariable("AttackOrFlee", 0.0, 50.0);
-				attackOrFleeFuzzy.Terms.Add(new FuzzyTerm("Attack", new TrapezoidMembershipFunction(0, 15, 15, 30)));
-				attackOrFleeFuzzy.Terms.Add(new FuzzyTerm("Flee", new TrapezoidMembershipFunction(25, 35, 35, 50)));
-				fuzzyEngine.Output.Add(attackOrFleeFuzzy);
-
-				foreach (var rule in rulesForNormalOwnHealth ?? DefaultRulesNormalOwnHealth)
-					AddFuzzyRule(rule);
-				foreach (var rule in rulesForInjuredOwnHealth ?? DefaultRulesInjuredOwnHealth)
-					AddFuzzyRule(rule);
-				foreach (var rule in rulesForNeadDeadOwnHealth ?? DefaultRulesNearDeadOwnHealth)
-					AddFuzzyRule(rule);
-			}
-		}
-
-		void AddFuzzyRule(string rule)
-		{
-			fuzzyEngine.Rules.Add(fuzzyEngine.ParseRule(rule));
-		}
+		AttackOrFleeFuzzy(bool rush) => this.rush = rush;
 
 		public bool CanAttack(IReadOnlyCollection<Actor> ownUnits, IReadOnlyCollection<Actor> enemyUnits)
 		{
-			double attackChance;
-			var inputValues = new Dictionary<FuzzyVariable, double>();
-			lock (fuzzyEngineLock)
+			lock (assessmentLock)
 			{
-				inputValues.Add(fuzzyEngine.InputByName("OwnHealth"), NormalizedHealth(ownUnits, 100));
-				inputValues.Add(fuzzyEngine.InputByName("EnemyHealth"), NormalizedHealth(enemyUnits, 100));
-				inputValues.Add(fuzzyEngine.InputByName("RelativeAttackPower"), RelativePower(ownUnits, enemyUnits));
-				inputValues.Add(fuzzyEngine.InputByName("RelativeSpeed"), RelativeSpeed(ownUnits, enemyUnits));
-
-				var result = fuzzyEngine.Calculate(inputValues);
-				attackChance = result[fuzzyEngine.OutputByName("AttackOrFlee")];
+				return SquadInference.Score(rush, NormalizedHealth(ownUnits, 100), NormalizedHealth(enemyUnits, 100),
+					RelativePower(ownUnits, enemyUnits), RelativeSpeed(ownUnits, enemyUnits)) < 30.0;
 			}
-
-			return !double.IsNaN(attackChance) && attackChance < 30.0;
 		}
 
 		static float NormalizedHealth(IEnumerable<Actor> actors, int normalizeByValue)
