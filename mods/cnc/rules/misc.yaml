@@ -1,6 +1,11 @@
 CRATE.plain:
 	Inherits: ^Crate
 	ScriptTriggers:
+	# Mission crates are objective props, not random map crates. They must not
+	# pick up the December Easter egg artwork from ^Crate.
+	-WithCrateBody:
+	WithCrateBody:
+		XmasImages:
 
 CRATE:
 	Inherits: ^Crate
