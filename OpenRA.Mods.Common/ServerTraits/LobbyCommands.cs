@@ -831,7 +831,8 @@ namespace OpenRA.Mods.Common.Server
 				}
 
 				var kickConn = Exts.TryParseInt32Invariant(split[0], out var kickClientID)
-					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == kickClientID) : null;
+					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == kickClientID)
+					: null;
 
 				if (kickConn == null)
 				{
@@ -889,7 +890,8 @@ namespace OpenRA.Mods.Common.Server
 				}
 
 				var kickConn = Exts.TryParseInt32Invariant(split[0], out var kickClientID)
-					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == kickClientID) : null;
+					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == kickClientID)
+					: null;
 
 				if (kickConn == null)
 				{
@@ -938,7 +940,8 @@ namespace OpenRA.Mods.Common.Server
 				}
 
 				var newAdminConn = Exts.TryParseInt32Invariant(s, out var newAdminId)
-					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == newAdminId) : null;
+					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == newAdminId)
+					: null;
 
 				if (newAdminConn == null)
 				{
@@ -975,7 +978,8 @@ namespace OpenRA.Mods.Common.Server
 				}
 
 				var targetConn = Exts.TryParseInt32Invariant(s, out var targetId)
-					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == targetId) : null;
+					? server.Conns.SingleOrDefault(c => server.GetClient(c)?.Index == targetId)
+					: null;
 
 				if (targetConn == null)
 				{

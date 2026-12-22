@@ -28,9 +28,9 @@ namespace OpenRA
 
 		public int2 GetSizeRange(WorldViewport distance)
 		{
-			return distance == WorldViewport.Close ? CloseWindowHeights
-				: distance == WorldViewport.Medium ? MediumWindowHeights
-				: FarWindowHeights;
+			return distance == WorldViewport.Close ? CloseWindowHeights :
+				   distance == WorldViewport.Medium ? MediumWindowHeights :
+				   FarWindowHeights;
 		}
 	}
 }

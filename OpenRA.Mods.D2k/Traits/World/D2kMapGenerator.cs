@@ -362,8 +362,10 @@ namespace OpenRA.Mods.D2k.Traits
 				plan = CellLayerUtils.Subtract([
 					CellLayerUtils.Intersect([
 						plan,
-						terraformer.CheckSpace(param.SandTile, true)]),
-					passages]);
+						terraformer.CheckSpace(param.SandTile, true)
+					]),
+					passages
+				]);
 				terraformer.PaintArea(
 					sandDetailTilingRandom,
 					CellLayerUtils.Map(plan, p => p ? MultiBrush.Replaceability.Any : MultiBrush.Replaceability.None),
@@ -434,7 +436,8 @@ namespace OpenRA.Mods.D2k.Traits
 
 				rockZoneable = CellLayerUtils.Intersect([
 					rockZoneable,
-					CellLayerUtils.Map(regionMask, acceptableRegions.Contains)]);
+					CellLayerUtils.Map(regionMask, acceptableRegions.Contains)
+				]);
 
 				var sandZoneable = terraformer.GetZoneable(param.SandZoneableTerrain, playable);
 				var spiceZoneable = CellLayerUtils.Clone(sandZoneable);

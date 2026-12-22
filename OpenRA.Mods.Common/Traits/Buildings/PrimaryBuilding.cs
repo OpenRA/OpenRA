@@ -99,8 +99,9 @@ namespace OpenRA.Mods.Common.Traits
 			{
 				// Cancel existing primaries
 				// TODO: THIS IS SHIT
-				var queues = Info.ProductionQueues.Length == 0 ? self.TraitsImplementing<Production>()
-					.Where(t => !t.IsTraitDisabled).SelectMany(pi => pi.Info.Produces) : Info.ProductionQueues;
+				var queues = Info.ProductionQueues.Length == 0
+					? self.TraitsImplementing<Production>().Where(t => !t.IsTraitDisabled).SelectMany(pi => pi.Info.Produces)
+					: Info.ProductionQueues;
 				foreach (var q in queues)
 				{
 					foreach (var b in self.World

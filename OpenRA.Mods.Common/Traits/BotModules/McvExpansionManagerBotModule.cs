@@ -574,7 +574,8 @@ namespace OpenRA.Mods.Common.Traits
 			var conyardNum = AIUtils.CountActorByCommonName(constructionYards);
 
 			var mcvShouldHave = playerResources.GetCashAndResources() >= Info.BuildAdditionalMCVCashAmount
-				? Info.MinimumConstructionYardCount + Info.AdditionalConstructionYardCount : Info.MinimumConstructionYardCount;
+				? Info.MinimumConstructionYardCount + Info.AdditionalConstructionYardCount
+				: Info.MinimumConstructionYardCount;
 
 			// If we only have 1 MCV and no conyard, we should be allowed to build another MCV.
 			// Otherwise, when an mcv is on the move and we should wait.

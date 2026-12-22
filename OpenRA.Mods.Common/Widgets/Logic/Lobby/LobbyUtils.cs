@@ -353,8 +353,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			if (profile != null)
 			{
 				var imageName = c.IsBot ? "bot" :
-					c.IsAdmin ? "admin-" :
-						"player-";
+								c.IsAdmin ? "admin-" :
+								"player-";
 
 				if (!c.IsBot)
 					imageName += c.Fingerprint != null ? "registered" : "anonymous";
@@ -467,9 +467,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				return c.Name;
 			});
 
-			slot.GetText = () => truncated.Update(c != null ?
-				clientName.Update(map.Status)
-				: s.Closed ? closed : open);
+			slot.GetText = () => truncated.Update(c != null ? clientName.Update(map.Status) :
+												  s.Closed ? closed :
+												  open);
 
 			slot.OnMouseDown = _ => ShowSlotDropDown(slot, s, c, orderManager, map, modData);
 
@@ -481,9 +481,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		{
 			var name = parent.Get<LabelWidget>("NAME");
 			name.IsVisible = () => true;
-			name.GetText = () => c != null ? c.Name : s.Closed
-				? FluentProvider.GetMessage(Closed)
-				: FluentProvider.GetMessage(Open);
+			name.GetText = () => c != null ? c.Name :
+								 s.Closed ? FluentProvider.GetMessage(Closed) :
+								 FluentProvider.GetMessage(Open);
 
 			// Ensure Slot selector (if present) is hidden
 			HideChildWidget(parent, "SLOT_OPTIONS");
@@ -704,8 +704,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		static void HideChildWidget(Widget parent, string widgetId)
 		{
 			var widget = parent.GetOrNull(widgetId);
-			if (widget != null)
-				widget.IsVisible = () => false;
+			widget?.IsVisible = () => false;
 		}
 	}
 }

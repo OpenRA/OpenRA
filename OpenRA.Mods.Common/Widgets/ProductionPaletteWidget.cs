@@ -103,16 +103,15 @@ namespace OpenRA.Mods.Common.Widgets
 		public int MaxIconRowOffset = int.MaxValue;
 
 		readonly Lazy<TooltipContainerWidget> tooltipContainer;
-		ProductionQueue currentQueue;
 		HotkeyReference[] hotkeys;
 
 		public ProductionQueue CurrentQueue
 		{
-			get => currentQueue;
+			get;
 			set
 			{
-				currentQueue = value;
-				if (currentQueue != null)
+				field = value;
+				if (field != null)
 					UpdateCachedProductionIconOverlays();
 
 				RefreshIcons();
@@ -340,7 +339,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (buildable != null)
 			{
 				if (CurrentQueue.Info.PayUpFront &&
-					currentQueue.GetProductionCost(buildable) > CurrentQueue.Actor.Owner.PlayerActor.Trait<PlayerResources>().GetCashAndResources())
+					CurrentQueue.GetProductionCost(buildable) > CurrentQueue.Actor.Owner.PlayerActor.Trait<PlayerResources>().GetCashAndResources())
 					return false;
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
 
@@ -432,9 +431,9 @@ namespace OpenRA.Mods.Common.Widgets
 			// PERF: avoid an unnecessary enumeration by casting back to its known type
 			var cancelCount = modifiers.HasModifier(Modifiers.Ctrl) ? ((List<ProductionItem>)CurrentQueue.AllQueued()).Count : startCount;
 			var item = icon.Queued.FirstOrDefault();
-			var handled = btn == MouseButton.Left ? HandleLeftClick(item, icon, startCount, modifiers)
-				: btn == MouseButton.Right ? HandleRightClick(item, icon, cancelCount)
-				: btn == MouseButton.Middle && HandleMiddleClick(item, icon, cancelCount);
+			var handled = btn == MouseButton.Left ? HandleLeftClick(item, icon, startCount, modifiers) :
+						  btn == MouseButton.Right ? HandleRightClick(item, icon, cancelCount) :
+						  btn == MouseButton.Middle && HandleMiddleClick(item, icon, cancelCount);
 
 			if (!handled)
 				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
@@ -530,8 +529,8 @@ namespace OpenRA.Mods.Common.Widgets
 					IconClockPalette = worldRenderer.Palette(ClockPalette),
 					IconDarkenPalette = worldRenderer.Palette(NotBuildablePalette),
 					Pos = rect.Location.ToVector2(),
-					Queued = currentQueue.AllQueued().Where(a => a.Item == item.Name).ToList(),
-					ProductionQueue = currentQueue
+					Queued = CurrentQueue.AllQueued().Where(a => a.Item == item.Name).ToList(),
+					ProductionQueue = CurrentQueue
 				};
 
 				icons.Add(rect, pi);
@@ -618,9 +617,9 @@ namespace OpenRA.Mods.Common.Widgets
 						{
 							var size = overlayFont.Measure(total.ToString(NumberFormatInfo.CurrentInfo));
 
-							pos = QueuedTextAlign == TextAlign.Center ?
-								new Vector2(QueuedOffset.X - size.X / 2, QueuedOffset.Y) :
-								new Vector2(QueuedOffset.X - size.X, QueuedOffset.Y);
+							pos = QueuedTextAlign == TextAlign.Center
+								? new Vector2(QueuedOffset.X - size.X / 2, QueuedOffset.Y)
+								: new Vector2(QueuedOffset.X - size.X, QueuedOffset.Y);
 						}
 
 						overlayFont.DrawTextWithContrast(total.ToString(NumberFormatInfo.CurrentInfo),

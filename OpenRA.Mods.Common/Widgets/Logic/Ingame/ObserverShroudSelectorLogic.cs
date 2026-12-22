@@ -120,9 +120,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			foreach (var t in teams)
 			{
 				totalPlayers += t.Count();
-				var label = noTeams ? FluentProvider.GetMessage(Players) : t.Key > 0
-					? FluentProvider.GetMessage(TeamNumber, "team", t.Key)
-					: FluentProvider.GetMessage(NoTeam);
+				var label = noTeams ? FluentProvider.GetMessage(Players) :
+							t.Key > 0 ? FluentProvider.GetMessage(TeamNumber, "team", t.Key) :
+							FluentProvider.GetMessage(NoTeam);
 
 				groups.Add(label, t);
 			}

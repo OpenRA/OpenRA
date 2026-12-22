@@ -128,7 +128,8 @@ namespace OpenRA.Mods.Common.Graphics
 		static Color GetHealthColor(IHealth health)
 		{
 			return health.DamageState == DamageState.Critical ? Color.Red :
-				health.DamageState == DamageState.Heavy ? Color.Yellow : Color.LimeGreen;
+				   health.DamageState == DamageState.Heavy ? Color.Yellow :
+				   Color.LimeGreen;
 		}
 
 		public IFinalizedRenderable PrepareRender(WorldRenderer wr) { return this; }

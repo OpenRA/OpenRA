@@ -42,7 +42,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var chromeName = button.ProductionGroup.ToLowerInvariant();
 			var icon = button.Get<ImageWidget>("ICON");
 			icon.GetImageName = () => button.IsDisabled() ? chromeName + "-disabled" :
-				tabs.Groups[button.ProductionGroup].Alert ? chromeName + "-alert" : chromeName;
+									  tabs.Groups[button.ProductionGroup].Alert ? chromeName + "-alert" :
+									  chromeName;
 		}
 
 		[ObjectCreator.UseCtor]

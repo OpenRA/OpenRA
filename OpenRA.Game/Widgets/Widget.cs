@@ -298,9 +298,9 @@ namespace OpenRA.Widgets
 				? new WidgetBounds(0, 0, Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)
 				: Parent.Bounds;
 
-			var substitutions = args.TryGetValue("substitutions", out var subs) ?
-				new Dictionary<string, int>((Dictionary<string, int>)subs) :
-				[];
+			var substitutions = args.TryGetValue("substitutions", out var subs)
+				? new Dictionary<string, int>((Dictionary<string, int>)subs)
+				: [];
 
 			substitutions.Add("WINDOW_WIDTH", Game.Renderer.Resolution.Width);
 			substitutions.Add("WINDOW_HEIGHT", Game.Renderer.Resolution.Height);

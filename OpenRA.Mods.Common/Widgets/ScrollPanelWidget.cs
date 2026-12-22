@@ -251,17 +251,18 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public void ScrollToBottom(bool smooth = false)
 		{
-			var value = Align == ScrollPanelAlign.Top ?
-				Math.Min(0, Bounds.Height - ContentHeight) :
-				Bounds.Height - ContentHeight;
+			var value = Align == ScrollPanelAlign.Top
+				? Math.Min(0, Bounds.Height - ContentHeight)
+				: Bounds.Height - ContentHeight;
 
 			SetListOffset(value, smooth);
 		}
 
 		public void ScrollToTop(bool smooth = false)
 		{
-			var value = Align == ScrollPanelAlign.Top ? 0 :
-				Math.Max(0, Bounds.Height - ContentHeight);
+			var value = Align == ScrollPanelAlign.Top
+				? 0
+				: Math.Max(0, Bounds.Height - ContentHeight);
 
 			SetListOffset(value, smooth);
 		}

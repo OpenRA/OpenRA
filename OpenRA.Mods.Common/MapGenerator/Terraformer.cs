@@ -1392,7 +1392,8 @@ namespace OpenRA.Mods.Common.MapGenerator
 							zone.MaximumDeviation,
 							zone.SegmentType,
 							zone.SegmentType,
-							TilingPath.PermittedSegments.FromType(brushes, [zone.SegmentType]))];
+							TilingPath.PermittedSegments.FromType(brushes, [zone.SegmentType]))
+					];
 				else
 					return [];
 			}

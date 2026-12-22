@@ -308,14 +308,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					reloadIcon.GetImageName = () => searchStatus == SearchStatus.Fetching ? disabledImage : reloadIcon.ImageName;
 
 					var reloadTicker = reloadIcon.Get<LogicTickerWidget>("ANIMATION");
-					if (reloadTicker != null)
+					reloadTicker?.OnTick = () =>
 					{
-						reloadTicker.OnTick = () =>
-						{
-							disabledFrame = searchStatus == SearchStatus.Fetching ? (disabledFrame + 1) % 12 : 0;
-							disabledImage = "disabled-" + disabledFrame.ToStringInvariant();
-						};
-					}
+						disabledFrame = searchStatus == SearchStatus.Fetching ? (disabledFrame + 1) % 12 : 0;
+						disabledImage = "disabled-" + disabledFrame.ToStringInvariant();
+					};
 				}
 			}
 
@@ -328,8 +325,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			mapPreview = widget.GetOrNull<MapPreviewWidget>("SELECTED_MAP_PREVIEW");
-			if (mapPreview != null)
-				mapPreview.Preview = () => currentMap;
+			mapPreview?.Preview = () => currentMap;
 
 			var mapTitle = widget.GetOrNull<LabelWithTooltipWidget>("SELECTED_MAP");
 			if (mapTitle != null)
@@ -502,8 +498,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 							// Rewrite the server address with the correct IP
 							var addressNode = game.NodeWithKeyOrDefault("Address");
-							if (addressNode != null)
-								addressNode.Value.Value = bl.Address.ToString().Split(':')[0] + ":" + addressNode.Value.Value.Split(':')[1];
+							addressNode?.Value.Value = bl.Address.ToString().Split(':')[0] + ":" + addressNode.Value.Value.Split(':')[1];
 
 							game.Nodes.Add(new MiniYamlNodeBuilder("Location", "Local Network"));
 
@@ -561,14 +556,12 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			if (server == null || server.Clients.Length == 0)
 			{
-				if (joinButton != null)
-					joinButton.Bounds.Y = joinButtonY;
+				joinButton?.Bounds.Y = joinButtonY;
 
 				return;
 			}
 
-			if (joinButton != null)
-				joinButton.Bounds.Y = clientContainer.Bounds.Bottom;
+			joinButton?.Bounds.Y = clientContainer.Bounds.Bottom;
 
 			if (clientList == null)
 				return;
@@ -585,9 +578,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var noTeams = players.Count == 1;
 			foreach (var p in players)
 			{
-				var label = noTeams ? FluentProvider.GetMessage(Players) : p.Key > 0
-					? FluentProvider.GetMessage(TeamNumber, "team", p.Key)
-					: FluentProvider.GetMessage(NoTeam);
+				var label = noTeams ? FluentProvider.GetMessage(Players) :
+							p.Key > 0 ? FluentProvider.GetMessage(TeamNumber, "team", p.Key) :
+							FluentProvider.GetMessage(NoTeam);
 				teams.Add(label, p);
 			}
 

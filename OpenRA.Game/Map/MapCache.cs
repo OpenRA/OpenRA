@@ -95,7 +95,8 @@ namespace OpenRA
 			{
 				var name = kv.Key;
 				var classification = string.IsNullOrEmpty(kv.Value)
-					? MapClassification.Unknown : Enum.Parse<MapClassification>(kv.Value);
+					? MapClassification.Unknown
+					: Enum.Parse<MapClassification>(kv.Value);
 
 				IReadOnlyPackage package;
 				var optional = name.StartsWith('~');

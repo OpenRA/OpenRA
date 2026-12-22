@@ -42,7 +42,8 @@ namespace OpenRA.Mods.Common.UtilityCommands
 			}
 
 			var manifestNodes = manifestPropertySelector.Invoke(modData.Manifest);
-			var mapProperty = map == null || mapPropertySelector == null ? null
+			var mapProperty = map == null || mapPropertySelector == null
+				? null
 				: mapPropertySelector.Invoke(map);
 
 			var fs = map ?? modData.DefaultFileSystem;
