@@ -1,0 +1,131 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, infiltrated.lua, infiltrated-AI.lua
+	# Original [Basic] has Theme=No theme, so there is no starting music.
+	# The engine default victory music is GDI's, which is correct here.
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		StartVideo: sabotage.vqa
+		WinVideo: nodflees.vqa
+		LossVideo: banr_nod.vqa
+	SmudgeLayer@SCORCH:
+		InitialSmudges:
+			11,55: sc5,0
+			16,52: sc5,0
+			16,48: sc4,0
+			15,47: sc5,0
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
+
+# Engineers capture faction buildings outright (TD behaviour, gdi15a
+# pattern); the campaign rules only allow sabotage on ^BaseBuilding.
+# Nod sends engineer teams against the GDI partial base (eng1/eng2 and
+# the placed infiltrators), so capture must work for them -- and vice
+# versa for GDI engineers capturing Nod buildings back.
+^BaseBuilding:
+	Capturable:
+		Types: building, building-sabotage
+
+# The original "All Destr." win trigger counts every BadGuy unit,
+# including the Stealth Tanks. OpenRA's STNK loses MustBeDestroyed by
+# default; restore it for this map (gdi14/gdi15a pattern). The Nod AI
+# also produces STNKs at its AFLD here (patrol/stlth teams; there is
+# no Temple on this map to build them from).
+STNK:
+	Buildable:
+		Prerequisites: afld
+	MustBeDestroyed:
+
+# Nod AI production prerequisites (gdi13a/gdi15a pattern): the bot
+# builds these at HAND/AFLD, not via the skirmish tech tree.
+LTNK:
+	Buildable:
+		Prerequisites: ~afld
+
+FTNK:
+	Buildable:
+		Prerequisites: afld
+
+E4:
+	Buildable:
+		Prerequisites: barracks
+
+# The original autocreate teams contain cross-faction units (MSAM,
+# RMBO; MLRS already queues at Vehicle.Nod upstream). TD teams are
+# house-agnostic, OpenRA queues are faction-bound. MSAM is a GDI
+# unit in the base rules (Vehicle.GDI), so keep both queues. The
+# shared prerequisite must be satisfied on BOTH sides: the base
+# `anyhq` is only provided by HQ/EYE/TMPL -- the Nod bot has none
+# of those, so `anyhq` would lock the bot out (re-review round 4);
+# `afld` would lock the player out. Both sides have a FACT, so use
+# `fact` (gdi15 MCV precedent): the GDI player builds MSAMs at the
+# WEAP as in the base game, the Nod bot builds them at the AFLD
+# for auto8/auto10. MLRS gets the same prerequisite (bot-only via
+# its upstream Vehicle.Nod queue). RMBO stays bot-only (precedent:
+# commando locks in gdi08-gdi15).
+MSAM:
+	Buildable:
+		Prerequisites: fact
+		Queue: Vehicle.GDI, Vehicle.Nod
+
+MLRS:
+	Buildable:
+		Prerequisites: fact
+
+# The bot keeps Apaches flying from its placed helipads (TD
+# AI_Aircraft; bad-neighborhood Orca upkeep pattern). The base
+# `anyhq` prerequisite would lock the bot out (see MSAM above:
+# no HQ/EYE/TMPL), so require the helipad plus the FACT both
+# sides of the production check can see. Queue stays
+# Aircraft.Nod (bot-only; the GDI player cannot build HELIs).
+HELI:
+	Buildable:
+		Prerequisites: hpad, fact
+
+RMBO:
+	Buildable:
+		Prerequisites: barracks
+		Queue: Infantry.Nod
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+SAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The Comm Center must not grant an airstrike from the start
+# (gdi15a pattern); the player airstrike comes only from the airs
+# SAM-clearance grant (airstrike.proxy below).
+HQ:
+	-AirstrikePower:
+
+airstrike.proxy:
+	AirstrikePower:
+		SquadSize: 2
+		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
