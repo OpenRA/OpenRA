@@ -7,3 +7,6 @@ briefing =
     An MCV and armed convoy are on their way to aid you in establishing a new base.
     
     Once established, eliminate all Nod forces in the area.
+
+## twist-of-fate.lua
+destroy-temple = Destroy the Temple of Nod.
