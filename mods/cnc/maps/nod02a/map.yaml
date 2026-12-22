@@ -234,6 +234,7 @@ Actors:
 		Location: 30,44
 		Owner: Neutral
 
-Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, cnc|rules/campaign-nod-balance.yaml, rules.yaml
+Weapons: cnc|weapons/campaign-nod-balance.yaml
 
 FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl
