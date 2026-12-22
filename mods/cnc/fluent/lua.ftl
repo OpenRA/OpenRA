@@ -63,8 +63,6 @@ keep-civilians-alive = Keep at least { $civilians } out of 14 civilians alive.
 destroy-nod-bases = Destroy the Nod bases.
 
 ## gdi09
-destroy-nod-bunkers = Destroy the Nod bunkers to allow Carter's
-    convoy to pass through safely.
 convoy-passed-partly = Part of Carter's convoy passed through!
 
 ## nod01
