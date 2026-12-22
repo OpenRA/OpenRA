@@ -2,17 +2,61 @@ World:
 	LuaScript:
 		Scripts: campaign.lua, utils.lua, nod04a.lua
 	MusicPlaylist:
-		StartingMusic: warfare
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BriefingVideo: nod4a.vqa
 		LossVideo: nodlose.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 Player:
 	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
+
+# The civilians are scripted (civ1/civ2 flee routes and the los1 lose cells).
+# Random wandering would trigger those triggers/lose cells without player action.
+C2:
+	-Wanders:
+
+C3:
+	-Wanders:
+
+C4:
+	-Wanders:
+
+C5:
+	-Wanders:
+
+C6:
+	-Wanders:
+
+C7:
+	-Wanders:
+
+C8:
+	-Wanders:
+
+C9:
+	-Wanders:
+
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Villagers: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+	IndexedPlayerPalette@units:
+		PlayerIndex:
+			Villagers: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
 
 ^Vehicle:
 	AnnounceOnSeen:
@@ -26,3 +70,54 @@ TRAN:
 	RevealsShroud:
 		Range: 5c0
 	Interactable:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V23:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V28:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V31:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:
+
+V33:
+	-SpawnActorOnDeath:
+
+V34:
+	-SpawnActorOnDeath:
+
+V35:
+	-SpawnActorOnDeath:
+
+V36:
+	-SpawnActorOnDeath:

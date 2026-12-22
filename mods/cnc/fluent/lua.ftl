@@ -86,13 +86,9 @@ capture-prison = Capture the prison.
 destroy-gdi-forces = Destroy all GDI forces.
 
 ## nod04a
-destroy-village-kill-civilians = Destroy the village and kill all civilians.
 kill-gdi-units = Kill all GDI units in the area.
 
 ## nod04b
-protect-nod-supporters = Protect the civilians that support Nod.
-kill-gdi-supporters = Kill all civilian GDI supporters.
-
 ## nod05, nod07ab, nod09
 build-sams = Build { $sams } SAMs to fend off the GDI bombers.
 
