@@ -1,0 +1,56 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, ground-zero.lua
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		StartVideo: nuke.vqa
+		WinVideo: nodlose.vqa
+		LossVideo: bodybags.vqa
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+
+TRAN:
+	Buildable:
+		Prerequisites: ~disabled
+
+V01:
+	-SpawnActorOnDeath:
+
+V02:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
