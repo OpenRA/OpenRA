@@ -109,9 +109,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				var inProgress = FluentProvider.GetMessage(InProgress);
 				var accomplished = FluentProvider.GetMessage(Accomplished);
 				statusLabel.GetText = () => player.WinState == WinState.Won ? accomplished :
-					player.WinState == WinState.Lost ? failed : inProgress;
+											player.WinState == WinState.Lost ? failed :
+											inProgress;
 				statusLabel.GetColor = () => player.WinState == WinState.Won ? Color.LimeGreen :
-					player.WinState == WinState.Lost ? Color.Red : Color.White;
+											 player.WinState == WinState.Lost ? Color.Red :
+											 Color.White;
 			}
 			else
 			{

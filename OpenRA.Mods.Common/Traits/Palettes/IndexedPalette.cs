@@ -86,7 +86,8 @@ namespace OpenRA.Mods.Common.Traits
 		public Color GetRemappedColor(Color original, int index)
 		{
 			return replacements.TryGetValue(index, out var c)
-				? basePalette.GetColor(c) : original;
+				? basePalette.GetColor(c)
+				: original;
 		}
 	}
 }

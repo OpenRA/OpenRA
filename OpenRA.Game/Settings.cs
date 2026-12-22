@@ -421,8 +421,7 @@ namespace OpenRA
 			if (attribute == null)
 				throw new InvalidDataException("Settings modules must define a YamlNode attribute");
 
-			var module = attribute.Shared ? modules.GetOrDefault<T>() :
-				modules.WithInterface<T>().SingleOrDefault(m => m.ModInstance == mod);
+			var module = attribute.Shared ? modules.GetOrDefault<T>() : modules.WithInterface<T>().SingleOrDefault(m => m.ModInstance == mod);
 
 			// Lazily load/create the module on first use
 			if (module == null)

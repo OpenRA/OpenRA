@@ -117,8 +117,8 @@ namespace OpenRA.Mods.Common.Pathfinder
 			var heightLayer = world.Map.Height;
 			var directions =
 				(checkTerrainHeight && layer == 0 && previousNode.Layer == 0 && heightLayer[position] != heightLayer[previousNode]
-				? DirectedNeighborsConservative
-				: DirectedNeighbors)[index];
+					? DirectedNeighborsConservative
+					: DirectedNeighbors)[index];
 
 			var validNeighbors = new List<GraphConnection>(directions.Length + (layer == 0 ? customMovementLayersEnabledForLocomotor : 1));
 			for (var i = 0; i < directions.Length; i++)

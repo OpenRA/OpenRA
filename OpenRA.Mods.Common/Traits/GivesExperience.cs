@@ -48,8 +48,9 @@ namespace OpenRA.Mods.Common.Traits
 		void INotifyCreated.Created(Actor self)
 		{
 			var valued = self.Info.TraitInfoOrDefault<ValuedInfo>();
-			exp = info.Experience >= 0 ? info.Experience
-				: valued != null ? valued.Cost : 0;
+			exp = info.Experience >= 0 ? info.Experience :
+				  valued != null ? valued.Cost :
+				  0;
 
 			experienceModifiers = self.TraitsImplementing<IGivesExperienceModifier>().ToArray().Select(m => m.GetGivesExperienceModifier());
 		}

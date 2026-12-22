@@ -482,8 +482,9 @@ namespace OpenRA.Mods.Common.Traits
 			subCell = GetValidSubCell(subCell);
 			SetLocation(cell, subCell, cell, subCell);
 
-			var position = cell.Layer == 0 ? self.World.Map.CenterOfCell(cell) :
-				self.World.GetCustomMovementLayers()[cell.Layer].CenterOfCell(cell);
+			var position = cell.Layer == 0
+				? self.World.Map.CenterOfCell(cell)
+				: self.World.GetCustomMovementLayers()[cell.Layer].CenterOfCell(cell);
 
 			position += self.World.Map.Grid.OffsetOfSubCell(subCell);
 			position -= new WVec(0, 0, self.World.Map.DistanceAboveTerrain(position).Length);

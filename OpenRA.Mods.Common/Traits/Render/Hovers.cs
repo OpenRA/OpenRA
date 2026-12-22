@@ -96,7 +96,8 @@ namespace OpenRA.Mods.Common.Traits.Render
 			else
 			{
 				var visualOffset = self.World.Map.DistanceAboveTerrain(self.CenterPosition) >= info.MinHoveringAltitude
-					? new WAngle(ticks % (info.Ticks * 4) * stepPercentage).Sin() : 0;
+					? new WAngle(ticks % (info.Ticks * 4) * stepPercentage).Sin()
+					: 0;
 				var currentHeight = info.BobDistance.Length * visualOffset / 1024 + info.InitialHeight.Length;
 
 				// This part rises the actor up from disabled state

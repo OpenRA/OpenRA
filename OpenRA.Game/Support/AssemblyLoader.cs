@@ -163,7 +163,7 @@ namespace OpenRA.Support
 			return null;
 		}
 
-		protected override IntPtr LoadUnmanagedDll(string unmanagedDllName)
+		protected override nint LoadUnmanagedDll(string unmanagedDllName)
 		{
 			foreach (var prefix in NativeLibraryPrefixes)
 				if (nativeLibraries.TryGetValue(prefix + unmanagedDllName, out var library) && SearchForLibrary(library, prefix, out var path))

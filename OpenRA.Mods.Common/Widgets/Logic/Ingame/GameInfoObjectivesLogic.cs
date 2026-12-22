@@ -55,9 +55,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var accomplished = FluentProvider.GetMessage(Accomplished);
 			var failed = FluentProvider.GetMessage(Failed);
 			missionStatus.GetText = () => player.WinState == WinState.Undefined ? inProgress :
-				player.WinState == WinState.Won ? accomplished : failed;
+										  player.WinState == WinState.Won ? accomplished :
+										  failed;
 			missionStatus.GetColor = () => player.WinState == WinState.Undefined ? Color.White :
-				player.WinState == WinState.Won ? Color.LimeGreen : Color.Red;
+										   player.WinState == WinState.Won ? Color.LimeGreen :
+										   Color.Red;
 
 			PopulateObjectivesList(mo, objectivesPanel, template);
 

@@ -178,8 +178,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		public CPos GetDefenseBaseCenter()
 		{
-			var defenceConstructionYard = DefenseCenter != null ? ConstructionYardBuildings.Actors.OrderBy(a => (DefenseCenter.Value - a.Location).LengthSquared)
-				.FirstOrDefault(a => !a.IsDead) : null;
+			var defenceConstructionYard = DefenseCenter != null
+				? ConstructionYardBuildings.Actors.OrderBy(a => (DefenseCenter.Value - a.Location).LengthSquared).FirstOrDefault(a => !a.IsDead)
+				: null;
 
 			return defenceConstructionYard?.Location ?? GetRandomBaseCenter();
 		}
@@ -317,8 +318,8 @@ namespace OpenRA.Mods.Common.Traits
 
 					if (!world.Map.FindTilesInAnnulus(conyard.Location, Info.MinBaseRadius, Info.MaxBaseRadius)
 						.Any(c => ResourceMapModule != null
-						? ResourceMapModule.Info.ValuableResourceTypes.Contains(resourceLayer.GetResource(c).Type)
-						: resourceLayer.GetResource(c).Type != null))
+							? ResourceMapModule.Info.ValuableResourceTypes.Contains(resourceLayer.GetResource(c).Type)
+							: resourceLayer.GetResource(c).Type != null))
 						continue;
 
 					var refs = world.FindActorsInCircle(conyard.CenterPosition, WDist.FromCells(Info.MaxBaseRadius))
@@ -496,8 +497,8 @@ namespace OpenRA.Mods.Common.Traits
 
 		int OptimalRefineryCount() =>
 			AIUtils.CountActorByCommonName(ProductionBuildings) > 0
-			? Info.InititalMinimumRefineryCount + Info.AdditionalMinimumRefineryCount
-			: Info.InititalMinimumRefineryCount;
+				? Info.InititalMinimumRefineryCount + Info.AdditionalMinimumRefineryCount
+				: Info.InititalMinimumRefineryCount;
 		bool HasMinimalRefineryCount() =>
 			AIUtils.CountActorByCommonName(RefineryBuildings) >= Info.InititalMinimumRefineryCount;
 

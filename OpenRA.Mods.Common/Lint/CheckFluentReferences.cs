@@ -432,9 +432,9 @@ namespace OpenRA.Mods.Common.Lint
 				var keyWithAtrr = isAttribute ? $"{key}.{attribute}" : key;
 
 				if (!usedKeys.Contains(keyWithAtrr))
-					emitWarning(isAttribute ?
-						$"Unused attribute `{attribute}` of key `{key}` in {file}" :
-						$"Unused key `{key}` in {file}");
+					emitWarning(isAttribute
+						? $"Unused attribute `{attribute}` of key `{key}` in {file}"
+						: $"Unused key `{key}` in {file}");
 			}
 
 			static void CheckVariables(
@@ -471,16 +471,16 @@ namespace OpenRA.Mods.Common.Lint
 					variableNames.Add(name);
 
 					if (!requiredVariables.Contains(name))
-						emitWarning(isAttribute ?
-							$"Unused variable `{name}` for attribute `{attribute}` of key `{key}` in {file}" :
-							$"Unused variable `{name}` for key `{key}` in {file}");
+						emitWarning(isAttribute
+							? $"Unused variable `{name}` for attribute `{attribute}` of key `{key}` in {file}"
+							: $"Unused variable `{name}` for key `{key}` in {file}");
 				}
 
 				foreach (var name in requiredVariables)
 					if (!variableNames.Contains(name))
-						emitError(isAttribute ?
-							$"Missing variable `{name}` for attribute `{attribute}` of key `{key}` in {file}" :
-							$"Missing variable `{name}` for key `{key}` in {file}");
+						emitError(isAttribute
+							? $"Missing variable `{name}` for attribute `{attribute}` of key `{key}` in {file}"
+							: $"Missing variable `{name}` for key `{key}` in {file}");
 			}
 		}
 
