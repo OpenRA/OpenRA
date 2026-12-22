@@ -20,18 +20,11 @@
 --   * Orca retreat / return-to-base handling
 --   * base maintenance: rebuild plans, production queues, harvesters
 --   * small funds and storage helpers
---   * xpcall-based tick safety
+--   * repeating timer helpers
 --
--- Used by the Nod Covert Ops, Nod 02-10, and GDI 07+ campaign missions.
--- Kept for future missions (unit-tested, not yet called by a campaign script):
--- CA.SafeTick, CA.SiteOccupied, CA.IsStartingLand, CA.AllOutAttack and
--- CA.StartBaseDefense. CA.StartBaseDefense is intentionally not used by
--- hostile-takeover, which needs CA.DefendAgainstAttacker instead.
---
--- IsLive requires IsInWorld. Callbacks that fire before an actor enters the
--- world (OnPassengerExited, OnCapture) must use CA.IsAlive instead; using
--- IsLive there silently skips every healthy actor. This exact mistake broke
--- the deceit engineer drop once.
+-- IsAliveAndInWorld requires IsInWorld. Callbacks that fire before an actor
+-- enters the world (OnPassengerExited, OnCapture) must use CA.IsAlive instead;
+-- using IsAliveAndInWorld there silently skips every healthy actor.
 --
 -- The module exposes one global table, CampaignAI, so mission scripts can
 -- use CampaignAI.TakeForAttack(...) etc. without polluting the global
@@ -39,8 +32,6 @@
 --
 -- Minimal usage sketch for a single-base mission:
 --
---   CampaignAI.ConfigureLand({ minX = 2, maxX = 61, minY = 2, maxY = 61 })
---   CampaignAI.BuildLandRegions()
 --   local base = CampaignAI.NewBase({ player = GDI, yard = { x, y },
 --       defenderReserve = 4 })
 --   CampaignAI.InitEconomy(base, { harvesterKind = "harv", refineryKind = "proc" })
@@ -51,7 +42,7 @@
 --   CampaignAI.SeedPool(base, context)
 --   CampaignAI.RegisterDamageHandler(actor, context)
 --   CampaignAI.StartIdleDefense(context, 3)
---   CampaignAI.StartOrcaWatch({ base }, context, 5)
+--   CampaignAI.StartHeliWatch({ base }, context, 5)
 --   local team = CampaignAI.TakeForAttack(base, 3, true)
 --   CampaignAI.SendTeam(team, GDI, route, true, true, context)
 
@@ -64,43 +55,19 @@ end
 
 CA.Log = log
 
-function CA.ErrorText(err)
-	if debug and debug.traceback then
-		return debug.traceback(tostring(err), 2)
-	end
-	return tostring(err)
-end
-
--- Run fn through xpcall and log the traceback. Callers that own a repeating
--- timer should schedule the next tick outside this function or use a
--- recursive wrapper that always re-schedules after the call.
-function CA.SafeCall(label, fn)
-	local ok, err = xpcall(fn, CA.ErrorText)
-	if not ok then
-		log("ERROR %s: %s", label, tostring(err))
-	end
-	return ok
-end
-
--- Convenience wrapper for Trigger.AfterDelay(..., CA.SafeTick("name", fn)).
-function CA.SafeTick(label, fn)
-	return function()
-		CA.SafeCall(label, fn)
-	end
-end
-
--- Repeating timer that survives an error in its body. `isActive` pauses the
--- work but keeps the timer scheduled, so a gate that becomes true later (for
--- example GDIHunting in Deceit) still starts the loop. `isFinished` is the
--- hard stop; a body returning false stops the loop as before.
-function CA.RepeatingSafeTick(label, interval, body, isActive, isFinished)
+-- Repeating timer. `isActive` pauses the work while keeping the timer
+-- scheduled, so a gate that becomes true later still starts the loop.
+-- `isFinished` is the hard stop; a body returning false also stops the loop.
+---@param interval number Delay between ticks in seconds.
+---@param body fun(): boolean?
+---@param isActive? fun(): boolean
+---@param isFinished? fun(): boolean
+---@return fun()
+function CA.RepeatingTick(interval, body, isActive, isFinished)
 	local function step()
 		if isFinished and isFinished() then return end
 		if isActive == nil or isActive() then
-			local ok, result = xpcall(body, CA.ErrorText)
-			if not ok then
-				log("ERROR %s: %s", label, tostring(result))
-			elseif result == false then
+			if body() == false then
 				return
 			end
 		end
@@ -110,15 +77,17 @@ function CA.RepeatingSafeTick(label, interval, body, isActive, isFinished)
 end
 
 -- Schedule a repeating, mission-specific threat. This is the timed sibling of
--- CA.RepeatingSafeTick: the first execution can be delayed independently of
--- the repeat interval, and the body can stop the series by returning false.
+-- CA.RepeatingTick: the first execution can be delayed independently of the
+-- repeat interval, and the body can stop the series by returning false.
 --
--- options: label, firstDelay, interval, execute, isActive, isFinished
+-- options: firstDelay, interval, execute, isActive, isFinished
+---@param context? table
+---@param options? table
+---@return fun()
 function CA.StartSpecialThreat(context, options)
 	options = options or {}
 	context = context or {}
-	local step = CA.RepeatingSafeTick(
-		options.label or "special-threat",
+	local step = CA.RepeatingTick(
 		options.interval or 300,
 		options.execute,
 		options.isActive or context.isActive,
@@ -127,28 +96,24 @@ function CA.StartSpecialThreat(context, options)
 	return step
 end
 
-function CA.IsLive(actor)
+---@param actor? actor
+---@return boolean
+function CA.IsAliveAndInWorld(actor)
 	return actor ~= nil and not actor.IsDead and actor.IsInWorld
 end
 
 -- Only checks the death flag. Use this inside callbacks that run before the
 -- engine adds the actor to the world (OnPassengerExited, OnCapture, spawn
--- callbacks), where CA.IsLive would be false even for a healthy actor.
+-- callbacks), where CA.IsAliveAndInWorld would be false even for a healthy actor.
+---@param actor? actor
+---@return boolean
 function CA.IsAlive(actor)
 	return actor ~= nil and not actor.IsDead
 end
 
--- Safe wrapper for Player.GetActorsByType. The engine throws for unknown
--- actor types; a future mission migrating to this module may be missing an
--- optional actor (for example a mod without Orcas). Returning an empty list
--- keeps the shared loops alive.
-function CA.GetActorsByType(player, kind)
-	if player == nil or kind == nil then return {} end
-	local ok, list = pcall(function() return player.GetActorsByType(kind) end)
-	if ok and list ~= nil then return list end
-	return {}
-end
-
+---@param actor? actor
+---@param players? player[]
+---@return boolean
 function CA.IsOwnedBy(actor, players)
 	if players == nil then return true end
 	if actor == nil or actor.Owner == nil then return false end
@@ -156,22 +121,6 @@ function CA.IsOwnedBy(actor, players)
 		if actor.Owner == player then return true end
 	end
 	return false
-end
-
-function CA.ActorKey(actor)
-	if actor == nil then return nil end
-	local ok, id = pcall(function() return actor.ActorID end)
-	if ok and id ~= nil then return id end
-	return actor
-end
-
-local function cellOf(value)
-	if value == nil then return nil end
-	-- CPos and Actor are both userdata. Probing a property that only one of
-	-- them defines throws, so use pcall instead of value.X/value.Location.
-	local ok, location = pcall(function() return value.Location end)
-	if ok and location ~= nil then return location end
-	return value
 end
 
 local function yardCell(base)
@@ -182,126 +131,36 @@ end
 
 -- ---------------------------------------------------------------- land
 
-local Land = {
-	configured = false,
-	cells = {},
-	stride = 64,
-	minX = 3,
-	maxX = 62,
-	minY = 1,
-	maxY = 62,
-	startCells = {},
-}
-
-local passable = {
-	Clear = true,
-	Rough = true,
-	Road = true,
-	Bridge = true,
-	Tiberium = true,
-	BlueTiberium = true,
-	Beach = true,
-}
-
-local function cellKey(x, y)
-	return y * Land.stride + x
+---@param a? cpos
+---@param b? cpos
+---@param locomotor? string
+---@return boolean
+function CA.SameLand(a, b, locomotor)
+	if a == nil or b == nil then return false end
+	return Map.PathExists(locomotor or "tracked", a, b)
 end
 
-function CA.ConfigureLand(config)
-	config = config or {}
-	local maxX = config.maxX or 62
-	local stride = config.stride or 64
-	-- cellKey packs (x, y) as y * stride + x; x must stay below the stride or
-	-- two different cells would share a key. Grow the stride instead of
-	-- asserting, because the campaign Lua sandbox has no assert().
-	if maxX >= stride then
-		log("WARNING maxX %d >= stride %d, growing stride to %d", maxX, stride, maxX + 1)
-		stride = maxX + 1
+---@param origin? cpos
+---@param target? cpos
+---@param locomotor? string
+---@return boolean
+function CA.TargetOnLand(origin, target, locomotor)
+	return CA.SameLand(origin, target, locomotor)
+end
+
+local function canReach(unit, targetCell)
+	if unit == nil or targetCell == nil then return false end
+	if unit.HasProperty("CanReach") then
+		return unit.CanReach(targetCell)
 	end
-	Land.stride = stride
-	Land.minX = config.minX or 3
-	Land.maxX = config.maxX or 62
-	Land.minY = config.minY or 1
-	Land.maxY = config.maxY or 62
-	Land.startCells = config.startCells or {}
-	Land.cells = {}
-	Land.configured = false
-end
-
--- Build connected passable regions once after the map is loaded. The
--- implementation mirrors the proven nod13c region scan: 4-neighbour BFS over
--- the configured map bounds.
-function CA.BuildLandRegions()
-	if Map == nil or Map.TerrainType == nil then
-		Land.configured = false
-		return
-	end
-
-	Land.cells = {}
-	local region = 0
-	for y = Land.minY, Land.maxY do
-		for x = Land.minX, Land.maxX do
-			local key = cellKey(x, y)
-			if Land.cells[key] == nil and passable[Map.TerrainType(CPos.New(x, y))] then
-				region = region + 1
-				Land.cells[key] = region
-				local queue = { CPos.New(x, y) }
-				local index = 1
-				while index <= #queue do
-					local cell = queue[index]
-					index = index + 1
-					for _, offset in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
-						local nx, ny = cell.X + offset[1], cell.Y + offset[2]
-						if nx >= Land.minX and nx <= Land.maxX and ny >= Land.minY and ny <= Land.maxY then
-							local nkey = cellKey(nx, ny)
-							if Land.cells[nkey] == nil and passable[Map.TerrainType(CPos.New(nx, ny))] then
-								Land.cells[nkey] = region
-								table.insert(queue, CPos.New(nx, ny))
-							end
-						end
-					end
-				end
-			end
-		end
-	end
-
-	Land.configured = region > 0
-end
-
-function CA.Region(cell)
-	cell = cellOf(cell)
-	if not Land.configured or cell == nil then return 0 end
-	return Land.cells[cellKey(cell.X, cell.Y)] or 0
-end
-
-function CA.SameLand(a, b)
-	if not Land.configured then return true end
-	local ca, cb = cellOf(a), cellOf(b)
-	if ca == nil or cb == nil then return false end
-	local ra = CA.Region(ca)
-	return ra ~= 0 and ra == CA.Region(cb)
-end
-
-function CA.IsStartingLand(cell)
-	if not Land.configured or #Land.startCells == 0 then return false end
-	local region = CA.Region(cell)
-	if region == 0 then return false end
-	for _, startCell in ipairs(Land.startCells) do
-		if CA.Region(startCell) == region then return true end
-	end
-	return false
-end
-
-function CA.TargetOnLand(origin, target)
-	if not Land.configured then return true end
-	local targetCell = cellOf(target)
-	if targetCell == nil then return false end
-	local region = CA.Region(targetCell)
-	return region ~= 0 and CA.SameLand(origin, targetCell)
+	if not unit.HasProperty("Location") then return false end
+	return CA.SameLand(unit.Location, targetCell)
 end
 
 -- ---------------------------------------------------------------- bases
 
+---@param config table
+---@return table
 function CA.NewBase(config)
 	return {
 		player = config.player,
@@ -318,6 +177,10 @@ function CA.NewBase(config)
 	}
 end
 
+---@param base? table
+---@param actor? actor
+---@param radius? number
+---@return boolean
 function CA.IsLocal(base, actor, radius)
 	local yard = yardCell(base)
 	if yard == nil or actor == nil or not actor.HasProperty("Location") or actor.Location == nil then return false end
@@ -327,17 +190,25 @@ function CA.IsLocal(base, actor, radius)
 	return dx * dx + dy * dy <= limit * limit
 end
 
+---@param base? table
+---@param kind? string
+---@param radius? number
+---@return actor[]
 function CA.GetLocalActors(base, kind, radius)
 	local actors = {}
-	if base == nil or base.player == nil then return actors end
-	for _, actor in ipairs(CA.GetActorsByType(base.player, kind)) do
-		if CA.IsLive(actor) and actor.HasProperty("Location") and CA.IsLocal(base, actor, radius) then
+	if base == nil or base.player == nil or kind == nil then return actors end
+	for _, actor in ipairs(base.player.GetActorsByType(kind)) do
+		if CA.IsAliveAndInWorld(actor) and actor.HasProperty("Location") and CA.IsLocal(base, actor, radius) then
 			table.insert(actors, actor)
 		end
 	end
 	return actors
 end
 
+---@param base? table
+---@param kind? string
+---@param radius? number
+---@return actor?
 function CA.LocalBuilding(base, kind, radius)
 	local actors = CA.GetLocalActors(base, kind, radius)
 	return actors[1]
@@ -346,9 +217,14 @@ end
 -- Find a building of kind at exactly x/y. Unlike a player-local lookup this
 -- also sees captured buildings, so a captured refinery/factory is treated as
 -- present instead of causing an endless rebuild attempt at the occupied site.
+---@param kind string
+---@param x integer
+---@param y integer
+---@param owner? player
+---@return actor?
 function CA.BuildingAt(kind, x, y, owner)
 	for _, actor in ipairs(Map.ActorsInWorld) do
-		if CA.IsLive(actor) and actor.Type == kind and actor.HasProperty("Location")
+		if CA.IsAliveAndInWorld(actor) and actor.Type == kind and actor.HasProperty("Location")
 			and actor.Location.X == x and actor.Location.Y == y
 			and (owner == nil or actor.Owner == owner) then
 			return actor
@@ -357,175 +233,95 @@ function CA.BuildingAt(kind, x, y, owner)
 	return nil
 end
 
--- Coarse 3x3 occupancy check. Every live actor with Health or Building that
--- is not an aircraft blocks the cell. Kept for simple scripted spawns; the
--- rebuild plans use CA.SiteFree, which is footprint-aware and can displace
--- friendly mobile units.
-function CA.SiteOccupied(x, y)
+-- Footprint-aware rebuild-site check backed by the engine's placement rules.
+-- When placement fails and options.owner is set, friendly mobile units
+-- overlapping the footprint are moved out of the way so a parked unit cannot
+-- block a rebuild indefinitely.
+---@param entry table
+---@param options? table
+---@return boolean
+function CA.SiteFree(entry, options)
+	options = options or {}
+	local kind, x, y = entry[1], entry[2], entry[3]
+	local origin = CPos.New(x, y)
+	if Map.CanPlaceBuilding(kind, origin, options.ignore) then
+		return true
+	end
+
+	local owner = options.owner
+	if owner == nil then
+		return false
+	end
+
+	local footprint = Actor.Footprint(kind)
+	local cells = {}
+	local maxX, maxY = x, y
+	for _, offset in ipairs(footprint) do
+		local cx, cy = x + offset.X, y + offset.Y
+		cells[cy * 1024 + cx] = true
+		if cx > maxX then maxX = cx end
+		if cy > maxY then maxY = cy end
+	end
+
 	for _, actor in ipairs(Map.ActorsInWorld) do
-		if CA.IsLive(actor) and actor.HasProperty("Location")
-			and (actor.HasProperty("Health") or actor.HasProperty("Building"))
-			and not actor.HasProperty("Land")
-			and not actor.Type:match("%.husk$") then
-			local dx = math.abs(actor.Location.X - x)
-			local dy = math.abs(actor.Location.Y - y)
-			if dx <= 1 and dy <= 1 then
-				return true
+		if CA.IsAliveAndInWorld(actor) and actor ~= options.ignore
+			and actor.Owner == owner and actor.HasProperty("Location")
+			and actor.HasProperty("Move") and not actor.HasProperty("Land") then
+			local loc = actor.Location
+			if cells[loc.Y * 1024 + loc.X] then
+				local destination = CA.FindFreeCell(math.floor((x + maxX) / 2),
+					maxY + 1, 8, { ignore = actor })
+				if destination ~= nil then
+					actor.Move(destination)
+				end
+				-- A displaced harvester must resume harvesting; otherwise
+				-- rebuilding silently parks it forever.
+				if actor.HasProperty("FindResources") then
+					actor.FindResources()
+				end
 			end
 		end
 	end
 	return false
 end
 
--- CNC building footprints. Missions can override any of these through the
--- options table passed to SiteFree; the defaults match the campaign ports.
-CA.Footprints = {
-	fact = { 3, 3 }, proc = { 3, 4 }, weap = { 3, 3 }, pyle = { 2, 3 },
-	hand = { 2, 3 }, afld = { 4, 3 }, gun = { 1, 1 }, sam = { 2, 1 },
-	obli = { 1, 1 }, tmpl = { 3, 3 },
-	nuke = { 2, 3 }, nuk2 = { 2, 3 }, atwr = { 1, 1 }, gtwr = { 1, 1 },
-	silo = { 2, 1 }, hq = { 2, 3 }, eye = { 2, 3 }, hpad = { 2, 2 },
-	fix = { 3, 3 },
-}
-CA.EmptyFootprintCells = {
-	proc = { [0] = true, [2] = true },
-	hq = { [1] = true },
-	eye = { [1] = true },
-}
-
-function CA.DefaultTerrainObstacle(actor)
-	local actorType = actor.Type
-	return actorType == "brik" or actorType == "cycl"
-		or actorType:match("^rock%d") ~= nil
-		or actorType:match("^t%d%d") ~= nil
-		or actorType:lower():match("^split") ~= nil
-		or actorType:match("%.husk$") ~= nil
-end
-
-function CA.Footprint(kind, options)
-	if kind == nil then return { 1, 1 } end
-	local footprints = (options and options.footprints) or CA.Footprints
-	local size = footprints[kind]
-	if size ~= nil then return size end
-	if kind:match("^rock%d") then return { 4, 2 } end
-	if kind:match("^t%d%d") then return { 2, 2 } end
-	return { 1, 1 }
-end
-
-function CA.OccupiesFootprint(kind, dx, dy, options)
-	local empty = (options and options.emptyFootprintCells) or CA.EmptyFootprintCells
-	local cells = empty[kind]
-	return cells == nil or not cells[dy * 4 + dx]
-end
-
--- Footprint-aware rebuild-site check. Besides checking terrain it moves
--- friendly mobile units that overlap the requested footprint out of the way,
--- so a parked unit cannot block a rebuild indefinitely. Returns true only
--- when the whole footprint is free.
-function CA.SiteFree(entry, options)
-	options = options or {}
-	local kind, x, y = entry[1], entry[2], entry[3]
-	local size = CA.Footprint(kind, options)
-	if size == nil then return false end
-
-	-- Never relocate a rebuild site outside the playable land. FindFreeSite
-	-- scans a ring around the planned cell and used to accept off-map cells
-	-- because Map.TerrainType still answers there; the result was an
-	-- unreachable building that blocked the "all GDI destroyed" win.
-	if x < Land.minX or x + size[1] - 1 > Land.maxX
-		or y < Land.minY or y + size[2] - 1 > Land.maxY then
-		return false
-	end
-
-	for cx = x, x + size[1] - 1 do
-		for cy = y, y + size[2] - 1 do
-			if CA.OccupiesFootprint(kind, cx - x, cy - y, options) then
-				local terrain = Map.TerrainType(CPos.New(cx, cy))
-				if terrain ~= "Clear" and terrain ~= "Road" then
-					return false
-				end
-			end
-		end
-	end
-
-	local ignore = options.ignore
-	local owner = options.owner
-	local isObstacle = options.isTerrainObstacle or CA.DefaultTerrainObstacle
-	for _, actor in ipairs(Map.ActorsInWorld) do
-		if CA.IsLive(actor) and actor ~= ignore and actor.HasProperty("Location")
-			and (actor.HasProperty("Health") or isObstacle(actor))
-			and not actor.Type:match("%.husk$") then
-			local ax, ay = actor.Location.X, actor.Location.Y
-			local other = CA.Footprint(actor.Type, options)
-			if ax < x + size[1] and ax + other[1] > x
-				and ay < y + size[2] and ay + other[2] > y then
-				local overlaps = false
-				for cx = math.max(x, ax), math.min(ax + other[1], x + size[1]) - 1 do
-					for cy = math.max(y, ay), math.min(ay + other[2], y + size[2]) - 1 do
-						if CA.OccupiesFootprint(kind, cx - x, cy - y, options)
-							and CA.OccupiesFootprint(actor.Type, cx - ax, cy - ay, options) then
-							overlaps = true
-						end
-					end
-				end
-
-				if overlaps then
-					if owner ~= nil and actor.Owner == owner
-						and actor.HasProperty("Move") and not actor.HasProperty("Land") then
-						-- Move the blocker to a real free cell instead of a fixed
-						-- offset that may be off-map, water or occupied.
-						local destination = CA.FindFreeCell(x + math.floor(size[1] / 2),
-							y + size[2], 8, { ignore = actor, isTerrainObstacle = isObstacle })
-						if destination ~= nil then
-							actor.Move(destination)
-						end
-						-- A displaced harvester must resume harvesting; otherwise
-						-- rebuilding silently parks it forever.
-						if actor.HasProperty("FindResources") then
-							actor.FindResources()
-						end
-					end
-					return false
-				end
-			end
-		end
-	end
-	return true
-end
-
 -- Find a passable, unoccupied cell near (x, y). Used to displace units that
 -- block a rebuild footprint and as a general "park unit somewhere safe" helper.
+---@param x integer
+---@param y integer
+---@param radius? integer
+---@param options? table
+---@return cpos?
 function CA.FindFreeCell(x, y, radius, options)
 	options = options or {}
 	radius = radius or 6
-	local isObstacle = options.isTerrainObstacle or CA.DefaultTerrainObstacle
 	local ignore = options.ignore
+	local locomotor = options.locomotor or "tracked"
 
 	for r = 1, radius do
 		for dx = -r, r do
 			for dy = -r, r do
 				if math.abs(dx) == r or math.abs(dy) == r then
 					local cx, cy = x + dx, y + dy
-					if cx >= Land.minX and cx <= Land.maxX
-						and cy >= Land.minY and cy <= Land.maxY then
-						local cell = CPos.New(cx, cy)
-						if passable[Map.TerrainType(cell)] then
-							local blocked = false
-							for _, actor in ipairs(Map.ActorsInWorld) do
-								if actor ~= ignore and CA.IsLive(actor)
-									and actor.HasProperty("Location")
-									and (actor.HasProperty("Health") or isObstacle(actor)) then
-									local fp = CA.Footprint(actor.Type, options)
-									if cx >= actor.Location.X and cx < actor.Location.X + fp[1]
-										and cy >= actor.Location.Y and cy < actor.Location.Y + fp[2] then
+					local cell = CPos.New(cx, cy)
+					if Map.Contains(cell) and Map.PathExists(locomotor, cell, cell) then
+						local blocked = false
+						for _, actor in ipairs(Map.ActorsInWorld) do
+							if actor ~= ignore and CA.IsAliveAndInWorld(actor)
+								and actor.HasProperty("Location")
+								and not actor.HasProperty("Land") then
+								for _, offset in ipairs(Actor.Footprint(actor.Type)) do
+									if actor.Location.X + offset.X == cx
+										and actor.Location.Y + offset.Y == cy then
 										blocked = true
 										break
 									end
 								end
+								if blocked then break end
 							end
-							if not blocked then
-								return cell
-							end
+						end
+						if not blocked then
+							return cell
 						end
 					end
 				end
@@ -538,6 +334,9 @@ end
 -- Try the planned cell and then a small ring around it. Fixed [Base] plans are
 -- only roughly aligned with imported maps, so a member of the footprint set is
 -- often occupied by a pre-placed unit.
+---@param entry table
+---@param options? table
+---@return table?
 function CA.FindFreeSite(entry, options)
 	if entry == nil then return nil end
 	if CA.SiteFree(entry, options) then
@@ -564,14 +363,19 @@ local function optionValue(value)
 	return value
 end
 
-local supportQueue = { gtwr = true, atwr = true, silo = true }
-
+---@param kind string
+---@param options? table
+---@return string?
 function CA.BuildQueue(kind, options)
 	options = options or {}
 	if options.queueFor ~= nil then return options.queueFor(kind) end
-	return supportQueue[kind] and "Support.GDI" or "Building.GDI"
+	local queues = Actor.BuildQueues(kind)
+	return queues[1]
 end
 
+---@param plan table[]
+---@param kind string
+---@return table?
 function CA.MissingBuilding(plan, kind)
 	for _, entry in ipairs(plan or {}) do
 		if entry[1] == kind and CA.BuildingAt(entry[1], entry[2], entry[3]) == nil then
@@ -584,6 +388,10 @@ end
 -- Spend money and build one plan entry after the engine build time. The entry
 -- is relocated to the first free site and the entry itself is updated so a
 -- later tick does not build the same structure again next to the old cell.
+---@param base table
+---@param entry table
+---@param options? table
+---@return boolean
 function CA.TryRebuildEntry(base, entry, options)
 	if base == nil or entry == nil then return false end
 	options = options or {}
@@ -615,14 +423,12 @@ function CA.TryRebuildEntry(base, entry, options)
 		end
 
 		local building = Actor.Create(entry[1], true, { Owner = player, Location = CPos.New(site[2], site[3]) })
-		if not CA.IsLive(building) then
+		if not CA.IsAliveAndInWorld(building) then
 			CA.RefundFunds(player, cost)
 			return
 		end
 		if options.onComplete ~= nil then
-			CA.SafeCall("rebuild-on-complete", function()
-				options.onComplete(building)
-			end)
+			options.onComplete(building)
 		end
 	end)
 
@@ -635,6 +441,8 @@ end
 --
 -- options: plan, targets, targetOrder, lateTargetOrder, optionalEntries,
 -- optionalFunds, reserve, siteOptions, onComplete, isActive, player
+---@param base? table
+---@param options? table
 function CA.MaintainBase(base, options)
 	if base == nil then return end
 	options = options or {}
@@ -643,7 +451,7 @@ function CA.MaintainBase(base, options)
 	local siteOptions = options.siteOptions or {}
 
 	local function count(kind)
-		return #CA.GetActorsByType(player, kind)
+		return #player.GetActorsByType(kind)
 	end
 
 	local function addMissing(order, kind)
@@ -707,7 +515,7 @@ local function pruneList(list, owner)
 	local i = 1
 	while i <= #list do
 		local actor = list[i]
-		if not CA.IsLive(actor) or (owner ~= nil and actor.Owner ~= owner) then
+		if not CA.IsAliveAndInWorld(actor) or (owner ~= nil and actor.Owner ~= owner) then
 			table.remove(list, i)
 		else
 			i = i + 1
@@ -715,6 +523,7 @@ local function pruneList(list, owner)
 	end
 end
 
+---@param base? table
 function CA.PruneReserve(base)
 	if base == nil then return end
 	pruneList(base.reserve, base.player)
@@ -728,9 +537,16 @@ local function inList(list, actor)
 	return false
 end
 
+local function isCombatType(actor)
+	return actor.Type ~= "harv" and actor.Type ~= "mcv"
+end
+
+---@param base? table
+---@param unit? actor
+---@param context? table
 function CA.AddToPool(base, unit, context)
-	if base == nil or not CA.IsLive(unit) or unit.Owner ~= base.player then return end
-	if unit.Type == "harv" or unit.Type == "mcv" then return end
+	if base == nil or not CA.IsAliveAndInWorld(unit) or unit.Owner ~= base.player then return end
+	if not isCombatType(unit) then return end
 	CA.PruneReserve(base)
 	if inList(base.reserve, unit) or inList(base.produced, unit) then return end
 
@@ -759,6 +575,9 @@ end
 -- units become attack-pool units; local units become the initial garrison.
 -- With options.nearestFirst the closest units become the home guard instead
 -- of whichever units happen to appear first in the map file.
+---@param base? table
+---@param context? table
+---@param options? table
 function CA.SeedPool(base, context, options)
 	if base == nil then return end
 	options = options or {}
@@ -766,7 +585,7 @@ function CA.SeedPool(base, context, options)
 
 	local units = {}
 	for _, unit in ipairs(base.player.GetGroundAttackers()) do
-		if CA.IsLive(unit) and unit.Type ~= "harv" and unit.Type ~= "mcv"
+		if CA.IsAliveAndInWorld(unit) and isCombatType(unit)
 			and (options.exclude == nil or not options.exclude(unit)) then
 			table.insert(units, unit)
 		end
@@ -788,12 +607,15 @@ function CA.SeedPool(base, context, options)
 	end
 end
 
+---@param base? table
+---@param context? table
+---@return actor[]
 function CA.GetCombatUnits(base, context)
 	local units = {}
 	if base == nil or base.player == nil then return units end
 	context = context or {}
 	for _, unit in ipairs(base.player.GetGroundAttackers()) do
-		if CA.IsLive(unit) and unit.Type ~= "harv" and unit.Type ~= "mcv"
+		if CA.IsAliveAndInWorld(unit) and isCombatType(unit)
 			and (context.exclude == nil or not context.exclude(unit)) then
 			table.insert(units, unit)
 		end
@@ -808,6 +630,11 @@ end
 -- options.prefer(unit) may return a numeric score; the lowest score is taken
 -- first (for example "closest to the front"). Without it the previous LIFO
 -- behaviour is kept: the most recently added units leave first.
+---@param base? table
+---@param limit integer
+---@param keepReserve? boolean
+---@param options? table
+---@return actor[]
 function CA.TakeForAttack(base, limit, keepReserve, options)
 	local team = {}
 	if base == nil then return team end
@@ -822,8 +649,8 @@ function CA.TakeForAttack(base, limit, keepReserve, options)
 
 		local candidates = {}
 		for _, unit in ipairs(list) do
-			local key = CA.ActorKey(unit)
-			if CA.IsLive(unit) and unit.Owner == base.player and unit.IsInWorld
+			local key = unit.ActorID
+			if CA.IsAliveAndInWorld(unit) and unit.Owner == base.player
 				and not taken[key] then
 				table.insert(candidates, unit)
 			end
@@ -844,7 +671,7 @@ function CA.TakeForAttack(base, limit, keepReserve, options)
 
 		for i = 1, math.min(count, #candidates) do
 			local unit = candidates[i]
-			taken[CA.ActorKey(unit)] = true
+			taken[unit.ActorID] = true
 			table.insert(team, unit)
 		end
 	end
@@ -862,12 +689,12 @@ function CA.TakeForAttack(base, limit, keepReserve, options)
 	-- Remove the selected units from the pool lists.
 	local selected = {}
 	for _, unit in ipairs(team) do
-		selected[CA.ActorKey(unit)] = true
+		selected[unit.ActorID] = true
 	end
 	for _, list in ipairs({ base.reserve, base.produced }) do
 		local i = 1
 		while i <= #list do
-			if selected[CA.ActorKey(list[i])] then
+			if selected[list[i].ActorID] then
 				table.remove(list, i)
 			else
 				i = i + 1
@@ -884,22 +711,30 @@ end
 -- actor?", so they must not look through cloak on their own. The original
 -- TechnoClass::In_Range rejects cloaked objects outright, and OpenRA's own
 -- AutoTarget already filters with Actor.CanBeViewedByPlayer (which honours
--- DetectCloaked). A scripted scan that ignores cloak made idle defenders
--- chase a cloaked Stealth Tank (Under Siege playtest). Detected cloaked
--- actors are still engaged by the engine's AutoTarget.
+-- DetectCloaked). A scripted scan that ignores cloak would make idle defenders
+-- chase cloaked units they cannot see. Detected cloaked actors are still
+-- engaged by the engine's AutoTarget.
+---@param actor? actor
+---@return boolean
 function CA.IsCloaked(actor)
 	return actor ~= nil and actor.HasProperty("IsCloaked") and actor.IsCloaked
 end
 
+---@param unit? actor
+---@param enemy? player
+---@param maxDistance? number
+---@param capture? boolean
+---@param context? table
+---@return actor?
 function CA.ClosestEnemy(unit, enemy, maxDistance, capture, context)
-	if not CA.IsLive(unit) or enemy == nil or not unit.HasProperty("Location") then return nil end
+	if not CA.IsAliveAndInWorld(unit) or enemy == nil or not unit.HasProperty("Location") then return nil end
 	context = context or {}
 
 	local target, distance
 	for _, actor in ipairs(enemy.GetActors()) do
-		if CA.IsLive(actor) and actor.HasProperty("Location")
+		if CA.IsAliveAndInWorld(actor) and actor.HasProperty("Location")
 			and actor.HasProperty("Health") and not actor.HasProperty("Land")
-			and CA.TargetOnLand(unit.Location, actor)
+			and canReach(unit, actor.Location)
 			and (context.includeCloaked or not CA.IsCloaked(actor))
 			and (context.exclude == nil or not context.exclude(actor))
 			and (not capture or (unit.HasProperty("CanCapture") and unit.CanCapture(actor))) then
@@ -915,15 +750,19 @@ function CA.ClosestEnemy(unit, enemy, maxDistance, capture, context)
 	return target
 end
 
+---@param unit? actor
+---@param enemy? player
+---@param context? table
+---@return actor?
 function CA.ClosestBuilding(unit, enemy, context)
-	if not CA.IsLive(unit) or enemy == nil or not unit.HasProperty("Location") then return nil end
+	if not CA.IsAliveAndInWorld(unit) or enemy == nil or not unit.HasProperty("Location") then return nil end
 	context = context or {}
 
 	local target, distance
 	for _, actor in ipairs(enemy.GetActors()) do
-		if CA.IsLive(actor) and actor.HasProperty("Location")
+		if CA.IsAliveAndInWorld(actor) and actor.HasProperty("Location")
 			and actor.HasProperty("StartBuildingRepairs")
-			and CA.TargetOnLand(unit.Location, actor)
+			and canReach(unit, actor.Location)
 			and (context.exclude == nil or not context.exclude(actor)) then
 			local dx = unit.Location.X - actor.Location.X
 			local dy = unit.Location.Y - actor.Location.Y
@@ -936,8 +775,10 @@ function CA.ClosestBuilding(unit, enemy, context)
 	return target
 end
 
+---@param unit? actor
+---@param context? table
 function CA.OrderAttack(unit, context)
-	if not CA.IsLive(unit) or context == nil or context.enemy == nil then return end
+	if not CA.IsAliveAndInWorld(unit) or context == nil or context.enemy == nil then return end
 	if unit.HasProperty("AttackMove") then
 		local target = CA.ClosestEnemy(unit, context.enemy, nil, false, context)
 		if target ~= nil then unit.AttackMove(target.Location, 2) end
@@ -952,8 +793,10 @@ function CA.OrderAttack(unit, context)
 	end
 end
 
+---@param unit? actor
+---@param context? table
 function CA.OrderAttackBase(unit, context)
-	if not CA.IsLive(unit) or not unit.HasProperty("AttackMove") or context == nil or context.enemy == nil then return end
+	if not CA.IsAliveAndInWorld(unit) or not unit.HasProperty("AttackMove") or context == nil or context.enemy == nil then return end
 	local target = CA.ClosestBuilding(unit, context.enemy, context)
 	if target ~= nil then
 		unit.AttackMove(target.Location, 2)
@@ -962,11 +805,15 @@ function CA.OrderAttackBase(unit, context)
 	end
 end
 
+---@param team actor[]
+---@param owner player
+---@param baseAttack? boolean
+---@param context? table
 function CA.WatchAttackers(team, owner, baseAttack, context)
 	local function tick()
 		local alive = false
 		for _, unit in ipairs(team) do
-			if CA.IsLive(unit) and unit.Owner == owner then
+			if CA.IsAliveAndInWorld(unit) and unit.Owner == owner then
 				alive = true
 				if unit.IsInWorld and unit.IsIdle then
 					if baseAttack then
@@ -980,30 +827,34 @@ function CA.WatchAttackers(team, owner, baseAttack, context)
 		return alive
 	end
 
-	CA.RepeatingSafeTick("watch-attackers", 10, tick, context and context.isActive, context and context.isFinished)()
+	CA.RepeatingTick(10, tick, context and context.isActive, context and context.isFinished)()
 end
 
 -- Send an existing group along optional waypoints. Unlike a plain sequence
 -- of AttackMove calls this cancels a running Guard/Patrol activity first, so
 -- the new orders actually start. SameLand filtering keeps waypoints from
 -- other islands out of the queue.
+---@param team actor[]
+---@param owner player
+---@param route? cpos[]
+---@param attack? boolean
+---@param baseAttack? boolean
+---@param context? table
 function CA.SendTeam(team, owner, route, attack, baseAttack, context)
 	if context and context.isActive and not context.isActive() then return end
 	route = route or {}
 	for _, unit in ipairs(team) do
-		if CA.IsLive(unit) and unit.Owner == owner and unit.IsInWorld and unit.HasProperty("Location") then
+		if CA.IsAliveAndInWorld(unit) and unit.Owner == owner and unit.HasProperty("Location") then
 			if unit.HasProperty("Stop") then unit.Stop() end
 			if unit.HasProperty("Stance") then
 				unit.Stance = attack and "AttackAnything" or "Defend"
 			end
 
 			local ordered = false
-			for _, waypoint in ipairs(route) do
-				local cell = cellOf(waypoint)
-				if cell ~= nil and CA.SameLand(unit.Location, cell) then
-					-- `attack = false` is the original Move mission (for example
-					-- SCB35EA's `mtnk` team); do not turn it into AttackMove just
-					-- because the unit also has that command.
+			for _, cell in ipairs(route) do
+				if cell ~= nil and canReach(unit, cell) then
+					-- `attack = false` is a plain Move order; do not turn it
+					-- into AttackMove just because the unit also supports it.
 					if attack and unit.HasProperty("AttackMove") then
 						unit.AttackMove(cell)
 						ordered = true
@@ -1039,6 +890,16 @@ end
 --
 -- Maps that use it need a non-playable transport player reference (for
 -- example `NodTransport`), allied with the mission player.
+---@param player player
+---@param transportPlayer? player
+---@param actorType string
+---@param cargoTypes? string[]
+---@param entryPath cpos[]
+---@param exitPath? cpos[]
+---@param actionFunc? fun(transport: actor, cargo: actor[])
+---@param exitFunc? fun(transport: actor)
+---@param dropRange? integer
+---@return any
 function CA.ReinforceWithTransport(player, transportPlayer, actorType, cargoTypes,
 	entryPath, exitPath, actionFunc, exitFunc, dropRange)
 	transportPlayer = transportPlayer or player
@@ -1059,19 +920,24 @@ end
 --
 -- companions: array of { kind, count }
 -- options: routeStart (CPos/actor for nearest-first), exclude(actor),
---          reserve (set of ActorKey values already claimed),
+--          reserve (set of ActorID values already claimed),
 --          keepReserve (do not take base.reserve units)
 -- Returns the selected units (possibly understrength) or nil if none.
+---@param base? table
+---@param context? table
+---@param companions table[]
+---@param options? table
+---@return actor[]
 function CA.FormTeam(base, context, companions, options)
 	if base == nil or base.player == nil then return nil end
 	options = options or {}
 	local claimed = {}
 	for key in pairs(options.reserve or {}) do claimed[key] = true end
 	if options.keepReserve and base.reserve ~= nil then
-		for _, unit in ipairs(base.reserve) do claimed[CA.ActorKey(unit)] = true end
+		for _, unit in ipairs(base.reserve) do claimed[unit.ActorID] = true end
 	end
 
-	local start = cellOf(options.routeStart)
+	local start = options.routeStart
 
 	local function distance(unit)
 		if start == nil or not unit.HasProperty("Location") then return 0 end
@@ -1081,9 +947,9 @@ function CA.FormTeam(base, context, companions, options)
 	end
 
 	local function available(unit)
-		return CA.IsLive(unit) and unit.Owner == base.player and unit.IsInWorld
+		return CA.IsAliveAndInWorld(unit) and unit.Owner == base.player
 			and unit.HasProperty("Location")
-			and not claimed[CA.ActorKey(unit)]
+			and not claimed[unit.ActorID]
 			and (options.exclude == nil or not options.exclude(unit))
 	end
 
@@ -1091,20 +957,20 @@ function CA.FormTeam(base, context, companions, options)
 	for _, entry in ipairs(companions or {}) do
 		local kind, count = entry[1], entry[2] or 1
 		local candidates = {}
-		for _, unit in ipairs(CA.GetActorsByType(base.player, kind)) do
+		for _, unit in ipairs(base.player.GetActorsByType(kind)) do
 			if available(unit) then table.insert(candidates, unit) end
 		end
 		table.sort(candidates, function(a, b)
 			local da, db = distance(a), distance(b)
 			if da ~= db then return da < db end
-			local ka, kb = CA.ActorKey(a), CA.ActorKey(b)
+			local ka, kb = a.ActorID, b.ActorID
 			if type(ka) == "number" and type(kb) == "number" then return ka < kb end
 			return tostring(ka) < tostring(kb)
 		end)
 
 		for i = 1, math.min(count, #candidates) do
 			local unit = candidates[i]
-			claimed[CA.ActorKey(unit)] = true
+			claimed[unit.ActorID] = true
 			table.insert(team, unit)
 		end
 	end
@@ -1115,25 +981,32 @@ end
 -- ---------------------------------------------------------------- production
 
 -- Does the player still own a live construction yard (default
--- `fact`)? Consolidation point for the recurring "AI keeps
--- building/producing in a wiped base" playtest bug: rebuild
--- plans gate on this in every mission, but production ticks
--- historically did not, so factories of a destroyed base kept
+-- `fact`)? Used to gate rebuild plans and production ticks so
+-- factories of a destroyed base stop producing standees after
+-- the yard falls; teams already formed keep fighting.
 -- producing standees long after the yard fell. Missions gate
 -- their HandTick/AirfieldTick equivalents with this helper;
 -- teams already formed keep fighting (their routes do not
 -- consult the yard).
+---@param player? player
+---@param kind? string
+---@return boolean
 function CA.HasConstructionYard(player, kind)
-	for _, actor in ipairs(CA.GetActorsByType(player, kind or "fact")) do
-		if CA.IsLive(actor) then return true end
+	if player == nil then return false end
+	for _, actor in ipairs(player.GetActorsByType(kind or "fact")) do
+		if CA.IsAliveAndInWorld(actor) then return true end
 	end
 	return false
 end
 
 -- Queue one unit at a factory. Returns false instead of erroring when the
 -- factory is missing/busy or the player cannot afford the unit.
+---@param factory? actor
+---@param kind string
+---@param player? player
+---@return boolean
 function CA.QueueUnit(factory, kind, player)
-	if not CA.IsLive(factory) or not factory.IsInWorld or not factory.HasProperty("Build")
+	if not CA.IsAliveAndInWorld(factory) or not factory.HasProperty("Build")
 		or not factory.HasProperty("IsProducing") or factory.IsProducing(kind) then
 		return false
 	end
@@ -1145,6 +1018,11 @@ end
 
 -- Try the entries of a shuffled unit pool. Random removal mirrors the original
 -- AI, which picks a random buildable unit instead of a fixed order.
+---@param factory? actor
+---@param pool string[]
+---@param player? player
+---@param options? table
+---@return boolean
 function CA.TryQueueFromPool(factory, pool, player, options)
 	options = options or {}
 	if factory == nil then return false end
@@ -1177,6 +1055,11 @@ end
 --
 -- options: ignoreTypes (extra actor names), fallbackSeconds (start anyway
 -- after that many seconds), isFinished
+---@param player player
+---@param count integer
+---@param onStarted? fun()
+---@param options? table
+---@return fun(): boolean
 function CA.StartProductionAfterBuildings(player, count, onStarted, options)
 	options = options or {}
 	local placed = 0
@@ -1194,7 +1077,7 @@ function CA.StartProductionAfterBuildings(player, count, onStarted, options)
 	local function start()
 		if started or finished() then return end
 		started = true
-		CA.SafeCall("production-start", function() onStarted() end)
+		onStarted()
 	end
 
 	Trigger.OnBuildingPlaced(player, function(_, building)
@@ -1216,6 +1099,10 @@ end
 -- place instead of a hand-written guard in every mission.
 --
 -- options: isFinished, onEnter(actor)
+---@param cells cpos[]
+---@param owner? player
+---@param onEnter fun(actor: actor)
+---@param options? table
 function CA.OnFirstEntry(cells, owner, onEnter, options)
 	options = options or {}
 	local finished = options.isFinished or function() return false end
@@ -1225,14 +1112,13 @@ function CA.OnFirstEntry(cells, owner, onEnter, options)
 		if done or finished() or actor == nil or actor.Owner ~= owner then return end
 		done = true
 		Trigger.RemoveFootprintTrigger(id)
-		CA.SafeCall("first-entry", function() onEnter(actor) end)
+		onEnter(actor)
 	end)
 end
 
 -- ---------------------------------------------------------------- scheduler
 
--- Deterministic production loop. Replaces the per-mission ProductionTick
--- copies in Bad Neighborhood, Deceit, Eviction Notice and Hostile Takeover.
+-- Deterministic production loop.
 --
 -- A mission supplies data (pools, caps, interval, factories, reserve) and
 -- the loop handles the mechanics that were learned the hard way:
@@ -1258,6 +1144,9 @@ end
 --   produceOrcas = true to also run one Orca per helipad
 --   onQueue      = optional function(kind, factory)
 --   isActive/isFinished
+---@param base table
+---@param context? table
+---@param options? table
 function CA.StartProduction(base, context, options)
 	options = options or {}
 	context = context or {}
@@ -1329,7 +1218,7 @@ function CA.StartProduction(base, context, options)
 		if factoryType == nil then return false end
 
 		local factory = CA.LocalBuilding(base, factoryType, radius)
-		if factory == nil or not CA.IsLive(factory) then return false end
+		if factory == nil or not CA.IsAliveAndInWorld(factory) then return false end
 
 		-- Optional category cap supplied by the mission.
 		local categoryCap = options.maxPerCategory
@@ -1356,9 +1245,7 @@ function CA.StartProduction(base, context, options)
 						end
 					end)
 					if options.onQueue ~= nil then
-						CA.SafeCall("production-on-queue", function()
-							options.onQueue(kind, factory)
-						end)
+						options.onQueue(kind, factory)
 					end
 					return true
 				end
@@ -1374,32 +1261,44 @@ function CA.StartProduction(base, context, options)
 			return
 		end
 
-		CA.SafeCall("production", function()
-			-- A structurally broken economy pauses combat production. A
-			-- missing harvester does not; that mistake froze whole missions.
-			local blocked = false
-			if options.economy ~= nil then
-				local economy = CA.ClassifyEconomy(base, options.economy)
-				blocked = economy.state == "Crisis" or economy.state == "Liquidation"
+		-- A structurally broken economy pauses combat production. A
+		-- missing harvester does not; that mistake froze whole missions.
+		local blocked = false
+		if options.economy ~= nil then
+			local economy = CA.ClassifyEconomy(base, options.economy)
+			blocked = economy.state == "Crisis" or economy.state == "Liquidation"
+		end
+
+		if not blocked then
+			local maxTotal = option(options.maxTotal)
+			local total = countProduced()
+			if maxTotal == nil or total < maxTotal then
+				if turn then
+					if not tryCategory("infantry") then tryCategory("vehicle") end
+				else
+					if not tryCategory("vehicle") then tryCategory("infantry") end
+				end
+				turn = not turn
 			end
 
-			if not blocked then
-				local maxTotal = option(options.maxTotal)
-				local total = countProduced()
-				if maxTotal == nil or total < maxTotal then
-					if turn then
-						if not tryCategory("infantry") then tryCategory("vehicle") end
-					else
-						if not tryCategory("vehicle") then tryCategory("infantry") end
-					end
-					turn = not turn
+			if options.produceHelis or options.produceOrcas then
+				local heliContext = options.heliOptions or options.orcaOptions or {}
+				if heliContext.heliKind == nil and options.produceOrcas then
+					heliContext = {
+						heliKind = "orca",
+						padKind = heliContext.padKind or "hpad",
+						reserve = heliContext.reserve or 800,
+						pads = heliContext.pads,
+						radius = heliContext.radius,
+						maxHelis = heliContext.maxHelis,
+						lossCooldown = heliContext.lossCooldown,
+						boxes = heliContext.boxes,
+						prerequisites = heliContext.prerequisites,
+					}
 				end
-
-				if options.produceOrcas then
-					CA.ProduceOrcaPerPad(base, context, options.orcaOptions)
-				end
+				CA.MaintainHelis(base, heliContext)
 			end
-		end)
+		end
 
 		if options.isFinished ~= nil and options.isFinished() then return end
 		Trigger.AfterDelay(DateTime.Seconds(interval()), tick)
@@ -1415,6 +1314,8 @@ end
 -- (Land/ReturnToBase), everything else falls back to "vehicle".
 -- Missions that need infantry/vehicle caps rely on CA.StartProduction, which
 -- derives the category from the mission's pools.
+---@param unit actor
+---@return string
 function CA.DefaultUnitCategory(unit)
 	if unit == nil then return "vehicle" end
 	if unit.HasProperty("Land") or unit.HasProperty("ReturnToBase") then
@@ -1428,6 +1329,9 @@ end
 -- keep the cap semantics identical to CA.StartProduction.
 --
 -- categoryOf: optional function(unit) -> category name
+---@param base? table
+---@param categoryOf? fun(unit: actor): string
+---@return integer, table<string, integer>
 function CA.CountProducedUnits(base, categoryOf)
 	if base == nil then return 0, { infantry = 0, vehicle = 0, aircraft = 0 } end
 	categoryOf = categoryOf or CA.DefaultUnitCategory
@@ -1450,77 +1354,24 @@ end
 
 
 
--- One Orca per helipad, matching the original AI. Nod13c, Deceit and
--- Hostile Takeover each had their own copy of this logic.
+-- Unified helicopter/aircraft upkeep and defence.
 --
--- options: reserve (cash kept free, default 800), busySeconds (default 240),
---          pads (explicit list; default: local helipads of the base)
-function CA.ProduceOrcaPerPad(base, context, options)
-	options = options or {}
-	if base == nil or base.orcaBusy ~= nil then return false end
-
-	local radius = options.radius or base.baseRadius or 24
-	local pads = options.pads
-	local padCount = 0
-	local hpad = nil
-	if pads ~= nil then
-		for _, pad in ipairs(pads) do
-			if CA.IsLive(pad) then
-				padCount = padCount + 1
-				hpad = hpad or pad
-			end
-		end
-	else
-		for _, pad in ipairs(CA.GetActorsByType(base.player, "hpad")) do
-			if CA.IsLive(pad) and CA.IsLocal(base, pad, radius) then
-				padCount = padCount + 1
-				hpad = hpad or pad
-			end
-		end
-	end
-	if padCount == 0 or hpad == nil then return false end
-	if hpad.IsProducing("orca") then return false end
-
-	local orcas = 0
-	for _, orca in ipairs(CA.GetActorsByType(base.player, "orca")) do
-		if CA.IsLive(orca) then orcas = orcas + 1 end
-	end
-	if orcas >= padCount then return false end
-	if CA.Funds(base.player) < Actor.Cost("orca") + (options.reserve or 800) then return false end
-
-	if not CA.QueueUnit(hpad, "orca", base.player) then return false end
-
-	base.orcaBusy = hpad
-	Trigger.AfterDelay(DateTime.Seconds(options.busySeconds or 240), function()
-		if base.orcaBusy == hpad then base.orcaBusy = nil end
-	end)
-	return true
-end
-
--- Helicopter upkeep + box defence (consolidated 2026-12-22
--- from the twist-of-fate/hells-fury/infiltrated copies):
--- builds helicopters at the least-loaded live pad up to
--- context.maxHelis and guards the mission's defence boxes
--- box-locally with a leash (helis defend, they never raid).
+-- Production (CA.MaintainHelis): builds aircraft of `context.heliKind`
+-- (default "heli") at the least-loaded live pad (`context.padKind`, default
+-- "hpad") up to `context.maxHelis` (default: number of live pads).
+-- Loss feedback: when a tracked aircraft dies, its home pad pauses for
+-- `context.lossCooldown` seconds (default 120), and when `context.boxes` is
+-- set, pads inside a contested box are skipped.
 --
--- Loss feedback (twist-of-fate playtest 2026-12-22): when a
--- tracked helicopter dies, its home pad pauses for
--- context.lossCooldown seconds (default 120), and pads
--- inside a currently contested box are not rebuilt into
--- at all. Without this, a pad surrounded by the player's
--- anti-air infantry burned the AI's cash on endless
--- suicide replacements.
+-- Defence (CA.HeliGuard / CA.TrackHeli / CA.StartHeliWatch):
+--   * Box-defence mode (`context.boxes ~= nil`): guards defence boxes with a
+--     leash (`leashMargin`, default 6) and returns to pad when clear.
+--   * Hunt/retreat mode (`context.boxes == nil`): CA.TrackHeli registers a
+--     low-HP retreat handler (below 25% HP -> return to pad) and CA.HeliGuard
+--     resumes IdleHunt once repaired to 90% HP while `base.defending` is true.
 --
--- context: {
---   enemy = player, heliKind = "heli", padKind = "hpad",
---   maxHelis = 3, reserve = 500, lossCooldown = 120,
---   leashMargin = 6, prerequisites = { "hpad", "fact" },
---   boxes = { { minX=, maxX=, minY=, maxY= }, ... },
--- }
--- State lives on base.heliState = {
---   units = { [key] = { actor=, pad= } },
---   cooldownUntil = { [padKey] = gameTime },
--- }.
+-- State lives on `base.heliState = { units = {}, cooldownUntil = {},
+-- handled = {}, retreating = {} }`.
 
 local function HeliDistanceSq(a, b)
 	local dx, dy = a.X - b.X, a.Y - b.Y
@@ -1544,8 +1395,17 @@ end
 
 local function HeliLivePads(base, context)
 	local pads = {}
-	for _, pad in ipairs(CA.GetActorsByType(base.player, context.padKind or "hpad")) do
-		if CA.IsLive(pad) then pads[#pads + 1] = pad end
+	if context.pads ~= nil then
+		for _, pad in ipairs(context.pads) do
+			if CA.IsAliveAndInWorld(pad) then pads[#pads + 1] = pad end
+		end
+		return pads
+	end
+	local radius = context.radius
+	for _, pad in ipairs(base.player.GetActorsByType(context.padKind or "hpad")) do
+		if CA.IsAliveAndInWorld(pad) and (radius == nil or CA.IsLocal(base, pad, radius)) then
+			pads[#pads + 1] = pad
+		end
 	end
 	return pads
 end
@@ -1564,28 +1424,41 @@ local function HeliNearestPad(pads, actor)
 	return best
 end
 
+local function HeliEnsureState(base)
+	base.heliState = base.heliState or { units = {}, cooldownUntil = {}, handled = {}, retreating = {} }
+	base.heliState.handled = base.heliState.handled or {}
+	base.heliState.retreating = base.heliState.retreating or {}
+	return base.heliState
+end
+
 local function HeliUpdateState(base, context)
-	base.heliState = base.heliState or { units = {}, cooldownUntil = {} }
-	local state = base.heliState
+	local state = HeliEnsureState(base)
 	local heliKind = context.heliKind or "heli"
 	local now = DateTime.GameTime
 	local pads = HeliLivePads(base, context)
 
 	for key, entry in pairs(state.units) do
-		if not CA.IsLive(entry.actor) then
+		if not CA.IsAliveAndInWorld(entry.actor) then
 			if entry.pad ~= nil then
-				state.cooldownUntil[CA.ActorKey(entry.pad)] =
+				state.cooldownUntil[entry.pad.ActorID] =
 					now + DateTime.Seconds(context.lossCooldown or 120)
 			end
 			state.units[key] = nil
-		elseif entry.pad == nil or not CA.IsLive(entry.pad) then
+		elseif entry.pad == nil or not CA.IsAliveAndInWorld(entry.pad) then
 			entry.pad = HeliNearestPad(pads, entry.actor)
 		end
 	end
 
-	for _, heli in ipairs(CA.GetActorsByType(base.player, heliKind)) do
-		if CA.IsLive(heli) then
-			local key = CA.ActorKey(heli)
+	for key, actor in pairs(state.handled) do
+		if not CA.IsAliveAndInWorld(actor) then state.handled[key] = nil end
+	end
+	for key, actor in pairs(state.retreating) do
+		if not CA.IsAliveAndInWorld(actor) then state.retreating[key] = nil end
+	end
+
+	for _, heli in ipairs(base.player.GetActorsByType(heliKind)) do
+		if CA.IsAliveAndInWorld(heli) then
+			local key = heli.ActorID
 			if state.units[key] == nil then
 				state.units[key] = { actor = heli, pad = HeliNearestPad(pads, heli) }
 			end
@@ -1598,7 +1471,7 @@ local function HeliContestedBoxes(context)
 	local contested = {}
 	if context.enemy == nil or context.boxes == nil then return contested end
 	for _, enemy in ipairs(context.enemy.GetActors()) do
-		if CA.IsLive(enemy) and HeliCountsAsEnemy(enemy) and enemy.HasProperty("Location") then
+		if CA.IsAliveAndInWorld(enemy) and HeliCountsAsEnemy(enemy) and enemy.HasProperty("Location") then
 			local index = HeliBoxIndexAt(context.boxes, enemy.Location)
 			if index ~= nil then contested[index] = true end
 		end
@@ -1606,17 +1479,20 @@ local function HeliContestedBoxes(context)
 	return contested
 end
 
+---@param base? table
+---@param context? table
+---@return boolean
 function CA.MaintainHelis(base, context)
 	if base == nil or base.player == nil or context == nil then return false end
 	local state = HeliUpdateState(base, context)
 	local heliKind = context.heliKind or "heli"
+	local pads = HeliLivePads(base, context)
+	if #pads == 0 then return false end
 
 	local liveCount = 0
 	for _ in pairs(state.units) do liveCount = liveCount + 1 end
-	if liveCount >= (context.maxHelis or 3) then return false end
-
-	local pads = HeliLivePads(base, context)
-	if #pads == 0 then return false end
+	local maxHelis = context.maxHelis or #pads
+	if liveCount >= maxHelis then return false end
 
 	if context.prerequisites ~= nil and base.player.HasPrerequisites ~= nil
 		and not base.player.HasPrerequisites(context.prerequisites) then
@@ -1638,13 +1514,13 @@ function CA.MaintainHelis(base, context)
 
 	local best, bestLoad = nil, nil
 	for _, pad in ipairs(pads) do
-		local cooldownUntil = state.cooldownUntil[CA.ActorKey(pad)]
+		local cooldownUntil = state.cooldownUntil[pad.ActorID]
 		if cooldownUntil ~= nil and cooldownUntil > now then
 			-- pad is resting after a loss
 		elseif pad.HasProperty("IsProducing") and pad.IsProducing(heliKind) then
 			-- already building one
-		elseif pad.HasProperty("Location")
-			and contested[HeliBoxIndexAt(context.boxes or {}, pad.Location)] then
+		elseif context.boxes ~= nil and pad.HasProperty("Location")
+			and contested[HeliBoxIndexAt(context.boxes, pad.Location)] then
 			-- pad's box is contested: do not feed the kill zone
 		else
 			local load = loads[pad] or 0
@@ -1654,17 +1530,68 @@ function CA.MaintainHelis(base, context)
 		end
 	end
 	if best == nil then return false end
-	-- Direct pad.Build like the mission copies did (CA.QueueUnit
-	-- gates on HasProperty("Build"/"IsProducing"), which the
-	-- harness stub does not provide for helipads).
 	best.Build({ heliKind })
 	return true
 end
 
+---@param base? table
+---@param heli? actor
+---@param context? table
+---@param attack? boolean
+function CA.TrackHeli(base, heli, context, attack)
+	if base == nil or not CA.IsAliveAndInWorld(heli) then return end
+	context = context or {}
+	local state = HeliEnsureState(base)
+	local key = heli.ActorID
+	if state.handled[key] == nil then
+		state.handled[key] = heli
+		Trigger.OnDamaged(heli, function(actor)
+			if not CA.IsAliveAndInWorld(actor) then return end
+			if not actor.Health or not actor.MaxHealth or actor.Health * 4 > actor.MaxHealth then return end
+			if state.retreating[actor.ActorID] then return end
+			if #HeliLivePads(base, context) == 0 then return end
+			state.retreating[actor.ActorID] = actor
+			if actor.HasProperty("Stop") then actor.Stop() end
+			if actor.HasProperty("ReturnToBase") then actor.ReturnToBase() end
+		end)
+	end
+
+	if heli.HasProperty("Stance") then
+		heli.Stance = attack and "AttackAnything" or "Defend"
+	end
+	if base.defending and heli.HasProperty("Stance") then
+		heli.Stance = "AttackAnything"
+		IdleHunt(heli)
+	end
+end
+
+---@param base? table
+---@param context? table
 function CA.HeliGuard(base, context)
 	if base == nil or base.player == nil or context == nil then return end
 	local state = HeliUpdateState(base, context)
-	local boxes = context.boxes or {}
+	local pads = HeliLivePads(base, context)
+
+	-- Hunt/retreat mode when no defence boxes are configured.
+	if context.boxes == nil then
+		local hasPad = #pads > 0
+		for key, entry in pairs(state.units) do
+			local heli = entry.actor
+			if state.retreating[key] then
+				if not hasPad or (heli.Health and heli.MaxHealth and heli.Health * 10 >= heli.MaxHealth * 9) then
+					state.retreating[key] = nil
+					if base.defending and heli.HasProperty("Stance") then
+						heli.Stance = "AttackAnything"
+						IdleHunt(heli)
+					end
+				end
+			end
+		end
+		return
+	end
+
+	-- Box-defence mode with leash.
+	local boxes = context.boxes
 	local contested = HeliContestedBoxes(context)
 	local released = next(contested) ~= nil
 	local margin = context.leashMargin or 6
@@ -1681,121 +1608,58 @@ function CA.HeliGuard(base, context)
 
 	for _, entry in pairs(state.units) do
 		local heli = entry.actor
-		CA.SafeCall("heli-guard", function()
-			local pad = entry.pad
-			if pad == nil or not CA.IsLive(pad) then
-				pad = HeliNearestPad(HeliLivePads(base, context), heli)
-			end
-			if released then
-				if heli.HasProperty("Stance") then heli.Stance = "AttackAnything" end
-				local target, bestDistance = nil, nil
-				if heli.HasProperty("Location") then
-					for _, enemy in ipairs(context.enemy.GetActors()) do
-						if CA.IsLive(enemy) and HeliCountsAsEnemy(enemy)
-							and enemy.HasProperty("Location")
-							and HeliBoxIndexAt(boxes, enemy.Location) ~= nil then
-							local distance = HeliDistanceSq(heli.Location, enemy.Location)
-							if bestDistance == nil or distance < bestDistance then
-								target, bestDistance = enemy, distance
-							end
+		local pad = entry.pad
+		if pad == nil or not CA.IsAliveAndInWorld(pad) then
+			pad = HeliNearestPad(pads, heli)
+		end
+		if released then
+			if heli.HasProperty("Stance") then heli.Stance = "AttackAnything" end
+			local target, bestDistance = nil, nil
+			if heli.HasProperty("Location") then
+				for _, enemy in ipairs(context.enemy.GetActors()) do
+					if CA.IsAliveAndInWorld(enemy) and HeliCountsAsEnemy(enemy)
+						and enemy.HasProperty("Location")
+						and HeliBoxIndexAt(boxes, enemy.Location) ~= nil then
+						local distance = HeliDistanceSq(heli.Location, enemy.Location)
+						if bestDistance == nil or distance < bestDistance then
+							target, bestDistance = enemy, distance
 						end
 					end
 				end
-				if target ~= nil and heli.AttackMove ~= nil
-					and heli.HasProperty("Location") and inExpandedBox(heli.Location) then
-					heli.AttackMove(target.Location, 2)
-				elseif pad ~= nil and heli.ReturnToBase ~= nil then
-					heli.ReturnToBase(pad)
-				end
-			else
-				if heli.HasProperty("Stop") then heli.Stop() end
-				if pad ~= nil and heli.ReturnToBase ~= nil then heli.ReturnToBase(pad) end
 			end
-		end)
+			if target ~= nil and heli.HasProperty("AttackMove")
+				and heli.HasProperty("Location") and inExpandedBox(heli.Location) then
+				heli.AttackMove(target.Location, 2)
+			elseif pad ~= nil and heli.HasProperty("ReturnToBase") then
+				heli.ReturnToBase(pad)
+			end
+		else
+			if heli.HasProperty("Stop") then heli.Stop() end
+			if pad ~= nil and heli.HasProperty("ReturnToBase") then heli.ReturnToBase(pad) end
+		end
 	end
 end
 
-local orcaHandled = {}
-local retreatingOrcas = {}
-
-function CA.GuardOrca(base, orca, context, attack)
-	if base == nil or not CA.IsLive(orca) or orca.Type ~= "orca" then return end
-	local key = CA.ActorKey(orca)
-	if orcaHandled[key] == nil then
-		-- Store the actor, not just a flag, so dead Orcas can be pruned.
-		orcaHandled[key] = orca
-		Trigger.OnDamaged(orca, function(actor, attacker, damage)
-			CA.OrcaDamaged(base, actor, attacker, damage, context)
-		end)
-	end
-
-	if orca.HasProperty("Stance") then
-		orca.Stance = attack and "AttackAnything" or "Defend"
-	end
-	if base.defending and orca.HasProperty("Stance") then
-		orca.Stance = "AttackAnything"
-		IdleHunt(orca)
-	end
-end
-
-function CA.OrcaDamaged(base, orca, attacker, damage, context)
-	if base == nil or not CA.IsLive(orca) or orca.Type ~= "orca" then return end
-	if not orca.Health or not orca.MaxHealth or orca.Health * 4 > orca.MaxHealth then return end
-	local key = CA.ActorKey(orca)
-	if retreatingOrcas[key] then return end
-	if #CA.GetLocalActors(base, "hpad", base.baseRadius) == 0 then return end
-
-	retreatingOrcas[key] = orca
-	if orca.HasProperty("Stop") then orca.Stop() end
-	if orca.HasProperty("ReturnToBase") then orca.ReturnToBase() end
-end
-
-function CA.OrcaWatch(bases, context, interval)
+---@param bases table[]
+---@param context? table
+---@param interval? number
+function CA.StartHeliWatch(bases, context, interval)
 	interval = interval or 5
-
-	local function tick()
-		-- Drop bookkeeping for destroyed Orcas so the tables do not grow for
-		-- the whole mission.
-		for key, orca in pairs(orcaHandled) do
-			if not CA.IsLive(orca) then orcaHandled[key] = nil end
-		end
-		for key, orca in pairs(retreatingOrcas) do
-			if not CA.IsLive(orca) then retreatingOrcas[key] = nil end
-		end
-
-		for _, base in ipairs(bases) do
-			local pad = CA.LocalBuilding(base, "hpad", base.baseRadius)
-			for _, orca in ipairs(CA.GetActorsByType(base.player, "orca")) do
-				if CA.IsLive(orca) and orca.IsInWorld then
-					local key = CA.ActorKey(orca)
-					if retreatingOrcas[key] then
-						if pad == nil or (orca.Health and orca.MaxHealth and orca.Health * 10 >= orca.MaxHealth * 9) then
-							retreatingOrcas[key] = nil
-							if base.defending and orca.HasProperty("Stance") then
-								orca.Stance = "AttackAnything"
-								IdleHunt(orca)
-							end
-						end
-					end
-				end
-			end
-		end
-		return true
-	end
-
-	CA.RepeatingSafeTick("orca-watch", interval, tick, context and context.isActive, context and context.isFinished)()
-end
-
-function CA.StartOrcaWatch(bases, context, interval)
 	Trigger.AfterDelay(DateTime.Seconds(1), function()
-		CA.SafeCall("orca-watch-start", function()
-			CA.OrcaWatch(bases, context, interval)
-		end)
+		CA.RepeatingTick(interval, function()
+			for _, base in ipairs(bases) do
+				CA.HeliGuard(base, context or {})
+			end
+			return true
+		end, context and context.isActive, context and context.isFinished)()
 	end)
 end
 
 -- ---------------------------------------------------------------- all-out
 
+---@param base? table
+---@param target? actor
+---@param context? table
 function CA.AllOutAttack(base, target, context)
 	if base == nil then return end
 	base.allOut = true
@@ -1807,18 +1671,22 @@ function CA.AllOutAttack(base, target, context)
 		CA.SendTeam(team, base.player, {}, true, true, context)
 	end
 
-	for _, orca in ipairs(CA.GetActorsByType(base.player, "orca")) do
-		if CA.IsLive(orca) and orca.IsInWorld then
-			CA.GuardOrca(base, orca, context, true)
-			if target ~= nil and orca.HasProperty("AttackMove")
-				and CA.SameLand(orca.Location, target.Location) then
-				orca.AttackMove(target.Location, 2)
+	local heliKind = (context and context.heliKind) or "orca"
+	for _, heli in ipairs(base.player.GetActorsByType(heliKind)) do
+		if CA.IsAliveAndInWorld(heli) then
+			CA.TrackHeli(base, heli, context, true)
+			if target ~= nil and heli.HasProperty("AttackMove")
+				and CA.SameLand(heli.Location, target.Location) then
+				heli.AttackMove(target.Location, 2)
 			end
-			IdleHunt(orca)
+			IdleHunt(heli)
 		end
 	end
 end
 
+---@param base? table
+---@param target? actor
+---@param context? table
 function CA.StartBaseDefense(base, target, context)
 	if base == nil or base.allOut then return end
 	context = context or {}
@@ -1850,12 +1718,14 @@ function CA.StartBaseDefense(base, target, context)
 	end)
 end
 
--- Last-harvester response (consolidated 2026-12-22): when
--- refineries stand but no harvester lives, throw the base
--- defence at the nearest enemy ground attacker and repeat
+-- Last-harvester response: when refineries stand but no
+-- harvester lives, throw the base defence at the nearest enemy ground attacker and repeat
 -- while the economy stays harvester-less (StartBaseDefense
 -- re-entry is guarded by base.allOut). Missions call this
 -- from their economy tick. Returns true when it fired.
+---@param base? table
+---@param context? table
+---@return boolean
 function CA.CheckLastHarvesterAllOut(base, context)
 	if base == nil or base.player == nil or base.allOut then return false end
 	context = context or {}
@@ -1863,18 +1733,18 @@ function CA.CheckLastHarvesterAllOut(base, context)
 	local harvesterKind = context.harvesterKind or base.harvesterKind or "harv"
 
 	local refineries = {}
-	for _, actor in ipairs(CA.GetActorsByType(base.player, refineryKind)) do
-		if CA.IsLive(actor) then refineries[#refineries + 1] = actor end
+	for _, actor in ipairs(base.player.GetActorsByType(refineryKind)) do
+		if CA.IsAliveAndInWorld(actor) then refineries[#refineries + 1] = actor end
 	end
 	if #refineries == 0 then return false end
-	for _, actor in ipairs(CA.GetActorsByType(base.player, harvesterKind)) do
-		if CA.IsLive(actor) then return false end
+	for _, actor in ipairs(base.player.GetActorsByType(harvesterKind)) do
+		if CA.IsAliveAndInWorld(actor) then return false end
 	end
 	if context.enemy == nil then return false end
 
 	local target, bestDistance = nil, nil
 	for _, unit in ipairs(context.enemy.GetGroundAttackers()) do
-		if CA.IsLive(unit) and unit.HasProperty("Location") then
+		if CA.IsAliveAndInWorld(unit) and unit.HasProperty("Location") then
 			for _, refinery in ipairs(refineries) do
 				if refinery.HasProperty("Location") then
 					local dx = unit.Location.X - refinery.Location.X
@@ -1900,18 +1770,25 @@ end
 -- shooting back. This helper sends the damaged unit at its attacker once.
 --
 -- Enable per context with `selfDefend = true`; it runs from the damage hook.
+---@param unit? actor
+---@param attacker? actor
+---@param context? table
 function CA.SelfDefend(unit, attacker, context)
 	if context ~= nil and context.isActive ~= nil and not context.isActive() then return end
-	if not CA.IsLive(unit) or not CA.IsLive(attacker) then return end
+	if not CA.IsAliveAndInWorld(unit) or not CA.IsAliveAndInWorld(attacker) then return end
 	if not unit.HasProperty("Location") or not unit.HasProperty("AttackMove") then return end
 	if not attacker.HasProperty("Location") then return end
-	if not CA.SameLand(unit.Location, attacker.Location) then return end
+	if not canReach(unit, attacker.Location) then return end
 	if unit.HasProperty("Stop") then unit.Stop() end
 	unit.AttackMove(attacker.Location, 2)
 end
 
 -- Convenience context for a unit pool that only needs "shoot back":
 -- CA.UnitContext(base, enemy) plus optional overrides.
+---@param base? table
+---@param enemy? player
+---@param overrides? table
+---@return table
 function CA.UnitContext(base, enemy, overrides)
 	local context = {
 		enemy = enemy,
@@ -1934,9 +1811,11 @@ end
 -- Register a mobile unit for damage response and self-defence. Buildings use
 -- CA.RegisterDamageHandler; units need the same handler, and without this a
 -- produced or scripted unit never reacts at all.
+---@param unit? actor
+---@param context? table
 function CA.RegisterUnit(unit, context)
 	if unit == nil or context == nil then return end
-	if not unit.HasProperty("Move") or unit.Type == "harv" or unit.Type == "mcv" then return end
+	if not unit.HasProperty("Move") or not isCombatType(unit) then return end
 	CA.RegisterDamageHandler(unit, context)
 end
 
@@ -1944,22 +1823,25 @@ end
 
 -- Engineers are consumed by a capture, so a group of engineers must spread
 -- across different buildings. Sending them all to the nearest target leaves
--- the first capture to one engineer and the rest standing with a dead order
--- (this happened in Deceit and Hostile Takeover).
+-- the first capture to one engineer and the rest standing with a dead order.
 --
 -- targets: iterable any (towns, Nod.GetActors()) or an explicit list
+---@param unit? actor
+---@param enemy? player
+---@param context? table
+---@return actor[]
 function CA.CaptureBuildingsFor(unit, enemy, context)
 	local candidates = {}
 	for _, actor in ipairs(enemy.GetActors()) do
 		-- Only buildings this unit can actually capture: sabotage-only
 		-- or otherwise uncapturable buildings must not be assigned,
 		-- otherwise engineers re-order Capture on a target the engine
-		-- refuses forever and never retarget (consolidation from the
-		-- Hell's Fury playtest: mixed capturable/sabotage-only bases).
-		local capturable = unit == nil or unit.CanCapture == nil or unit.CanCapture(actor)
-		if capturable and CA.IsLive(actor) and actor.HasProperty("Location")
+		-- refuses forever and never retarget in bases with mixed
+		-- capturable and sabotage-only structures.
+		if CA.IsAliveAndInWorld(actor) and actor.HasProperty("Location")
 			and actor.HasProperty("StartBuildingRepairs")
-			and CA.TargetOnLand(unit.Location, actor) then
+			and canReach(unit, actor.Location)
+			and (not unit.HasProperty("CanCapture") or unit.CanCapture(actor)) then
 			table.insert(candidates, actor)
 		end
 	end
@@ -1978,6 +1860,9 @@ end
 -- each other's reservations.
 --
 -- options: claims, context, retrySeconds, onNoTarget
+---@param units actor[]
+---@param enemy? player
+---@param options? table
 function CA.CaptureWithEngineers(units, enemy, options)
 	options = options or {}
 	local claims = options.claims or {}
@@ -1985,7 +1870,7 @@ function CA.CaptureWithEngineers(units, enemy, options)
 
 	local function pick(unit)
 		for _, actor in ipairs(CA.CaptureBuildingsFor(unit, enemy, context)) do
-			local claim = claims[CA.ActorKey(actor)]
+			local claim = claims[actor.ActorID]
 			if claim == nil or not CA.IsAlive(claim) then
 				return actor
 			end
@@ -2003,14 +1888,14 @@ function CA.CaptureWithEngineers(units, enemy, options)
 			return
 		end
 
-		local key = CA.ActorKey(target)
+		local key = target.ActorID
 		claims[key] = unit
 		unit.Capture(target)
 
 		Trigger.AfterDelay(DateTime.Seconds(options.retrySeconds or 10), function()
 			if claims[key] == unit then claims[key] = nil end
 			if not CA.IsAlive(unit) or not unit.IsIdle then return end
-			if CA.IsLive(target) and target.Owner == enemy then
+			if CA.IsAliveAndInWorld(target) and target.Owner == enemy then
 				claims[key] = unit
 				unit.Capture(target)
 				return
@@ -2031,10 +1916,15 @@ end
 --
 -- options: alarmSeconds (default 45), releaseOrcas (default true),
 --          isFinished
+---@param base? table
+---@param attacker? actor
+---@param context? table
+---@param options? table
+---@return boolean
 function CA.DefendAgainstAttacker(base, attacker, context, options)
 	options = options or {}
 	if base == nil or base.allOut then return false end
-	if not CA.IsLive(attacker) or not attacker.HasProperty("Location") then return false end
+	if not CA.IsAliveAndInWorld(attacker) or not attacker.HasProperty("Location") then return false end
 
 	base.allOut = true
 	base.underAttackUntil = DateTime.GameTime + DateTime.Seconds(options.alarmSeconds or 45)
@@ -2044,12 +1934,12 @@ function CA.DefendAgainstAttacker(base, attacker, context, options)
 	base.produced = {}
 
 	if #team > 0 then
-		CA.SendTeam(team, base.player, { { Location = attacker.Location } }, true, false, context)
+		CA.SendTeam(team, base.player, { attacker.Location }, true, false, context)
 	end
 
 	if options.releaseOrcas ~= false then
-		for _, orca in ipairs(CA.GetActorsByType(base.player, "orca")) do
-			if CA.IsLive(orca) and orca.HasProperty("Stance") then
+		for _, orca in ipairs(base.player.GetActorsByType("orca")) do
+			if CA.IsAliveAndInWorld(orca) and orca.HasProperty("Stance") then
 				orca.Stance = "AttackAnything"
 				IdleHunt(orca)
 			end
@@ -2070,31 +1960,34 @@ end
 -- Register the standard damage response for placed, produced or rebuilt
 -- actors. Missions can hook scenario-specific alerting through context.onDamage
 -- while the shared helper performs repairs and local defence.
+---@param actor? actor
+---@param context? table
 function CA.RegisterDamageHandler(actor, context)
 	-- Location-less actors (the hidden per-player actor in
 	-- GetActors() lists) must not carry a damage handler:
 	-- box tests in mission onDamage hooks would throw on
-	-- .Location access in the real engine (twist-of-fate
-	-- playtest 2026-12-22).
+	-- .Location access in the engine.
 	if actor == nil or context == nil or not actor.HasProperty("Location") then return end
 	Trigger.OnDamaged(actor, function(self, attacker, damage)
 		-- A captured building keeps its old handler; do not alert the former
 		-- owner after ownership changed.
 		if not CA.IsOwnedBy(self, context.players) then return end
 		if context.onDamage ~= nil then
-			CA.SafeCall("damage-hook", function()
-				context.onDamage(self, attacker, damage)
-			end)
+			context.onDamage(self, attacker, damage)
 		end
 		CA.DefendAgainst(self, attacker, damage, context)
 	end)
 end
 
+---@param actor? actor
+---@param attacker? actor
+---@param damage? integer
+---@param context? table
 function CA.DefendAgainst(actor, attacker, damage, context)
 	if context == nil or (context.isActive and not context.isActive()) then return end
-	if not CA.IsLive(actor) or not actor.HasProperty("Location") or damage == nil or damage <= 0 then return end
+	if not CA.IsAliveAndInWorld(actor) or not actor.HasProperty("Location") or damage == nil or damage <= 0 then return end
 	if not CA.IsOwnedBy(actor, context.players) then return end
-	if not CA.IsLive(attacker) or attacker.Owner ~= context.enemy or not attacker.HasProperty("Location") then return end
+	if not CA.IsAliveAndInWorld(attacker) or attacker.Owner ~= context.enemy or not attacker.HasProperty("Location") then return end
 	if context.exclude ~= nil and context.exclude(actor) then return end
 
 	local building = actor.HasProperty("StartBuildingRepairs")
@@ -2110,8 +2003,8 @@ function CA.DefendAgainst(actor, attacker, damage, context)
 	end
 
 	if building and context.releaseOrcas and context.base ~= nil then
-		for _, orca in ipairs(CA.GetActorsByType(context.base.player, "orca")) do
-			if CA.IsLive(orca) and orca.IsInWorld and orca.HasProperty("Stance") then
+		for _, orca in ipairs(context.base.player.GetActorsByType("orca")) do
+			if CA.IsAliveAndInWorld(orca) and orca.HasProperty("Stance") then
 				orca.Stance = "AttackAnything"
 				IdleHunt(orca)
 			end
@@ -2143,12 +2036,12 @@ function CA.DefendAgainst(actor, attacker, damage, context)
 
 	for _, player in ipairs(context.players or {}) do
 		for _, unit in ipairs(player.GetGroundAttackers()) do
-			if CA.IsLive(unit) and unit.IsInWorld and unit ~= actor
+			if CA.IsAliveAndInWorld(unit) and unit ~= actor
 				and unit.HasProperty("AttackMove") and unit.HasProperty("Location") and unit.Owner == player
-				and unit.Type ~= "harv" and unit.Type ~= "mcv"
+				and isCombatType(unit)
 				and (context.exclude == nil or not context.exclude(unit))
 				and (not context.keepAttackers or not unit.HasProperty("Stance") or unit.Stance ~= "AttackAnything")
-				and CA.SameLand(unit.Location, attacker.Location) then
+				and canReach(unit, attacker.Location) then
 				local dx = unit.Location.X - actor.Location.X
 				local dy = unit.Location.Y - actor.Location.Y
 				if dx * dx + dy * dy <= radius * radius then
@@ -2163,6 +2056,8 @@ end
 -- Idle defenders proactively engage nearby enemies instead of waiting for
 -- the first hit. Only units on Defend are considered, so units already on
 -- the attack are not pulled back.
+---@param context? table
+---@param interval? number
 function CA.IdleDefense(context, interval)
 	if context == nil or context.enemy == nil then return end
 	-- Same mission opt-out as DefendAgainst: keep pickets on post instead of
@@ -2173,13 +2068,13 @@ function CA.IdleDefense(context, interval)
 	local function tick()
 		for _, player in ipairs(context.players or {}) do
 			for _, unit in ipairs(player.GetGroundAttackers()) do
-				if CA.IsLive(unit) and unit.IsInWorld and unit.IsIdle
+				if CA.IsAliveAndInWorld(unit) and unit.IsIdle
 					and unit.HasProperty("AttackMove") and unit.HasProperty("Location") and unit.HasProperty("Stance")
 					and unit.Stance == "Defend"
-					and unit.Type ~= "harv" and unit.Type ~= "mcv"
+					and isCombatType(unit)
 					and (context.exclude == nil or not context.exclude(unit)) then
 					local target = CA.ClosestEnemy(unit, context.enemy, 16, false, context)
-					if target ~= nil and CA.SameLand(unit.Location, target.Location) then
+					if target ~= nil and canReach(unit, target.Location) then
 						if unit.HasProperty("Stop") then unit.Stop() end
 						unit.AttackMove(target.Location, 2)
 					end
@@ -2189,20 +2084,22 @@ function CA.IdleDefense(context, interval)
 		return true
 	end
 
-	CA.RepeatingSafeTick("idle-defense", interval, tick, context.isActive, context.isFinished)()
+	CA.RepeatingTick(interval, tick, context.isActive, context.isFinished)()
 end
 
+---@param context? table
+---@param interval? number
 function CA.StartIdleDefense(context, interval)
 	Trigger.AfterDelay(DateTime.Seconds(1), function()
-		CA.SafeCall("idle-defense-start", function()
-			CA.IdleDefense(context, interval)
-		end)
+		CA.IdleDefense(context, interval)
 	end)
 end
 
 -- Bring idle home-guard units back once they wandered outside the base radius
 -- (for example after chasing an attacker). Only units still tracked in
 -- reserve are recalled, so an assault group is never pulled back.
+---@param base? table
+---@param radius? number
 function CA.RecallReserve(base, radius)
 	if base == nil or base.player == nil then return end
 	local yard = yardCell(base)
@@ -2211,7 +2108,7 @@ function CA.RecallReserve(base, radius)
 	CA.PruneReserve(base)
 	radius = radius or base.baseRadius or 32
 	for _, unit in ipairs(base.reserve) do
-		if CA.IsLive(unit) and unit.HasProperty("Move") and unit.HasProperty("Location")
+		if CA.IsAliveAndInWorld(unit) and unit.HasProperty("Move") and unit.HasProperty("Location")
 			and unit.IsIdle then
 			local dx, dy = unit.Location.X - yard.X, unit.Location.Y - yard.Y
 			if dx * dx + dy * dy > radius * radius then
@@ -2223,6 +2120,8 @@ end
 
 -- ---------------------------------------------------------------- economy
 
+---@param base? table
+---@param config? table
 function CA.InitEconomy(base, config)
 	config = config or {}
 	base.harvesters = {}
@@ -2235,11 +2134,13 @@ function CA.InitEconomy(base, config)
 	base.incomeSuspect = false
 end
 
+---@param base? table
+---@param harv? actor
 function CA.TrackHarvester(base, harv)
-	if base == nil or not CA.IsLive(harv) or harv.Owner ~= base.player then return end
+	if base == nil or not CA.IsAliveAndInWorld(harv) or harv.Owner ~= base.player then return end
 	if base.harvesterKind ~= nil and harv.Type ~= base.harvesterKind then return end
 	base.harvesters = base.harvesters or {}
-	local key = CA.ActorKey(harv)
+	local key = harv.ActorID
 	if base.harvesters[key] ~= nil then return end
 	base.harvesters[key] = harv
 	Trigger.OnKilled(harv, function()
@@ -2247,19 +2148,22 @@ function CA.TrackHarvester(base, harv)
 	end)
 end
 
+---@param base? table
 function CA.AdoptFreeHarvesters(base)
 	if base == nil or base.player == nil then return end
 	base.harvesters = base.harvesters or {}
-	for _, harv in ipairs(CA.GetActorsByType(base.player, base.harvesterKind or "harv")) do
-		if CA.IsLive(harv) then CA.TrackHarvester(base, harv) end
+	for _, harv in ipairs(base.player.GetActorsByType(base.harvesterKind or "harv")) do
+		if CA.IsAliveAndInWorld(harv) then CA.TrackHarvester(base, harv) end
 	end
 end
 
+---@param base? table
+---@return integer
 function CA.LiveHarvesterCount(base)
 	local count = 0
 	if base == nil or base.harvesters == nil then return 0 end
 	for key, harv in pairs(base.harvesters) do
-		if CA.IsLive(harv) and harv.Owner == base.player then
+		if CA.IsAliveAndInWorld(harv) and harv.Owner == base.player then
 			count = count + 1
 		else
 			base.harvesters[key] = nil
@@ -2272,8 +2176,11 @@ end
 -- then search. FindResources() itself takes no destination in the engine, so
 -- the Move is needed to bias the search; a blocked path falls back to the
 -- normal free search.
+---@param harv? actor
+---@param base? table
+---@param config? table
 function CA.StartHarvester(harv, base, config)
-	if harv == nil or not CA.IsLive(harv) then return end
+	if harv == nil or not CA.IsAliveAndInWorld(harv) then return end
 	local destination = config ~= nil and config.harvesterDestination or nil
 	if destination == nil and base ~= nil then
 		destination = base.harvesterDestination
@@ -2286,13 +2193,15 @@ function CA.StartHarvester(harv, base, config)
 	end
 end
 
+---@param base? table
+---@param config? table
 function CA.RestartIdleHarvesters(base, config)
 	if base == nil or base.harvesters == nil then return end
 	for key, harv in pairs(base.harvesters) do
-		if CA.IsLive(harv) and harv.Owner == base.player
+		if CA.IsAliveAndInWorld(harv) and harv.Owner == base.player
 			and harv.IsIdle and harv.HasProperty("FindResources") then
 			CA.StartHarvester(harv, base, config)
-		elseif not CA.IsLive(harv) then
+		elseif not CA.IsAliveAndInWorld(harv) then
 			base.harvesters[key] = nil
 		end
 	end
@@ -2303,10 +2212,12 @@ end
 -- keeps the dead refinery as LastReservedHost and the queued FindAndDeliver-
 -- Resources/MoveToDock activity is not idle). Stop() and re-issue the search
 -- for every tracked collector after a total refinery loss.
+---@param base? table
+---@param config? table
 function CA.RestartHarvesters(base, config)
 	if base == nil or base.harvesters == nil then return end
 	for key, harv in pairs(base.harvesters) do
-		if CA.IsLive(harv) and harv.Owner == base.player then
+		if CA.IsAliveAndInWorld(harv) and harv.Owner == base.player then
 			if harv.HasProperty("Stop") then harv.Stop() end
 			CA.StartHarvester(harv, base, config)
 		else
@@ -2318,11 +2229,14 @@ end
 -- Shared maintenance pass for the income chain: adopt free harvesters from
 -- rebuilt refineries, refresh claims, restart idle collectors and run the
 -- watchdog. Returns false when there is no refinery to support harvesters.
+---@param base? table
+---@param config? table
+---@return boolean
 function CA.MaintainHarvesters(base, config)
 	if base == nil or base.player == nil then return false end
 	config = config or {}
 	local refineryKind = config.refineryKind or base.refineryKind or "proc"
-	local refineryCount = #CA.GetActorsByType(base.player, refineryKind)
+	local refineryCount = #base.player.GetActorsByType(refineryKind)
 	local rebuiltFromZero = base.lastRefineryCount == 0 and refineryCount > 0
 	base.lastRefineryCount = refineryCount
 	if refineryCount == 0 then
@@ -2342,6 +2256,9 @@ end
 -- Build one replacement harvester when the local refineries are understaffed.
 -- config.canBuild(kind) lets the mission apply its tech prerequisites, and
 -- config.harvesterCost/reserve keep the spend in line with the mission.
+---@param base? table
+---@param config? table
+---@return boolean
 function CA.ReplaceHarvester(base, config)
 	if base == nil or base.player == nil then return false end
 	config = config or {}
@@ -2364,6 +2281,9 @@ end
 -- Assign each tracked harvester to the nearest local refinery that still has
 -- capacity. The claim tables are bookkeeping only; harvesters keep their
 -- engine resource-finding behaviour.
+---@param base? table
+---@param config? table
+---@return actor[]
 function CA.RefreshHarvesterClaims(base, config)
 	config = config or {}
 	if base == nil or base.player == nil then return {} end
@@ -2374,17 +2294,17 @@ function CA.RefreshHarvesterClaims(base, config)
 	base.refineryClaims = {}
 	base.harvesterClaims = {}
 	local refineries = {}
-	for _, proc in ipairs(CA.GetActorsByType(base.player, refineryKind)) do
-		if CA.IsLive(proc) and CA.IsLocal(base, proc, base.baseRadius) then
+	for _, proc in ipairs(base.player.GetActorsByType(refineryKind)) do
+		if CA.IsAliveAndInWorld(proc) and CA.IsLocal(base, proc, base.baseRadius) then
 			local entry = { actor = proc, harvesters = {} }
-			base.refineryClaims[CA.ActorKey(proc)] = entry
+			base.refineryClaims[proc.ActorID] = entry
 			table.insert(refineries, entry)
 		end
 	end
 
 	base.harvesters = base.harvesters or {}
 	for key, harv in pairs(base.harvesters) do
-		if CA.IsLive(harv) and harv.Owner == base.player and harv.Type == harvesterKind then
+		if CA.IsAliveAndInWorld(harv) and harv.Owner == base.player and harv.Type == harvesterKind then
 			local best, bestDistance
 			for _, entry in ipairs(refineries) do
 				if #entry.harvesters < perRefinery then
@@ -2410,7 +2330,7 @@ function CA.RefreshHarvesterClaims(base, config)
 			end
 			if best ~= nil then
 				table.insert(best.harvesters, harv)
-				base.harvesterClaims[key] = CA.ActorKey(best.actor)
+				base.harvesterClaims[key] = best.actor.ActorID
 			end
 		else
 			base.harvesters[key] = nil
@@ -2421,6 +2341,9 @@ end
 
 -- Number of additional harvesters needed to staff the local refineries at
 -- harvestersPerRefinery each. Returns 0 when no local refinery exists.
+---@param base? table
+---@param config? table
+---@return integer
 function CA.NeededHarvesters(base, config)
 	config = config or {}
 	local refineries = CA.RefreshHarvesterClaims(base, config)
@@ -2432,6 +2355,9 @@ end
 -- and funded; Strained means income exists but is damaged or underfunded;
 -- Crisis means the income chain is structurally broken; Liquidation is a
 -- crisis without enough cash to rebuild the chain.
+---@param base? table
+---@param config? table
+---@return table
 function CA.ClassifyEconomy(base, config)
 	config = config or {}
 	if base == nil or base.player == nil then
@@ -2475,6 +2401,9 @@ end
 -- Detect an economy that is not producing income despite live harvesters and
 -- refineries. The watchdog only re-tasks idle harvesters; it does not sell or
 -- rebuild anything, so it is safe to use as a low-frequency maintenance step.
+---@param base? table
+---@param config? table
+---@return boolean
 function CA.UpdateIncomeWatchdog(base, config)
 	if base == nil or base.player == nil then return false end
 	base.harvesters = base.harvesters or {}
@@ -2497,7 +2426,7 @@ function CA.UpdateIncomeWatchdog(base, config)
 		base.incomeSuspect = false
 		return false
 	end
-	if #CA.GetActorsByType(base.player, base.refineryKind or "proc") == 0 then
+	if #base.player.GetActorsByType(base.refineryKind or "proc") == 0 then
 		base.incomeSuspect = false
 		return false
 	end
@@ -2510,7 +2439,7 @@ function CA.UpdateIncomeWatchdog(base, config)
 		-- production and rebuild spending.
 		local idle = false
 		for _, harv in pairs(base.harvesters) do
-			if CA.IsLive(harv) and harv.IsIdle then
+			if CA.IsAliveAndInWorld(harv) and harv.IsIdle then
 				idle = true
 				break
 			end
@@ -2524,15 +2453,23 @@ function CA.UpdateIncomeWatchdog(base, config)
 	return base.incomeSuspect
 end
 
+---@param player? player
+---@return integer
 function CA.Funds(player)
 	if player == nil then return 0 end
 	return (player.Cash or 0) + (player.Resources or 0)
 end
 
+---@param player? player
+---@param reserved? integer
+---@return integer
 function CA.AvailableFunds(player, reserved)
 	return math.max(0, CA.Funds(player) - (reserved or 0))
 end
 
+---@param player? player
+---@param amount? integer
+---@return boolean
 function CA.SpendFunds(player, amount)
 	if player == nil or amount <= 0 then return true end
 	if CA.Funds(player) < amount then return false end
@@ -2542,6 +2479,8 @@ function CA.SpendFunds(player, amount)
 	return true
 end
 
+---@param player? player
+---@param amount? integer
 function CA.RefundFunds(player, amount)
 	if player == nil or amount <= 0 then return end
 	-- SpendFunds drains Resources first and falls back to Cash. Refunding to
@@ -2550,11 +2489,16 @@ function CA.RefundFunds(player, amount)
 	player.Cash = (player.Cash or 0) + amount
 end
 
+---@param player? player
+---@return boolean
 function CA.IsStorageFull(player)
 	if player == nil or (player.ResourceCapacity or 0) <= 0 then return false end
 	return (player.Resources or 0) >= player.ResourceCapacity
 end
 
+---@param player? player
+---@param reserve? integer
+---@return boolean
 function CA.IsStorageNearlyFull(player, reserve)
 	if player == nil or (player.ResourceCapacity or 0) <= 0 then return false end
 	return (player.Resources or 0) >= player.ResourceCapacity - (reserve or 500)

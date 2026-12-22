@@ -44,7 +44,9 @@ defend-bialystok = Defend the town of Białystok.
 find-gdi-base = Find the GDI base.
 
 ## gdi06
-destroy-nod-building = Infiltrate the Nod base and destroy one main building.
+destroy-nod-building = Destroy the Nod ********.
+
+## gdi07
 destroy-nod = Destroy remaining Nod structures and units.
 construct-base = Construct all available buildings.
 
@@ -65,7 +67,7 @@ destroy-nod-bunkers = Destroy the Nod bunkers to allow Carter's
     convoy to pass through safely.
 convoy-passed-partly = Part of Carter's convoy passed through!
 
-## gdi11
+## nod01
 destroy-gdi-troops-area = Destroy all GDI troops in the area.
 kill-nikoomba = Kill Nikoomba.
 destroy-village = Destroy the village.
@@ -137,8 +139,6 @@ destroy-tech-center = Destroy the GDI Research Base.
 ## nod10b
 destroy-capture-warfactory = Destroy or capture the Weapons Factory.
 destroy-mammoth-tanks = Destroy the Mammoth tanks in the Research Base.
-
-## eviction-notice, the-tiberium-strain
 keep-commando-alive = Keep your Commando alive.
 
 ## eviction-notice, the-tiberium-strain
@@ -148,8 +148,6 @@ nod-soldier = Nod Soldier
 take-civilians-money-crates = Find all the civilians' money; they won't be needing it anymore.
 quickly-destroy-ion-cannon = Disable the GDI Ion Cannon before it fires twice.
 civilians-running = Hey, those civilians... where are they going?
-
-## the-tiberium-strain
 destroy-ion-cannon-advice = The GDI are preparing their Ion Cannon. Don't let them get comfortable using it.
 village-destruction-warning = Be careful, commander. The GDI won't stay idle while we burn the entire village.
 
@@ -166,35 +164,3 @@ recover-old-base = Capture the Construction Yard at our recon post to regain con
 air-strikes-intel-report = Nod airstrikes are being directed by a Communications Center to the northwest. We may gain useful information from its capture.
 capture-nod-communications-center = Capture the Nod Communications Center to the northwest.
 communications-center-captured-sams-located = Our engineers located Nod SAM sites. They also disarmed an unusual trap on the Construction Yard to the south.
-
-destroy-island-sams = Destroy both island SAM sites to allow reinforcements.
-
-## gdi07
-
-evacuate-delphi = Evacuate Agent Delphi.
-
-## gdi12
-
-evacuate-mobius = Evacuate Dr. Mobius.
-
-destroy-sams-transport = Destroy all SAM sites.
-
-## gdi13
-
-destroy-bio-lab = Destroy the Bio-Research Laboratory.
-
-build-adv-comm = Build an Advanced Communications Center.
-
-## gdi14
-
-destroy-convoy = Destroy all vehicles in the Nod convoy.
-
-## gdi15a
-
-destroy-temple = Destroy the Temple of Nod.
-
-## nod01
-
-cross-river = Cross the river with the Chinook to Dr. Wong.
-
-## nod10b

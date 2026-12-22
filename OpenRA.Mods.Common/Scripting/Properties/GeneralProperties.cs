@@ -68,6 +68,9 @@ namespace OpenRA.Mods.Common.Scripting
 		[Desc("The type of the actor (e.g. \"e1\").")]
 		public string Type => Self.Info.Name;
 
+		[Desc("The unique actor ID. Stable for the lifetime of the actor.")]
+		public int ActorID => (int)Self.ActorID;
+
 		[Desc("Test whether an actor has a specific property.")]
 		public bool HasProperty(string name)
 		{
@@ -116,9 +119,6 @@ namespace OpenRA.Mods.Common.Scripting
 		{
 			Self.QueueActivity(new SimpleTeleport(cell));
 		}
-
-		[Desc("The unique actor ID. Stable for the lifetime of the actor.")]
-		public int ActorID => (int)Self.ActorID;
 
 		[ScriptActorPropertyActivity]
 		[Desc("Run an arbitrary Lua function.")]
