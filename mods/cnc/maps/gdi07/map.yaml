@@ -691,7 +691,7 @@ Actors:
 	Actor214: gun
 		Location: 41,33
 		Owner: Nod
-		Facing: 768
+		Facing: 256
 	Actor215: gun
 		Location: 53,20
 		Owner: Nod
@@ -702,7 +702,7 @@ Actors:
 		Location: 46,20
 		Owner: Nod
 	handofnod: hand
-		Location: 44,13
+		Location: 44,12
 		Owner: Nod
 	Actor219: silo
 		Location: 44,16
@@ -786,7 +786,7 @@ Actors:
 	Actor243: gun
 		Location: 37,14
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 	Actor244: bggy
 		Location: 46,12
 		Owner: Nod
@@ -830,11 +830,11 @@ Actors:
 	Actor256: ltnk
 		Location: 6,16
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 	Actor257: bggy
 		Location: 23,27
 		Owner: Nod
-		Facing: 768
+		Facing: 256
 	Actor258: e3
 		Location: 39,6
 		Owner: Nod
@@ -846,22 +846,22 @@ Actors:
 	Actor260: c6
 		Location: 29,32
 		Owner: Neutral
-		Facing: 384
+		Facing: 640
 		SubCell: 3
 	Actor261: c4
 		Location: 34,32
 		Owner: Neutral
-		Facing: 640
+		Facing: 384
 		SubCell: 2
 	Actor262: c3
 		Location: 29,37
 		Owner: Neutral
-		Facing: 896
+		Facing: 128
 		SubCell: 3
 	Actor263: c2
 		Location: 27,36
 		Owner: Neutral
-		Facing: 128
+		Facing: 896
 		SubCell: 1
 	Actor264: e1
 		Location: 48,20
@@ -918,18 +918,21 @@ Actors:
 	Actor277: e4
 		Location: 13,28
 		Owner: Nod
-		Facing: 640
+		Facing: 384
 		SubCell: 3
 	Actor278: e4
 		Location: 6,18
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 		SubCell: 3
 	Actor279: e4
 		Location: 7,13
 		Owner: Nod
-		Facing: 384
+		Facing: 640
 		SubCell: 1
+	Actor280: split2
+		Location: 29,13
+		Owner: Neutral
 	waypoint27: waypoint
 		Location: 32,32
 		Owner: Neutral
@@ -969,63 +972,30 @@ Actors:
 	waypoint8: waypoint
 		Location: 28,36
 		Owner: Neutral
-	Actor293: waypoint
-		Location: 37,30
-		Owner: Neutral
 	waypoint7: waypoint
 		Location: 37,30
-		Owner: Neutral
-	Actor295: waypoint
-		Location: 49,24
 		Owner: Neutral
 	waypoint6: waypoint
 		Location: 49,24
 		Owner: Neutral
-	Actor297: waypoint
-		Location: 55,22
-		Owner: Neutral
 	waypoint5: waypoint
 		Location: 55,22
-		Owner: Neutral
-	Actor299: waypoint
-		Location: 48,22
 		Owner: Neutral
 	waypoint4: waypoint
 		Location: 48,22
 		Owner: Neutral
-	Actor301: waypoint
-		Location: 51,22
-		Owner: Neutral
 	waypoint3: waypoint
 		Location: 51,22
-		Owner: Neutral
-	Actor303: waypoint
-		Location: 44,22
 		Owner: Neutral
 	waypoint2: waypoint
 		Location: 44,22
 		Owner: Neutral
-	Actor305: waypoint
-		Location: 39,13
-		Owner: Neutral
 	waypoint1: waypoint
 		Location: 39,13
-		Owner: Neutral
-	Actor307: waypoint
-		Location: 39,7
 		Owner: Neutral
 	waypoint0: waypoint
 		Location: 39,7
 		Owner: Neutral
-	spawnpoint1: waypoint
-		Owner: Neutral
-		Location: 9,46
-	spawnpoint2: waypoint
-		Owner: Neutral
-		Location: 11,46
-	spawnpoint3: waypoint
-		Owner: Neutral
-		Location: 14,46
 
 Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
 
