@@ -1,0 +1,6 @@
+Sniper:
+	ValidTargets: Ground, Infantry, Creep
+	InvalidTargets: Vehicle, Water, Structure, Wall, Husk
+	Warhead@1Dam: SpreadDamage
+		Damage: 15000
+		ValidTargets: Infantry, Creep
