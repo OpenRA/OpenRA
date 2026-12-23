@@ -1,0 +1,27 @@
+Teeth:
+	Range: 2c0
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Heavy: 50
+			Concrete: 50
+
+Claw:
+	Range: 2c0
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Heavy: 50
+			Concrete: 50
+
+Tail:
+	Range: 2c0
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Heavy: 50
+			Concrete: 50
+
+Horn:
+	Range: 2c0
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Heavy: 50
+			Concrete: 50
