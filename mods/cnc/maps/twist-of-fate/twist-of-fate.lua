@@ -7,346 +7,502 @@
    information, see COPYING.
 ]]
 
-CapturableStructures = { "weap", "pyle", "hq", "nuke", "nuk2", "silo", "proc" , "fact" }
+-- GDI Covert Op "Twist of Fate" (SCG41EA.INI, Scenario 41). The GDI
+-- player holds a small recon post in the south-east (2x GTWR,
+-- 2x HPAD, tanks/APCs/Jeeps/MSAM and infantry around x48-59,
+-- y43-58) with 3000 credits. Nod holds three clusters: the
+-- south-west main base (FACT tagged "nuke", TMPL, HAND, AFLD,
+-- HPADs, SAMs/GUNs/OBLIs -- no PROC placed, the two [Base] PROC
+-- sites are built by the AI), the north-west outpost (HQ tagged
+-- "airx", NUKE, OBLI, NUK2, GUN) and the north-east base (FACT
+-- tagged "boom", HPAD, SAM, NUK2s, GUNs, OBLI). The full
+-- economy/production/AI lives in twist-of-fate-AI.lua.
+--
+-- Original time unit is 6 s per Time step (HouseClass::AI,
+-- TriggerTime = TICKS_PER_MINUTE/10). [Triggers] mapping:
+--   gdar    Destroyed, Persist=1 on the six SAMs tagged "gdar"
+--           (sam1-sam6 in map.yaml) -> Airstrike granted once all
+--           six are destroyed + secondary objective done. The
+--           seventh SAM (north-east base) is untagged.
+--   nukx    Destroyed on TMPL (6,51) -> Dstry Trig 'YYYY'.
+--   dzon    Time 45 -> DZ flare at waypoint 25; coupled to the
+--           MCV arrival (reporter decision 2026-12-22: flare
+--           appears together with the convoy, early or at the
+--           300 s fallback, instead of at a fixed 270 s).
+--   yyyy    Time 1200, Nuclear Missile, Persist=2 -> temple nuke
+--           every 7200 s while a live TMPL stands (in practice
+--           inert: the absolute first tick is two hours out and
+--           the Temple is placed from the start, unlike
+--           hells-fury's tpl2 -- see the mission review).
+--   win     All Destr. BadGuy (Tick check, STNK counts via
+--           rules.yaml MustBeDestroyed).
+--   lose    All Destr. GoodGuy with the 30 s EndCountDown.
+--   boom    Destroyed on the north-east FACT -> Reinforce team
+--           airstk2 (A10 x4) once.
+--   xxxx    Time 200, Persist=2 -> Reinforce team airstrk
+--           (A10 x2) every 1200 s until airx destroys it.
+--   airx    Destroyed on HQ (11,3) -> Dstry Trig 'XXXX'.
+--   cnst    Time 50 -> Reinforce team mcv (MCV) at 300 s, Move
+--           WP0->1->2->3->4 (GoodGuy Edge=North: entry at the
+--           north edge below WP0, never inside a base).
+--   nuke    Attacked on FACT (6,57) -> Nuclear Missile once.
+--   divr    Attacked on the four GUNs tagged "divr" ->
+--           Reinforce team helieng once (E6 x3 + TRAN, Unload
+--           at WP11, Attack Base). The empty TRAN stays parked
+--           at the landing zone (no touch-and-go).
+--   ramb    Player Enters (20 cells) -> Reinforce team arnie
+--           once (RMBO + TRAN, Unload at WP12, Attack Base).
+--   prod    Time 120 -> Nod production from 720 s.
+--   auto    Time 160 -> Nod autocreate teams from 960 s.
+-- A10 reinforcements are ported as TargetAirstrike strikes
+-- (nod09 pattern): the original teams spawn A10 aircraft that
+-- bomb a target and leave; SquadSize in rules.yaml carries the
+-- team compositions (airstrk x2, airstk2 x4).
+--
+-- Shared with twist-of-fate-AI.lua: MissionFinished, StartNodAI,
+-- StartNodProduction, ActivateNodAutocreate.
 
-ClearPathCameras = { Cam1, Cam2, Cam3, Cam4, Cam5 }
-NodSams = { NodSam1, NodSam2, NodSam3, NodSam4, NodSam5, NodSam6, NodSam7 }
-NodGuns = { Actor68, Actor69, NodGun4, Actor66 }
-OldGDIBase = { OldGDIProc, OldGDIWeap, OldGDIPyle, OldGDIGtwr1, OldGDIGtwr2, OldGDIGtwr3 }
+MissionFinished = false
 
-HeliTransEngineers = { "e6", "e6", "e6", "e6", "e6" }
+local AI = CampaignAI
 
-CenterNodBaseEntrance = { CPos.New(35,22), CPos.New(33,23), CPos.New(34,23), CPos.New(35,23), CPos.New(36,23), CPos.New(33,24), CPos.New(34,24), CPos.New(35,24), CPos.New(33,25), CPos.New(34,25), CPos.New(32,27), CPos.New(33,27), CPos.New(32,28), CPos.New(33,28), CPos.New(31,29), CPos.New(32,29), CPos.New(33,29), CPos.New(31,30), CPos.New(32,30), CPos.New(33,30) }
+-- gdar: the six SAM sites tagged "gdar" in the INI, named
+-- sam1-sam6 in map.yaml (INI order 016-020, 044).
+local GdarSams = { sam1, sam2, sam3, sam4, sam5, sam6 }
+-- divr: the four GUN sites tagged "divr" (INI 045-048).
+local DivrGuns = { divrGun1, divrGun2, divrGun3, divrGun4 }
 
-GoDemolitionMan = function(rmbo)
-	if rmbo.IsDead then
-		return
-	end
+local GDI
+local Nod
+local EliminateNod
+local DestroySams
+local DestroyTemple
+local AirstrikeGranted = false
+local TempleObjectiveDone = false
+local XxxxCancelled = false
+local YyyyCancelled = false
+local NukeFired = false
+local DivrSent = false
+local ArnieSent = false
+local BoomSent = false
+local AstkLoopProxy
+local AstkBoomProxy
 
-	local structures = Utils.Where(Map.ActorsInCircle(rmbo.CenterPosition , WDist.FromCells(6)), function(u) return u.HasProperty("StartBuildingRepairs") and u.Owner == GDI end)
-	if #structures > 0 then
-		rmbo.Stop()
-		rmbo.Demolish(Utils.Random(structures))
-		rmbo.Hunt()
-		Trigger.AfterDelay(DateTime.Seconds(10), function() GoDemolitionMan(rmbo) end)
+---@param tenths any
+local function TriggerTime(tenths)
+	return DateTime.Seconds(tenths * 6)
+end
+
+---@param actor actor
+local function SetDefendStance(actor)
+	if actor ~= nil and AI.IsAliveAndInWorld(actor) and actor.HasProperty("Stance") then
+		actor.Stance = "Defend"
 	end
 end
 
-EngineersSent = false
-SendEngTeam = function()
-	if not EngineersSent then
-		EngineersSent = true
-		local cargo = Reinforcements.ReinforceWithTransport(Nod, "tran", HeliTransEngineers, { CPos.New(0,32), waypoint11.Location }, { CPos.New(0,32) })[2]
-			Utils.Do(cargo, function(engs)
-			engs.Move(CPos.New(39,52))
-			Trigger.OnIdle(engs, CaptureStructures)
+local function SetupInitialStances()
+	-- Covert-ops Area Guard semantics (bad-neighborhood/gdicov3):
+	-- pickets hold their posts on Defend; the alert-gated
+	-- IdleDefense in twist-of-fate-AI.lua keeps them from
+	-- walking off toward distant enemies until a Nod base box
+	-- is alerted by first damage inside it.
+	Utils.Do(Nod.GetGroundAttackers(), SetDefendStance)
+end
+
+-- Target priorities for Nod strikes (gdi15a pattern, shared by
+-- the temple nuke and the A10 strikes): production/economy
+-- buildings first, then the MCV, then the nearest GDI ground
+-- attacker to the anchor.
+local NukePriorities = {
+	fact = 100, proc = 90, weap = 80, hpad = 70, hand = 60,
+	afld = 60, pyle = 60, nuk2 = 50, nuke = 50, silo = 40,
+	hq = 40, eye = 40, fix = 30,
+}
+
+---@param a actor
+---@param b actor
+---@return boolean
+local function KeyLess(a, b)
+	local keyA = a.ActorID
+	local keyB = b.ActorID
+	if type(keyA) == "number" and type(keyB) == "number" then return keyA < keyB end
+	return tostring(keyA) < tostring(keyB)
+end
+
+local function FindStrikeTarget()
+	local best = nil
+	local bestPriority = nil
+	for _, actor in ipairs(GDI.GetActors()) do
+		if AI.IsAliveAndInWorld(actor) then
+			local priority = NukePriorities[actor.Type]
+			if priority == nil and actor.HasProperty("Building") then
+				priority = 20
+			end
+			if priority ~= nil then
+				if best == nil or priority > bestPriority
+					or (priority == bestPriority and KeyLess(actor, best)) then
+					best, bestPriority = actor, priority
+				end
+			end
+		end
+	end
+	if best ~= nil then return best end
+
+	for _, actor in ipairs(GDI.GetActorsByType("mcv")) do
+		if AI.IsAliveAndInWorld(actor) then return actor end
+	end
+
+	-- Fallback: the GDI ground attacker nearest the Temple.
+	local anchorX, anchorY = 0, 0
+	if nodTmpl ~= nil and AI.IsAliveAndInWorld(nodTmpl) and nodTmpl.HasProperty("Location") then
+		anchorX, anchorY = nodTmpl.Location.X, nodTmpl.Location.Y
+	end
+	local nearest = nil
+	local bestDistance = nil
+	for _, actor in ipairs(GDI.GetGroundAttackers()) do
+		if AI.IsAliveAndInWorld(actor) and actor.HasProperty("Location") then
+			local dx = actor.Location.X - anchorX
+			local dy = actor.Location.Y - anchorY
+			local distance = dx * dx + dy * dy
+			if bestDistance == nil or distance < bestDistance
+				or (distance == bestDistance and KeyLess(actor, nearest)) then
+				nearest, bestDistance = actor, distance
+			end
+		end
+	end
+	return nearest
+end
+
+local function LaunchTempleNuke()
+	if MissionFinished then return end
+	if nodTmpl == nil or not AI.IsAliveAndInWorld(nodTmpl) then return end
+	if not nodTmpl.HasProperty("ActivateNukePower") then return end
+	local target = FindStrikeTarget()
+	if target == nil or not target.HasProperty("Location") then return end
+	Media.PlaySpeechNotification(GDI, "NuclearWarheadApproaching")
+	nodTmpl.ActivateNukePower(target.Location)
+end
+
+---@param proxy actor
+local function LaunchAirstrike(proxy)
+	if MissionFinished or proxy == nil then return end
+	if not AI.IsAliveAndInWorld(proxy) or not proxy.HasProperty("TargetAirstrike") then return end
+	local target = FindStrikeTarget()
+	if target == nil or not target.HasProperty("Location") then return end
+	-- TargetAirstrike takes a WPos (AirstrikeProperties.cs);
+	-- passing the CPos Location raised "Unable to convert
+	-- parameter 0 to WPos" (playtest 2026-12-22, fatal).
+	proxy.TargetAirstrike(Map.CenterOfCell(target.Location), Angle.SouthEast)
+end
+
+-- Transport teams (helieng/arnie): the TRAN enters at the
+-- BadGuy (West) house edge, unloads at the waypoint, and stays
+-- parked there -- no exit path (an empty transport must not
+-- touch-and-go; the rules keep it out of all-destroyed
+-- accounting). Cargo then attacks the GDI post; engineers
+-- capture what they can (CA.CaptureWithEngineers needs no
+-- context), everyone else AttackMoves the post anchor.
+local GdiPostAnchor = CPos.New(55, 56)
+
+---@param unit actor
+local function OrderTransportPassenger(unit)
+	if unit == nil or not AI.IsAlive(unit) then return end
+	if unit.HasProperty("Stop") then unit.Stop() end
+	if unit.HasProperty("Stance") then unit.Stance = "AttackAnything" end
+	if unit.HasProperty("Capture") then
+		AI.CaptureWithEngineers({ unit }, GDI, {
+			---@param capturer actor
+			onNoTarget = function(capturer)
+				if AI.IsAliveAndInWorld(capturer) and capturer.HasProperty("AttackMove") then
+					capturer.AttackMove(GdiPostAnchor, 2)
+				end
+			end,
+		})
+	elseif unit.HasProperty("AttackMove") then
+		unit.AttackMove(GdiPostAnchor, 2)
+	end
+end
+
+---@param cargoTypes any
+---@param unloadCell cpos
+local function SendTransportTeam(cargoTypes, unloadCell)
+	if MissionFinished then return end
+	Media.PlaySpeechNotification(GDI, "BaseAttack")
+	-- No exit path: the empty TRAN stays parked at the unload
+	-- waypoint (gdi09/gdicov3 empty-transport pattern). Cargo
+	-- orders ride OnPassengerExited, deferred one tick because
+	-- the callback fires before the passenger joins the world
+	-- (gdi13a chn1 pattern).
+	local result = Reinforcements.ReinforceWithTransport(Nod, "tran", cargoTypes,
+		{ CPos.New(2, 32), unloadCell })
+	local tran = result[1]
+	Trigger.OnPassengerExited(tran, function(_, passenger)
+		if MissionFinished or passenger == nil or passenger.IsDead then return end
+		Trigger.AfterDelay(0, function()
+			if MissionFinished then return end
+			OrderTransportPassenger(passenger)
 		end)
-	end
-end
-
-CaptureStructures = function(actor)
-	local structures = GDI.GetActorsByTypes(CapturableStructures)
-	local distance = 500
-	local captst = nil
-	Utils.Do(structures, function(st)
-		if not actor.IsDead and not st.IsDead and distance > (math.abs((actor.Location - st.Location).X) + math.abs((actor.Location - st.Location).Y)) then
-			distance = math.abs((actor.Location - st.Location).X) + math.abs((actor.Location - st.Location).Y)
-			captst = st
-		end
 	end)
-
-	if captst then
-		actor.Capture(captst)
-	end
 end
 
-LaunchNuke = function(loop)
-	if NukeDelay == 0 then
-		return
-	end
+local McvSent = false
 
-	local targets = GDI.GetActorsByTypes({ "nuk2", "atwr", "weap", "proc" })
-	if #targets < 1 then
-		targets = GDI.GetGroundAttackers()
-	end
-
-	if not NodTmpl.IsDead then
-		Media.PlaySpeechNotification(GDI, "NuclearWarheadApproaching")
-		NodTmpl.ActivateNukePower(Utils.Random(targets).Location)
-	end
-
-	if loop then
-		Trigger.AfterDelay(DateTime.Seconds(NukeDelay), function() LaunchNuke(true) end)
-	end
-end
-
-SendNodAirstrike = function(loop)
-	if AstkDelay == 0 then
-		return
-	end
-
-	local target = GetAirstrikeTarget(GDI)
-	if target then
-		NodAirSupport.TargetAirstrike(target, Angle.SouthEast)
-		if loop then
-			Trigger.AfterDelay(DateTime.Seconds(AstkDelay), function() SendNodAirstrike(true) end)
-		end
-	else
-		Trigger.AfterDelay(DateTime.Seconds(20), function() SendNodAirstrike(loop) end)
-	end
-end
-
-SendEasyReinforcements = function(i)
-	local team = { }
-	if i < 4 then
-		team = ReinforceTeams[i]
-	else
-		team = ReinforceTeams[Utils.RandomInteger(1, 4)]
-	end
-
+local function SendMcvTeam()
+	if MissionFinished or McvSent then return end
+	McvSent = true
 	Media.PlaySpeechNotification(GDI, "Reinforce")
-	Reinforcements.Reinforce(GDI, team, { CPos.New(56,2), waypoint0.Location }, 25, function(a)
-		a.Move(waypoint1.Location, 2)
-		a.Move(waypoint2.Location, 2)
-		a.Move(CPos.New(49,44), 2)
-	end)
-
-	Trigger.AfterDelay(DateTime.Seconds(ReinforceDelay), function()
-		SendEasyReinforcements(i + 1)
-	end)
+	-- Team mcv (MCV x1; Move WP0->1->2->3->4). GoodGuy's edge is
+	-- North: the convoy enters at the north edge cell below WP0
+	-- (56,3) -- never spawned inside a base (gdicov3 round 2/5)
+	-- -- then drives WP0 (56,3) -> WP1 (55,17) -> WP2 (49,17) ->
+	-- WP3 (50,46) -> WP4 (57,54), beside the player's GTWRs.
+	Reinforcements.Reinforce(GDI, { "mcv" },
+		{ CPos.New(56, 2), waypoint0.Location, waypoint1.Location,
+			waypoint2.Location, waypoint3.Location, waypoint4.Location }, 25, function()
+			Media.PlaySpeechNotification(GDI, "Reinforce")
+		end)
+	-- Drop-zone flare at waypoint 25 with the convoy (dzon,
+	-- coupled to the MCV arrival; see the header).
+	Actor.Create("flare", true, { Owner = GDI, Location = DefaultFlareLocation.Location })
 end
 
-CheckObjectives = function()
-	if Nod.HasNoRequiredUnits() then GDI.MarkCompletedObjective(EliminateAllNod) end
-	if GDI.HasNoRequiredUnits() then GDI.MarkFailedObjective(EliminateAllNod) end
-	Trigger.AfterDelay(50, CheckObjectives)
+-- Early MCV (reporter playtest 2026-12-22): if the player
+-- has already destroyed every Nod unit along the convoy
+-- route, the MCV comes immediately instead of waiting for
+-- the cnst tick at 300 s. The route is the WP0-WP4 polyline;
+-- a corridor of radius 3 cells around it must be free of
+-- live Nod ground units. The 300 s timer stays as fallback.
+local McvRouteSegments = {
+	{ 56, 3, 55, 17 },
+	{ 55, 17, 49, 17 },
+	{ 49, 17, 50, 46 },
+	{ 50, 46, 57, 54 },
+}
+local McvCorridorRadiusSquared = 9
+
+---@return boolean
+local function McvRouteIsClear()
+	for _, unit in ipairs(Nod.GetGroundAttackers()) do
+		if AI.IsAliveAndInWorld(unit) and unit.HasProperty("Location") then
+			local ux, uy = unit.Location.X, unit.Location.Y
+			for _, seg in ipairs(McvRouteSegments) do
+				local x1, y1, x2, y2 = seg[1], seg[2], seg[3], seg[4]
+				local dx, dy = x2 - x1, y2 - y1
+				local lengthSquared = dx * dx + dy * dy
+				local t = lengthSquared > 0
+					and ((ux - x1) * dx + (uy - y1) * dy) / lengthSquared or 0
+				if t < 0 then t = 0 elseif t > 1 then t = 1 end
+				local px, py = x1 + t * dx, y1 + t * dy
+				local ddx, ddy = ux - px, uy - py
+				if ddx * ddx + ddy * ddy <= McvCorridorRadiusSquared then
+					return false
+				end
+			end
+		end
+	end
+	return true
 end
 
-CompleteCaptureCommCenterObjective = function()
-	GDI.MarkCompletedObjective(CaptureCommCenter)
-	if not NodCYard.IsDead and NodCYard.Owner == Nod then
-		Trigger.Clear(NodCYard, "OnDamaged")
-		Trigger.AfterDelay(1, function()
-			RepairBuilding(Nod, NodCYard, 0.75)
-			NodCYard.StartBuildingRepairs()
+local function ScheduleEarlyMcvPoll()
+	---@param delaySeconds integer
+	local function schedule(delaySeconds)
+		Trigger.AfterDelay(DateTime.Seconds(delaySeconds), function()
+			if MissionFinished or McvSent then return end
+			if McvRouteIsClear() then
+				SendMcvTeam()
+				return
+			end
+			schedule(5)
 		end)
 	end
+	schedule(5)
+end
 
-	Media.DisplayMessage(UserInterface.GetFluentMessage("communications-center-captured-sams-located"))
-	local activeSams = Nod.GetActorsByType("sam")
-	local miniCams = { }
-	if #activeSams > 0 then
-		Utils.Do(activeSams, function(s)
-			table.insert(miniCams, Actor.Create("camera.mini", true, { Owner = GDI, Location = s.Location }))
-			table.insert(miniCams, Actor.Create("camera.mini", true, { Owner = GDI, Location = CPos.New(s.Location.X + 1, s.Location.Y) }))
-		end)
-
-		Trigger.AfterDelay(1, function()
-			Utils.Do(miniCams, function(c)
-				c.Destroy()
-			end)
+local function ScheduleRepeatingAirstrike()
+	---@param delaySeconds integer
+	local function schedule(delaySeconds)
+		Trigger.AfterDelay(DateTime.Seconds(delaySeconds), function()
+			if MissionFinished or XxxxCancelled then return end
+			LaunchAirstrike(AstkLoopProxy)
+			if not MissionFinished and not XxxxCancelled then
+				schedule(1200)
+			end
 		end)
 	end
+	schedule(1200)
 end
+
+local function ScheduleRepeatingNuke()
+	---@param delaySeconds integer
+	local function schedule(delaySeconds)
+		Trigger.AfterDelay(DateTime.Seconds(delaySeconds), function()
+			if MissionFinished or YyyyCancelled then return end
+			LaunchTempleNuke()
+			if not MissionFinished and not YyyyCancelled then
+				schedule(7200)
+			end
+		end)
+	end
+	schedule(7200)
+end
+
+local function CheckObjectives()
+	if MissionFinished then return end
+
+	if Nod.HasNoRequiredUnits() then
+		MissionFinished = true
+		if not TempleObjectiveDone then
+			TempleObjectiveDone = true
+			GDI.MarkCompletedObjective(DestroyTemple)
+		end
+		GDI.MarkCompletedObjective(EliminateNod)
+		return
+	end
+
+	-- HouseClass::EndCountDown is 30 s.
+	if DateTime.GameTime > DateTime.Seconds(30) and GDI.HasNoRequiredUnits() then
+		MissionFinished = true
+		GDI.MarkFailedObjective(EliminateNod)
+	end
+end
+
+-- ramb footprints decoded from [CellTriggers] (cell = y*64 + x):
+-- y22 x35; y23 x33-36; y24 x33-35; y25 x33-34; y27 x32-33;
+-- y28 x32-33; y29 x31-33; y30 x31-33 (20 cells, the approach
+-- south of the north-east base).
+local RambCells = {
+	CPos.New(35, 22),
+	CPos.New(33, 23), CPos.New(34, 23), CPos.New(35, 23), CPos.New(36, 23),
+	CPos.New(33, 24), CPos.New(34, 24), CPos.New(35, 24),
+	CPos.New(33, 25), CPos.New(34, 25),
+	CPos.New(32, 27), CPos.New(33, 27),
+	CPos.New(32, 28), CPos.New(33, 28),
+	CPos.New(31, 29), CPos.New(32, 29), CPos.New(33, 29),
+	CPos.New(31, 30), CPos.New(32, 30), CPos.New(33, 30),
+}
 
 WorldLoaded = function()
-	Camera.Position = DefaultCameraPosition.CenterPosition
 	GDI = Player.GetPlayer("GDI")
 	Nod = Player.GetPlayer("Nod")
 
-	if Difficulty == "hard" then
-		ProduceBuildingsDelay = 50
-		ProduceUnitsDelay = 10
-		ProductionCooldownSeconds = 30
-		MinHarvs = 3
-		AstkDelay = 180
-		NukeDelay = 900
-		ProcUpgrade = "AIHProcUpgrade"
-		Nod.Resources = 3000
-		GDI.Cash = 3000
-		MCVReinf = { "mcv" }
-	end
+	-- Original [GoodGuy] credits: 30 -> 3000 (every difficulty;
+	-- the Nod bot start cash is set in twist-of-fate-AI.lua).
+	GDI.Cash = 3000
 
-	if Difficulty == "normal" then
-		ProduceBuildingsDelay = 70
-		ProduceUnitsDelay = 15
-		ProductionCooldownSeconds = 55
-		MinHarvs = 3
-		AstkDelay = 220
-		NukeDelay = 1200
-		Nod.Resources = 3000
-		GDI.Cash = 4000
-		ProcUpgrade = "AINProcUpgrade"
-		MCVReinf = { "mtnk", "mcv" }
-	end
-
-	if Difficulty == "easy" then
-		ProduceBuildingsDelay = 100
-		ProduceUnitsDelay = 35
-		ProductionCooldownSeconds = 85
-		MinHarvs = 2
-		AstkDelay = 250
-		NukeDelay = 1500
-		Nod.Resources = 2000
-		GDI.Cash = 5000
-		MCVReinf = { "mtnk", "mtnk", "mcv", "mtnk" }
-		RT1 = { "jeep", "jeep", "apc" }
-		RT2 = { "mtnk", "msam" }
-		RT3 = { "htnk" }
-		ReinforceTeams = { RT1, RT2, RT3 }
-		ReinforceDelay = 240
-		Actor137.Teleport(CPos.New(57,6))
-		Actor203.Destroy()
-	end
-
-	GDI.PlayLowPowerNotification = false
+	Camera.Position = Map.CenterOfCell(DefaultCameraPosition.Location)
 
 	InitObjectives(GDI)
-	ClearPath = AddPrimaryObjective(GDI, "clear-path")
-	Trigger.AfterDelay(DateTime.Seconds(5), function()
-		EliminateAllNod = AddPrimaryObjective(GDI, "eliminate-nod")
+	EliminateNod = AddPrimaryObjective(GDI, "eliminate-nod")
+	DestroySams = AddSecondaryObjective(GDI, "destroy-sams")
+	-- The Temple is placed from the start (tag nukx): the
+	-- secondary objective exists immediately and completes
+	-- when no live Nod Temple remains (Tick poll below).
+	DestroyTemple = AddSecondaryObjective(GDI, "destroy-temple")
+	StartNodAI(GDI, Nod)
+	SetupInitialStances()
+
+
+	AstkLoopProxy = Actor.Create("AstkLoop", true, { Owner = Nod })
+	AstkBoomProxy = Actor.Create("AstkBoom", true, { Owner = Nod })
+
+	-- prod: Time 120 -> Nod production from 720 s.
+	Trigger.AfterDelay(TriggerTime(120), StartNodProduction)
+
+	-- auto: Time 160 -> Nod autocreate teams from 960 s.
+	Trigger.AfterDelay(TriggerTime(160), ActivateNodAutocreate)
+
+	-- cnst: Time 50 -> the MCV reinforcement at 300 s, or
+	-- earlier once the route corridor is clear (see above).
+	Trigger.AfterDelay(TriggerTime(50), SendMcvTeam)
+	ScheduleEarlyMcvPoll()
+
+	-- The dzon flare is created by SendMcvTeam (coupled to
+	-- the MCV arrival) -- no separate timer here.
+
+	-- xxxx: Time 200, Persist=2 -> A10 x2 every 1200 s until
+	-- airx (the tagged HQ destroyed) cancels the loop.
+	ScheduleRepeatingAirstrike()
+	Trigger.OnKilled(airxHq, function()
+		if MissionFinished then return end
+		XxxxCancelled = true
 	end)
 
-	InitAI()
+	-- yyyy: Time 1200, Persist=2 -> temple nuke every 7200 s
+	-- (practically inert, see the header) until nukx.
+	ScheduleRepeatingNuke()
+	Trigger.OnKilled(nodTmpl, function()
+		if MissionFinished then return end
+		YyyyCancelled = true
+	end)
+
+	-- boom: the tagged north-east FACT destroyed -> team
+	-- airstk2 (A10 x4) once.
+	Trigger.OnKilled(boomFact, function()
+		if MissionFinished or BoomSent then return end
+		BoomSent = true
+		LaunchAirstrike(AstkBoomProxy)
+	end)
+
+	-- nuke: Attacked on the tagged south-west FACT -> temple
+	-- nuke once (Persist=0: first damage of any kind; the shot
+	-- falls away if the Temple is already dead).
+	Trigger.OnDamaged(nukeFact, function(self, attacker, damage)
+		if MissionFinished or NukeFired then return end
+		if damage == nil or damage <= 0 then return end
+		if self == nil or self.IsDead then return end
+		if attacker == nil or attacker.Owner ~= GDI then return end
+		NukeFired = true
+		LaunchTempleNuke()
+	end)
+
+	-- divr: Attacked on any of the four tagged GUNs -> team
+	-- helieng once (E6 x3 + TRAN, Unload at WP11 (36,59),
+	-- Attack Base; the TRAN stays parked there).
+	for _, gun in ipairs(DivrGuns) do
+		Trigger.OnDamaged(gun, function(self, _, damage)
+			if MissionFinished or DivrSent then return end
+			if damage == nil or damage <= 0 then return end
+			if self == nil or self.IsDead then return end
+			DivrSent = true
+			SendTransportTeam({ "e6", "e6", "e6" }, waypoint11.Location)
+		end)
+	end
+
+	-- ramb: Player Enters (20 cells south of the north-east
+	-- base) -> team arnie once (RMBO + TRAN, Unload at WP12
+	-- (48,60), Attack Base; the TRAN stays parked there).
+	AI.OnFirstEntry(RambCells, GDI, function()
+		if MissionFinished or ArnieSent then return end
+		ArnieSent = true
+		SendTransportTeam({ "rmbo" }, waypoint12.Location)
+	end, {
+		isFinished = function() return MissionFinished end,
+	})
+
+	-- gdar: all six tagged SAMs destroyed -> secondary
+	-- objective and the (single) player airstrike grant.
+	Trigger.OnAllKilled(GdarSams, function()
+		if MissionFinished or AirstrikeGranted then return end
+		AirstrikeGranted = true
+		GDI.MarkCompletedObjective(DestroySams)
+		Actor.Create("airstrike.proxy", true, { Owner = GDI })
+	end)
+end
+
+Tick = function()
 	CheckObjectives()
 
-	Flare = Actor.Create("flare", true, { Owner = GDI, Location = DefaultFlareLocation.Location })
-
-	Trigger.AfterDelay(1, function()
-		AmbushTeam = Map.ActorsInBox(Map.CenterOfCell(CPos.New(46,5)), Map.CenterOfCell(CPos.New(60,53)), function(a) return a.Owner == Nod and a.Type ~= "stnk" end)
-		Trigger.OnAllKilled(AmbushTeam, function()
-			GDI.MarkCompletedObjective(ClearPath)
-
-			Trigger.AfterDelay(DateTime.Seconds(2), function()
-				Trigger.AfterDelay(DateTime.Seconds(30), function()
-					Flare.Destroy()
-				end)
-
-				Media.PlaySpeechNotification(GDI, "Reinforce")
-				Reinforcements.Reinforce(GDI, MCVReinf, { CPos.New(56,2), waypoint0.Location }, 25, function(a)
-					a.Move(waypoint1.Location, 2)
-					a.Move(waypoint2.Location, 2)
-					a.Move(CPos.New(49,44), 2)
-					if a.HasProperty("Deploy") then
-						a.Move(CPos.New(48,51))
-						a.Deploy()
-
-						Trigger.OnRemovedFromWorld(a, function()
-							if not a.IsDead then
-								GDI.PlayLowPowerNotification = true
-							end
-						end)
-					end
-				end)
-
-				Utils.Do(ClearPathCameras, function(c)
-					c.Destroy()
-				end)
-
-				if Difficulty == "easy" then
-					Trigger.AfterDelay(DateTime.Seconds(ReinforceDelay), function()
-						SendEasyReinforcements(1)
-					end)
-				end
-			end)
-			Trigger.AfterDelay(DateTime.Seconds(8), function()
-				RecoverOldBase = AddSecondaryObjective(GDI, "recover-old-base")
-			end)
-		end)
-	end)
-
-	NodAirSupport = Actor.Create("Astk.proxy", true, { Owner = Nod })
-	Trigger.AfterDelay(DateTime.Seconds(AstkDelay), function()
-		if AstkDelay > 0 then
-			SendNodAirstrike(true)
-			Trigger.AfterDelay(DateTime.Seconds(15), function()
-				Media.DisplayMessage(UserInterface.GetFluentMessage("air-strikes-intel-report"))
-				Trigger.AfterDelay(DateTime.Seconds(8), function()
-					CaptureCommCenter = AddSecondaryObjective(GDI, "capture-nod-communications-center")
-					if NodAstkHq.IsDead then
-						GDI.MarkFailedObjective(CaptureCommCenter)
-						return
-					end
-
-					if NodAstkHq.Owner == GDI then
-						Trigger.AfterDelay(DateTime.Seconds(4), CompleteCaptureCommCenterObjective)
-					end
-				end)
-			end)
+	-- destroy-temple: completes when no live TMPL remains
+	-- (a rebuilt Temple does not reopen it -- TD secondary-
+	-- objective semantics).
+	if not MissionFinished and not TempleObjectiveDone then
+		local templeAlive = false
+		for _, temple in ipairs(Nod.GetActorsByType("tmpl")) do
+			if AI.IsAliveAndInWorld(temple) then templeAlive = true break end
 		end
-	end)
-
-	Trigger.OnKilled(NodOutPostCYard, function()
-		SendNodAirstrike(false)
-		if not RecoverOldBase then
-			RecoverOldBase = AddSecondaryObjective(GDI, "recover-old-base")
+		if not templeAlive then
+			TempleObjectiveDone = true
+			GDI.MarkCompletedObjective(DestroyTemple)
 		end
-		GDI.MarkFailedObjective(RecoverOldBase)
-	end)
-
-	Trigger.OnCapture(NodOutPostCYard, function()
-		Trigger.ClearAll(NodOutPostCYard)
-		Utils.Do(OldGDIBase, function(building)
-			if not building.IsDead then
-				building.Owner = GDI
-			end
-		end)
-
-		GDI.MarkCompletedObjective(RecoverOldBase)
-		table.insert(SneakPaths, SP2)
-		table.insert(SneakPaths, SP1)
-		table.insert(SneakPaths, SP2)
-	end)
-
-	Utils.Do(NodGuns, function(g)
-		Trigger.OnKilled(g, function()
-			SendEngTeam()
-			Utils.Do(NodGuns, function(gun) if not gun.IsDead then Trigger.Clear(gun, "OnKilled") end end)
-		end)
-	end)
-
-	RamboSent = false
-	Trigger.OnEnteredFootprint(CenterNodBaseEntrance, function(a, id)
-		if a.Owner == GDI and not RamboSent then
-			RamboSent = true
-			local cargo = Reinforcements.ReinforceWithTransport(Nod, "tran", { "rmbo" }, { CPos.New(0,32), waypoint12.Location }, { CPos.New(0,32) })[2]
-			Trigger.OnIdle(cargo[1], function()
-				Trigger.Clear(cargo[1], "OnIdle")
-				Media.PlaySpeechNotification(GDI, "BaseAttack")
-				Trigger.AfterDelay(5, function() GoDemolitionMan(cargo[1]) end)
-			end)
-			Trigger.RemoveFootprintTrigger(id)
-		end
-	end)
-
-	Trigger.OnDamaged(NodCYard, function(_, atk, _)
-		if atk.Owner == GDI and not NukeLaunched then
-			NukeLaunched = true
-			LaunchNuke(false)
-			Trigger.Clear(NodCYard, "OnDamaged")
-			Trigger.AfterDelay(1, function()
-				RepairBuilding(Nod, NodCYard, 0.75)
-				NodCYard.StartBuildingRepairs()
-			end)
-		end
-	end)
-
-	Trigger.OnKilledOrCaptured(NodTmpl, function()
-		NukeDelay = 0
-	end)
-
-	Trigger.OnCapture(NodAstkHq, function()
-		AstkDelay = 0
-		Trigger.ClearAll(NodAstkHq)
-		if CaptureCommCenter then
-			CompleteCaptureCommCenterObjective()
-		end
-	end)
-
-	Trigger.OnKilled(NodAstkHq, function()
-		if CaptureCommCenter then
-			GDI.MarkFailedObjective(CaptureCommCenter)
-		end
-		AstkDelay = 0
-	end)
+	end
 end
