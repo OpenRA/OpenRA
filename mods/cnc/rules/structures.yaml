@@ -476,7 +476,7 @@ AFLD:
 	Selectable:
 		Bounds: 4096, 2048
 	HitShape:
-		TargetableOffsets: 0,0,0, 0,-512,256, 0,-1451,384, 0,512,128, 0,1536,85
+		TargetableOffsets: 0,0,0, 0,-512,0, 0,-1451,0, 0,512,0, 0,1536,0
 		Type: Rectangle
 			TopLeft: -2048, -1024
 			BottomRight: 2048, 1024
@@ -701,7 +701,7 @@ HQ:
 	Inherits: ^BaseBuilding
 	Inherits@IDISABLE: ^DisabledOverlay
 	HitShape:
-		TargetableOffsets: 0,0,0, 0,512,0, 420,-598,256
+		TargetableOffsets: 0,0,0, 0,512,0, 420,-598,0
 		Type: Rectangle
 			TopLeft: -1024, -384
 			BottomRight: 1024, 1024
@@ -828,7 +828,7 @@ EYE:
 	Inherits: ^BaseBuilding
 	Inherits@IDISABLE: ^DisabledOverlay
 	HitShape:
-		TargetableOffsets: 0,0,0, 0,512,128, 420,-598,213
+		TargetableOffsets: 0,0,0, 0,512,0, 420,-598,0
 		Type: Rectangle
 			TopLeft: -1024, -384
 			BottomRight: 1024, 1024
