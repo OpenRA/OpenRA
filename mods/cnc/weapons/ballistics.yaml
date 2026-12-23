@@ -30,6 +30,8 @@
 	Report: tnkfire3.aud
 	Projectile: Bullet
 		Speed: 853
+		TargetTypeInaccuracy:
+			Infantry: 512
 	Warhead@1Dam: SpreadDamage
 		Damage: 2500
 		Versus:
@@ -42,11 +44,17 @@
 120mm:
 	Inherits: ^BallisticWeapon
 	Report: tnkfire4.aud
+	Projectile: Bullet
+		TargetTypeInaccuracy:
+			Infantry: 512
 
 120mmDual:
 	Inherits: ^BallisticWeapon
 	Burst: 2
 	BurstDelays: 8
+	Projectile: Bullet
+		TargetTypeInaccuracy:
+			Infantry: 512
 
 TurretGun:
 	Inherits: ^BallisticWeapon
@@ -54,6 +62,8 @@ TurretGun:
 	Range: 6c0
 	Projectile: Bullet
 		Speed: 853
+		TargetTypeInaccuracy:
+			Infantry: 512
 	Warhead@1Dam: SpreadDamage
 		Versus:
 			None: 20
