@@ -343,6 +343,10 @@ TREX:
 		Name: actor-trex.name
 	Armament:
 		Weapon: teeth
+	HealsOnKill:
+		Amount: 3000
+		ValidTargets: Infantry
+		DeathTypes: RippedApartDeath
 	Selectable:
 		Bounds: 2048, 1536, 85, 42
 		DecorationBounds: 2218, 1621
@@ -366,5 +370,9 @@ RAPT:
 		Name: actor-rapt.name
 	Armament:
 		Weapon: claw
+	HealsOnKill:
+		Amount: 3000
+		ValidTargets: Infantry
+		DeathTypes: RippedApartDeath
 	Buildable:
 		Description: actor-rapt.description
