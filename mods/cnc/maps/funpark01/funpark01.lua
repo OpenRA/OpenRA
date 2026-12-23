@@ -7,19 +7,32 @@
    information, see COPYING.
 ]]
 
-RifleReinforcments = { "e1", "e1", "e1", "bike" }
-BazookaReinforcments = { "e3", "e3", "e3", "bike" }
-BikeReinforcments = { "bike" }
+---@type player
+local Nod
+---@type player
+local Dinosaur
+---@type player
+local Civilian
+
+---@type integer
+local InvestigateObj
+---@type integer
+local ReachVillageObj
+---@type integer
+local KillDinos
+local InitialUnitsArrived = false
+
+local RifleReinforcements = { "e1", "e1", "e1", "bike" }
+local BazookaReinforcements = { "e3", "e3", "e3", "bike" }
+local BikeReinforcements = { "bike" }
 
 WorldLoaded = function()
 	Nod = Player.GetPlayer("Nod")
 	Dinosaur = Player.GetPlayer("Dinosaur")
 	Civilian = Player.GetPlayer("Civilian")
 
-	InvestigateObj = AddPrimaryObjective(Nod, "investigate-village")
-
 	InitObjectives(Nod)
-
+	InvestigateObj = AddPrimaryObjective(Nod, "investigate-village")
 	ReachVillageObj = AddPrimaryObjective(Nod, "reach-village")
 
 	Trigger.OnPlayerDiscovered(Civilian, function(_, discoverer)
@@ -42,13 +55,13 @@ WorldLoaded = function()
 	DinoTrex.AttackMove(WP3.Location)
 	IdleHunt(DinoTrex)
 
-	ReinforceWithLandingCraft(Nod, RifleReinforcments, SeaEntryA.Location, BeachReinforceA.Location, BeachReinforceA.Location)
+	ReinforceWithLandingCraft(Nod, RifleReinforcements, SeaEntryA.Location, BeachReinforceA.Location, BeachReinforceA.Location)
 	Trigger.AfterDelay(DateTime.Seconds(3), function() InitialUnitsArrived = true end)
 
-	Trigger.AfterDelay(DateTime.Seconds(15), function() ReinforceWithLandingCraft(Nod, BazookaReinforcments, SeaEntryB.Location, BeachReinforceB.Location, BeachReinforceB.Location) end)
+	Trigger.AfterDelay(DateTime.Seconds(15), function() ReinforceWithLandingCraft(Nod, BazookaReinforcements, SeaEntryB.Location, BeachReinforceB.Location, BeachReinforceB.Location) end)
 	if Difficulty == "easy" then
-		Trigger.AfterDelay(DateTime.Seconds(25), function() ReinforceWithLandingCraft(Nod, BikeReinforcments, SeaEntryA.Location, BeachReinforceA.Location, BeachReinforceA.Location) end)
-		Trigger.AfterDelay(DateTime.Seconds(30), function() ReinforceWithLandingCraft(Nod, BikeReinforcments, SeaEntryB.Location, BeachReinforceB.Location, BeachReinforceB.Location) end)
+		Trigger.AfterDelay(DateTime.Seconds(25), function() ReinforceWithLandingCraft(Nod, BikeReinforcements, SeaEntryA.Location, BeachReinforceA.Location, BeachReinforceA.Location) end)
+		Trigger.AfterDelay(DateTime.Seconds(30), function() ReinforceWithLandingCraft(Nod, BikeReinforcements, SeaEntryB.Location, BeachReinforceB.Location, BeachReinforceB.Location) end)
 	end
 
 	Camera.Position = CameraStart.CenterPosition
@@ -61,7 +74,7 @@ Tick = function()
 		end
 
 		if Dinosaur.HasNoRequiredUnits() then
-			if KillDinos then Nod.MarkCompletedObjective(KillDinos) end
+			if KillDinos ~= nil then Nod.MarkCompletedObjective(KillDinos) end
 			Nod.MarkCompletedObjective(InvestigateObj)
 		end
 	end

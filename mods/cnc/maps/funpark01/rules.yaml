@@ -1,6 +1,6 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, scj01ea.lua
+		Scripts: campaign.lua, utils.lua, funpark01.lua
 	MusicPlaylist:
 		StartingMusic: j1
 	MissionData:
@@ -10,6 +10,9 @@ World:
 	MapOptions:
 		ShortGameCheckboxLocked: True
 		ShortGameCheckboxEnabled: False
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
 	ScriptLobbyDropdown@difficulty:
 		ID: difficulty
 		Label: dropdown-difficulty.label
