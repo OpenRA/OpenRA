@@ -188,5 +188,34 @@ namespace OpenRA.Mods.Common.Scripting
 
 			return vi.Cost;
 		}
+
+		[Desc("Returns the occupied footprint cell offsets for the requested building type.")]
+		public CVec[] Footprint(string type)
+		{
+			if (!Context.World.Map.Rules.Actors.TryGetValue(type, out var ai))
+				throw new LuaException($"Unknown actor type '{type}'");
+
+			var bi = ai.TraitInfoOrDefault<BuildingInfo>();
+			if (bi == null)
+				return [CVec.Zero];
+
+			return bi.Footprint
+				.Where(kv => kv.Value != FootprintCellType.Empty)
+				.Select(kv => kv.Key)
+				.ToArray();
+		}
+
+		[Desc("Returns the production queues that can build the requested actor type.")]
+		public string[] BuildQueues(string type)
+		{
+			if (!Context.World.Map.Rules.Actors.TryGetValue(type, out var ai))
+				throw new LuaException($"Unknown actor type '{type}'");
+
+			var bi = ai.TraitInfoOrDefault<BuildableInfo>();
+			if (bi == null)
+				return [];
+
+			return bi.Queue.ToArray();
+		}
 	}
 }

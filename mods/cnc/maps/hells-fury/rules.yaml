@@ -1,0 +1,161 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, hells-fury.lua, hells-fury-AI.lua
+	# Original [Basic] has Theme=No theme, so there is no starting music.
+	# The engine default victory music is GDI's, which is correct here.
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		StartVideo: visor.vqa
+		WinVideo: banner.vqa
+		LossVideo: gameover.vqa
+	SmudgeLayer@SCORCH:
+		InitialSmudges:
+			8,12: sc4,0
+			6,12: sc4,0
+			13,10: sc4,0
+			8,9: sc6,0
+			6,7: sc4,0
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
+
+# The original places two wooden crates on the south edge ((36,60) and
+# (40,60)) as the player's only starting cash (the GDI player starts
+# with 0 credits and no base). The stock WCRATE actor has no
+# CrateAction at all and would be inert, so the map places MoneyCrates
+# there instead (same wcrate image, see map.yaml): fixed cash bonus
+# of 1000 each instead of the original random goodie (Checkliste H7,
+# bad-neighborhood pattern).
+MoneyCrate:
+	GiveCashCrateAction:
+		Amount: 1000
+		SelectionShares: 1
+		UseCashTick: true
+
+# Engineers capture faction buildings outright (TD behaviour,
+# gdi15a pattern); the campaign rules only allow sabotage on
+# ^BaseBuilding. Nod sends engineer teams against the player base
+# from mid-mission (auto5), so capture must work for them -- and
+# vice versa for GDI engineers. The Temple stays sabotage-only:
+# capturing it must not replace destroying it (destruction is
+# part of the all-destroyed win) or hand the player a ready nuke.
+^BaseBuilding:
+	Capturable:
+		Types: building, building-sabotage
+
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+	Capturable:
+		Types: building-sabotage
+
+# The original "All Destr." win trigger counts every BadGuy unit,
+# including the Stealth Tanks. OpenRA's STNK loses MustBeDestroyed
+# by default; restore it for this map (gdi14/gdi15a pattern). The
+# Nod AI also produces STNKs at its (built) AFLD here.
+STNK:
+	Buildable:
+		Prerequisites: afld
+	MustBeDestroyed:
+
+# Nod AI production prerequisites (gdi13a/gdi15a pattern): the bot
+# builds these at HAND/AFLD, not via the skirmish tech tree.
+LTNK:
+	Buildable:
+		Prerequisites: ~afld
+
+FTNK:
+	Buildable:
+		Prerequisites: afld
+
+ARTY:
+	Buildable:
+		Prerequisites: afld
+
+E4:
+	Buildable:
+		Prerequisites: barracks
+
+# The original autocreate teams contain cross-faction units (MSAM,
+# RMBO; MLRS already queues at Vehicle.Nod upstream). TD teams are
+# house-agnostic, OpenRA queues are faction-bound. MSAM is a GDI
+# unit in the base rules (Vehicle.GDI), so keep both queues. The
+# shared prerequisite must be satisfied on BOTH sides: the base
+# `anyhq` is only provided by HQ/EYE/TMPL -- the Nod bot has no TMPL
+# at mission start and its HQ sits in the south outpost, so `anyhq`
+# would lock the bot's MSAM production out until the Temple stands
+# (gdicov2 round 4); `afld` would lock the player out. Both sides
+# have a FACT, so use `fact`: the GDI player builds MSAMs at the
+# WEAP as in the base game, the Nod bot builds them at the AFLD for
+# auto3. MLRS gets the same prerequisite (bot-only via its upstream
+# Vehicle.Nod queue). RMBO stays bot-only (gdi08-gdi15 precedent).
+MSAM:
+	Buildable:
+		Prerequisites: fact
+		Queue: Vehicle.GDI, Vehicle.Nod
+
+MLRS:
+	Buildable:
+		Prerequisites: fact
+
+# The bot keeps Apaches flying from its (built) helipad (TD
+# AI_Aircraft; bad-neighborhood Orca upkeep pattern). The base
+# `anyhq` prerequisite would lock the bot out (see MSAM above), so
+# require the helipad plus the FACT. Queue stays Aircraft.Nod
+# (bot-only; the GDI player cannot build HELIs).
+HELI:
+	Buildable:
+		Prerequisites: hpad, fact
+
+RMBO:
+	Buildable:
+		Prerequisites: barracks
+		Queue: Infantry.Nod
+
+TRAN:
+	# The scripted chin Chinook (Built It HPAD) must not count as a
+	# required GDI unit, or the all-destroyed lose check could never
+	# fire while it sits at the landing zone (Checkliste D2).
+	-MustBeDestroyed:
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+SAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The Comm Center must not grant an airstrike from the start
+# (gdi15a pattern); the player airstrike comes only from the airs
+# SAM-clearance grant (airstrike.proxy below).
+HQ:
+	-AirstrikePower:
+
+airstrike.proxy:
+	AirstrikePower:
+		SquadSize: 2
+		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
