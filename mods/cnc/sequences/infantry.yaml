@@ -13,9 +13,10 @@ vice:
 				Length: *
 				Offset: 8,2
 			2:
-				Filename: chem-w.shp
+				Filename: chem-e.shp
 				Length: *
-				Offset: 8,-3
+				FlipX: True
+				Offset: 7,-3
 			3:
 				Filename: chem-sw.shp
 				Length: *
@@ -452,9 +453,10 @@ e4:
 				Length: *
 				Offset: 8,7
 			2:
-				Filename: flame-w.shp
+				Filename: flame-e.shp
 				Length: *
-				Offset: 8,2
+				FlipX: True
+				Offset: 7,2
 			3:
 				Filename: flame-sw.shp
 				Length: *
@@ -585,9 +587,10 @@ e5:
 				Length: *
 				Offset: 8,2
 			2:
-				Filename: chem-w.shp
+				Filename: chem-e.shp
 				Length: *
-				Offset: 8,-3
+				FlipX: True
+				Offset: 7,-3
 			3:
 				Filename: chem-sw.shp
 				Length: *
