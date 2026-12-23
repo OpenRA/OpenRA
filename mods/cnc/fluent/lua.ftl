@@ -51,17 +51,11 @@ destroy-nod = Destroy remaining Nod structures and units.
 construct-base = Construct all available buildings.
 
 ## gdi08a
-repair-base-vehicles = Repair GDI base and vehicles.
-
 ## gdi08a, gdi09
 destroy-nod-force = Destroy the Nod strike force.
 
 ## gdi08b
-protect-mobius = Protect Dr. Mobius.
-protect-hospital = Protect the Hospital.
 keep-civilians-alive = Keep at least { $civilians } out of 14 civilians alive.
-destroy-nod-bases = Destroy the Nod bases.
-
 ## gdi09
 destroy-nod-bunkers = Destroy the Nod bunkers to allow Carter's
     convoy to pass through safely.

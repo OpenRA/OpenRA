@@ -5,3 +5,5 @@ briefing =
     Use the repair facility to keep your units in the field long enough to destroy the Nod base in the region.
     
     All Nod units and structures must be destroyed.
+
+repair-base-vehicles = Repair GDI base and vehicles.
