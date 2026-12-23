@@ -366,8 +366,32 @@ namespace OpenRA.Mods.Common
 			return value.Value?.ToString();
 		}
 
-		public static int GetProjectileInaccuracy(int baseInaccuracy, InaccuracyType inaccuracyType, ProjectileArgs args)
+		public static int GetProjectileInaccuracy(int baseInaccuracy, InaccuracyType inaccuracyType, ProjectileArgs args,
+			FrozenDictionary<string, WDist> targetTypeInaccuracy = null)
 		{
+			if (targetTypeInaccuracy != null && targetTypeInaccuracy.Count > 0)
+			{
+				var targetTypes = GetTargetTypes(args.GuidedTarget, args.SourceActor?.World);
+				var matched = false;
+				var maxMatched = 0;
+				foreach (var kv in targetTypeInaccuracy)
+				{
+					if (targetTypes.Contains(kv.Key))
+					{
+						if (!matched || kv.Value.Length > maxMatched)
+							maxMatched = kv.Value.Length;
+
+						matched = true;
+					}
+				}
+
+				if (matched)
+					baseInaccuracy = maxMatched;
+			}
+
+			if (baseInaccuracy <= 0)
+				return 0;
+
 			var inaccuracy = ApplyPercentageModifiers(baseInaccuracy, args.InaccuracyModifiers);
 			switch (inaccuracyType)
 			{
@@ -380,6 +404,28 @@ namespace OpenRA.Mods.Common
 					return inaccuracy;
 				default:
 					throw new InvalidEnumArgumentException(nameof(inaccuracyType), (int)inaccuracyType, typeof(InaccuracyType));
+			}
+		}
+
+		static BitSet<TargetableType> GetTargetTypes(in Target target, World world)
+		{
+			switch (target.Type)
+			{
+				case TargetType.Actor:
+					return target.Actor.GetEnabledTargetTypes();
+				case TargetType.FrozenActor:
+					return target.FrozenActor.TargetTypes;
+				case TargetType.Terrain:
+					if (world != null)
+					{
+						var cell = world.Map.CellContaining(target.CenterPosition);
+						if (world.Map.Contains(cell))
+							return world.Map.GetTerrainInfo(cell).TargetTypes;
+					}
+
+					return default;
+				default:
+					return default;
 			}
 		}
 	}

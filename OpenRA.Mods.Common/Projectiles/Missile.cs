@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -78,6 +79,9 @@ namespace OpenRA.Mods.Common.Projectiles
 
 		[Desc("The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property.")]
 		public readonly WDist Inaccuracy = WDist.Zero;
+
+		[Desc("Inaccuracy overrides per target type. If multiple target types match, the largest value is used.")]
+		public readonly FrozenDictionary<string, WDist> TargetTypeInaccuracy = FrozenDictionary<string, WDist>.Empty;
 
 		[Desc("Controls the way inaccuracy is calculated. Possible values are " +
 			"'Maximum' - scale from 0 to max with range, " +
@@ -272,12 +276,14 @@ namespace OpenRA.Mods.Common.Projectiles
 			if (world.SharedRandom.Next(100) <= info.LockOnProbability)
 				lockOn = true;
 
-			var inaccuracy = lockOn && info.LockOnInaccuracy.Length > -1 ? info.LockOnInaccuracy.Length : info.Inaccuracy.Length;
-			if (inaccuracy > 0)
-			{
-				var maxInaccuracyOffset = Util.GetProjectileInaccuracy(inaccuracy, info.InaccuracyType, args);
+			var useLockOnInaccuracy = lockOn && info.LockOnInaccuracy.Length > -1;
+			var maxInaccuracyOffset = Util.GetProjectileInaccuracy(
+				useLockOnInaccuracy ? info.LockOnInaccuracy.Length : info.Inaccuracy.Length,
+				info.InaccuracyType,
+				args,
+				useLockOnInaccuracy ? null : info.TargetTypeInaccuracy);
+			if (maxInaccuracyOffset > 0)
 				offset = WVec.FromPDF(world.SharedRandom, 2) * maxInaccuracyOffset / 1024;
-			}
 
 			DetermineLaunchSpeedAndAngle(world, out speed, out vFacing);
 
