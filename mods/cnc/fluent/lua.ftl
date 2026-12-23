@@ -38,8 +38,6 @@ retrieve-rods = Retrieve the crate with the stolen rods.
 eliminate-reinforcements = Eliminate { $kills } Nod units for reinforcements.
 
 ## gdi04c
-defend-bialystok = Defend the town of Białystok.
-
 ## gdi05abc
 find-gdi-base = Find the GDI base.
 
