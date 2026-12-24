@@ -54,7 +54,7 @@ namespace OpenRA.Mods.Cnc.Activities
 
 		public override bool Tick(Actor self)
 		{
-			var pc = self.TraitOrDefault<PortableChrono>();
+			var pc = PortableChrono.GetActive(self);
 			if (teleporter == self && pc != null && (!pc.CanTeleport || IsCanceling))
 			{
 				if (killOnFailure)
@@ -98,7 +98,10 @@ namespace OpenRA.Mods.Cnc.Activities
 
 			// Consume teleport charges if this wasn't triggered via chronosphere
 			if (teleporter == self)
-				pc?.ResetChargeTime();
+			{
+				foreach (var portableChrono in self.TraitsImplementing<PortableChrono>().Where(t => !t.IsTraitDisabled && !t.IsTraitPaused))
+					portableChrono.ResetChargeTime();
+			}
 
 			// Trigger screen desaturate effect
 			if (screenFlash)

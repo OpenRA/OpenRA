@@ -80,14 +80,28 @@ namespace OpenRA.Mods.Cnc.Traits
 
 	sealed class PortableChrono : PausableConditionalTrait<PortableChronoInfo>, IIssueOrder, IResolveOrder, ITick, ISelectionBar, IOrderVoice, ISync
 	{
+		readonly Actor self;
 		readonly IMove move;
+		PortableChronoCharge manager;
 		[VerifySync]
 		int chargeTick = 0;
 
 		public PortableChrono(Actor self, PortableChronoInfo info)
 			: base(info)
 		{
+			this.self = self;
 			move = self.Trait<IMove>();
+		}
+
+		protected override void Created(Actor self)
+		{
+			base.Created(self);
+			manager = self.TraitOrDefault<PortableChronoCharge>();
+		}
+
+		public static PortableChrono GetActive(Actor self)
+		{
+			return self.TraitsImplementing<PortableChrono>().FirstOrDefault(pc => !pc.IsTraitDisabled && !pc.IsTraitPaused);
 		}
 
 		void ITick.Tick(Actor self)
@@ -95,7 +109,7 @@ namespace OpenRA.Mods.Cnc.Traits
 			if (IsTraitDisabled || IsTraitPaused)
 				return;
 
-			if (chargeTick > 0)
+			if (manager == null && chargeTick > 0)
 				chargeTick--;
 		}
 
@@ -106,6 +120,9 @@ namespace OpenRA.Mods.Cnc.Traits
 				if (IsTraitDisabled)
 					yield break;
 
+				if (GetActive(self) != this)
+					yield break;
+
 				yield return new PortableChronoOrderTargeter(Info.TargetCursor);
 				yield return new DeployOrderTargeter("PortableChronoDeploy", 5,
 					() => CanTeleport ? Info.DeployCursor : Info.DeployBlockedCursor);
@@ -114,11 +131,13 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		public Order IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
 		{
+			var active = GetActive(self);
+
 			if (order.OrderID == "PortableChronoDeploy")
 			{
 				// HACK: Switch the global order generator instead of actually issuing an order
-				if (CanTeleport)
-					self.World.OrderGenerator = new PortableChronoOrderGenerator(self, this);
+				if (active != null && active.CanTeleport)
+					self.World.OrderGenerator = new PortableChronoOrderGenerator(self);
 
 				// HACK: We need to issue a fake order to stop the game complaining about the bodge above
 				return new Order(order.OrderID, self, Target.Invalid, queued);
@@ -132,6 +151,9 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		public void ResolveOrder(Actor self, Order order)
 		{
+			if (this != GetActive(self))
+				return;
+
 			if (order.OrderString == "PortableChronoTeleport" && order.Target.Type != TargetType.Invalid)
 			{
 				var maxDistance = Info.HasDistanceLimit ? Info.MaxDistance : (int?)null;
@@ -150,22 +172,32 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		string IOrderVoice.VoicePhraseForOrder(Actor self, Order order)
 		{
+			if (this != GetActive(self))
+				return null;
+
 			return order.OrderString == "PortableChronoTeleport" ? Info.Voice : null;
 		}
 
 		public void ResetChargeTime()
 		{
-			chargeTick = Info.ChargeDelay;
+			if (manager != null)
+				manager.ResetChargeTime(Info.ChargeDelay);
+			else
+				chargeTick = Info.ChargeDelay;
 		}
 
-		public bool CanTeleport => !IsTraitDisabled && !IsTraitPaused && chargeTick <= 0;
+		public bool CanTeleport => !IsTraitDisabled && !IsTraitPaused && (manager?.IsReady ?? chargeTick <= 0);
 
 		float ISelectionBar.GetValue()
 		{
 			if (IsTraitDisabled)
 				return 0f;
 
-			return (float)(Info.ChargeDelay - chargeTick) / Info.ChargeDelay;
+			if (GetActive(self) != this)
+				return 0f;
+
+			var remaining = manager?.ChargeTick ?? chargeTick;
+			return (float)(Info.ChargeDelay - remaining) / Info.ChargeDelay;
 		}
 
 		Color ISelectionBar.GetColor() { return Color.Magenta; }
@@ -173,7 +205,8 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		protected override void TraitDisabled(Actor self)
 		{
-			chargeTick = 0;
+			if (manager == null)
+				chargeTick = 0;
 		}
 	}
 
@@ -213,25 +246,22 @@ namespace OpenRA.Mods.Cnc.Traits
 	sealed class PortableChronoOrderGenerator : UnitOrderGenerator
 	{
 		readonly Actor self;
-		readonly PortableChrono portableChrono;
-		readonly PortableChronoInfo info;
 
 		protected override MouseActionType ActionType => MouseActionType.ConfirmOrder;
 
 		public override bool ClearSelectionOnLeftClick => false;
 
-		public PortableChronoOrderGenerator(Actor self, PortableChrono portableChrono)
+		public PortableChronoOrderGenerator(Actor self)
 			: base(self.World)
 		{
 			this.self = self;
-			this.portableChrono = portableChrono;
-			info = portableChrono.Info;
 		}
 
 		protected override IEnumerable<Order> OrderInner(World world, CPos cell, int2 worldPixel, MouseInput mi)
 		{
+			var active = PortableChrono.GetActive(self);
 			if (self.IsInWorld && self.Location != cell
-				&& self.Trait<PortableChrono>().CanTeleport && self.Owner.Shroud.IsExplored(cell))
+				&& active != null && active.CanTeleport && self.Owner.Shroud.IsExplored(cell))
 			{
 				world.CancelInputMode();
 				yield return new Order("PortableChronoTeleport", self, Target.FromCell(world, cell), mi.Modifiers.HasModifier(Modifiers.Shift));
@@ -246,7 +276,7 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		public override void Tick(World world)
 		{
-			if (portableChrono.IsTraitDisabled || portableChrono.IsTraitPaused)
+			if (PortableChrono.GetActive(self) == null)
 			{
 				world.CancelInputMode();
 			}
@@ -261,6 +291,11 @@ namespace OpenRA.Mods.Cnc.Traits
 			if (!self.IsInWorld || self.Owner != self.World.LocalPlayer)
 				yield break;
 
+			var active = PortableChrono.GetActive(self);
+			if (active == null)
+				yield break;
+
+			var info = active.Info;
 			if (!info.HasDistanceLimit)
 				yield break;
 
@@ -276,11 +311,12 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		public override string GetCursor(World world, CPos cell, int2 worldPixel, MouseInput mi)
 		{
+			var active = PortableChrono.GetActive(self);
 			if (self.IsInWorld && self.Location != cell
-				&& portableChrono.CanTeleport && self.Owner.Shroud.IsExplored(cell))
-				return info.TargetCursor;
+				&& active != null && active.CanTeleport && self.Owner.Shroud.IsExplored(cell))
+				return active.Info.TargetCursor;
 			else
-				return info.TargetBlockedCursor;
+				return active?.Info.TargetBlockedCursor ?? "move-blocked";
 		}
 	}
 }
