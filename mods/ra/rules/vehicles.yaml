@@ -821,8 +821,15 @@ CTNK:
 		LocalYaw: 60, -60
 	AttackFrontal:
 		FacingTolerance: 0
-	PortableChrono:
+	PortableChronoCharge:
+	PortableChrono@BASE:
 		ChargeDelay: 250
+		MaxDistance: 12
+		RequiresCondition: !rank-veteran
+	PortableChrono@VETERAN:
+		ChargeDelay: 250
+		MaxDistance: 20
+		RequiresCondition: rank-veteran
 	ProducibleWithLevel:
 		Prerequisites: vehicles.upgraded
 	Selectable:
