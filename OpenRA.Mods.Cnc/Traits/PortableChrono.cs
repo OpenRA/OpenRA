@@ -78,7 +78,8 @@ namespace OpenRA.Mods.Cnc.Traits
 		public override object Create(ActorInitializer init) { return new PortableChrono(init.Self, this); }
 	}
 
-	sealed class PortableChrono : PausableConditionalTrait<PortableChronoInfo>, IIssueOrder, IResolveOrder, ITick, ISelectionBar, IOrderVoice, ISync
+	sealed class PortableChrono : PausableConditionalTrait<PortableChronoInfo>, IIssueOrder,
+		IResolveOrder, ITick, ISelectionBar, IOrderVoice, ISync, IIssueDeployOrder
 	{
 		readonly Actor self;
 		readonly IMove move;
@@ -176,6 +177,20 @@ namespace OpenRA.Mods.Cnc.Traits
 				return null;
 
 			return order.OrderString == "PortableChronoTeleport" ? Info.Voice : null;
+		}
+
+		Order IIssueDeployOrder.IssueDeployOrder(Actor self, bool queued)
+		{
+			var active = GetActive(self);
+			if (active != null && active.CanTeleport)
+				self.World.OrderGenerator = new PortableChronoOrderGenerator(self);
+
+			return null;
+		}
+
+		bool IIssueDeployOrder.CanIssueDeployOrder(Actor self, bool queued)
+		{
+			return GetActive(self) == this && CanTeleport;
 		}
 
 		public void ResetChargeTime()
