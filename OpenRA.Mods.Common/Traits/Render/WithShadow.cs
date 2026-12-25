@@ -56,12 +56,19 @@ namespace OpenRA.Mods.Common.Traits.Render
 
 			var renderables = r.ToList();
 			var height = self.World.Map.DistanceAboveTerrain(self.CenterPosition).Length;
+
+			// Shared stencil because shadows are cast from the same sun.
+			var stencilGroup = wr.GetStencilGroup() == WorldRenderer.NoStencilGroup ? wr.NextStencilGroup() : wr.GetStencilGroup();
+
 			var shadowSprites = renderables.Where(s => !s.IsDecoration && s is IModifyableRenderable)
 				.Select(ma => ((IModifyableRenderable)ma).WithTint(shadowColor, ((IModifyableRenderable)ma).TintModifiers | TintModifiers.ReplaceColor)
 					.WithAlpha(shadowAlpha)
 					.OffsetBy(info.Offset - new WVec(0, 0, height))
 					.WithZOffset(ma.ZOffset + height + info.ZOffset)
-					.AsDecoration());
+					.AsDecoration())
+
+				// Overlapping parts must not darken the same pixel twice.
+				.Select(s => s is IStencilGroupRenderable sgr ? sgr.WithStencilGroup(stencilGroup) : s);
 
 			return shadowSprites.Concat(renderables);
 		}
