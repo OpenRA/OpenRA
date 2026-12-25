@@ -343,10 +343,18 @@ TREX:
 		Name: actor-trex.name
 	Armament:
 		Weapon: teeth
-	HealsOnKill:
-		Amount: 3000
+	GrantConditionOnAppliedDamage:
+		Condition: feeding
+		Duration: 10
+		AccumulateDuration: true
+		ValidDamageStates: Dead
 		ValidTargets: Infantry
-		DeathTypes: RippedApartDeath
+		DamageTypes: RippedApartDeath
+	ChangesHealth:
+		RequiresCondition: feeding
+		Step: 300
+		Delay: 1
+		StartIfBelow: 100
 	Selectable:
 		Bounds: 2048, 1536, 85, 42
 		DecorationBounds: 2218, 1621
@@ -370,9 +378,17 @@ RAPT:
 		Name: actor-rapt.name
 	Armament:
 		Weapon: claw
-	HealsOnKill:
-		Amount: 3000
+	GrantConditionOnAppliedDamage:
+		Condition: feeding
+		Duration: 10
+		AccumulateDuration: true
+		ValidDamageStates: Dead
 		ValidTargets: Infantry
-		DeathTypes: RippedApartDeath
+		DamageTypes: RippedApartDeath
+	ChangesHealth:
+		RequiresCondition: feeding
+		Step: 300
+		Delay: 1
+		StartIfBelow: 100
 	Buildable:
 		Description: actor-rapt.description
