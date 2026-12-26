@@ -73,8 +73,6 @@ kill-nikoomba = Kill Nikoomba.
 destroy-village = Destroy the village.
 
 ## nod02a
-destroy-gdi-units = Destroy all GDI units.
-
 ## nod02ab
 build-base = Build a base.
 
