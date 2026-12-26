@@ -68,5 +68,15 @@ namespace OpenRA.Mods.Common.Scripting
 
 		[Desc("Whether the actor can move (false if immobilized).")]
 		public bool IsMobile => !mobile.IsTraitDisabled && !mobile.IsTraitPaused;
+
+		[Desc("Returns true if a path exists from the actor's current location to the target cell.")]
+		public bool CanReach(CPos cell)
+		{
+			var pathFinder = Self.World.WorldActor.TraitOrDefault<PathFinder>();
+			if (pathFinder == null)
+				return false;
+
+			return pathFinder.PathExistsForLocomotor(mobile.Locomotor, Self.Location, cell);
+		}
 	}
 }
