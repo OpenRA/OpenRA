@@ -1,0 +1,7 @@
+227mm.stnk.mission:
+	Inherits: 227mm.stnk
+	Range: 8c0
+
+227mm.stnkAA.mission:
+	Inherits: 227mm.stnkAA
+	Range: 8c0
