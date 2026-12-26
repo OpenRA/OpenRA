@@ -1,0 +1,24 @@
+STNK:
+	RevealsShroud:
+		Range: 8c0
+	Armament@PRIMARY:
+		Weapon: 227mm.stnk.mission
+	Armament@SECONDARY:
+		Weapon: 227mm.stnkAA.mission
+
+ARTY:
+	ExternalCondition@DIFFICULTY-EASY:
+		Condition: difficulty-easy
+	ExternalCondition@DIFFICULTY-NORMAL:
+		Condition: difficulty-normal
+	ExternalCondition@DIFFICULTY-HARD:
+		Condition: difficulty-hard
+	RevealsShroud@DIFFICULTY-EASY:
+		RequiresCondition: difficulty-easy
+		Range: 8c0
+	RevealsShroud@DIFFICULTY-NORMAL:
+		RequiresCondition: difficulty-normal
+		Range: 7c0
+	RevealsShroud@DIFFICULTY-HARD:
+		RequiresCondition: difficulty-hard
+		Range: 7c0
