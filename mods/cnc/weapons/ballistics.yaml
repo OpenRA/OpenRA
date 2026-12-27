@@ -10,7 +10,7 @@
 		Spread: 128
 		Damage: 4000
 		Versus:
-			None: 25
+			None: 35
 			Wood: 100
 			Light: 100
 			Heavy: 100
@@ -35,7 +35,7 @@
 	Warhead@1Dam: SpreadDamage
 		Damage: 2500
 		Versus:
-			None: 24
+			None: 34
 			Wood: 88
 			Light: 100
 			Heavy: 88
@@ -66,7 +66,7 @@ TurretGun:
 			Infantry: 512
 	Warhead@1Dam: SpreadDamage
 		Versus:
-			None: 20
+			None: 28
 			Wood: 50
 			Light: 100
 			Heavy: 100
