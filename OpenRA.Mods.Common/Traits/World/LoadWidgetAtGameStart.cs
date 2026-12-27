@@ -49,6 +49,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		void INotifyGameLoading.GameLoading(World world)
 		{
+			if (Game.Renderer == null)
+				return;
+
 			// Clear any existing widget state
 			if (info.ClearRoot)
 				Ui.ResetAll();
@@ -61,6 +64,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		void IWorldLoaded.WorldLoaded(World world, WorldRenderer wr)
 		{
+			if (wr == null)
+				return;
+
 			if (!world.IsLoadingGameSave && info.ClearRoot)
 				Ui.ResetAll();
 
@@ -76,6 +82,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		void INotifyGameLoaded.GameLoaded(World world)
 		{
+			if (root == null)
+				return;
+
 			Ui.CloseWindow();
 			root.IsVisible = () => true;
 

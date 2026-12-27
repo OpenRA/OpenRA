@@ -482,6 +482,9 @@ namespace OpenRA
 
 		public void Save(bool commitModules = true)
 		{
+			if (OpenRA.Game.IsHeadless)
+				return;
+
 			if (commitModules)
 				foreach (var m in modules)
 					((SettingsModule)m).Commit();

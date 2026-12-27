@@ -49,8 +49,13 @@ namespace OpenRA
 		public bool DummyEngine { get; }
 
 		public Sound(IPlatform platform, SoundSettings soundSettings)
+			: this(platform.CreateSound(soundSettings.Device), soundSettings)
 		{
-			soundEngine = platform.CreateSound(soundSettings.Device);
+		}
+
+		public Sound(ISoundEngine soundEngine, SoundSettings soundSettings)
+		{
+			this.soundEngine = soundEngine;
 			DummyEngine = soundEngine.Dummy;
 
 			if (soundSettings.Mute)

@@ -237,31 +237,26 @@ namespace OpenRA.Scripting
 		public bool FatalErrorOccurred { get; private set; }
 		public void FatalError(Exception e)
 		{
-			ErrorMessage = e.Message;
-
-			Console.WriteLine($"Fatal Lua Error: {e.Message}");
-			Console.WriteLine(e.StackTrace);
-
-			Log.Write("lua", $"Fatal Lua Error: {e.Message}");
-			Log.Write("lua", e.StackTrace);
-
-			FatalErrorOccurred = true;
-
-			World.AddFrameEndTask(w => World.EndGame());
+			HandleFatalError(e.Message, e.StackTrace);
 		}
 
 		void FatalError(string message)
 		{
+			HandleFatalError(message, new StackTrace().ToString());
+		}
+
+		void HandleFatalError(string message, string stacktrace)
+		{
 			ErrorMessage = message;
-			var stacktrace = new StackTrace().ToString();
 
 			Console.WriteLine($"Fatal Lua Error: {message}");
 			Console.WriteLine(stacktrace);
 
-			Log.Write("lua", message);
+			Log.Write("lua", $"Fatal Lua Error: {message}");
 			Log.Write("lua", stacktrace);
 
 			FatalErrorOccurred = true;
+			World.HasFatalScriptError = true;
 
 			World.AddFrameEndTask(w => World.EndGame());
 		}

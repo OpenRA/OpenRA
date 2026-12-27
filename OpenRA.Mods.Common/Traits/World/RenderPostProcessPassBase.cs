@@ -25,6 +25,9 @@ namespace OpenRA.Mods.Common.Traits
 		{
 			this.type = type;
 			renderer = Game.Renderer;
+			if (renderer == null)
+				return;
+
 			shader = renderer.CreateShader(new RenderPostProcessPassShaderBindings(name));
 			var vertices = new RenderPostProcessPassVertex[]
 			{
@@ -40,9 +43,12 @@ namespace OpenRA.Mods.Common.Traits
 		}
 
 		PostProcessPassType IRenderPostProcessPass.Type => type;
-		bool IRenderPostProcessPass.Enabled => Enabled;
+		bool IRenderPostProcessPass.Enabled => renderer != null && Enabled;
 		void IRenderPostProcessPass.Draw(WorldRenderer wr)
 		{
+			if (renderer == null)
+				return;
+
 			shader.SetTexture("SourceTexture", Game.Renderer.GetRenderBufferSnapshot());
 			PrepareRender(wr, shader);
 			shader.PrepareRender();
@@ -54,7 +60,7 @@ namespace OpenRA.Mods.Common.Traits
 
 		void INotifyActorDisposing.Disposing(Actor self)
 		{
-			buffer.Dispose();
+			buffer?.Dispose();
 		}
 	}
 }

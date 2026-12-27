@@ -190,6 +190,9 @@ namespace OpenRA.Graphics
 
 		void Update()
 		{
+			if (Game.Renderer == null)
+				return;
+
 			if (cursor != null && frame >= cursor.Cursors.Length)
 				frame %= cursor.Cursors.Length;
 

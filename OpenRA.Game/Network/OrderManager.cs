@@ -72,6 +72,9 @@ namespace OpenRA.Network
 		/// <remarks>Should only be set in <see cref="OutOfSync"/>.</remarks>
 		public bool IsOutOfSync { get; private set; } = false;
 
+		/// <summary>The net frame number at which the desync was detected.</summary>
+		public int OutOfSyncFrame { get; private set; } = -1;
+
 		public struct ClientOrder
 		{
 			public int Client;
@@ -91,6 +94,7 @@ namespace OpenRA.Network
 			syncReport.DumpSyncReport(frame);
 			World.OutOfSync();
 			IsOutOfSync = true;
+			OutOfSyncFrame = frame;
 
 			TextNotificationsManager.AddSystemLine(DesyncCompareLogs, "frame", frame);
 		}

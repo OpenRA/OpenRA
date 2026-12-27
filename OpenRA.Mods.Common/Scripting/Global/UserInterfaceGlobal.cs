@@ -26,7 +26,10 @@ namespace OpenRA.Mods.Common.Scripting.Global
 		[Desc("Displays a text message at the top center of the screen.")]
 		public void SetMissionText(string text, Color? color = null)
 		{
-			var luaLabel = Ui.Root.Get("INGAME_ROOT").Get<LabelWidget>("MISSION_TEXT");
+			var luaLabel = Ui.Root.GetOrNull("INGAME_ROOT")?.GetOrNull<LabelWidget>("MISSION_TEXT");
+			if (luaLabel == null)
+				return;
+
 			luaLabel.GetText = () => text;
 
 			var c = color ?? Color.White;

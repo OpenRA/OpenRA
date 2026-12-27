@@ -72,6 +72,9 @@ namespace OpenRA
 		/// <summary>Indicates that the game has ended.</summary>
 		/// <remarks>Should only be set in <see cref="EndGame"/>.</remarks>
 		public bool IsGameOver { get; private set; }
+
+		/// <summary>Indicates that a fatal script error has occurred.</summary>
+		public bool HasFatalScriptError { get; internal set; }
 		public void EndGame()
 		{
 			if (!IsGameOver)

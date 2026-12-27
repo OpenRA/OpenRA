@@ -191,6 +191,9 @@ namespace OpenRA.Mods.Cnc.Traits
 
 		void IWorldLoaded.WorldLoaded(World w, WorldRenderer wr)
 		{
+			if (wr == null)
+				return;
+
 			// Cache locations of veinhole actors
 			// TODO: Add support for monitoring actors placed in the map editor!
 			w.ActorAdded += ActorAddedToWorld;
