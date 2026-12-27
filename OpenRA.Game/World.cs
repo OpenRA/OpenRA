@@ -200,7 +200,9 @@ namespace OpenRA
 			Timestep = ReplayTimestep = GameSpeed.Timestep;
 
 			SharedRandom = new MersenneTwister(orderManager.LobbyInfo.GlobalSettings.RandomSeed);
-			LocalRandom = new MersenneTwister();
+			LocalRandom = Game.HeadlessSeed.HasValue
+				? new MersenneTwister(unchecked(orderManager.LobbyInfo.GlobalSettings.RandomSeed ^ 0x5F3759DF))
+				: new MersenneTwister();
 
 			var worldActorType = type == WorldType.Editor ? SystemActors.EditorWorld : SystemActors.World;
 			WorldActor = CreateActor(worldActorType.ToString(), []);

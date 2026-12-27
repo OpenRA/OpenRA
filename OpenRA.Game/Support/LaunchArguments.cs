@@ -40,6 +40,20 @@ namespace OpenRA
 		[Desc("Maximum wall-clock time in seconds for a headless simulation. 0 disables the timeout.")]
 		public int TimeoutSeconds = 30;
 
+		[Desc("Random seed for a match started via Launch.Map (applies to both normal and headless launches). " +
+			"Unset uses a time-based random seed. Ignored for Launch.Replay, which always uses its recorded seed.")]
+		public int? Seed;
+
+		[Desc("Record a replay for a match started via Launch.Map (applies to both normal and headless launches). " +
+			"Defaults to true; set to false to skip replay recording in automated batch runs.")]
+		public bool RecordReplay = true;
+
+		[Desc("Abort a headless simulation if WorldTick does not advance for this many seconds. 0 disables the stall timeout.")]
+		public int StallTimeoutSeconds;
+
+		[Desc("Write a structured MiniYaml completion report to the given path at the end of a headless simulation.")]
+		public string ReportPath;
+
 		public LaunchArguments(Arguments args)
 		{
 			if (args == null)

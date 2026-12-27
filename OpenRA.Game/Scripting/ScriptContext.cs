@@ -249,8 +249,8 @@ namespace OpenRA.Scripting
 		{
 			ErrorMessage = message;
 
-			Console.WriteLine($"Fatal Lua Error: {message}");
-			Console.WriteLine(stacktrace);
+			Console.Error.WriteLine($"Fatal Lua Error: {message}");
+			Console.Error.WriteLine(stacktrace);
 
 			Log.Write("lua", $"Fatal Lua Error: {message}");
 			Log.Write("lua", stacktrace);

@@ -236,7 +236,7 @@ namespace OpenRA.Server
 			}
 		}
 
-		public Server(List<IPEndPoint> endpoints, ServerSettings settings, ModData modData, ServerType type)
+		public Server(List<IPEndPoint> endpoints, ServerSettings settings, ModData modData, ServerType type, int? seed = null)
 		{
 			Log.AddChannel("server", "server.log", true);
 
@@ -304,7 +304,7 @@ namespace OpenRA.Server
 
 			playerDatabase = modData.GetOrCreate<PlayerDatabase>();
 
-			randomSeed = (int)DateTime.Now.ToBinary();
+			randomSeed = seed ?? (int)DateTime.Now.ToBinary();
 
 			if (IsMultiplayer && settings.EnableGeoIP)
 				GeoIP.Initialize();

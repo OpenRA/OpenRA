@@ -72,7 +72,7 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new MissionObjectives(init.Self.Owner, this); }
 	}
 
-	public class MissionObjectives : INotifyWinStateChanged, ISync, IResolveOrder, IWorldLoaded
+	public class MissionObjectives : INotifyWinStateChanged, ISync, IResolveOrder, IWorldLoaded, IHeadlessPlayerReportContributor
 	{
 		public readonly MissionObjectivesInfo Info;
 		readonly List<MissionObjective> objectives = [];
@@ -261,6 +261,30 @@ namespace OpenRA.Mods.Common.Traits
 		{
 			if (order.OrderString == "Surrender")
 				ForceDefeat(self.Owner);
+		}
+
+		// Description and Type are already localized by the time they reach
+		// the engine (see mods/common/scripts/utils.lua), so they are exported
+		// as-is. The report records the run language separately.
+		public IEnumerable<MiniYamlNode> WriteHeadlessPlayerReport(Player player)
+		{
+			if (objectives.Count == 0)
+				yield break;
+
+			var objectiveNodes = new List<MiniYamlNode>();
+			for (var i = 0; i < objectives.Count; i++)
+			{
+				var objective = objectives[i];
+				var description = (objective.Description ?? "").Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ');
+				objectiveNodes.Add(new MiniYamlNode(i.ToStringInvariant(), new MiniYaml("", [
+					new MiniYamlNode("Type", objective.Type ?? ""),
+					new MiniYamlNode("Required", objective.Required ? "true" : "false"),
+					new MiniYamlNode("State", objective.State.ToString()),
+					new MiniYamlNode("Description", description),
+				])));
+			}
+
+			yield return new MiniYamlNode("Objectives", new MiniYaml("", objectiveNodes));
 		}
 	}
 

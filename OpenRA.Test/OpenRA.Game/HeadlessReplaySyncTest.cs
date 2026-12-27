@@ -10,7 +10,6 @@
 #endregion
 
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -26,33 +25,15 @@ namespace OpenRA.Test
 		[TestCase(TestName = "Headless replay playback verifies sync hashes and detects corrupted final sync hash.")]
 		public void HeadlessReplayVerifiesFinalSyncHash()
 		{
-			var binDir = Platform.BinDir;
-			var launcher = Path.Combine(binDir, "OpenRA.dll");
-			if (!File.Exists(launcher))
-				Assert.Ignore("OpenRA.dll launcher has not been built; run 'make' or 'make check' first.");
-
-			var repoRoot = Directory.GetParent(binDir.TrimEnd(Path.DirectorySeparatorChar))?.FullName;
-			if (repoRoot == null || !Directory.Exists(Path.Combine(repoRoot, "mods", "cnc", "maps", "gdi01")))
-				Assert.Ignore("The gdi01 map could not be found next to the engine binaries.");
-
-			if (!Directory.Exists(Path.Combine(Platform.SupportDir, "Content", "cnc")))
-				Assert.Ignore("CnC content is not installed in the support directory.");
-
-			var versionPath = Path.Combine(repoRoot, "VERSION");
-			var engineVersion = File.Exists(versionPath) ? File.ReadAllText(versionPath).Trim() : "{DEV_VERSION}";
-			var replaysDir = Path.Combine(Platform.SupportDir, "Replays", "cnc", engineVersion);
-			var existingReplays = Directory.Exists(replaysDir)
-				? Directory.GetFiles(replaysDir, "*.orarep").ToHashSet()
-				: [];
+			using var env = HeadlessIsolatedSupport.Create();
+			var replaysDir = env.ReplaysDir;
 
 			string recordedReplay = null;
 			string corruptedReplay = null;
 			try
 			{
 				// Record a short headless gdi01 replay.
-				var (recordExit, recordOutput) = RunHeadless(
-					launcher,
-					repoRoot,
+				var (recordExit, recordOutput) = env.RunHeadless(
 					"Launch.Map=gdi01",
 					"Launch.MaxTicks=150",
 					"Launch.TimeoutSeconds=60");
@@ -60,15 +41,12 @@ namespace OpenRA.Test
 
 				Assert.That(Directory.Exists(replaysDir), Is.True, $"Replays directory not found: {replaysDir}");
 				recordedReplay = Directory.GetFiles(replaysDir, "*.orarep")
-					.Where(f => !existingReplays.Contains(f))
 					.OrderByDescending(File.GetLastWriteTimeUtc)
 					.FirstOrDefault();
 				Assert.That(recordedReplay, Is.Not.Null, "No replay was recorded during the headless gdi01 run.");
 
 				// Positive test: unmodified replay must finish cleanly with exit code 0.
-				var (replayExit, replayOutput) = RunHeadless(
-					launcher,
-					repoRoot,
+				var (replayExit, replayOutput) = env.RunHeadless(
 					$"Launch.Replay={recordedReplay}",
 					"Launch.TimeoutSeconds=60");
 				Assert.That(replayExit, Is.EqualTo(0), replayOutput);
@@ -76,17 +54,20 @@ namespace OpenRA.Test
 
 				// Negative test: corrupt the final recorded SyncHash packet and verify
 				// that headless playback detects the desync and exits with a non-zero code.
-				corruptedReplay = Path.Combine(Path.GetTempPath(), $"openra-corrupted-sync-{Guid.NewGuid():N}.orarep");
+				corruptedReplay = env.TempFilePath($"openra-corrupted-sync-{Guid.NewGuid():N}.orarep");
 				var corruptedFrame = CreateReplayWithCorruptedLastSyncHash(recordedReplay, corruptedReplay);
 				Assert.That(corruptedFrame, Is.GreaterThan(0), "Recorded replay did not contain any SyncHash packets.");
 
-				var (desyncExit, desyncOutput) = RunHeadless(
-					launcher,
-					repoRoot,
+				var (desyncExit, desyncOutput) = env.RunHeadless(
 					$"Launch.Replay={corruptedReplay}",
 					"Launch.TimeoutSeconds=60");
 				Assert.That(desyncExit, Is.Not.EqualTo(0), $"Corrupted replay (frame {corruptedFrame}) unexpectedly exited with 0:\n{desyncOutput}");
 				Assert.That(desyncOutput, Does.Contain($"Desync detected at frame {corruptedFrame}"), desyncOutput);
+
+				var logsDir = Path.Combine(env.SupportDir, "Logs");
+				Assert.That(Directory.Exists(logsDir), Is.True, $"Expected logs directory at {logsDir}.");
+				var syncReports = Directory.GetFiles(logsDir, "syncreport-*.log");
+				Assert.That(syncReports, Is.Not.Empty, "Expected a syncreport-*.log file to be written on desync.");
 			}
 			finally
 			{
@@ -95,39 +76,6 @@ namespace OpenRA.Test
 				if (corruptedReplay != null && File.Exists(corruptedReplay))
 					File.Delete(corruptedReplay);
 			}
-		}
-
-		static (int ExitCode, string Output) RunHeadless(string launcher, string repoRoot, params string[] extraArgs)
-		{
-			var startInfo = new ProcessStartInfo("dotnet")
-			{
-				RedirectStandardOutput = true,
-				RedirectStandardError = true,
-				UseShellExecute = false,
-				CreateNoWindow = true,
-				ArgumentList =
-				{
-					launcher,
-					$"Engine.EngineDir={repoRoot}",
-					"Game.Mod=cnc",
-					"Launch.Headless=true",
-				},
-			};
-
-			foreach (var arg in extraArgs)
-				startInfo.ArgumentList.Add(arg);
-
-			using var process = Process.Start(startInfo);
-			Assert.That(process, Is.Not.Null);
-			var stdout = process.StandardOutput.ReadToEndAsync();
-			var stderr = process.StandardError.ReadToEndAsync();
-			if (!process.WaitForExit(180000))
-			{
-				process.Kill();
-				Assert.Fail("Headless OpenRA process did not terminate within 180 seconds.");
-			}
-
-			return (process.ExitCode, stdout.GetAwaiter().GetResult() + stderr.GetAwaiter().GetResult());
 		}
 
 		static int CreateReplayWithCorruptedLastSyncHash(string sourcePath, string destinationPath)

@@ -75,6 +75,10 @@ namespace OpenRA.Network
 		/// <summary>The net frame number at which the desync was detected.</summary>
 		public int OutOfSyncFrame { get; private set; } = -1;
 
+		/// <summary>The highest frame for which a locally generated sync hash was
+		/// confirmed by a matching hash from another source (e.g. a replay).</summary>
+		public int LastVerifiedSyncFrame { get; private set; } = -1;
+
 		public struct ClientOrder
 		{
 			public int Client;
@@ -168,6 +172,8 @@ namespace OpenRA.Network
 			{
 				if (s.SyncHash != sync.SyncHash || s.DefeatState != sync.DefeatState)
 					OutOfSync(sync.Frame);
+				else
+					LastVerifiedSyncFrame = Math.Max(LastVerifiedSyncFrame, sync.Frame);
 			}
 			else
 				syncForFrame.Add(sync.Frame, (sync.SyncHash, sync.DefeatState));
