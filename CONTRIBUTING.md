@@ -17,6 +17,7 @@ Help us keep OpenRA open and inclusive. Please read and follow our [Code of Cond
 * [Coding standard](https://github.com/OpenRA/OpenRA/wiki/Coding-Standard)
 * [Branches and Releases](https://github.com/OpenRA/OpenRA/wiki/Branches-and-Releases)
 * [Licensing](https://www.gnu.org/licenses/quick-guide-gplv3.html)
+* [Developer guide](docs/developer-guide.md) (architecture boundaries, cross-mod feature discovery, and verification commands)
 
 Please `git rebase` to the latest revision of the bleed branch.
 
