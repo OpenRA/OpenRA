@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System.Linq;
 using OpenRA.Mods.Common.Scripting;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Widgets;
@@ -61,21 +62,106 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				Ui.CloseWindow();
 				menuRoot.RemoveChildren();
 
+				void OpenMenu()
+				{
+					var optionsButton = playerRoot.GetOrNull<MenuButtonWidget>("OPTIONS_BUTTON");
+					if (optionsButton != null)
+						Sync.RunUnsynced(world, optionsButton.OnClick);
+				}
+
 				if (world.LocalPlayer != null)
 				{
-					var scriptContext = world.WorldActor.TraitOrDefault<LuaScript>();
+					var script = world.WorldActor.TraitOrDefault<LuaScript>();
 					var missionData = world.WorldActor.Info.TraitInfoOrDefault<MissionDataInfo>();
-					if (missionData != null && !(scriptContext != null && scriptContext.FatalErrorOccurred))
+					if (missionData != null && !(script != null && script.FatalErrorOccurred))
 					{
-						var video = world.LocalPlayer.WinState == WinState.Won ? missionData.WinVideo : missionData.LossVideo;
+						var won = world.LocalPlayer.WinState == WinState.Won;
+						var video = won ? missionData.WinVideo : missionData.LossVideo;
+
+						// Opt-in post-mission results flow. Leave multiplayer and replay presentation unchanged.
+						if (!string.IsNullOrEmpty(missionData.GameOverScreen) && !world.IsReplay
+							&& world.LobbyInfo.NonBotClients.Count() == 1)
+						{
+							void ShowResults()
+							{
+								if (!Game.IsCurrentWorld(world))
+									return;
+
+								var dismissed = false;
+								void Dismiss(bool continueCampaign)
+								{
+									if (dismissed || !Game.IsCurrentWorld(world))
+										return;
+
+									dismissed = true;
+									Ui.CloseWindow();
+									if (continueCampaign && !string.IsNullOrEmpty(missionData.GameOverCallback)
+										&& script?.Context?.TryInvokeGlobal(missionData.GameOverCallback, won) == true)
+										return;
+
+									OpenMenu();
+								}
+
+								void Restart()
+								{
+									if (dismissed || !Game.IsCurrentWorld(world))
+										return;
+
+									dismissed = true;
+									Ui.CloseWindow();
+									Game.RunAfterTick(Game.RestartGame);
+								}
+
+								void Load()
+								{
+									if (dismissed || !Game.IsCurrentWorld(world))
+										return;
+
+									void OnLoadStart()
+									{
+										if (dismissed || !Game.IsCurrentWorld(world))
+											return;
+
+										dismissed = true;
+										Ui.CloseWindow();
+									}
+
+									// Open on Ui.Root (like the results screen itself) rather than
+									// under menuRoot, so the dialog renders on top of the results
+									// screen. Cancelling closes it via Ui.CloseWindow(), which
+									// restores the results screen from the window stack without
+									// replaying the defeat video.
+									Ui.OpenWindow("LOAD_GAME_BROWSER_PANEL", new WidgetArgs
+									{
+										{ "onExit", () => { } },
+										{ "onStart", OnLoadStart },
+									});
+								}
+
+								Sync.RunUnsynced(world, () => Game.OpenWindow(missionData.GameOverScreen, new WidgetArgs()
+								{
+									{ "won", won },
+									{ "onContinue", () => Dismiss(true) },
+									{ "onLoad", Load },
+									{ "onRestart", Restart },
+									{ "onExit", () => Dismiss(false) }
+								}));
+							}
+
+							if (!string.IsNullOrEmpty(video))
+								Media.PlayFMVFullscreen(world, video, ShowResults);
+							else
+								ShowResults();
+
+							return;
+						}
+
 						if (!string.IsNullOrEmpty(video))
 							Media.PlayFMVFullscreen(world, video, () => { });
 					}
 				}
 
-				var optionsButton = playerRoot.GetOrNull<MenuButtonWidget>("OPTIONS_BUTTON");
-				if (optionsButton != null)
-					Sync.RunUnsynced(world, optionsButton.OnClick);
+				OpenMenu();
 			};
 		}
 	}

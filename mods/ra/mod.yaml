@@ -123,6 +123,7 @@ ChromeLayout:
 	common|chrome/ingame-infostats.yaml
 	common|chrome/ingame-info-lobby-options.yaml
 	common|chrome/ingame-menu.yaml
+	common|chrome/ingame-mission-results.yaml
 	ra|chrome/ingame-observer.yaml
 	ra|chrome/ingame-player.yaml
 	common|chrome/ingame-perf.yaml

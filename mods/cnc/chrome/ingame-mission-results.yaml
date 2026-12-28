@@ -1,0 +1,51 @@
+Container@MISSION_RESULTS:
+	Width: WINDOW_WIDTH
+	Height: WINDOW_HEIGHT
+	Logic: MissionResultsLogic
+	Children:
+		ColorBlock@DIMMER:
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Color: 00000088
+		Container@PANEL:
+			X: (PARENT_WIDTH - WIDTH) / 2
+			Y: (PARENT_HEIGHT - HEIGHT) / 2
+			Width: 580
+			Height: 445
+			Children:
+				Background@BACKGROUND:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Background: panel-black
+					Children:
+						Container@STATS:
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
+				Button@MENU:
+					X: 0
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: button-mission-results-menu
+					Font: Bold
+				Button@LOAD:
+					X: PARENT_WIDTH - 290
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: button-mission-results-load
+					Font: Bold
+				Button@CONTINUE:
+					X: PARENT_WIDTH - 140
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: button-continue
+					Font: Bold
+				Button@RESTART:
+					X: PARENT_WIDTH - 140
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: button-mission-results-restart
+					Font: Bold

@@ -120,6 +120,7 @@ ChromeLayout:
 	cnc|chrome/ingame-chat.yaml
 	common|chrome/ingame-transients.yaml
 	cnc|chrome/ingame-menu.yaml
+	cnc|chrome/ingame-mission-results.yaml
 	cnc|chrome/ingame-debug.yaml
 	common|chrome/ingame-debug-hpf.yaml
 	cnc|chrome/ingame-infochat.yaml

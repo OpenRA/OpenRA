@@ -424,6 +424,19 @@ namespace OpenRA
 			}
 		}
 
+		/// <summary>Finds a map by its folder or file name, matching how missions.yaml identifies missions.</summary>
+		public MapPreview GetByFileName(string fileName)
+		{
+			if (string.IsNullOrEmpty(fileName))
+				return null;
+
+			UpdateMaps();
+			return previews.Values.FirstOrDefault(p =>
+				p.Status == MapStatus.Available
+				&& p.Path != null
+				&& Path.GetFileName(p.Path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)) == fileName);
+		}
+
 		public IEnumerator<MapPreview> GetEnumerator()
 		{
 			UpdateMaps();
