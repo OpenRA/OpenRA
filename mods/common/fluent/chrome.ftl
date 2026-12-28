@@ -463,6 +463,7 @@ button-extras-title = Extras
 button-main-menu-content = Manage Content
 button-singleplayer-menu-skirmish = Skirmish
 button-singleplayer-menu-load = Load
+button-singleplayer-menu-campaign = Campaign
 button-extras-menu-replays = Replays
 label-map-editor-title = Map Editor
 button-extras-menu-assetbrowser = Asset Browser
@@ -474,6 +475,23 @@ label-update-notice-b = Download the latest version from www.openra.net
 
 ## mainmenu.yaml, missionbrowser.yaml
 label-missions-title = Missions
+
+## campaignbrowser.yaml
+label-campaign-browser-title = Campaigns
+label-campaign-browser-start = Start Campaign
+label-campaign-browser-script-missing = The campaign script could not be found.
+label-campaign-browser-script-unavailable = The campaign script could not be loaded.
+
+## campaign-mission-select.yaml
+label-campaign-mission-select-title = Campaign Missions
+label-campaign-completed = Campaign Completed
+label-campaign-mission-completed = Completed
+label-campaign-mission-locked = Locked
+label-campaign-mission-bonus = Bonus
+label-campaign-mission-show-all = Show all
+label-campaign-mission-start = Start Mission
+label-campaign-mission-best-time = Best: { $difficulty } in { $time }
+label-campaign-mission-highest-difficulty = Highest difficulty: { $difficulty }
 
 ## mainmenu.yaml, multiplayer-browser.yaml
 label-multiplayer-title = Multiplayer

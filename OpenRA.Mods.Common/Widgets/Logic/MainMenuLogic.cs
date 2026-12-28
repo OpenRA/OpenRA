@@ -123,6 +123,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			loadButton.IsDisabled = () => !LoadGameBrowserLogic.IsLoadPanelEnabled(modData.Manifest);
 			loadButton.OnClick = OpenGameSaveBrowserPanel;
 
+			var campaignButton = singleplayerMenu.GetOrNull<ButtonWidget>("CAMPAIGN_BUTTON");
+			if (campaignButton != null)
+			{
+				campaignButton.IsVisible = () => modData.Manifest.Campaigns.Length > 0;
+				campaignButton.OnClick = OpenCampaignBrowserPanel;
+			}
+
 			var encyclopediaButton = singleplayerMenu.GetOrNull<ButtonWidget>("ENCYCLOPEDIA_BUTTON");
 			if (encyclopediaButton != null)
 				encyclopediaButton.OnClick = OpenEncyclopediaPanel;
@@ -465,6 +472,15 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				{ "onExit", () => { Game.Disconnect(); SwitchMenu(MenuType.Singleplayer); } },
 				{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.Missions; } },
 				{ "initialMap", map }
+			});
+		}
+
+		void OpenCampaignBrowserPanel()
+		{
+			SwitchMenu(MenuType.None);
+			Game.OpenWindow("CAMPAIGN_BROWSER_PANEL", new WidgetArgs
+			{
+				{ "onExit", () => SwitchMenu(MenuType.Singleplayer) }
 			});
 		}
 

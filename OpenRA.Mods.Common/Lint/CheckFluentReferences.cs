@@ -190,8 +190,10 @@ namespace OpenRA.Mods.Common.Lint
 			// Extract hardcoded core engine references
 			ExtractConstFluentKeys(modData, typeof(Game), keys);
 
-			// Extract references from mod.yaml (metadata, server traits, IGlobalModData)
+			// Extract references from mod.yaml (metadata, campaigns, server traits, IGlobalModData)
 			ExtractFluentKeys(modData, modData.Manifest.Metadata, "mod.yaml", keys);
+			foreach (var campaign in modData.Manifest.Campaigns)
+				ExtractFluentKeys(modData, campaign, "mod.yaml", keys);
 			foreach (var traitName in modData.Manifest.ServerTraits)
 			{
 				var traitType = modData.ObjectCreator.FindType(traitName);

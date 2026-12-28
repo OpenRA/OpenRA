@@ -116,6 +116,13 @@ Container@MAINMENU:
 							Height: 30
 							Text: label-mentat-title
 							Font: Bold
+						Button@CAMPAIGN_BUTTON:
+							X: PARENT_WIDTH / 2 - WIDTH / 2
+							Y: 220
+							Width: 140
+							Height: 30
+							Text: button-singleplayer-menu-campaign
+							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Key: escape

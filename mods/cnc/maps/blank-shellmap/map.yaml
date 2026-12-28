@@ -43,6 +43,7 @@ Actors:
 
 Rules:
 	World:
+		LuaScript:
 		-SpawnStartingUnits:
 		-MapStartingLocations:
 		-CrateSpawner:

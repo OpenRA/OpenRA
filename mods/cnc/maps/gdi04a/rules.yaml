@@ -1,6 +1,6 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi04a.lua
+		Scripts: campaign.lua, utils.lua, campaign-gdi.lua, gdi04a.lua
 	MusicPlaylist:
 		StartingMusic: fist226m
 	MissionData:
@@ -10,6 +10,8 @@ World:
 		StartVideo: nitejump.vqa
 		WinVideo: burdet1.vqa
 		LossVideo: gameover.vqa
+		GameOverScreen: MISSION_RESULTS
+		GameOverCallback: CampaignContinue
 
 Player:
 	PlayerResources:

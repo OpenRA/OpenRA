@@ -37,6 +37,31 @@ namespace OpenRA
 		public string WindowTitleTranslated => WindowTitle != null ? FluentProvider.GetMessage(WindowTitle) : null;
 	}
 
+	/// <summary>Declares one playable campaign of a mod (see the `Campaigns` section of mod.yaml).</summary>
+	public class CampaignDefinition
+	{
+		/// <summary>Campaign identifier, taken from the YAML key under `Campaigns` when loaded from a manifest.</summary>
+		public string Id;
+
+		// FieldLoader used here, must matching naming in YAML.
+#pragma warning disable IDE1006 // Naming Styles
+		[FluentReference]
+		public readonly string Title;
+
+		/// <summary>
+		/// Path of the Lua script (relative to the mod package) that provides the campaign's
+		/// `StartCampaign(campaignId)` global for the shellmap. May be empty when the shellmap
+		/// script itself implements that global.
+		/// </summary>
+		public readonly string Script;
+
+		/// <summary>Widget opened to select a mission of this campaign. Mods may override it with a custom hub screen.</summary>
+		public readonly string SelectionWidget = "CAMPAIGN_MISSION_SELECT";
+#pragma warning restore IDE1006 // Naming Styles
+
+		public string TitleTranslated => Title != null ? FluentProvider.GetMessage(Title) : null;
+	}
+
 	public class RendererConstants
 	{
 		public readonly int FontSheetSize = 512;
@@ -58,6 +83,8 @@ namespace OpenRA
 			Sequences, ModelSequences, Cursors, Chrome, ChromeLayout,
 			Weapons, Voices, Notifications, Music, FluentMessages, TileSets,
 			ChromeMetrics, MapCompatibility, Missions, Hotkeys;
+
+		public readonly ImmutableArray<CampaignDefinition> Campaigns = [];
 
 		public readonly FrozenDictionary<string, string> MapFolders;
 		public readonly MiniYaml FileSystem;
@@ -82,6 +109,7 @@ namespace OpenRA
 			"Include", "Metadata", "FileSystem", "MapFolders", "Rules",
 			"Sequences", "ModelSequences", "Cursors", "Chrome", "Assemblies", "ChromeLayout", "Weapons",
 			"Voices", "Notifications", "Music", "FluentMessages", "TileSets", "ChromeMetrics", "Missions", "Hotkeys",
+			"Campaigns",
 			"ServerTraits", "LoadScreen", "DefaultOrderGenerator", "SupportsMapsFrom", "SoundFormats", "SpriteFormats", "VideoFormats",
 			"SpriteSequenceFormat", "TerrainFormat", "RequiresMods", "PackageFormats", "AllowUnusedFluentMessagesInExternalPackages", "RendererConstants"
 		}.ToFrozenSet();
@@ -136,6 +164,19 @@ namespace OpenRA
 			ChromeMetrics = YamlList(yaml, "ChromeMetrics");
 			Missions = YamlList(yaml, "Missions");
 			Hotkeys = YamlList(yaml, "Hotkeys");
+
+			if (yaml.TryGetValue("Campaigns", out var campaigns))
+			{
+				var definitions = new List<CampaignDefinition>();
+				foreach (var node in campaigns.Nodes)
+				{
+					var definition = FieldLoader.Load<CampaignDefinition>(node.Value);
+					definition.Id = node.Key;
+					definitions.Add(definition);
+				}
+
+				Campaigns = definitions.ToImmutableArray();
+			}
 
 			ServerTraits = YamlList(yaml, "ServerTraits");
 

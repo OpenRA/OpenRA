@@ -206,6 +206,14 @@ namespace OpenRA.Network
 
 		public class Global
 		{
+			/// <summary>
+			/// Reserved lobby option id carrying the campaign a singleplayer mission was started in.
+			/// It is not a regular map lobby option: it is set when a mission is launched from the
+			/// campaign flow, survives save/load through the serialized lobby options, and is
+			/// absent for missions started from the classic mission browser.
+			/// </summary>
+			public const string CampaignIdOptionId = "campaignid";
+
 			public string ServerName;
 			public string Map;
 			public MapStatus MapStatus;

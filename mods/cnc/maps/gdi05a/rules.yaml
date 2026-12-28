@@ -1,6 +1,6 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi05a.lua
+		Scripts: campaign.lua, utils.lua, campaign-gdi.lua, gdi05a.lua
 	MusicPlaylist:
 		StartingMusic: rain
 	MissionData:
@@ -10,6 +10,8 @@ World:
 		StartVideo: seige.vqa
 		WinVideo: nodlose.vqa
 		LossVideo: gdilose.vqa
+		GameOverScreen: MISSION_RESULTS
+		GameOverCallback: CampaignContinue
 	MapOptions:
 		ShortGameCheckboxLocked: True
 		ShortGameCheckboxEnabled: False

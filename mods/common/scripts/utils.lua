@@ -39,6 +39,7 @@ CampaignProgressId = "progress"
 
 local DifficultyRank = { easy = 1, normal = 2, hard = 3 }
 local MissionOutcomeRecorded = false
+local RecordMissionOutcomeInto
 
 ---Records the outcome of the current mission in the campaign progress store.
 ---Called for the player from InitObjectives, so missions need no boilerplate of their own.
@@ -58,6 +59,9 @@ local MissionOutcomeRecorded = false
 ---Only these standard keys are updated: any mission-specific keys already in the record
 ---(for example "score" or "objective.bridgeDestroyed") are preserved unchanged.
 ---Completion sticks once earned, so replaying a mission can only improve its record.
+---The outcome is recorded under the classic progress campaign and, when the mission was
+---started from the campaign browser, additionally under that campaign's id -- the id its
+---mission graph reads availability from.
 ---@param won boolean whether the mission was completed successfully
 RecordMissionOutcome = function(won)
 	-- MissionObjectives.MarkFailed fires OnPlayerLost once per failed primary objective
@@ -70,7 +74,21 @@ RecordMissionOutcome = function(won)
 	MissionOutcomeRecorded = true
 
 	local mission = Map.MissionId
-	local record = Campaign.ReadMissionData(CampaignProgressId, mission)
+	RecordMissionOutcomeInto(CampaignProgressId, mission, won)
+
+	local campaignId = Map.CampaignId
+	if campaignId and campaignId ~= "" and campaignId ~= CampaignProgressId then
+		RecordMissionOutcomeInto(campaignId, mission, won)
+	end
+end
+
+---Records the outcome of one mission run into the given campaign's record for the mission.
+---Updates only the standard outcome keys and preserves any mission-specific keys.
+---@param campaignId string campaign/campaign-progress id to record under
+---@param mission string mission id (map folder name)
+---@param won boolean whether the mission was completed successfully
+RecordMissionOutcomeInto = function(campaignId, mission, won)
+	local record = Campaign.ReadMissionData(campaignId, mission)
 
 	record.attempts = tostring((tonumber(record.attempts) or 0) + 1)
 
@@ -98,5 +116,5 @@ RecordMissionOutcome = function(won)
 		end
 	end
 
-	Campaign.WriteMissionData(CampaignProgressId, mission, record)
+	Campaign.WriteMissionData(campaignId, mission, record)
 end

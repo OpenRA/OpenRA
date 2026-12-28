@@ -1,6 +1,6 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi01.lua
+		Scripts: campaign.lua, utils.lua, campaign-gdi.lua, gdi01.lua
 	MusicPlaylist:
 		StartingMusic: aoi
 	MissionData:
@@ -10,6 +10,8 @@ World:
 		StartVideo: landing.vqa
 		WinVideo: consyard.vqa
 		LossVideo: gameover.vqa
+		GameOverScreen: MISSION_RESULTS
+		GameOverCallback: CampaignContinue
 
 NUKE:
 	-Sellable:

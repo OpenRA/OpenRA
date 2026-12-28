@@ -108,6 +108,18 @@ namespace OpenRA.Mods.Common.Scripting
 		[Desc("Returns the name of the map's folder or file, which is how missions.yaml identifies a mission.")]
 		public string MissionId => Path.GetFileName(world.Map.Package.Name.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
 
+		[Desc("Returns the id of the campaign this mission was started in (via the campaign browser), " +
+			"or nil when the mission was started from the classic mission browser. " +
+			"The id is carried in the lobby settings, so it survives save/load.")]
+		public string CampaignId
+		{
+			get
+			{
+				var campaignId = world.LobbyInfo.GlobalSettings.OptionOrDefault(Session.Global.CampaignIdOptionId, null);
+				return string.IsNullOrEmpty(campaignId) ? null : campaignId;
+			}
+		}
+
 		[Desc("Returns true if there is only one human player.")]
 		public bool IsSinglePlayer => Context.World.LobbyInfo.NonBotPlayers.Count() == 1;
 
@@ -150,6 +162,12 @@ namespace OpenRA.Mods.Common.Scripting
 				if (option.Values.ContainsKey(value))
 					orders.Add(Order.Command($"option {option.Id} {value}"));
 			}
+
+			// Carry the campaign context into the next mission's lobby settings, where the
+			// game save serialization preserves it across save/load.
+			var campaignId = world.LobbyInfo.GlobalSettings.OptionOrDefault(Session.Global.CampaignIdOptionId, null);
+			if (!string.IsNullOrEmpty(campaignId) && !campaignId.Any(char.IsWhiteSpace))
+				orders.Add(Order.Command($"option {Session.Global.CampaignIdOptionId} {campaignId}"));
 
 			orders.Add(Order.Command($"state {Session.ClientState.Ready}"));
 			missionStartRequested = true;

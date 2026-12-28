@@ -322,6 +322,25 @@ namespace OpenRA.Scripting
 			}
 		}
 
+		/// <summary>
+		/// Executes Lua code in this context, e.g. a mod-declared campaign script that UI logic
+		/// loads into the shellmap context on demand. Errors use the usual fatal-error policy.
+		/// </summary>
+		public void LoadScript(string code, string sourceName)
+		{
+			if (disposed || FatalErrorOccurred)
+				return;
+
+			try
+			{
+				runtime.DoBuffer(code, sourceName).Dispose();
+			}
+			catch (LuaException e)
+			{
+				FatalError(e);
+			}
+		}
+
 		public void Tick()
 		{
 			if (FatalErrorOccurred || disposed || tick == null)

@@ -23,6 +23,21 @@ namespace OpenRA.Mods.Common.Scripting.Global
 		public UserInterfaceGlobal(ScriptContext context)
 			: base(context) { }
 
+		[Desc("Opens the ingame menu, e.g. from a post-mission Lua callback that does not continue a campaign. " +
+			"Does nothing outside a mission world with an options button.")]
+		public void ShowIngameMenu()
+		{
+			OpenIngameMenu(Context.World);
+		}
+
+		/// <summary>Opens the ingame menu of the given world through its options button, if present.</summary>
+		public static void OpenIngameMenu(World world)
+		{
+			var optionsButton = Ui.Root.GetOrNull("INGAME_ROOT")?.GetOrNull("WORLD_ROOT")?.GetOrNull("PLAYER_ROOT")?.GetOrNull<MenuButtonWidget>("OPTIONS_BUTTON");
+			if (optionsButton != null)
+				Sync.RunUnsynced(world, optionsButton.OnClick);
+		}
+
 		[Desc("Displays a text message at the top center of the screen.")]
 		public void SetMissionText(string text, Color? color = null)
 		{
