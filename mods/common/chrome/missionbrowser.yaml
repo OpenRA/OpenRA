@@ -210,6 +210,13 @@ Background@MISSIONBROWSER_PANEL:
 			Height: 25
 			Text: button-missionbrowser-panel-stop-info-video
 			Font: Bold
+		Checkbox@SHOW_ALL_MISSIONS:
+			X: 305
+			Y: PARENT_HEIGHT - 45
+			Width: 110
+			Height: 25
+			Text: checkbox-missionbrowser-show-all
+			TooltipText: checkbox-missionbrowser-show-all-tooltip
 		Button@STARTGAME_BUTTON:
 			X: PARENT_WIDTH - 140 - 130
 			Y: PARENT_HEIGHT - 45
