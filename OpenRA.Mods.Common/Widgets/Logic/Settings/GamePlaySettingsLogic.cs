@@ -221,19 +221,28 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			languageSelectionChanged = false;
 
 			// Only show the language selection when the mod actually offers translations.
-			// Mods with a single culture keep the panel exactly as it was before.
-			panel.Get("LANGUAGE_ROW").IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
+			// Widgets are looked up with GetOrNull so external mods with custom gameplay
+			// settings layouts that omit the language widgets do not crash.
+			var languageRow = panel.GetOrNull("LANGUAGE_ROW");
+			if (languageRow != null)
+				languageRow.IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
 
-			var languageDropdown = panel.Get<DropDownButtonWidget>("LANGUAGE_DROP_DOWN");
-			languageDropdown.OnMouseDown = _ => ShowLanguageDropdown(languageDropdown);
-			languageDropdown.GetText = () => manifest.GetFluentCultureDisplayName(pendingLanguage);
+			var languageDropdown = panel.GetOrNull<DropDownButtonWidget>("LANGUAGE_DROP_DOWN");
+			if (languageDropdown != null)
+			{
+				languageDropdown.OnMouseDown = _ => ShowLanguageDropdown(languageDropdown);
+				languageDropdown.GetText = () => manifest.GetFluentCultureDisplayName(pendingLanguage);
+			}
 
-			var languageRestartDesc = panel.Get("LANGUAGE_RESTART_REQUIRED_DESC");
-			languageRestartDesc.IsVisible = () => languageSelectionChanged &&
-				!string.Equals(pendingLanguage, originalEffectiveLanguage, StringComparison.OrdinalIgnoreCase);
+			var languageRestartDesc = panel.GetOrNull("LANGUAGE_RESTART_REQUIRED_DESC");
+			if (languageRestartDesc != null)
+				languageRestartDesc.IsVisible = () => languageSelectionChanged &&
+					!string.Equals(pendingLanguage, originalEffectiveLanguage, StringComparison.OrdinalIgnoreCase);
 
 			// Hide the whole restart row for single-culture mods so their layout is unchanged.
-			panel.Get("LANGUAGE_RESTART_REQUIRED_CONTAINER").IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
+			var languageRestartContainer = panel.GetOrNull("LANGUAGE_RESTART_REQUIRED_CONTAINER");
+			if (languageRestartContainer != null)
+				languageRestartContainer.IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
 
 			SettingsUtils.AdjustSettingsScrollPanelLayout(scrollPanel);
 
