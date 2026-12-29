@@ -1,11 +1,4 @@
 World:
-	MissionData:
-		StartVideo: airstrk.vqa
-		LossVideo: obel.vqa
-		WinVideo: paratrop.vqa
-		Briefing: briefing
-	LuaScript:
-		Scripts: campaign.lua, utils.lua, twist-of-fate.lua, twist-of-fate-AI.lua
 	ScriptLobbyDropdown@difficulty:
 		ID: difficulty
 		Label: dropdown-difficulty.label
@@ -15,68 +8,140 @@ World:
 			normal: options-difficulty.normal
 			hard: options-difficulty.hard
 		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, twist-of-fate.lua, twist-of-fate-AI.lua
+	# Original [Basic] has Theme=No theme, so there is no starting music.
+	# The engine default victory music is GDI's, which is correct here.
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		StartVideo: airstrk.vqa
+		WinVideo: paratrop.vqa
+		LossVideo: obel.vqa
 
 Player:
 	PlayerResources:
 		DefaultCash: 0
 
-CAMERA.mini:
-	Inherits: CAMERA
-	RevealsShroud:
-		Range: 1c512
-		Type: CenterPosition
-	RenderSpritesEditorOnly:
-		Image: camera
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
 
-FLARE:
-	RevealsShroud:
-		Range: 7c0
+# Engineers capture faction buildings outright (TD behaviour,
+# gdi15a pattern); the campaign rules only allow sabotage on
+# ^BaseBuilding. The Temple stays sabotage-only: capturing it
+# must not replace destroying it (destruction is part of the
+# all-destroyed win) or hand the player a ready nuke.
+^BaseBuilding:
+	Capturable:
+		Types: building, building-sabotage
 
-PROC:
-	GrantConditionOnPrerequisite@AIN:
-		Condition: ain
-		Prerequisites: diffnorm
-	GrantConditionOnPrerequisite@AIH:
-		Condition: aih
-		Prerequisites: diffhard
-	ResourceValueMultiplier@AIN:
-		Modifier: 150
-		RequiresCondition: ain
-	ResourceValueMultiplier@AIH:
-		Modifier: 200
-		RequiresCondition: aih
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+	Capturable:
+		Types: building-sabotage
 
-AIHProcUpgrade:
-	ProvidesPrerequisite:
-		Prerequisite: diffhard
-	StoresResources:
-		Capacity: 25000
-	Interactable:
+# The original "All Destr." win trigger counts every BadGuy unit,
+# including the Stealth Tanks. OpenRA's STNK loses MustBeDestroyed
+# by default; restore it for this map (gdi14/gdi15a pattern). The
+# Nod AI also produces STNKs at its AFLD here.
+STNK:
+	Buildable:
+		Prerequisites: afld
+	MustBeDestroyed:
 
-AINProcUpgrade:
-	ProvidesPrerequisite:
-		Prerequisite: diffnorm
-	StoresResources:
-		Capacity: 15000
-	Interactable:
+# Nod AI production prerequisites (gdi13a/gdi15a pattern): the bot
+# builds these at HAND/AFLD, not via the skirmish tech tree.
+LTNK:
+	Buildable:
+		Prerequisites: ~afld
 
-AiAnyhqPrerequisite:
-	ProvidesPrerequisite:
-		Prerequisite: anyhq
-	Interactable:
+FTNK:
+	Buildable:
+		Prerequisites: afld
 
-AiTmplPrerequisite:
-	ProvidesPrerequisite:
-		Prerequisite: tmpl
-	Interactable:
+ARTY:
+	Buildable:
+		Prerequisites: afld
 
-Astk.proxy:
+E4:
+	Buildable:
+		Prerequisites: barracks
+
+# Cross-faction production (gdicov3 pattern): the autocreate
+# teams contain MLRS (and MSAM must stay buildable for the GDI
+# player at his WEAP). The shared prerequisite must be satisfied
+# on BOTH sides: the base `anyhq` is only provided by HQ/EYE/TMPL
+# and would lock the Nod bot's MLRS production out; `afld` would
+# lock the player out. Both sides have a FACT, so use `fact`.
+# RMBO stays bot-only (gdi08-gdi15 precedent).
+MSAM:
+	Buildable:
+		Prerequisites: fact
+		Queue: Vehicle.GDI, Vehicle.Nod
+
+MLRS:
+	Buildable:
+		Prerequisites: fact
+
+# The bot keeps Apaches flying from its helipads (TD
+# AI_Aircraft; bad-neighborhood Orca upkeep pattern). The base
+# `anyhq` prerequisite would lock the bot out, so require the
+# helipad plus the FACT. Queue stays Aircraft.Nod (bot-only).
+HELI:
+	Buildable:
+		Prerequisites: hpad, fact
+
+RMBO:
+	Buildable:
+		Prerequisites: barracks
+		Queue: Infantry.Nod
+
+TRAN:
+	# The scripted helieng/arnie Chinooks stay parked after
+	# unloading and must not count as required Nod units, or
+	# the all-destroyed win check could never fire while they
+	# sit at the landing zones (Checkliste D2).
+	-MustBeDestroyed:
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+SAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The Comm Center must not grant an airstrike from the start
+# (gdi15a pattern); the player airstrike comes only from the
+# gdar SAM-clearance grant (airstrike.proxy below).
+HQ:
+	-AirstrikePower:
+
+airstrike.proxy:
+	AirstrikePower:
+		SquadSize: 2
+		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
+
+# Nod A10 strikes (xxxx/airstrk: A10 x2 every 1200 s until the
+# airx HQ dies; boom/airstk2: A10 x4 once the north-east FACT
+# dies). Squad sizes are the original team compositions.
+AstkLoop:
 	AirstrikePower:
 		StartFullyCharged: True
 		Prerequisites: ~techlevel.superweapons
 		Icon: airstrike
 		ChargeInterval: 5250
-		SquadSize: 3
+		SquadSize: 2
 		QuantizedFacings: 8
 		Name: actor-hq.airstrikepower-name
 		Description: actor-hq.airstrikepower-description
@@ -100,3 +165,8 @@ Astk.proxy:
 		UseDirectionalTarget: True
 		DirectionArrowAnimation: airstrikedirection
 		SupportPowerPaletteOrder: 10
+
+AstkBoom:
+	Inherits: AstkLoop
+	AirstrikePower:
+		SquadSize: 4
