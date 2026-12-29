@@ -1,12 +1,37 @@
 World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi07.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi07.lua, gdi07-AI.lua
 	MissionData:
 		Briefing: briefing
 		BriefingVideo: gdi7.vqa
 		StartVideo: turtkill.vqa
 		WinVideo: pintle.vqa
 		LossVideo: gameover.vqa
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+# Default Harvester radii (15/8) cannot see the tiberium field below the Nod
+# base after the closer field is depleted: the next cluster at y=28-33 is
+# 18.2 cells from the refinery at (54,10). The 30/20 override is the standard
+# campaign value used by nod13c and others.
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
 
 SBAG:
 	Buildable:
@@ -52,9 +77,12 @@ TMPL:
 	Buildable:
 		Prerequisites: ~disabled
 
+# The Nod Hand must produce E3 for the prebuilt nod2/nod3 quota. Restrict the
+# shared GDI/Nod queue to Nod instead of disabling E3 globally (gdi03/gdi05a
+# use the same override).
 E3:
 	Buildable:
-		Prerequisites: ~disabled
+		Queue: Infantry.Nod
 
 HTNK:
 	Buildable:
@@ -113,3 +141,59 @@ HQ:
 	-AirstrikePower:
 	Buildable:
 		Description: actor-hq-description
+
+# TD's campaign AI ignores prerequisites (HouseClass::Can_Build), so Nod keeps
+# building E4/LTNK after the HQ is gone. The mission overrides keep that
+# behaviour without affecting the GDI build queues.
+E4:
+	Buildable:
+		Prerequisites: ~techlevel.medium
+
+LTNK:
+	Buildable:
+		Prerequisites: ~techlevel.medium
+
+# The original map uses village scenery without OpenRA husks.
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V12:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+
+V17:
+	-SpawnActorOnDeath:
+
+V18:
+	-SpawnActorOnDeath:
+
+# The campaign airstrike proxy is missing the directional targeting that the
+# HQ AirstrikePower has. Without this the support power fires in a random
+# direction instead of letting the player choose the attack heading.
+airstrike.proxy:
+	AirstrikePower:
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
