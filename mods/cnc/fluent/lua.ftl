@@ -17,11 +17,6 @@ destroy-biotech = Destroy the biotech facility.
 destroy-sams = Destroy the SAM sites to receive air support.
 
 ## funpark01
-investigate-village = Investigate the nearby village for reports of
-    strange activity.
-reach-village = Reach the village.
-kill-creatures = Kill all creatures in the area.
-
 ## gdi01
 establish-beachhead = Establish a beachhead.
 
