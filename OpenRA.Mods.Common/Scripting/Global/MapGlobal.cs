@@ -99,6 +99,40 @@ namespace OpenRA.Mods.Common.Scripting
 			return Context.World.Map.GetTerrainInfo(cell).Type;
 		}
 
+		[Desc("Returns true if the target cell is inside the playable map bounds.")]
+		public bool Contains(CPos cell)
+		{
+			return Context.World.Map.Contains(cell);
+		}
+
+		[Desc("Returns true if a path exists between source and target cells for the given locomotor.")]
+		public bool PathExists(string locomotor, CPos source, CPos target)
+		{
+			var pathFinder = Context.World.WorldActor.TraitOrDefault<PathFinder>();
+			if (pathFinder == null)
+				return false;
+
+			var loco = Context.World.WorldActor.TraitsImplementing<Locomotor>()
+				.FirstOrDefault(l => l.Info.Name == locomotor);
+			if (loco == null)
+				throw new LuaException($"Unknown locomotor '{locomotor}'");
+
+			return pathFinder.PathExistsForLocomotor(loco, source, target);
+		}
+
+		[Desc("Returns true if a building of the specified type can be placed at the target cell.")]
+		public bool CanPlaceBuilding(string type, CPos cell, Actor toIgnore = null)
+		{
+			if (!Context.World.Map.Rules.Actors.TryGetValue(type, out var ai))
+				throw new LuaException($"Unknown actor type '{type}'");
+
+			var bi = ai.TraitInfoOrDefault<BuildingInfo>();
+			if (bi == null)
+				throw new LuaException($"Actor type '{type}' does not have the Building trait.");
+
+			return Context.World.CanPlaceBuilding(cell, ai, bi, toIgnore);
+		}
+
 		[Desc("Returns true if there is only one human player.")]
 		public bool IsSinglePlayer => Context.World.LobbyInfo.NonBotPlayers.Count() == 1;
 
