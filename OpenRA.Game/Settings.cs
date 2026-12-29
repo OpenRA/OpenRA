@@ -310,6 +310,11 @@ namespace OpenRA
 	{
 		[Desc("Sets the player nickname.")]
 		public string Name = "Commander";
+
+		[Desc("Sets the culture used for fluent translations.",
+			"Empty uses the mod's source culture. This is a purely local display setting",
+			"and is never sent to the server or other players.")]
+		public string Language = "";
 		public Color Color = Color.FromArgb(200, 32, 32);
 		public string LastServer = "localhost:1234";
 		public ImmutableArray<Color> CustomColors = [];

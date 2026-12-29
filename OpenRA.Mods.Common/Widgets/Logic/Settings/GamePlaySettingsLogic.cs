@@ -71,6 +71,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		PasswordFieldWidget profilePasswordTextfield;
 		LocalPlayerProfile.LinkState lastState;
 
+		// Pending language selection, committed to playerSettings.Language when
+		// leaving the panel. Tracked separately so that leaving a mod that does
+		// not offer the stored language does not overwrite it.
+		string pendingLanguage;
+		string originalEffectiveLanguage;
+		bool languageSelectionChanged;
+
 		[ObjectCreator.UseCtor]
 		public GameplaySettingsLogic(ModData modData, SettingsLogic settingsLogic, string panelID, string label, WorldRenderer worldRenderer)
 		{
@@ -208,12 +215,52 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			autoSaveNoDropDown.GetText = () => FluentProvider.GetMessage(AutoSaveMaxFileNumber, "saves", autoSaveSettings.AutoSaveMaxFileCount);
 			autoSaveNoDropDown.IsDisabled = () => autoSaveSettings.AutoSaveInterval <= 0;
 
+			var manifest = modData.Manifest;
+			pendingLanguage = FluentProvider.ResolveEffectiveCulture(playerSettings.Language, manifest.FluentCulture, manifest.FluentTranslations.Keys);
+			originalEffectiveLanguage = pendingLanguage;
+			languageSelectionChanged = false;
+
+			// Only show the language selection when the mod actually offers translations.
+			// Widgets are looked up with GetOrNull so external mods with custom gameplay
+			// settings layouts that omit the language widgets do not crash.
+			var languageRow = panel.GetOrNull("LANGUAGE_ROW");
+			if (languageRow != null)
+				languageRow.IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
+
+			var languageDropdown = panel.GetOrNull<DropDownButtonWidget>("LANGUAGE_DROP_DOWN");
+			if (languageDropdown != null)
+			{
+				languageDropdown.OnMouseDown = _ => ShowLanguageDropdown(languageDropdown);
+				languageDropdown.GetText = () => manifest.GetFluentCultureDisplayName(pendingLanguage);
+			}
+
+			var languageRestartDesc = panel.GetOrNull("LANGUAGE_RESTART_REQUIRED_DESC");
+			if (languageRestartDesc != null)
+				languageRestartDesc.IsVisible = () => languageSelectionChanged &&
+					!string.Equals(pendingLanguage, originalEffectiveLanguage, StringComparison.OrdinalIgnoreCase);
+
+			// Hide the whole restart row for single-culture mods so their layout is unchanged.
+			var languageRestartContainer = panel.GetOrNull("LANGUAGE_RESTART_REQUIRED_CONTAINER");
+			if (languageRestartContainer != null)
+				languageRestartContainer.IsVisible = () => manifest.AvailableFluentCultures.Length > 1;
+
 			SettingsUtils.AdjustSettingsScrollPanelLayout(scrollPanel);
 
 			return () =>
 			{
 				nameTextfield.YieldKeyboardFocus();
-				return false;
+
+				if (!languageSelectionChanged)
+					return false;
+
+				// Store the empty string when the mod's source culture was selected,
+				// which is the default value and is not serialized to the settings file.
+				playerSettings.Language = string.Equals(pendingLanguage, manifest.FluentCulture, StringComparison.OrdinalIgnoreCase)
+					? ""
+					: pendingLanguage;
+
+				var newEffectiveLanguage = FluentProvider.ResolveEffectiveCulture(playerSettings.Language, manifest.FluentCulture, manifest.FluentTranslations.Keys);
+				return !string.Equals(newEffectiveLanguage, originalEffectiveLanguage, StringComparison.OrdinalIgnoreCase);
 			};
 		}
 
@@ -226,6 +273,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			{
 				nameTextfield.Text = playerSettings.Name = defaultPlayerSettings.Name;
 				playerSettings.Color = defaultPlayerSettings.Color;
+				playerSettings.Language = defaultPlayerSettings.Language;
+				pendingLanguage = modData.Manifest.FluentCulture;
+
+				// A reset only counts as a change (and thus requires a restart) when
+				// it actually moves away from the language that was active when the
+				// panel was opened.
+				languageSelectionChanged = !string.Equals(pendingLanguage, originalEffectiveLanguage, StringComparison.OrdinalIgnoreCase);
 				autoSaveSettings.AutoSaveInterval = defaultAutoSaveSettings.AutoSaveInterval;
 				autoSaveSettings.AutoSaveMaxFileCount = defaultAutoSaveSettings.AutoSaveMaxFileCount;
 				gameSettings.HideReplayChat = defaultGameSettings.HideReplayChat;
@@ -273,6 +327,29 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			dropdown.ShowDropDown("LABEL_DROPDOWN_TEMPLATE", 500, options, SetupItem);
+		}
+
+		void ShowLanguageDropdown(DropDownButtonWidget dropdown)
+		{
+			var manifest = modData.Manifest;
+
+			ScrollItemWidget SetupItem(string culture, ScrollItemWidget itemTemplate)
+			{
+				var item = ScrollItemWidget.Setup(itemTemplate,
+					() => string.Equals(pendingLanguage, culture, StringComparison.OrdinalIgnoreCase),
+					() =>
+					{
+						pendingLanguage = culture;
+						languageSelectionChanged = true;
+					});
+
+				var label = item.Get<LabelWidget>("LABEL");
+				label.GetText = () => manifest.GetFluentCultureDisplayName(culture);
+
+				return item;
+			}
+
+			dropdown.ShowDropDown("LABEL_DROPDOWN_TEMPLATE", 500, manifest.AvailableFluentCultures, SetupItem);
 		}
 
 		void UpdateForumAuthFields()
