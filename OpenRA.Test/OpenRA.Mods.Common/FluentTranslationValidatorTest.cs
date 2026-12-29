@@ -264,6 +264,48 @@ namespace OpenRA.Test
 			Assert.That(literal.Errors[0], Does.Contain("expected [$count], found []"));
 		}
 
+		[TestCase(TestName = "Message reference missing from the translation culture is an error")]
+		public void MissingMessageReferenceInTranslationIsError()
+		{
+			const string RefSource =
+				"unit-name = Mammoth Tank\n" +
+				"unit-ready = { unit-name } ready.\n";
+
+			// The translation references unit-name without defining it in de; at runtime the
+			// separate de bundle cannot resolve it against en, so lint must flag an error.
+			var missingRef = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", RefSource)],
+				[new("de.ftl", "unit-ready = { unit-name } bereit.\n")]);
+			Assert.That(missingRef.Errors, Has.Count.EqualTo(1));
+			Assert.That(missingRef.Errors[0], Does.Contain("references message `unit-name`"));
+			Assert.That(missingRef.Errors[0], Does.Contain("not defined in culture `de`"));
+
+			var completeRef = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", RefSource)],
+				[new("de.ftl", "unit-name = Mammutpanzer\nunit-ready = { unit-name } bereit.\n")]);
+			Assert.That(completeRef.Errors, Is.Empty);
+		}
+
+		[TestCase(TestName = "Term reference missing from the translation culture is an error")]
+		public void MissingTermReferenceInTranslationIsError()
+		{
+			const string BrandSource =
+				"-brand = OpenRA\n" +
+				"about = About { -brand }\n";
+
+			var missingTerm = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", BrandSource)],
+				[new("de.ftl", "about = Über { -brand }\n")]);
+			Assert.That(missingTerm.Errors, Has.Count.EqualTo(1));
+			Assert.That(missingTerm.Errors[0], Does.Contain("references term `-brand`"));
+			Assert.That(missingTerm.Errors[0], Does.Contain("not defined in culture `de`"));
+
+			var completeTerm = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", BrandSource)],
+				[new("de.ftl", "-brand = OpenRA\nabout = Über { -brand }\n")]);
+			Assert.That(completeTerm.Errors, Is.Empty);
+		}
+
 		sealed class FakeFileSystem : IReadOnlyFileSystem
 		{
 			readonly Dictionary<string, string> files;

@@ -70,6 +70,7 @@ namespace OpenRA.Mods.Common.Lint
 				.Select(f => (f.Path, Resource: new LinguiniParser(f.Contents).Parse()))
 				.ToList();
 			var translationPatterns = BuildPatternMap(parsedTranslations.Select(p => p.Resource));
+			var translationTerms = BuildTermSet(parsedTranslations.Select(p => p.Resource));
 
 			// Resolve the expected variables per source key, following message
 			// references within the source files themselves.
@@ -134,6 +135,23 @@ namespace OpenRA.Mods.Common.Lint
 							continue;
 						}
 
+						var missingMessages = new HashSet<string>();
+						var missingTerms = new HashSet<string>();
+						CollectMissingReferences(pattern, translationPatterns, translationTerms, missingMessages, missingTerms);
+						foreach (var missingMessage in missingMessages.OrderBy(m => m, StringComparer.Ordinal))
+						{
+							result.Errors.Add(
+								$"Fluent translation in `{path}` for culture `{culture}` ({context}) key `{fullKey}` references message `{missingMessage}`, " +
+								$"which is not defined in culture `{culture}`.");
+						}
+
+						foreach (var missingTerm in missingTerms.OrderBy(t => t, StringComparer.Ordinal))
+						{
+							result.Errors.Add(
+								$"Fluent translation in `{path}` for culture `{culture}` ({context}) key `{fullKey}` references term `-{missingTerm}`, " +
+								$"which is not defined in culture `{culture}`.");
+						}
+
 						var actualVariables = new HashSet<string>();
 						CollectVariables(pattern, translationPatterns, actualVariables, [fullKey]);
 						if (actualVariables.SetEquals(expectedVariables))
@@ -179,6 +197,101 @@ namespace OpenRA.Mods.Common.Lint
 			}
 
 			return patterns;
+		}
+
+		static HashSet<string> BuildTermSet(IEnumerable<Resource> resources)
+		{
+			var terms = new HashSet<string>();
+			foreach (var resource in resources)
+			{
+				foreach (var entry in resource.Entries)
+				{
+					if (entry is not AstTerm term)
+						continue;
+
+					var id = term.Id.Name.ToString();
+					terms.Add(id);
+					foreach (var attribute in term.Attributes)
+						terms.Add($"{id}.{attribute.Id.Name}");
+				}
+			}
+
+			return terms;
+		}
+
+		static void CollectMissingReferences(Pattern pattern, Dictionary<string, Pattern> patterns, HashSet<string> terms,
+			HashSet<string> missingMessages, HashSet<string> missingTerms)
+		{
+			if (pattern == null)
+				return;
+
+			foreach (var element in pattern.Elements)
+			{
+				if (element is Placeable placeable)
+					CollectMissingReferences(placeable.Expression, patterns, terms, missingMessages, missingTerms);
+			}
+		}
+
+		static void CollectMissingReferences(IExpression expression, Dictionary<string, Pattern> patterns, HashSet<string> terms,
+			HashSet<string> missingMessages, HashSet<string> missingTerms)
+		{
+			switch (expression)
+			{
+				case SelectExpression select:
+					CollectMissingReferences(select.Selector, patterns, terms, missingMessages, missingTerms);
+					foreach (var variant in select.Variants)
+						CollectMissingReferences(variant.Value, patterns, terms, missingMessages, missingTerms);
+					break;
+
+				case FunctionReference function:
+					foreach (var argument in function.Arguments.PositionalArgs)
+						CollectMissingReferences(argument, patterns, terms, missingMessages, missingTerms);
+					foreach (var argument in function.Arguments.NamedArgs)
+						CollectMissingReferences(argument.Value, patterns, terms, missingMessages, missingTerms);
+					break;
+
+				case MessageReference messageReference:
+				{
+					var refKey = messageReference.Attribute != null
+						? $"{messageReference.Id.Name}.{messageReference.Attribute.Name}"
+						: messageReference.Id.Name.ToString();
+					if (!patterns.ContainsKey(refKey))
+						missingMessages.Add(refKey);
+					break;
+				}
+
+				case TermReference term:
+				{
+					var termKey = term.Attribute != null
+						? $"{term.Id.Name}.{term.Attribute.Name}"
+						: term.Id.Name.ToString();
+					if (!terms.Contains(termKey))
+						missingTerms.Add(termKey);
+
+					CollectMissingReferences(term.Arguments, patterns, terms, missingMessages, missingTerms);
+					break;
+				}
+
+				case DynamicReference dynamicReference:
+					CollectMissingReferences(dynamicReference.Arguments, patterns, terms, missingMessages, missingTerms);
+					break;
+
+				case Placeable placeable:
+					CollectMissingReferences(placeable.Expression, patterns, terms, missingMessages, missingTerms);
+					break;
+			}
+		}
+
+		static void CollectMissingReferences(CallArguments? arguments, Dictionary<string, Pattern> patterns, HashSet<string> terms,
+			HashSet<string> missingMessages, HashSet<string> missingTerms)
+		{
+			if (arguments == null)
+				return;
+
+			foreach (var argument in arguments.Value.PositionalArgs)
+				CollectMissingReferences(argument, patterns, terms, missingMessages, missingTerms);
+			foreach (var argument in arguments.Value.NamedArgs)
+				CollectMissingReferences(argument.Value, patterns, terms, missingMessages, missingTerms);
 		}
 
 		static IEnumerable<(string FullKey, Pattern Pattern)> Flatten(AstMessage message)
