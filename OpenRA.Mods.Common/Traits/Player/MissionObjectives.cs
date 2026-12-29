@@ -72,11 +72,12 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new MissionObjectives(init.Self.Owner, this); }
 	}
 
-	public class MissionObjectives : INotifyWinStateChanged, ISync, IResolveOrder, IWorldLoaded
+	public class MissionObjectives : INotifyWinStateChanged, ISync, IResolveOrder, IWorldLoaded, ITick
 	{
 		public readonly MissionObjectivesInfo Info;
 		readonly List<MissionObjective> objectives = [];
 		readonly Player player;
+		int scheduledGameOverTick = -1;
 		public IReadOnlyList<MissionObjective> Objectives => objectives;
 
 		Player[] enemies;
@@ -164,13 +165,26 @@ namespace OpenRA.Mods.Common.Traits
 		void CheckIfGameIsOver(Player player)
 		{
 			var gameOver = player.World.Players.All(p => p.NonCombatant || p.WinState != WinState.Undefined || !p.HasObjectives);
-			if (gameOver)
+			if (gameOver && scheduledGameOverTick < 0)
 			{
-				Game.RunAfterDelay(Info.GameOverDelay, () =>
-				{
-					if (Game.IsCurrentWorld(player.World))
-						player.World.EndGame();
-				});
+				// Convert milliseconds to simulation ticks so the game-over tick is deterministic.
+				var delayTicks = Info.GameOverDelay > 0 && player.World.Timestep > 0
+					? (int)Math.Ceiling(Info.GameOverDelay / (double)player.World.Timestep)
+					: 0;
+
+				if (delayTicks == 0)
+					player.World.AddFrameEndTask(w => w.EndGame());
+				else
+					scheduledGameOverTick = player.World.WorldTick + delayTicks;
+			}
+		}
+
+		void ITick.Tick(Actor self)
+		{
+			if (scheduledGameOverTick >= 0 && self.World.WorldTick >= scheduledGameOverTick)
+			{
+				scheduledGameOverTick = -1;
+				self.World.AddFrameEndTask(w => w.EndGame());
 			}
 		}
 
