@@ -11,6 +11,8 @@ World:
 	MapOptions:
 		ShortGameCheckboxLocked: True
 		ShortGameCheckboxEnabled: False
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			46,24: sc5,0
@@ -123,7 +125,7 @@ E2:
 
 E3:
 	Buildable:
-		Prerequisites: ~disabled
+		Queue: Infantry.Nod
 
 E5:
 	Buildable:
@@ -131,10 +133,13 @@ E5:
 
 HARV:
 	Buildable:
+		# TD RULES.INI: HARV BuildLevel 7; this scenario is BuildLevel 5.
+		# The free refinery harvester from Grand_Opening is the only one.
 		Prerequisites: ~disabled
 
 MTNK:
 	Buildable:
+		# TD RULES.INI: MTNK BuildLevel 7; the starting MTNKs are not replaceable.
 		Prerequisites: ~disabled
 
 HTNK:
@@ -172,3 +177,5 @@ FTNK:
 airstrike.proxy:
 	AirstrikePower:
 		SquadSize: 1
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
