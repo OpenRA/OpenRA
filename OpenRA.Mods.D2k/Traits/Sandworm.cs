@@ -34,11 +34,10 @@ namespace OpenRA.Mods.D2k.Traits
 		public override object Create(ActorInitializer init) { return new Sandworm(init.Self, this); }
 	}
 
-	sealed class Sandworm : Wanders, ITick, INotifyActorDisposing
+	sealed class Sandworm : Wanders, ITick
 	{
 		public readonly SandwormInfo WormInfo;
 
-		readonly ActorSpawnManager manager;
 		readonly Mobile mobile;
 		readonly AttackBase attackTrait;
 
@@ -47,7 +46,6 @@ namespace OpenRA.Mods.D2k.Traits
 		public bool IsAttacking;
 
 		int targetCountdown;
-		bool disposed;
 
 		public Sandworm(Actor self, SandwormInfo info)
 			: base(self, info)
@@ -55,7 +53,6 @@ namespace OpenRA.Mods.D2k.Traits
 			WormInfo = info;
 			mobile = self.Trait<Mobile>();
 			attackTrait = self.Trait<AttackBase>();
-			manager = self.World.WorldActor.Trait<ActorSpawnManager>();
 		}
 
 		public override void DoAction(Actor self, CPos targetCell)
@@ -136,15 +133,6 @@ namespace OpenRA.Mods.D2k.Traits
 
 			self.QueueActivity(false, mobile.MoveTo(moveTo, 3));
 			IsMovingTowardTarget = true;
-		}
-
-		void INotifyActorDisposing.Disposing(Actor self)
-		{
-			if (disposed)
-				return;
-
-			manager.DecreaseActorCount();
-			disposed = true;
 		}
 	}
 }

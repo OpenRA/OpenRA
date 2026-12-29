@@ -10,6 +10,7 @@
 #endregion
 
 using System.Collections.Frozen;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using OpenRA.Traits;
@@ -57,22 +58,26 @@ namespace OpenRA.Mods.Common.Traits
 				throw new YamlException($"{nameof(ActorSpawnManager)}.{nameof(SpawnInterval)}'s value(s) must not be less than 0");
 		}
 
-		public override object Create(ActorInitializer init) { return new ActorSpawnManager(this); }
+		public override object Create(ActorInitializer init) { return new ActorSpawnManager(init.World, this); }
 	}
 
-	public class ActorSpawnManager : ConditionalTrait<ActorSpawnManagerInfo>, ITick
+	public class ActorSpawnManager : ConditionalTrait<ActorSpawnManagerInfo>, ITick, INotifyActorDisposing
 	{
 		readonly ActorSpawnManagerInfo info;
+		readonly World world;
 
 		bool enabled;
 		int spawnCountdown;
 		int initialDelay;
 		int actorsPresent;
+		readonly List<uint> actorIds = [];
 
-		public ActorSpawnManager(ActorSpawnManagerInfo info)
+		public ActorSpawnManager(World world, ActorSpawnManagerInfo info)
 			: base(info)
 		{
 			this.info = info;
+			this.world = world;
+			world.ActorRemoved += OnActorRemoved;
 		}
 
 		protected override void Created(Actor self)
@@ -101,32 +106,36 @@ namespace OpenRA.Mods.Common.Traits
 			if (--spawnCountdown > 0 && actorsPresent >= info.Minimum)
 				return;
 
-			var spawnPoint = GetRandomSpawnPoint(self.World, self.World.SharedRandom);
+			var spawnPoint = GetRandomSpawnPoint(world, world.SharedRandom);
 
 			if (spawnPoint == null)
 				return;
 
-			spawnCountdown = Util.RandomInRange(self.World.SharedRandom, info.SpawnInterval);
+			spawnCountdown = Util.RandomInRange(world.SharedRandom, info.SpawnInterval);
 
 			do
 			{
 				// Always spawn at least one actor, plus
 				// however many needed to reach the minimum.
-				SpawnActor(self, spawnPoint);
+				SpawnActor(spawnPoint);
 
 				// choose new random SpawnPoint for each actor
-				spawnPoint = GetRandomSpawnPoint(self.World, self.World.SharedRandom);
+				spawnPoint = GetRandomSpawnPoint(world, world.SharedRandom);
 			}
 			while (actorsPresent < info.Minimum);
 		}
 
-		WPos SpawnActor(Actor self, Actor spawnPoint)
+		WPos SpawnActor(Actor spawnPoint)
 		{
-			self.World.AddFrameEndTask(w => w.CreateActor(info.Actors.Random(self.World.SharedRandom),
-			[
-				new OwnerInit(w.Players.First(x => x.PlayerName == info.Owner)),
-				new LocationInit(spawnPoint.Location)
-			]));
+			world.AddFrameEndTask(w =>
+			{
+				var a = w.CreateActor(info.Actors.Random(world.SharedRandom),
+				[
+					new OwnerInit(w.Players.First(x => x.PlayerName == info.Owner)),
+					new LocationInit(spawnPoint.Location)
+				]);
+				actorIds.Add(a.ActorID);
+			});
 
 			actorsPresent++;
 
@@ -142,9 +151,18 @@ namespace OpenRA.Mods.Common.Traits
 			return spawnPointActors.Length > 0 ? spawnPointActors.Random(random).Actor : null;
 		}
 
-		public void DecreaseActorCount()
+		void OnActorRemoved(Actor a)
 		{
+			if (!actorIds.Contains(a.ActorID))
+				return;
+
+			actorIds.Remove(a.ActorID);
 			actorsPresent--;
+		}
+
+		void INotifyActorDisposing.Disposing(Actor self)
+		{
+			world.ActorRemoved -= OnActorRemoved;
 		}
 	}
 }
