@@ -1,0 +1,99 @@
+World:
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, funpark03.lua
+	MusicPlaylist:
+		StartingMusic: j1
+	MissionData:
+		Briefing: briefing
+	SmudgeLayer@SCORCH:
+		InitialSmudges:
+			24,23: sc1,0
+			19,23: sc6,0
+			18,23: sc5,0
+			17,23: sc1,0
+			14,23: sc3,0
+			19,22: sc3,0
+			17,21: sc6,0
+			33,20: sc6,0
+			24,20: sc3,0
+			20,20: sc6,0
+			14,20: sc1,0
+			31,19: sc3,0
+			24,19: sc1,0
+			22,19: sc5,0
+			21,19: sc3,0
+			17,19: sc1,0
+			19,18: sc1,0
+			16,18: sc3,0
+			15,18: sc5,0
+			33,17: sc6,0
+			19,17: sc5,0
+			26,16: sc1,0
+			22,16: sc3,0
+			16,16: sc5,0
+	MapOptions:
+		ShortGameCheckboxLocked: True
+		ShortGameCheckboxEnabled: False
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+
+
+Player:
+	EnemyWatcher:
+	PlayerResources:
+		DefaultCash: 0
+
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Dinosaur: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+	IndexedPlayerPalette@units:
+		PlayerIndex:
+			Dinosaur: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+
+^CivInfantry:
+	-ActorLostNotification:
+
+^CivBuilding:
+	AnnounceOnSeen:
+
+TREX:
+	Health:
+		HP: 40000
+	Mobile:
+		Speed: 34
+	AutoTarget:
+		ScanRadius: 5
+
+TRIC:
+	Health:
+		HP: 35000
+	Mobile:
+		Speed: 18
+	AutoTarget:
+		ScanRadius: 5
+
+STEG:
+	Health:
+		HP: 30000
+	Mobile:
+		Speed: 32
+
+RAPT:
+	Health:
+		HP: 25000
+	Mobile:
+		Speed: 48
+
+^DINO:
+	MustBeDestroyed:
