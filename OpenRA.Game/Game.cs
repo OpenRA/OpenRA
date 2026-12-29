@@ -58,6 +58,13 @@ namespace OpenRA
 		public static string EngineVersion { get; private set; }
 		public static LocalPlayerProfile LocalPlayerProfile;
 
+		public static bool IsHeadless { get; private set; }
+		public static uint MaxHeadlessTicks { get; private set; }
+		public static int HeadlessTimeoutSeconds { get; private set; }
+		public static World HeadlessWorld => OrderManager?.World;
+		public static bool IsHeadlessRunning => state == RunStatus.Running;
+		public static bool IsHeadlessOutOfSync => OrderManager?.IsOutOfSync ?? false;
+
 		static bool takeScreenshot = false;
 		static Benchmark benchmark = null;
 
@@ -198,7 +205,7 @@ namespace OpenRA
 			// Dispose of the old world before creating a new one.
 			worldRenderer?.Dispose();
 
-			Cursor.SetCursor(null);
+			Cursor?.SetCursor(null);
 			BeforeGameStart();
 
 			using (new PerfTimer("NewWorld"))
@@ -216,13 +223,13 @@ namespace OpenRA
 				if (map.Grid.EnableDepthBuffer)
 					margin = map.Rules.TerrainInfo.TileSize.Height * map.Grid.MaximumTerrainHeight;
 
-				Renderer.SetDepthMargin(margin);
+				Renderer?.SetDepthMargin(margin);
 				OrderManager.World = new World(map, ModData, OrderManager, type);
 			}
 
 			OrderManager.World.GameOver += FinishBenchmark;
 
-			worldRenderer = new WorldRenderer(ModData, OrderManager.World);
+			worldRenderer = Renderer != null ? new WorldRenderer(ModData, OrderManager.World) : null;
 
 			// Proactively collect memory during loading to reduce peak memory.
 			GC.Collect();
@@ -240,8 +247,8 @@ namespace OpenRA
 			Ui.KeyboardFocusWidget = null;
 
 			OrderManager.StartGame();
-			worldRenderer.RefreshPalette();
-			Cursor.SetCursor(ChromeMetrics.Get<string>("DefaultCursor"));
+			worldRenderer?.RefreshPalette();
+			Cursor?.SetCursor(ChromeMetrics.Get<string>("DefaultCursor"));
 
 			// Now loading is completed, now is the ideal time to run a GC and compact the LOH.
 			// - All the temporary garbage created during loading can be collected.
@@ -341,6 +348,64 @@ namespace OpenRA
 			return Run();
 		}
 
+		public static void InitializeHeadless(Arguments args)
+		{
+			state = RunStatus.Running;
+			IsHeadless = true;
+			Initialize(args);
+		}
+
+		public static bool StepHeadless()
+		{
+			PerformDelayedActions();
+
+			if (OrderManager?.Connection is NetworkConnection nc && nc.ConnectionState != lastConnectionState)
+			{
+				lastConnectionState = nc.ConnectionState;
+				ConnectionStateChanged(OrderManager, null, nc);
+			}
+
+			return OrderManager != null && StepSimulationTick(OrderManager, tickRender: false);
+		}
+
+		public static void ShutdownHeadless()
+		{
+			server?.Shutdown();
+			server = null;
+
+			OrderManager?.Dispose();
+			OrderManager = null;
+
+			worldRenderer?.Dispose();
+			worldRenderer = null;
+
+			if (ModData != null)
+			{
+				ModData.ModFiles.UnmountAll();
+				ModData.Dispose();
+				ModData = null;
+			}
+
+			ChromeProvider.Deinitialize();
+			Ui.ResetAll();
+
+			Cursor?.Dispose();
+			Cursor = null;
+
+			Sound?.Dispose();
+			Sound = null;
+
+			Renderer?.Dispose();
+			Renderer = null;
+
+			delayedActions = new ActionQueue();
+
+			IsHeadless = false;
+			MaxHeadlessTicks = 0;
+			HeadlessTimeoutSeconds = 0;
+			state = RunStatus.Running;
+		}
+
 		static void Initialize(Arguments args)
 		{
 			var engineDirArg = args.GetValue("Engine.EngineDir", null);
@@ -377,6 +442,14 @@ namespace OpenRA
 			}
 
 			InitializeSettings(args);
+
+			var launchArguments = new LaunchArguments(args);
+			if (launchArguments.Headless)
+			{
+				IsHeadless = true;
+				MaxHeadlessTicks = launchArguments.MaxTicks;
+				HeadlessTimeoutSeconds = launchArguments.TimeoutSeconds;
+			}
 
 			Log.AddChannel("perf", "perf.log");
 			Log.AddChannel("debug", "debug.log");
@@ -429,29 +502,37 @@ namespace OpenRA
 			foreach (var mod in ExternalMods)
 				Console.WriteLine($"\t{mod.Key} ({mod.Value.Version})");
 
-			var platforms = new[] { Settings.Game.Platform, "Default", null };
-			foreach (var p in platforms)
+			if (IsHeadless)
 			{
-				if (p == null)
-					throw new InvalidOperationException("Failed to initialize platform-integration library. Check graphics.log for details.");
-
-				Settings.Game.Platform = p;
-				try
+				Renderer = null;
+				Sound = new Sound(new DummySoundEngine(), Settings.Sound);
+			}
+			else
+			{
+				var platforms = new[] { Settings.Game.Platform, "Default", null };
+				foreach (var p in platforms)
 				{
-					var platform = CreatePlatform(p);
-					Renderer = new Renderer(platform, Settings.Graphics, manifest.RendererConstants.VertexBatchSize);
-					Sound = new Sound(platform, Settings.Sound);
+					if (p == null)
+						throw new InvalidOperationException("Failed to initialize platform-integration library. Check graphics.log for details.");
 
-					break;
-				}
-				catch (Exception e)
-				{
-					Log.Write("graphics", $"{e}");
-					Console.WriteLine("Renderer initialization failed. Check graphics.log for details.");
+					Settings.Game.Platform = p;
+					try
+					{
+						var platform = CreatePlatform(p);
+						Renderer = new Renderer(platform, Settings.Graphics, manifest.RendererConstants.VertexBatchSize);
+						Sound = new Sound(platform, Settings.Sound);
 
-					Renderer?.Dispose();
+						break;
+					}
+					catch (Exception e)
+					{
+						Log.Write("graphics", $"{e}");
+						Console.WriteLine("Renderer initialization failed. Check graphics.log for details.");
 
-					Sound?.Dispose();
+						Renderer?.Dispose();
+
+						Sound?.Dispose();
+					}
 				}
 			}
 
@@ -507,16 +588,16 @@ namespace OpenRA
 				return;
 
 			ModData.InitializeLoaders(ModData.DefaultFileSystem);
-			Renderer.InitializeFonts(ModData);
+			Renderer?.InitializeFonts(ModData);
 
 			using (new PerfTimer("LoadMaps"))
 				ModData.MapCache.LoadMaps(ModData);
 
 			Cursor?.Dispose();
-			Cursor = new CursorManager(ModData);
+			Cursor = Renderer != null ? new CursorManager(ModData) : null;
 
 			var metadata = ModData.Manifest.Metadata;
-			if (!string.IsNullOrEmpty(metadata.WindowTitleTranslated))
+			if (Renderer != null && !string.IsNullOrEmpty(metadata.WindowTitleTranslated))
 				Renderer.Window.SetWindowTitle(metadata.WindowTitleTranslated);
 
 			PerfHistory.Items["render"].HasNormalTick = false;
@@ -622,6 +703,41 @@ namespace OpenRA
 			}
 		}
 
+		static bool StepSimulationTick(OrderManager orderManager, bool tickRender)
+		{
+			var world = orderManager.World;
+
+			if (orderManager.GameStarted && orderManager.LocalFrameNumber == 0)
+				PerfHistory.Reset(); // Remove history that occurred whilst the new game was loading.
+
+			Sound.Tick();
+
+			Sync.RunUnsynced(world, orderManager.TickImmediate);
+
+			if (world == null)
+			{
+				if (orderManager.GameStarted)
+					PerfHistory.Reset(); // Remove old history when a new game starts.
+				return false;
+			}
+
+			var ticked = orderManager.TryTick();
+			if (ticked)
+			{
+				Sync.RunUnsynced(world, () => world.OrderGenerator.Tick(world));
+
+				world.Tick();
+
+				PerfHistory.Tick(!world.Paused);
+			}
+
+			// Wait until we have done our first world Tick before TickRendering
+			if (tickRender && orderManager.LocalFrameNumber > 0)
+				Sync.RunUnsynced(world, () => world.TickRender(worldRenderer));
+
+			return ticked;
+		}
+
 		static void InnerLogicTick(OrderManager orderManager)
 		{
 			var tick = RunTime;
@@ -637,39 +753,15 @@ namespace OpenRA
 
 			if (orderManager.LastTickTime.ShouldAdvance(tick))
 			{
-				if (orderManager.GameStarted && orderManager.LocalFrameNumber == 0)
-					PerfHistory.Reset(); // Remove history that occurred whilst the new game was loading.
-
 				using (var sample = new PerfSample("tick_time"))
 				{
 					orderManager.LastTickTime.AdvanceTickTime(tick);
 
-					Sound.Tick();
-
-					Sync.RunUnsynced(world, orderManager.TickImmediate);
-
-					if (world == null)
-					{
-						if (orderManager.GameStarted)
-							PerfHistory.Reset(); // Remove old history when a new game starts.
-						return;
-					}
-
-					if (orderManager.TryTick())
-					{
-						Sync.RunUnsynced(world, () => world.OrderGenerator.Tick(world));
-
-						world.Tick();
-
-						PerfHistory.Tick(!world.Paused);
-					}
-
-					// Wait until we have done our first world Tick before TickRendering
-					if (orderManager.LocalFrameNumber > 0)
-						Sync.RunUnsynced(world, () => world.TickRender(worldRenderer));
+					StepSimulationTick(orderManager, tickRender: true);
 				}
 
-				benchmark?.Tick(LocalTick);
+				if (orderManager.World != null)
+					benchmark?.Tick(LocalTick);
 			}
 		}
 
@@ -896,6 +988,89 @@ namespace OpenRA
 			}
 		}
 
+		static void LoopHeadless()
+		{
+			if (state != RunStatus.Running)
+				return;
+
+			var wallClock = Stopwatch.StartNew();
+			Stopwatch simClock = null;
+			Console.WriteLine($"Headless mode: running simulation without rendering (MaxTicks={MaxHeadlessTicks}, TimeoutSeconds={HeadlessTimeoutSeconds}).");
+
+			while (state == RunStatus.Running)
+			{
+				if (HeadlessTimeoutSeconds > 0 && wallClock.Elapsed.TotalSeconds >= HeadlessTimeoutSeconds)
+				{
+					ExitWithError($"Timed out after {HeadlessTimeoutSeconds}s " +
+						$"(WorldTick={OrderManager?.World?.WorldTick ?? 0}, NetFrame={OrderManager?.NetFrameNumber ?? 0}, Paused={OrderManager?.World?.Paused ?? false}).");
+					break;
+				}
+
+				var ticked = StepHeadless();
+				var world = OrderManager?.World;
+				if (world == null)
+				{
+					Thread.Yield();
+					continue;
+				}
+
+				simClock ??= Stopwatch.StartNew();
+
+				if (OrderManager.IsOutOfSync)
+				{
+					ExitWithError($"Desync detected at frame {OrderManager.OutOfSyncFrame} (WorldTick={world.WorldTick}).");
+					break;
+				}
+
+				if (world.HasFatalScriptError)
+				{
+					ExitWithError($"Fatal script error at WorldTick={world.WorldTick}.");
+					break;
+				}
+
+				var reachedMaxTicks = MaxHeadlessTicks > 0 && world.WorldTick >= MaxHeadlessTicks;
+				var isGameOver = world.IsGameOver;
+				var isReplayFinished = false;
+				if (OrderManager.Connection is ReplayConnection replayConnection)
+					isReplayFinished = OrderManager.NetFrameNumber > replayConnection.TickCount;
+
+				if (reachedMaxTicks || isGameOver || isReplayFinished)
+				{
+					if (OrderManager.Connection is ReplayConnection)
+					{
+						// Flush any locally generated sync hashes and deliver any
+						// remaining recorded chunks so that the last available
+						// recorded sync hash is compared against the local hash
+						// before reporting success.
+						Sync.RunUnsynced(world, OrderManager.TickImmediate);
+
+						if (OrderManager.IsOutOfSync)
+						{
+							ExitWithError($"Desync detected at frame {OrderManager.OutOfSyncFrame} (WorldTick={world.WorldTick}) during final replay sync check.");
+							break;
+						}
+
+						if (world.HasFatalScriptError)
+						{
+							ExitWithError($"Fatal script error at WorldTick={world.WorldTick}.");
+							break;
+						}
+					}
+
+					var simSeconds = simClock.Elapsed.TotalSeconds;
+					var loadSeconds = Math.Max(0, wallClock.Elapsed.TotalSeconds - simSeconds);
+					var ticksPerSecond = simSeconds > 0 ? world.WorldTick / simSeconds : 0;
+					Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+						$"Headless simulation finished: WorldTick={world.WorldTick}, NetFrame={OrderManager.NetFrameNumber}, Load={loadSeconds:F2}s, Sim={simSeconds:F2}s, TPS={ticksPerSecond:F1}."));
+					Exit();
+					break;
+				}
+
+				if (!ticked)
+					Thread.Yield();
+			}
+		}
+
 		static RunStatus Run()
 		{
 			if (Settings.Graphics.MaxFramerate < 1)
@@ -906,7 +1081,10 @@ namespace OpenRA
 
 			try
 			{
-				Loop();
+				if (IsHeadless)
+					LoopHeadless();
+				else
+					Loop();
 			}
 			finally
 			{
@@ -918,8 +1096,8 @@ namespace OpenRA
 			ModData.Dispose();
 			ChromeProvider.Deinitialize();
 
-			Sound.Dispose();
-			Renderer.Dispose();
+			Sound?.Dispose();
+			Renderer?.Dispose();
 
 			OnQuit();
 
@@ -929,6 +1107,12 @@ namespace OpenRA
 		public static void Exit()
 		{
 			state = RunStatus.Success;
+		}
+
+		public static void ExitWithError(string reason)
+		{
+			Console.Error.WriteLine(reason);
+			state = RunStatus.Error;
 		}
 
 		public static void Disconnect()
@@ -1009,7 +1193,15 @@ namespace OpenRA
 
 			var map = ModData.MapCache.SingleOrDefault(m => m.Uid == launchMap || Path.GetFileName(m.Path) == launchMap);
 			if (map == null)
+			{
+				if (IsHeadless)
+				{
+					ExitWithError($"Could not find map '{launchMap}'.");
+					return;
+				}
+
 				throw new ArgumentException($"Could not find map '{launchMap}'.");
+			}
 
 			CreateAndStartLocalServer(map.Uid, orders);
 		}

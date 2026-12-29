@@ -16,14 +16,22 @@ namespace OpenRA.Mods.Common.Scripting
 	[ScriptGlobal("Camera")]
 	public class CameraGlobal : ScriptGlobal
 	{
+		WPos headlessPosition;
+
 		public CameraGlobal(ScriptContext context)
 			: base(context) { }
 
 		[Desc("The center of the visible viewport.")]
 		public WPos Position
 		{
-			get => Context.WorldRenderer.Viewport.CenterPosition;
-			set => Context.WorldRenderer.Viewport.Center(value);
+			get => Context.WorldRenderer != null ? Context.WorldRenderer.Viewport.CenterPosition : headlessPosition;
+			set
+			{
+				if (Context.WorldRenderer != null)
+					Context.WorldRenderer.Viewport.Center(value);
+				else
+					headlessPosition = value;
+			}
 		}
 	}
 }

@@ -85,6 +85,14 @@ namespace OpenRA.Network
 						TickCount = Math.Max(TickCount, frame);
 					}
 				}
+
+				if (packets.Count > 0)
+				{
+					chunk.Frame = TickCount;
+					chunk.Packets = packets.ToArray();
+					packets.Clear();
+					chunks.Enqueue(chunk);
+				}
 			}
 
 			var gameSpeeds = Game.ModData.GetOrCreate<GameSpeeds>();

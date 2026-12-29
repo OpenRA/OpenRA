@@ -43,6 +43,12 @@ namespace OpenRA.Traits
 
 		void ITick.Tick(Actor self)
 		{
+			if (worldRenderer == null)
+			{
+				ticks++;
+				return;
+			}
+
 			shakeEffects.RemoveAll(t => t.ExpiryTime == ticks);
 
 			var newOffset = shakeEffects.Count > 0 ? GetScrollOffset() : Vector2.Zero;
@@ -62,6 +68,9 @@ namespace OpenRA.Traits
 
 		public void AddEffect(int time, WPos position, int intensity, Vector2 multiplier)
 		{
+			if (worldRenderer == null)
+				return;
+
 			shakeEffects.Add(new ShakeEffect { ExpiryTime = ticks + time, Position = position, Intensity = intensity, Multiplier = multiplier });
 		}
 

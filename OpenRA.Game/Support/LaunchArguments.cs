@@ -31,6 +31,15 @@ namespace OpenRA
 		[Desc("Automatically start playing the given map.")]
 		public string Map;
 
+		[Desc("Run the simulation headless without a window, GPU or audio output.")]
+		public bool Headless;
+
+		[Desc("Maximum number of simulation ticks to run in headless mode. 0 means unlimited.")]
+		public uint MaxTicks;
+
+		[Desc("Maximum wall-clock time in seconds for a headless simulation. 0 disables the timeout.")]
+		public int TimeoutSeconds = 30;
+
 		public LaunchArguments(Arguments args)
 		{
 			if (args == null)

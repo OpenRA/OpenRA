@@ -111,7 +111,7 @@ namespace OpenRA
 
 		public Sprite GetIcon(PlayerBadge badge)
 		{
-			var ws = Game.Renderer.WindowScale;
+			var ws = Game.Renderer?.WindowScale ?? 1f;
 			var density = ws > 2 ? 3 : ws > 1 ? 2 : 1;
 			return iconCache[(badge, density)];
 		}

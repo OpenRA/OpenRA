@@ -124,6 +124,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		public void WorldLoaded(World w, WorldRenderer wr)
 		{
+			if (wr == null)
+				return;
+
 			var sprites = smudges.Values.SelectMany(v => Exts.MakeArray(v.Length, x => v.GetSprite(x))).ToList();
 			var sheet = sprites[0].Sheet;
 			var blendMode = sprites[0].BlendMode;
@@ -224,7 +227,7 @@ namespace OpenRA.Mods.Common.Traits
 
 		void ITickRender.TickRender(WorldRenderer wr, Actor self)
 		{
-			if (dirty.Count == 0)
+			if (render == null || dirty.Count == 0)
 				return;
 
 			var remove = new List<CPos>();
@@ -255,7 +258,7 @@ namespace OpenRA.Mods.Common.Traits
 
 		void IRenderOverlay.Render(WorldRenderer wr)
 		{
-			render.Draw(wr.Viewport);
+			render?.Draw(wr.Viewport);
 		}
 
 		void INotifyActorDisposing.Disposing(Actor self)
@@ -267,7 +270,7 @@ namespace OpenRA.Mods.Common.Traits
 			world.Map.CustomTerrain.CellEntryChanged -= RemoveUnacceptableSmudgeOnCellChange;
 			world.Map.Ramp.CellEntryChanged -= RemoveUnacceptableSmudgeOnCellChange;
 			world.Map.Height.CellEntryChanged -= RemoveUnacceptableSmudgeOnCellChange;
-			render.Dispose();
+			render?.Dispose();
 			disposed = true;
 		}
 	}
