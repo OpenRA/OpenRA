@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -54,6 +55,9 @@ namespace OpenRA.Mods.Common.Projectiles
 
 		[Desc("The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property.")]
 		public readonly WDist Inaccuracy = WDist.Zero;
+
+		[Desc("Inaccuracy overrides per target type. If multiple target types match, the largest value is used.")]
+		public readonly FrozenDictionary<string, WDist> TargetTypeInaccuracy = FrozenDictionary<string, WDist>.Empty;
 
 		[Desc("Controls the way inaccuracy is calculated. Possible values are " +
 			"'Maximum' - scale from 0 to max with range, " +
@@ -132,11 +136,9 @@ namespace OpenRA.Mods.Common.Projectiles
 			tailPos = headPos;
 
 			target = args.PassiveTarget;
-			if (info.Inaccuracy.Length > 0)
-			{
-				var maxInaccuracyOffset = Util.GetProjectileInaccuracy(info.Inaccuracy.Length, info.InaccuracyType, args);
+			var maxInaccuracyOffset = Util.GetProjectileInaccuracy(info.Inaccuracy.Length, info.InaccuracyType, args, info.TargetTypeInaccuracy);
+			if (maxInaccuracyOffset > 0)
 				target += WVec.FromPDF(world.SharedRandom, 2) * maxInaccuracyOffset / 1024;
-			}
 
 			towardsTargetFacing = (target - headPos).Yaw;
 

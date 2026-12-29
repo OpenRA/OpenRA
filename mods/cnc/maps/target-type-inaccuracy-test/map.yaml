@@ -1,0 +1,122 @@
+MapFormat: 12
+
+RequiresMod: cnc
+
+Title: TargetType Inaccuracy Test
+
+Author: OpenRA
+
+Tileset: TEMPERAT
+
+MapSize: 40,30
+
+Bounds: 2,2,36,26
+
+Visibility: Lobby
+
+Categories: Conquest
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: gdi
+	PlayerReference@Player:
+		Name: Player
+		Playable: True
+		AllowBots: False
+		Required: True
+		Faction: gdi
+		Color: F5D378
+		Enemies: Target
+	PlayerReference@Target:
+		Name: Target
+		Faction: nod
+		Color: FE1100
+		Enemies: Player
+
+Actors:
+	LightTank1: ltnk
+		Location: 10,6
+		Owner: Player
+		Facing: 768
+	MediumTank1: mtnk
+		Location: 10,9
+		Owner: Player
+		Facing: 768
+	MammothTank1: htnk
+		Location: 10,12
+		Owner: Player
+		Facing: 768
+	GunTurret1: gun
+		Location: 10,15
+		Owner: Player
+		Facing: 768
+	InfantryTarget1: e6
+		Location: 14,6
+		Owner: Target
+	InfantryTarget2: e6
+		Location: 14,9
+		Owner: Target
+	InfantryTarget3: e6
+		Location: 14,12
+		Owner: Target
+	InfantryTarget4: e6
+		Location: 15,15
+		Owner: Target
+	LightTank2: ltnk
+		Location: 22,6
+		Owner: Player
+		Facing: 768
+	MediumTank2: mtnk
+		Location: 22,9
+		Owner: Player
+		Facing: 768
+	MammothTank2: htnk
+		Location: 22,12
+		Owner: Player
+		Facing: 768
+	GunTurret2: gun
+		Location: 22,15
+		Owner: Player
+		Facing: 768
+	VehicleTarget1: mcv
+		Location: 26,6
+		Owner: Target
+	VehicleTarget2: mcv
+		Location: 26,9
+		Owner: Target
+	VehicleTarget3: mcv
+		Location: 26,12
+		Owner: Target
+	StructureTarget: hq
+		Location: 27,15
+		Owner: Target
+	PowerForTurrets: nuke
+		Location: 5,22
+		Owner: Player
+
+Rules:
+	World:
+		-SpawnStartingUnits:
+		-MapStartingLocations:
+		-CrateSpawner:
+	Player:
+		-ConquestVictoryConditions:
+		PlayerResources:
+			DefaultCash: 0
+		Shroud:
+			FogCheckboxLocked: True
+			FogCheckboxEnabled: False
+			ExploredMapCheckboxLocked: True
+			ExploredMapCheckboxEnabled: True
+	E6:
+		Health:
+			HP: 500000
+	MCV:
+		Health:
+			HP: 500000
+	HQ:
+		Health:
+			HP: 500000
