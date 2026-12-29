@@ -4,6 +4,9 @@ button-retry = Retry
 button-back = Back
 button-continue = Continue
 button-quit = Quit
+button-mission-results-menu = Menu
+button-mission-results-restart = Restart
+button-mission-results-load = Load
 
 ## Server Orders
 notification-custom-rules = This map contains custom rules. Game experience may change.
