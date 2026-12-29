@@ -7,3 +7,7 @@ briefing =
     His views and ours do not coincide.
     
     He and his whole group must be eliminated.
+
+destroy-gdi-troops-area = Destroy all GDI troops in the area.
+
+kill-nikoomba = Kill Nikoomba.

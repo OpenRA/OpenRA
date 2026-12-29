@@ -9,6 +9,15 @@ World:
 		BackgroundVideo: intro2.vqa
 		BriefingVideo: nod1.vqa
 		LossVideo: nodlose.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
 
 ^Palettes:
 	IndexedPlayerPalette:
@@ -19,6 +28,7 @@ World:
 			Villagers: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
 
 Player:
+	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
 
@@ -32,6 +42,44 @@ C10:
 
 ^CivBuilding:
 	MustBeDestroyed:
+	AnnounceOnSeen:
+	ExternalCondition@REVEALED:
+		Condition: revealed
+	RevealsShroud@REVEALED:
+		RequiresCondition: revealed
+		ValidRelationships: Enemy, Neutral
+		Range: 2c512
+	RevealOnDeath:
+		RequiresCondition: revealed
+		Duration: 1
+		RevealForRelationships: Enemy, Neutral
 
 ^CivInfantry:
 	MustBeDestroyed:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V23:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
