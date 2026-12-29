@@ -1,4 +1,13 @@
 World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
 	LuaScript:
 		Scripts: campaign.lua, utils.lua, gdi04c.lua
 	MusicPlaylist:
@@ -27,6 +36,7 @@ World:
 			23,32: cr1,0
 
 Player:
+	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
 
@@ -38,6 +48,9 @@ Player:
 		PlayerIndex:
 			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
 
+^Building:
+	AnnounceOnSeen:
+
 ^CivInfantry:
 	Health:
 		HP: 12500
@@ -45,3 +58,48 @@ Player:
 ^Bridge:
 	DamageMultiplier@INVULNERABLE:
 		Modifier: 0
+
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V09:
+	-SpawnActorOnDeath:
+
+V11:
+	-SpawnActorOnDeath:
+
+V12:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+
+V17:
+	-SpawnActorOnDeath:
+
+V18:
+	-SpawnActorOnDeath:

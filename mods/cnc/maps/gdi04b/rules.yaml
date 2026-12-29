@@ -1,4 +1,13 @@
 World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
 	LuaScript:
 		Scripts: campaign.lua, utils.lua, gdi04b.lua
 	MusicPlaylist:
@@ -15,6 +24,5 @@ Player:
 	PlayerResources:
 		DefaultCash: 0
 
-E3:
-	AutoTarget:
-		ScanRadius: 5
+TRAN:
+	-MustBeDestroyed:
