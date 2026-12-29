@@ -1,8 +1,7 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod05.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod05.lua, nod05-AI.lua
 	MusicPlaylist:
-		StartingMusic: airstrik
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
@@ -11,9 +10,24 @@ World:
 		StartVideo: samsite.vqa
 		WinVideo: insites.vqa
 		LossVideo: flag.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@CRATER:
 		InitialSmudges:
 			46,48: cr1,0
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
 
 ^Palettes:
 	IndexedPlayerPalette:
@@ -23,6 +37,14 @@ World:
 		PlayerIndex:
 			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
 
+^BaseBuilding:
+	Capturable:
+		Types: building
+
+# SCB05EA BuildLevel=5. Everything above BuildLevel 5 stays hidden; MTNK is
+# BuildLevel 7 but GDI-only (Vehicle.GDI queue), so allowing it does not give
+# the Nod player a unit it could not build in the original. The GDI production
+# teams gdi8/gdi11 need it.
 NUK2:
 	Buildable:
 		Prerequisites: ~disabled
@@ -87,6 +109,9 @@ ATWR:
 	Buildable:
 		Prerequisites: ~disabled
 
+# HARV is original BuildLevel 7, so it stays disabled at BuildLevel 5. The
+# refinery's FreeActor supplies the one harvester, matching the original
+# economy; the map refinery has FreeActor: False to avoid a duplicate.
 HARV:
 	Buildable:
 		Prerequisites: ~disabled
@@ -103,10 +128,6 @@ STNK:
 		Prerequisites: ~disabled
 
 ARTY:
-	Buildable:
-		Prerequisites: ~disabled
-
-MTNK:
 	Buildable:
 		Prerequisites: ~disabled
 
@@ -133,3 +154,25 @@ HQ:
 
 A10:
 	Targetable:
+		TargetTypes: Air
+
+V24:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
+
+V27:
+	-SpawnActorOnDeath:
+
+V28:
+	-SpawnActorOnDeath:
+
+V29:
+	-SpawnActorOnDeath:
+
+V30:
+	-SpawnActorOnDeath:
+
+V32:
+	-SpawnActorOnDeath:
