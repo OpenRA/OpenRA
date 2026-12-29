@@ -1,8 +1,7 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi08b.lua, gdi08b-AI.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi08b.lua, gdi08b-AI.lua
 	MusicPlaylist:
-		StartingMusic: march
 		VictoryMusic: gdi_win1
 	MissionData:
 		Briefing: briefing
@@ -11,6 +10,9 @@ World:
 		LossVideo: gdilose.vqa
 		WinVideo: hellvaly.vqa
 		BriefingVideo: gdi8b.vqa
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
 	ScriptLobbyDropdown@difficulty:
 		ID: difficulty
 		Label: dropdown-difficulty.label
@@ -21,9 +23,6 @@ World:
 			hard: options-difficulty.hard
 		Default: normal
 		Locked: false
-	MapOptions:
-		ShortGameCheckboxLocked: True
-		ShortGameCheckboxEnabled: True
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			30,43: sc3,0
@@ -51,6 +50,10 @@ World:
 	SmudgeLayer@CRATER:
 		InitialSmudges:
 			36,6: cr1,0
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
 
 ATWR:
 	Buildable:
@@ -122,7 +125,8 @@ ARTY:
 
 HARV:
 	Harvester:
-		SearchFromProcRadius: 64
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
 
 HELI:
 	Buildable:
@@ -163,6 +167,8 @@ airstrike.proxy:
 	AirstrikePower:
 		SquadSize: 2
 		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
 
 HQ:
 	Tooltip:
@@ -180,3 +186,40 @@ HQ:
 		Notification: CivilianKilled
 		TextNotification: civilian-killed
 		NotifyAll: true
+
+V01:
+	-SpawnActorOnDeath:
+
+V02:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
+
+V09:
+	-SpawnActorOnDeath:
+
+V11:
+	-SpawnActorOnDeath:
+
+V14:
+	-SpawnActorOnDeath:
+
+V15:
+	-SpawnActorOnDeath:
+
+V16:
+	-SpawnActorOnDeath:
+

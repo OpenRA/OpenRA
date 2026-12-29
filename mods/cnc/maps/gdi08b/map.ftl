@@ -5,3 +5,9 @@ briefing =
     Protect Mobius and the civilians.
     
     Eliminate Nod presence in the area.
+
+destroy-nod-bases = Destroy the Nod bases.
+
+protect-mobius = Protect Dr. Mobius.
+
+protect-hospital = Protect the Hospital.
