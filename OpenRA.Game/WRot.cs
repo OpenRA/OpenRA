@@ -209,6 +209,11 @@ namespace OpenRA
 			var s2 = new WAngle(mul * theta.Angle / div).Sin();
 			var s3 = theta.Sin();
 
+			// Even equal slopes can round to one angle step. Splitting it can
+			// zero both weights, leaving no quaternion to normalize.
+			if (s1 == 0 && s2 == 0)
+				return mul <= div - mul ? a : b;
+
 			var x = ((long)a.x * s1 + flip * b.x * s2) / s3;
 			var y = ((long)a.y * s1 + flip * b.y * s2) / s3;
 			var z = ((long)a.z * s1 + flip * b.z * s2) / s3;
