@@ -22,6 +22,8 @@ namespace OpenRA.Graphics
 {
 	public sealed class WorldRenderer : IDisposable
 	{
+		public const byte NoStencilGroup = 0;
+
 		public static readonly Func<IRenderable, int> RenderableZPositionComparisonKey =
 			r => r.Pos.Y + r.Pos.Z + r.ZOffset;
 
@@ -40,6 +42,7 @@ namespace OpenRA.Graphics
 		readonly Lazy<DebugVisualizations> debugVis;
 		readonly Func<string, PaletteReference> createPaletteReference;
 		readonly bool enableDepthBuffer;
+		byte lastStencilGroup;
 
 		readonly List<IFinalizedRenderable> preparedRenderables = [];
 		readonly List<IFinalizedRenderable> preparedOverlayRenderables = [];
@@ -256,10 +259,25 @@ namespace OpenRA.Graphics
 					preparedAnnotationRenderables.Add(renderAnnotation.PrepareRender(this));
 		}
 
+		public byte NextStencilGroup()
+		{
+			++lastStencilGroup;
+			if (lastStencilGroup == NoStencilGroup)
+				lastStencilGroup = 1;
+			return lastStencilGroup;
+		}
+
+		public byte GetStencilGroup()
+		{
+			return lastStencilGroup;
+		}
+
 		public void PrepareRenderables()
 		{
 			if (World.WorldActor.Disposed)
 				return;
+
+			lastStencilGroup = NoStencilGroup;
 
 			RefreshPalette();
 
