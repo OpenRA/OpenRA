@@ -22,7 +22,7 @@ Container@MISSIONBROWSER_PANEL:
 					X: 15
 					Y: 15
 					Width: 313
-					Height: PARENT_HEIGHT - 30
+					Height: PARENT_HEIGHT - 62
 					Children:
 						ScrollItem@HEADER:
 							Background: scrollheader
@@ -189,6 +189,14 @@ Container@MISSIONBROWSER_PANEL:
 													Visible: False
 													PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
 													TooltipContainer: TOOLTIP_CONTAINER
+				Checkbox@SHOW_ALL_MISSIONS:
+					X: 15
+					Y: PARENT_HEIGHT - 30
+					Width: 110
+					Height: 25
+					Text: checkbox-missionbrowser-show-all
+					TooltipText: checkbox-missionbrowser-show-all-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
 		Button@BACK_BUTTON:
 			Y: PARENT_HEIGHT - 1
 			Width: 140

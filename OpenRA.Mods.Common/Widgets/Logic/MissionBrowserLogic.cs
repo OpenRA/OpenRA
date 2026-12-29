@@ -11,10 +11,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using OpenRA.Graphics;
+using OpenRA.Mods.Common.Campaigns;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Network;
 using OpenRA.Traits;
@@ -48,7 +50,21 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference]
 		const string NotAvailable = "label-not-available";
 
+		[FluentReference("difficulty", "time")]
+		const string Completed = "label-missionbrowser-completed";
+
+		[FluentReference("difficulty")]
+		const string CompletedOnDifficulty = "label-missionbrowser-completed-difficulty-only";
+
+		[FluentReference]
+		const string CompletedPlain = "label-missionbrowser-completed-plain";
+
+		// Must match CampaignProgressId in mods/common/scripts/utils.lua, which records outcomes.
+		const string ProgressCampaignId = "progress";
+
 		readonly ModData modData;
+		readonly Dictionary<string, Dictionary<string, string>> missionRecords;
+		readonly int timestep;
 		readonly Action onStart;
 		readonly Widget missionDetail;
 		readonly Widget optionsContainer;
@@ -67,6 +83,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly ScrollPanelWidget missionList;
 		readonly ScrollItemWidget headerTemplate;
 		readonly ScrollItemWidget template;
+		readonly List<(string Title, List<MapPreview> Previews)> missionGroups = [];
 
 		readonly Widget miniOptions;
 		readonly DropDownButtonWidget difficultyButton;
@@ -80,6 +97,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		string selectedGameSpeed;
 
 		bool minifiedOptions = true;
+		bool showLockedMissions;
 		MapPreview selectedMap;
 		PlayingVideo playingVideo;
 		readonly Dictionary<string, string> missionOptions = [];
@@ -89,6 +107,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		public MissionBrowserLogic(Widget widget, ModData modData, World world, Action onStart, Action onExit, string initialMap)
 		{
 			this.modData = modData;
+
+			// Read the progress file exactly once, when the browser opens. Every mission is then
+			// evaluated from memory, including when the locked-missions toggle rebuilds the list.
+			missionRecords = CampaignProgressStore.CreateForMod(modData.Manifest.Id).ReadAllMissions(ProgressCampaignId);
+			timestep = world.Timestep;
 			this.onStart = onStart;
 			Game.BeforeGameStart += OnGameStart;
 
@@ -147,9 +170,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				defaultTooltop = FluentProvider.GetMessage(difficultyButton.TooltipText);
 			}
 
-			var allPreviews = new List<MapPreview>();
-			missionList.RemoveChildren();
-
 			// Add a group for each campaign
 			if (modData.Manifest.Missions.Length > 0)
 			{
@@ -174,14 +194,12 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 						.ToList();
 
 					if (previews.Count != 0)
-					{
-						CreateMissionGroup(kv.Key, previews, onExit);
-						allPreviews.AddRange(previews);
-					}
+						missionGroups.Add((kv.Key, previews));
 				}
 			}
 
 			// Add an additional group for loose missions
+			var allPreviews = missionGroups.SelectMany(g => g.Previews).ToList();
 			var loosePreviews = modData.MapCache
 				.Where(p => p.Status == MapStatus.Available &&
 					p.Visibility.HasFlag(MapVisibility.MissionSelector) &&
@@ -190,22 +208,20 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			if (loosePreviews.Count != 0)
 			{
-				CreateMissionGroup("Missions", loosePreviews, onExit);
+				missionGroups.Add(("Missions", loosePreviews));
 				allPreviews.AddRange(loosePreviews);
 			}
 
+			MapPreview preferredMap = null;
 			if (allPreviews.Count > 0)
 			{
 				var uid = modData.MapCache.GetUpdatedMap(initialMap);
 				var map = uid == null ? null : modData.MapCache[uid];
 				if (map != null && map.Visibility.HasFlag(MapVisibility.MissionSelector))
-				{
-					SelectMap(map);
-					missionList.ScrollToSelectedItem();
-				}
-				else
-					SelectMap(allPreviews[0]);
+					preferredMap = map;
 			}
+
+			PopulateMissionList(onExit, preferredMap);
 
 			// Preload map preview to reduce jank
 			new Thread(() =>
@@ -217,6 +233,17 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var startButton = widget.Get<ButtonWidget>("STARTGAME_BUTTON");
 			startButton.OnClick = () => StartMissionClicked(onExit);
 			startButton.IsDisabled = () => selectedMap == null;
+
+			var showAllMissions = widget.GetOrNull<CheckboxWidget>("SHOW_ALL_MISSIONS");
+			if (showAllMissions != null)
+			{
+				showAllMissions.IsChecked = () => showLockedMissions;
+				showAllMissions.OnClick = () =>
+				{
+					showLockedMissions = !showLockedMissions;
+					PopulateMissionList(onExit);
+				};
+			}
 
 			widget.Get<ButtonWidget>("BACK_BUTTON").OnClick = () =>
 			{
@@ -258,7 +285,112 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			base.Dispose(disposing);
 		}
 
-		void CreateMissionGroup(string title, IEnumerable<MapPreview> previews, Action onExit)
+		public static bool IsCompletedMission(IReadOnlyDictionary<string, string> record)
+		{
+			return record != null && record.TryGetValue("completed", out var completed) && completed == "true";
+		}
+
+		public static bool IsLockedMission(IReadOnlyDictionary<string, string> record)
+		{
+			return record != null && record.TryGetValue("locked", out var locked) && locked == "true";
+		}
+
+		void PopulateMissionList(Action onExit, MapPreview preferred = null)
+		{
+			missionList.RemoveChildren();
+
+			MapPreview firstVisible = null;
+			var visibleUids = new HashSet<string>();
+			foreach (var (title, previews) in missionGroups)
+			{
+				// Missions without a progress record behave exactly as before.
+				// Only missions explicitly marked as locked are hidden by default.
+				var visible = previews.Where(p => showLockedMissions || !IsLockedMission(RecordFor(p))).ToList();
+				if (visible.Count == 0)
+					continue;
+
+				firstVisible ??= visible[0];
+				foreach (var preview in visible)
+					visibleUids.Add(preview.Uid);
+
+				CreateMissionGroup(title, visible, onExit, RecordFor);
+			}
+
+			if (firstVisible == null)
+			{
+				selectedMap = null;
+				return;
+			}
+
+			if (preferred != null && visibleUids.Contains(preferred.Uid))
+			{
+				SelectMap(preferred);
+				missionList.ScrollToSelectedItem();
+			}
+			else if (selectedMap == null || !visibleUids.Contains(selectedMap.Uid))
+			{
+				SelectMap(firstVisible);
+				missionList.ScrollToSelectedItem();
+			}
+		}
+
+		Dictionary<string, string> RecordFor(MapPreview preview)
+		{
+			// This must match the mission id that Map.MissionId reports in game. Missions without
+			// a record are not in missionRecords and behave exactly as before this feature existed.
+			var missionId = Path.GetFileName(preview.Path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+			return missionRecords.TryGetValue(missionId, out var record) ? record : null;
+		}
+
+		/// <summary>
+		/// The best time recorded for the mission's highest completed difficulty, or null if there
+		/// is none. Deliberately no fallback to another difficulty's best time: that would display
+		/// one difficulty together with a time achieved on a different one.
+		/// </summary>
+		public static int? BestTimeTicksForHighestDifficulty(IReadOnlyDictionary<string, string> record)
+		{
+			if (record == null || !record.TryGetValue("highestDifficulty", out var difficulty))
+				return null;
+
+			return record.TryGetValue("bestTime." + difficulty, out var ticksText) &&
+				int.TryParse(ticksText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ticks) && ticks >= 0
+				? ticks
+				: null;
+		}
+
+		string FormatCompletedText(IReadOnlyDictionary<string, string> record, MapPreview preview)
+		{
+			var difficultyText = record.TryGetValue("highestDifficulty", out var difficulty)
+				? ResolveDifficultyText(preview, difficulty)
+				: null;
+
+			var ticks = BestTimeTicksForHighestDifficulty(record);
+			var timeText = ticks != null ? WidgetUtils.FormatTime(ticks.Value, timestep) : null;
+
+			if (difficultyText != null && timeText != null)
+				return FluentProvider.GetMessage(Completed, "difficulty", difficultyText, "time", timeText);
+			if (difficultyText != null)
+				return FluentProvider.GetMessage(CompletedOnDifficulty, "difficulty", difficultyText);
+
+			return FluentProvider.GetMessage(CompletedPlain);
+		}
+
+		static string ResolveDifficultyText(MapPreview preview, string difficultyId)
+		{
+			if (preview.PlayerActorInfo != null && preview.WorldActorInfo != null)
+			{
+				var option = preview.PlayerActorInfo.TraitInfos<ILobbyOptions>()
+					.Concat(preview.WorldActorInfo.TraitInfos<ILobbyOptions>())
+					.SelectMany(t => t.LobbyOptions(preview))
+					.FirstOrDefault(o => o.Id == "difficulty" && o.IsVisible);
+				if (option != null && option.Values.TryGetValue(difficultyId, out var text))
+					return text;
+			}
+
+			return difficultyId;
+		}
+
+		void CreateMissionGroup(string title, IEnumerable<MapPreview> previews, Action onExit, Func<MapPreview, Dictionary<string, string>> recordFor)
 		{
 			var header = ScrollItemWidget.Setup(headerTemplate, () => false, () => { });
 			header.Get<LabelWidget>("LABEL").GetText = () => title;
@@ -272,7 +404,12 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					() => StartMissionClicked(onExit));
 
 				var label = item.Get<LabelWithTooltipWidget>("TITLE");
-				WidgetUtils.TruncateLabelToTooltip(label, preview.Title);
+				var record = recordFor(preview);
+				var completedText = IsCompletedMission(record) ? FormatCompletedText(record, preview) : null;
+				var displayTitle = completedText == null ? preview.Title : $"{preview.Title} ({completedText})";
+				WidgetUtils.TruncateLabelToTooltip(label, displayTitle);
+				if (completedText != null)
+					label.GetTooltipText = () => preview.Title + "\n" + completedText;
 
 				missionList.AddChild(item);
 			}

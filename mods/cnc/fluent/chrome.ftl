@@ -558,6 +558,11 @@ dropdown-missionbrowser-difficulty =
 
 dropdown-missionbrowser-gamespeed = Speed:
 label-missionbrowser-normal-difficulty = Normal
+label-missionbrowser-completed = Completed on { $difficulty } in { $time }
+label-missionbrowser-completed-difficulty-only = Completed on { $difficulty }
+label-missionbrowser-completed-plain = Completed
+checkbox-missionbrowser-show-all = Show all
+checkbox-missionbrowser-show-all-tooltip = Also show missions that are locked
 
 ## multiplayer-browser.yaml
 image-bg-password-protected-tooltip = Requires Password
