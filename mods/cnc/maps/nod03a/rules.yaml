@@ -1,8 +1,7 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod03a.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod03a.lua, nod03a-AI.lua
 	MusicPlaylist:
-		StartingMusic: chrg226m
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
@@ -10,10 +9,25 @@ World:
 		StartVideo: dessweep.vqa
 		WinVideo: desflees.vqa
 		LossVideo: flag.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 
 Player:
 	PlayerResources:
 		DefaultCash: 4000
+
+^BaseBuilding:
+	Capturable:
+		Types: building
 
 HQ:
 	AirstrikePower:
@@ -100,3 +114,24 @@ MISS:
 	CaptureManager:
 	Capturable:
 		Types: building
+
+V19:
+	-SpawnActorOnDeath:
+
+V20:
+	-SpawnActorOnDeath:
+
+V21:
+	-SpawnActorOnDeath:
+
+V22:
+	-SpawnActorOnDeath:
+
+V24:
+	-SpawnActorOnDeath:
+
+V25:
+	-SpawnActorOnDeath:
+
+V26:
+	-SpawnActorOnDeath:
