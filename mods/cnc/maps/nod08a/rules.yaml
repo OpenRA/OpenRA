@@ -1,14 +1,24 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, nod08a.lua, nod08a-AI.lua
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, nod08a.lua, nod08a-AI.lua
 	MusicPlaylist:
-		StartingMusic: linefire
 		VictoryMusic: nod_win1
 	MissionData:
 		Briefing: briefing
 		BackgroundVideo: tiberfx.vqa
 		BriefingVideo: nod8.vqa
 		LossVideo: nodlose.vqa
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			40,59: sc1,0
@@ -28,9 +38,22 @@ World:
 			55,54: cr1,0
 
 Player:
+	EnemyWatcher:
 	PlayerResources:
 		DefaultCash: 0
 
+^CivBuilding:
+	Tooltip:
+		GenericVisibility: Enemy
+		ShowOwnerRow: false
+
+^Palettes:
+	IndexedPlayerPalette:
+		PlayerIndex:
+			Civilians: 192, 164, 132, 155, 133, 197, 112, 12, 163, 132, 155, 133, 134, 197, 154, 198
+
+# BuildLevel=8. Keep the high-tech Nod/GDI options that the original mission
+# does not use hidden.
 CYCL:
 	Buildable:
 		Prerequisites: ~disabled
@@ -67,6 +90,12 @@ E2:
 	Buildable:
 		Prerequisites: ~pyle
 
+# E3 defines its own AutoTarget block, so the ^AutoTargetGround override above
+# does not reach it.
+E3:
+	AutoTarget:
+		InitialStanceAI: Defend
+
 E4:
 	Buildable:
 		Prerequisites: ~hand
@@ -75,17 +104,9 @@ E5:
 	Buildable:
 		Prerequisites: ~disabled
 
-E6:
-	-RepairsBridges:
-
 HTNK:
 	Buildable:
 		Prerequisites: ~disabled
-
-HQ:
-	AirstrikePower:
-		Prerequisites: gdi
-		SquadSize: 1
 
 RMBO:
 	Buildable:
@@ -123,6 +144,33 @@ GTWR:
 	Buildable:
 		Queue: Support.GDI
 
+^BaseBuilding:
+	AnnounceOnSeen:
+	Capturable:
+		Types: building
+
+# GDI is an unplayable bot player, so its units default to
+# InitialStanceAI=AttackAnything and chase the Nod start across the map.
+# The placed defenders stay on Defend; attack waves set AttackAnything later.
+^AutoTargetGround:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+^AutoTargetAir:
+	AutoTarget:
+		InitialStanceAI: Defend
+
+# The supply crate needs ScriptTriggers so WorldLoaded can attach the
+# OnRemovedFromWorld handler that spawns the two base-defence Orcas.
+MoneyCrate:
+	ScriptTriggers:
+
+# yyyy is the original air1 reinforcement: one A10 per strike.
+HQ:
+	AirstrikePower:
+		Prerequisites: gdi
+		SquadSize: 1
+
 A10.IN:
 	Inherits: A10
 	RenderSprites:
@@ -134,6 +182,10 @@ airstrike.proxy:
 	AirstrikePower:
 		UnitType: a10.in
 
+# The start and chin1 transports must not block the "all GDI destroyed" win.
+TRAN:
+	-MustBeDestroyed:
+
 FACT.IN:
 	Inherits: FACT
 	RenderSprites:
@@ -142,6 +194,9 @@ FACT.IN:
 		Prerequisite: fact
 	CustomSellValue:
 		Value: 13515
+	SpawnActorsOnSell:
+		ActorTypes: e6,e1,e1,e1
+		GuaranteedActorTypes: e1, e6, e6
 
 FACTOUT.IN:
 	Inherits: FACT
