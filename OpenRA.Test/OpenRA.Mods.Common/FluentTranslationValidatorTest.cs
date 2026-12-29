@@ -306,6 +306,27 @@ namespace OpenRA.Test
 			Assert.That(completeTerm.Errors, Is.Empty);
 		}
 
+		[TestCase(TestName = "Nested term reference missing from the translation culture is an error")]
+		public void MissingNestedTermReferenceInTranslationIsError()
+		{
+			const string NestedTermSource =
+				"-company = OpenRA Team\n" +
+				"-brand = { -company } OpenRA\n" +
+				"about = About { -brand }\n";
+
+			var missingNested = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", NestedTermSource)],
+				[new("de.ftl", "-brand = { -company } OpenRA\nabout = Über { -brand }\n")]);
+			Assert.That(missingNested.Errors, Has.Count.EqualTo(1));
+			Assert.That(missingNested.Errors[0], Does.Contain("term `-brand` references term `-company`"));
+			Assert.That(missingNested.Errors[0], Does.Contain("not defined in culture `de`"));
+
+			var completeNested = FluentTranslationValidator.Validate("Mod `test`", "de",
+				[new("common.ftl", NestedTermSource)],
+				[new("de.ftl", "-company = OpenRA Team\n-brand = { -company } OpenRA\nabout = Über { -brand }\n")]);
+			Assert.That(completeNested.Errors, Is.Empty);
+		}
+
 		sealed class FakeFileSystem : IReadOnlyFileSystem
 		{
 			readonly Dictionary<string, string> files;

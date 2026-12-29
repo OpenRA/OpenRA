@@ -98,6 +98,21 @@ namespace OpenRA.Mods.Common.Lint
 						continue;
 					}
 
+					if (entry is AstTerm term)
+					{
+						var termId = term.Id.Name.ToString();
+						ValidateReferences(term.Value, "term", $"-{termId}", path, culture, context,
+							translationPatterns, translationTerms, result.Errors);
+
+						foreach (var attribute in term.Attributes)
+						{
+							ValidateReferences(attribute.Value, "term", $"-{termId}.{attribute.Id.Name}", path, culture, context,
+								translationPatterns, translationTerms, result.Errors);
+						}
+
+						continue;
+					}
+
 					if (entry is not AstMessage message)
 						continue;
 
@@ -135,22 +150,8 @@ namespace OpenRA.Mods.Common.Lint
 							continue;
 						}
 
-						var missingMessages = new HashSet<string>();
-						var missingTerms = new HashSet<string>();
-						CollectMissingReferences(pattern, translationPatterns, translationTerms, missingMessages, missingTerms);
-						foreach (var missingMessage in missingMessages.OrderBy(m => m, StringComparer.Ordinal))
-						{
-							result.Errors.Add(
-								$"Fluent translation in `{path}` for culture `{culture}` ({context}) key `{fullKey}` references message `{missingMessage}`, " +
-								$"which is not defined in culture `{culture}`.");
-						}
-
-						foreach (var missingTerm in missingTerms.OrderBy(t => t, StringComparer.Ordinal))
-						{
-							result.Errors.Add(
-								$"Fluent translation in `{path}` for culture `{culture}` ({context}) key `{fullKey}` references term `-{missingTerm}`, " +
-								$"which is not defined in culture `{culture}`.");
-						}
+						ValidateReferences(pattern, "key", fullKey, path, culture, context,
+							translationPatterns, translationTerms, result.Errors);
 
 						var actualVariables = new HashSet<string>();
 						CollectVariables(pattern, translationPatterns, actualVariables, [fullKey]);
@@ -197,6 +198,28 @@ namespace OpenRA.Mods.Common.Lint
 			}
 
 			return patterns;
+		}
+
+		static void ValidateReferences(Pattern pattern, string entryKind, string entryName, string path, string culture,
+			string context, Dictionary<string, Pattern> patterns, HashSet<string> terms, List<string> errors)
+		{
+			var missingMessages = new HashSet<string>();
+			var missingTerms = new HashSet<string>();
+			CollectMissingReferences(pattern, patterns, terms, missingMessages, missingTerms);
+
+			foreach (var missingMessage in missingMessages.OrderBy(m => m, StringComparer.Ordinal))
+			{
+				errors.Add(
+					$"Fluent translation in `{path}` for culture `{culture}` ({context}) {entryKind} `{entryName}` references message `{missingMessage}`, " +
+					$"which is not defined in culture `{culture}`.");
+			}
+
+			foreach (var missingTerm in missingTerms.OrderBy(t => t, StringComparer.Ordinal))
+			{
+				errors.Add(
+					$"Fluent translation in `{path}` for culture `{culture}` ({context}) {entryKind} `{entryName}` references term `-{missingTerm}`, " +
+					$"which is not defined in culture `{culture}`.");
+			}
 		}
 
 		static HashSet<string> BuildTermSet(IEnumerable<Resource> resources)
