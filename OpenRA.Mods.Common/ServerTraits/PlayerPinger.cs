@@ -50,18 +50,19 @@ namespace OpenRA.Mods.Common.Server
 				lock (server.LobbyInfoLock)
 					nonBotClientCount = server.LobbyInfo.NonBotClients.Count();
 
-				if (nonBotClientCount >= 2 || server.Type == ServerType.Dedicated)
+				var checkValidatedClients = nonBotClientCount >= 2 || server.Type == ServerType.Dedicated;
+				foreach (var c in server.Conns.ToList())
 				{
-					foreach (var c in server.Conns.ToList())
+					if (!c.Validated)
 					{
-						if (!c.Validated)
-						{
-							if (c.ConnectionTimer.ElapsedMilliseconds > ValidationTimeout)
-								server.DropClient(c);
+						if (c.ConnectionTimer.ElapsedMilliseconds > ValidationTimeout)
+							server.DropClient(c);
 
-							continue;
-						}
+						continue;
+					}
 
+					if (checkValidatedClients)
+					{
 						var client = server.GetClient(c);
 						if (client == null)
 						{
@@ -84,23 +85,23 @@ namespace OpenRA.Mods.Common.Server
 							server.DropClient(c);
 						}
 					}
+				}
 
-					if (Game.RunTime - lastConnReport > ConnReportInterval)
+				if (checkValidatedClients && Game.RunTime - lastConnReport > ConnReportInterval)
+				{
+					lastConnReport = Game.RunTime;
+
+					var timeouts = server.Conns
+						.Where(c => c.Validated && c.TimeSinceLastResponse > ConnReportInterval && c.TimeSinceLastResponse < ConnTimeout)
+						.OrderBy(c => c.TimeSinceLastResponse);
+
+					foreach (var c in timeouts)
 					{
-						lastConnReport = Game.RunTime;
-
-						var timeouts = server.Conns
-							.Where(c => c.Validated && c.TimeSinceLastResponse > ConnReportInterval && c.TimeSinceLastResponse < ConnTimeout)
-							.OrderBy(c => c.TimeSinceLastResponse);
-
-						foreach (var c in timeouts)
+						var client = server.GetClient(c);
+						if (client != null)
 						{
-							var client = server.GetClient(c);
-							if (client != null)
-							{
-								var timeout = (ConnTimeout - c.TimeSinceLastResponse) / 1000;
-								server.SendFluentMessage(TimeoutIn, "player", client.Name, "timeout", timeout);
-							}
+							var timeout = (ConnTimeout - c.TimeSinceLastResponse) / 1000;
+							server.SendFluentMessage(TimeoutIn, "player", client.Name, "timeout", timeout);
 						}
 					}
 				}
