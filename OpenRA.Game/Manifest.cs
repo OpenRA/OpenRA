@@ -9,9 +9,11 @@
  */
 #endregion
 
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using OpenRA.FileSystem;
@@ -35,6 +37,19 @@ namespace OpenRA
 
 		public string TitleTranslated => FluentProvider.GetMessage(Title);
 		public string WindowTitleTranslated => WindowTitle != null ? FluentProvider.GetMessage(WindowTitle) : null;
+	}
+
+	/// <summary>Describes an optional translation of a mod's fluent messages into another culture.</summary>
+	public sealed class FluentTranslation
+	{
+		public readonly string Name;
+		public readonly ImmutableArray<string> Files;
+
+		public FluentTranslation(string name, ImmutableArray<string> files)
+		{
+			Name = name;
+			Files = files;
+		}
 	}
 
 	public class RendererConstants
@@ -73,8 +88,13 @@ namespace OpenRA
 		public readonly string SpriteSequenceFormat;
 		public readonly string TerrainFormat;
 
-		// TODO: This should be controlled by a user-selected translation bundle!
 		public readonly string FluentCulture = "en";
+		public readonly string FluentCultureName;
+		public readonly FrozenDictionary<string, FluentTranslation> FluentTranslations = FrozenDictionary<string, FluentTranslation>.Empty;
+
+		/// <summary>The mod's source culture followed by the cultures declared in <see cref="FluentTranslations"/>, in a deterministic order.</summary>
+		public readonly ImmutableArray<string> AvailableFluentCultures;
+
 		public readonly bool AllowUnusedFluentMessagesInExternalPackages = true;
 
 		static readonly FrozenSet<string> ReservedModuleNames = new HashSet<string>
@@ -83,7 +103,8 @@ namespace OpenRA
 			"Sequences", "ModelSequences", "Cursors", "Chrome", "Assemblies", "ChromeLayout", "Weapons",
 			"Voices", "Notifications", "Music", "FluentMessages", "TileSets", "ChromeMetrics", "Missions", "Hotkeys",
 			"ServerTraits", "LoadScreen", "DefaultOrderGenerator", "SupportsMapsFrom", "SoundFormats", "SpriteFormats", "VideoFormats",
-			"SpriteSequenceFormat", "TerrainFormat", "RequiresMods", "PackageFormats", "AllowUnusedFluentMessagesInExternalPackages", "RendererConstants"
+			"SpriteSequenceFormat", "TerrainFormat", "RequiresMods", "PackageFormats", "AllowUnusedFluentMessagesInExternalPackages", "RendererConstants",
+			"FluentCulture", "FluentCultureName", "FluentTranslations"
 		}.ToFrozenSet();
 
 		public readonly FrozenDictionary<string, MiniYaml> GlobalModData;
@@ -178,6 +199,17 @@ namespace OpenRA
 				AllowUnusedFluentMessagesInExternalPackages =
 					FieldLoader.GetValue<bool>("AllowUnusedFluentMessagesInExternalPackages", entry.Value);
 
+			if (yaml.TryGetValue("FluentCulture", out entry) && !string.IsNullOrWhiteSpace(entry.Value))
+				FluentCulture = entry.Value.Trim();
+
+			if (yaml.TryGetValue("FluentCultureName", out entry))
+				FluentCultureName = entry.Value;
+
+			if (yaml.TryGetValue("FluentTranslations", out entry))
+				FluentTranslations = ParseFluentTranslations(entry);
+
+			AvailableFluentCultures = CreateAvailableFluentCultures();
+
 			if (yaml.TryGetValue("RendererConstants", out entry))
 				RendererConstants = FieldLoader.Load<RendererConstants>(entry);
 			else
@@ -201,6 +233,73 @@ namespace OpenRA
 				return FrozenDictionary<string, string>.Empty;
 
 			return value.ToDictionary(my => my.Value).ToFrozenDictionary();
+		}
+
+		static FrozenDictionary<string, FluentTranslation> ParseFluentTranslations(MiniYaml entry)
+		{
+			var translations = new Dictionary<string, FluentTranslation>(StringComparer.OrdinalIgnoreCase);
+			foreach (var node in entry.Nodes)
+			{
+				string name = null;
+				var files = new List<string>();
+				if (!string.IsNullOrWhiteSpace(node.Value.Value))
+					files.AddRange(FieldLoader.GetValue<ImmutableArray<string>>(node.Key, node.Value.Value));
+
+				foreach (var child in node.Value.Nodes)
+				{
+					if (child.Key == "Name")
+						name = child.Value.Value;
+					else if (child.Key == "Files")
+					{
+						if (!string.IsNullOrWhiteSpace(child.Value.Value))
+							files.AddRange(FieldLoader.GetValue<ImmutableArray<string>>("Files", child.Value.Value));
+
+						files.AddRange(child.Value.Nodes.Select(n => n.Key));
+					}
+				}
+
+				translations[node.Key.Trim()] = new FluentTranslation(name, files.ToImmutableArray());
+			}
+
+			return translations.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
+		}
+
+		ImmutableArray<string> CreateAvailableFluentCultures()
+		{
+			var cultures = new List<string> { FluentCulture };
+			cultures.AddRange(FluentTranslations.Keys
+				.Where(c => !string.Equals(c, FluentCulture, StringComparison.OrdinalIgnoreCase))
+				.OrderBy(c => c, StringComparer.OrdinalIgnoreCase));
+			return cultures.ToImmutableArray();
+		}
+
+		public bool TryGetFluentTranslation(string culture, out FluentTranslation translation)
+		{
+			translation = null;
+			return !string.IsNullOrWhiteSpace(culture) && FluentTranslations.TryGetValue(culture.Trim(), out translation);
+		}
+
+		/// <summary>Returns the display name (in its own language) for a culture offered by this mod.</summary>
+		public string GetFluentCultureDisplayName(string culture)
+		{
+			if (string.IsNullOrWhiteSpace(culture))
+				culture = FluentCulture;
+
+			culture = culture.Trim();
+			if (string.Equals(culture, FluentCulture, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(FluentCultureName))
+				return FluentCultureName;
+
+			if (TryGetFluentTranslation(culture, out var translation) && !string.IsNullOrWhiteSpace(translation.Name))
+				return translation.Name;
+
+			try
+			{
+				return CultureInfo.GetCultureInfo(culture).NativeName;
+			}
+			catch (CultureNotFoundException)
+			{
+				return culture;
+			}
 		}
 	}
 }
