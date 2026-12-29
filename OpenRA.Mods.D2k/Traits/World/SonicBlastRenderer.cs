@@ -42,6 +42,9 @@ namespace OpenRA.Mods.D2k.Traits
 		{
 			Info = info;
 			renderer = Game.Renderer;
+			if (renderer == null)
+				return;
+
 			shader = renderer.CreateShader(new RenderPostProcessPassTexturedShaderBindings("sonic"));
 
 			var r = 0.5f * info.Size;
@@ -90,7 +93,7 @@ namespace OpenRA.Mods.D2k.Traits
 
 		void INotifyActorDisposing.Disposing(Actor self)
 		{
-			buffer.Dispose();
+			buffer?.Dispose();
 		}
 	}
 }

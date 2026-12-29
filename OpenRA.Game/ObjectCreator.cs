@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Loader;
 using OpenRA.Primitives;
 
 namespace OpenRA
@@ -55,8 +56,24 @@ namespace OpenRA
 
 			if (!ResolvedAssemblies.TryGetValue(hash, out var assembly))
 			{
-				var loader = new Support.AssemblyLoader(resolvedPath);
-				assembly = loader.LoadDefaultAssembly();
+				var fullPath = Path.GetFullPath(resolvedPath);
+				try
+				{
+					var defaultAssembly = AssemblyLoadContext.Default.LoadFromAssemblyName(AssemblyName.GetAssemblyName(fullPath));
+					if (defaultAssembly != null && string.Equals(defaultAssembly.Location, fullPath, StringComparison.OrdinalIgnoreCase))
+						assembly = defaultAssembly;
+				}
+				catch
+				{
+					// Not available in the default load context; load via AssemblyLoader below.
+				}
+
+				if (assembly == null)
+				{
+					var loader = new Support.AssemblyLoader(resolvedPath);
+					assembly = loader.LoadDefaultAssembly();
+				}
+
 				ResolvedAssemblies.Add(hash, assembly);
 			}
 

@@ -138,6 +138,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		protected virtual void WorldLoaded(World w, WorldRenderer wr)
 		{
+			if (wr == null)
+				return;
+
 			foreach (var kv in Variants)
 			{
 				var resourceVariants = kv.Value;

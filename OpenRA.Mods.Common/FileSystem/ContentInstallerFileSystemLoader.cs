@@ -95,6 +95,12 @@ namespace OpenRA.Mods.Common.FileSystem
 
 		bool IFileSystemExternalContent.InstallContentIfRequired(ModData modData)
 		{
+			if (!isContentAvailable && Game.IsHeadless)
+			{
+				Game.ExitWithError($"Required content for mod '{modData.Manifest.Id}' is missing.");
+				return true;
+			}
+
 			if (!isContentAvailable && Game.Mods.TryGetValue(ContentInstallerMod, out var mod))
 				Game.InitializeMod(mod, new Arguments());
 

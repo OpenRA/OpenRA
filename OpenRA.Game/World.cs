@@ -72,6 +72,9 @@ namespace OpenRA
 		/// <summary>Indicates that the game has ended.</summary>
 		/// <remarks>Should only be set in <see cref="EndGame"/>.</remarks>
 		public bool IsGameOver { get; private set; }
+
+		/// <summary>Indicates that a fatal script error has occurred.</summary>
+		public bool HasFatalScriptError { get; internal set; }
 		public void EndGame()
 		{
 			if (!IsGameOver)
@@ -197,7 +200,9 @@ namespace OpenRA
 			Timestep = ReplayTimestep = GameSpeed.Timestep;
 
 			SharedRandom = new MersenneTwister(orderManager.LobbyInfo.GlobalSettings.RandomSeed);
-			LocalRandom = new MersenneTwister();
+			LocalRandom = Game.HeadlessSeed.HasValue
+				? new MersenneTwister(unchecked(orderManager.LobbyInfo.GlobalSettings.RandomSeed ^ 0x5F3759DF))
+				: new MersenneTwister();
 
 			var worldActorType = type == WorldType.Editor ? SystemActors.EditorWorld : SystemActors.World;
 			WorldActor = CreateActor(worldActorType.ToString(), []);

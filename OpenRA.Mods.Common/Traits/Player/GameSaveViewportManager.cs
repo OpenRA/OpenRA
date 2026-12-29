@@ -29,6 +29,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		List<MiniYamlNode> IGameSaveTraitData.IssueTraitData(Actor self)
 		{
+			if (worldRenderer == null)
+				return null;
+
 			// HACK: Store the viewport state for the skirmish observer on the first bot's trait
 			// TODO: This won't make sense for MP saves
 			var localPlayer = worldRenderer.World.LocalPlayer;
@@ -50,6 +53,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		void IGameSaveTraitData.ResolveTraitData(Actor self, MiniYaml data)
 		{
+			if (worldRenderer == null)
+				return;
+
 			var viewportNode = data.NodeWithKeyOrDefault("Viewport");
 			if (viewportNode != null)
 				worldRenderer.Viewport.Center(FieldLoader.GetValue<WPos>("Viewport", viewportNode.Value.Value));

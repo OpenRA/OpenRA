@@ -22,6 +22,10 @@ namespace OpenRA.Network
 		const int CreateReplayFileMaxRetryCount = 128;
 
 		public ReplayMetadata Metadata;
+
+		/// <summary>Full path of the replay file being written, once recording has started.</summary>
+		public string Filename { get; private set; }
+
 		BinaryWriter writer;
 		readonly Func<string> chooseFilename;
 		MemoryStream preStartBuffer = new();
@@ -59,6 +63,7 @@ namespace OpenRA.Network
 				try
 				{
 					file = File.Create(fullFilename);
+					Filename = fullFilename;
 				}
 				catch (IOException ex)
 				{

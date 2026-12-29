@@ -107,6 +107,9 @@ namespace OpenRA.Traits
 
 		public void Add(IEffect effect, WPos position, Size size)
 		{
+			if (worldRenderer == null)
+				return;
+
 			var screenPos = worldRenderer.ScreenPxPosition(position);
 			var screenWidth = Math.Abs(size.Width);
 			var screenHeight = Math.Abs(size.Height);
@@ -210,6 +213,9 @@ namespace OpenRA.Traits
 
 		public void TickRender()
 		{
+			if (worldRenderer == null)
+				return;
+
 			foreach (var a in addOrUpdateActors)
 			{
 				var mouseBounds = a.MouseBounds(worldRenderer);
