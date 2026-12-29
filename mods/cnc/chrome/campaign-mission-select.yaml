@@ -1,0 +1,151 @@
+Container@CAMPAIGN_MISSION_SELECT:
+	Logic: CampaignMissionSelectLogic
+	Width: WINDOW_WIDTH
+	Height: WINDOW_HEIGHT
+	Children:
+		ColorBlock@DIMMER:
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Color: 00000088
+		Container@PANEL:
+			X: (PARENT_WIDTH - WIDTH) / 2
+			Y: (PARENT_HEIGHT - HEIGHT) / 2
+			Width: 716
+			Height: 435
+			Children:
+				Label@TITLE:
+					Y: 0 - 34
+					Width: PARENT_WIDTH
+					Height: 25
+					Text: label-campaign-mission-select-title
+					Align: Center
+					Contrast: true
+					Font: BigBold
+				Background@BG:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Background: panel-black
+					Children:
+						ScrollPanel@MISSION_LIST:
+							X: 15
+							Y: 15
+							Width: 313
+							Height: PARENT_HEIGHT - 60
+							Children:
+								ScrollItem@HEADER:
+									Background: scrollheader
+									Width: PARENT_WIDTH - 27
+									Height: 13
+									X: 2
+									Visible: false
+									Children:
+										Label@LABEL:
+											Font: TinyBold
+											Width: PARENT_WIDTH
+											Height: 13
+											Align: Center
+								ScrollItem@TEMPLATE:
+									Width: PARENT_WIDTH - 27
+									Height: 25
+									X: 2
+									EnableChildMouseOver: True
+									Children:
+										LabelWithTooltip@TITLE:
+											X: 10
+											Width: PARENT_WIDTH * 3 / 5 - 10
+											Height: 25
+											TooltipContainer: TOOLTIP_CONTAINER
+											TooltipTemplate: SIMPLE_TOOLTIP
+										Label@STATUS:
+											X: PARENT_WIDTH * 3 / 5
+											Width: PARENT_WIDTH * 2 / 5 - 10
+											Height: 25
+											Align: Right
+						Checkbox@SHOW_ALL_CHECKBOX:
+							X: 15
+							Y: PARENT_HEIGHT - 36
+							Width: 200
+							Height: 20
+							Text: label-campaign-mission-show-all
+						Container@MISSION_INFO:
+							X: 339
+							Y: 15
+							Width: 362
+							Height: PARENT_HEIGHT - 30
+							Children:
+								Background@MISSION_BG:
+									Width: PARENT_WIDTH
+									Height: 202
+									Background: panel-black
+									Children:
+										MapPreview@MISSION_PREVIEW:
+											X: 1
+											Y: 1
+											Width: PARENT_WIDTH - 2
+											Height: PARENT_HEIGHT - 2
+											IgnoreMouseOver: True
+											IgnoreMouseInput: True
+											ShowSpawnPoints: False
+								Label@MISSION_TITLE:
+									Y: 212
+									Width: PARENT_WIDTH
+									Height: 25
+									Font: Bold
+								Label@MISSION_STATUS:
+									Y: 240
+									Width: PARENT_WIDTH
+									Height: 20
+								Label@MISSION_PROGRESS:
+									Y: 262
+									Width: PARENT_WIDTH
+									Height: 20
+								Label@CAMPAIGN_COMPLETED_LABEL:
+									Y: 284
+									Width: PARENT_WIDTH
+									Height: 20
+									Text: label-campaign-completed
+									Visible: False
+								LabelForInput@DIFFICULTY_DESC:
+									X: 0
+									Y: PARENT_HEIGHT - HEIGHT
+									Width: 56
+									Height: 25
+									Align: Right
+									Text: dropdown-missionbrowser-difficulty.label
+									For: DIFFICULTY
+								DropDownButton@DIFFICULTY:
+									X: 61
+									Y: PARENT_HEIGHT - HEIGHT
+									Width: 115
+									Height: 25
+									Font: Regular
+								LabelForInput@GAMESPEED_DESC:
+									X: 182
+									Y: PARENT_HEIGHT - HEIGHT
+									Width: 55
+									Height: 25
+									Align: Right
+									Text: dropdown-missionbrowser-gamespeed
+									For: GAMESPEED
+								DropDownButton@GAMESPEED:
+									X: 242
+									Y: PARENT_HEIGHT - HEIGHT
+									Width: 120
+									Height: 25
+									Font: Regular
+				Button@BACK_BUTTON:
+					X: 0
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: button-back
+					Font: Bold
+					Key: escape
+				Button@START_BUTTON:
+					X: PARENT_WIDTH - 140
+					Y: PARENT_HEIGHT - 1
+					Width: 140
+					Height: 35
+					Text: label-campaign-mission-start
+					Font: Bold
+				TooltipContainer@TOOLTIP_CONTAINER:

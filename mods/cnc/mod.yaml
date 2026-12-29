@@ -120,6 +120,9 @@ ChromeLayout:
 	cnc|chrome/ingame-chat.yaml
 	common|chrome/ingame-transients.yaml
 	cnc|chrome/ingame-menu.yaml
+	cnc|chrome/ingame-mission-results.yaml
+	cnc|chrome/campaignbrowser.yaml
+	cnc|chrome/campaign-mission-select.yaml
 	cnc|chrome/ingame-debug.yaml
 	common|chrome/ingame-debug-hpf.yaml
 	cnc|chrome/ingame-infochat.yaml
@@ -229,6 +232,11 @@ Fonts:
 
 Missions:
 	cnc|missions.yaml
+
+Campaigns:
+	gdi:
+		Title: label-campaign-gdi-title
+		Script: cnc|scripts/campaign-gdi.lua
 
 MapGrid:
 	Type: Rectangular

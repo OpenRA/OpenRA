@@ -1,0 +1,72 @@
+Container@CAMPAIGN_BROWSER_PANEL:
+	Logic: CampaignBrowserLogic
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
+	Width: 480
+	Height: 340
+	Children:
+		Label@TITLE:
+			Y: 0 - 34
+			Width: PARENT_WIDTH
+			Height: 25
+			Text: label-campaign-browser-title
+			Align: Center
+			Contrast: true
+			Font: BigBold
+		Background@BG:
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
+			Background: panel-black
+			Children:
+				ScrollPanel@CAMPAIGN_LIST:
+					X: 15
+					Y: 15
+					Width: PARENT_WIDTH - 30
+					Height: PARENT_HEIGHT - 65
+					Children:
+						ScrollItem@HEADER:
+							Background: scrollheader
+							Width: PARENT_WIDTH - 27
+							Height: 13
+							X: 2
+							Visible: false
+							Children:
+								Label@LABEL:
+									Font: TinyBold
+									Width: PARENT_WIDTH
+									Height: 13
+									Align: Center
+						ScrollItem@TEMPLATE:
+							Width: PARENT_WIDTH - 27
+							Height: 25
+							X: 2
+							EnableChildMouseOver: True
+							Children:
+								LabelWithTooltip@TITLE:
+									X: 10
+									Width: PARENT_WIDTH - 20
+									Height: 25
+									TooltipContainer: TOOLTIP_CONTAINER
+									TooltipTemplate: SIMPLE_TOOLTIP
+				Label@STATUS:
+					X: 15
+					Y: PARENT_HEIGHT - 42
+					Width: PARENT_WIDTH - 30
+					Height: 30
+					Align: Center
+		Button@BACK_BUTTON:
+			X: 0
+			Y: PARENT_HEIGHT - 1
+			Width: 140
+			Height: 35
+			Text: button-back
+			Font: Bold
+			Key: escape
+		Button@START_BUTTON:
+			X: PARENT_WIDTH - 140
+			Y: PARENT_HEIGHT - 1
+			Width: 140
+			Height: 35
+			Text: label-campaign-browser-start
+			Font: Bold
+		TooltipContainer@TOOLTIP_CONTAINER:

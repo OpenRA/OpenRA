@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using OpenRA.Mods.Common.Campaigns;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Widgets.Logic;
 using OpenRA.Network;
@@ -696,6 +697,26 @@ namespace OpenRA.Mods.Common.Server
 				if (!client.IsAdmin)
 				{
 					server.SendFluentMessageTo(conn, NotAdmin);
+					return true;
+				}
+
+				// The campaign context is not a regular map lobby option, but it rides along in
+				// the lobby options so that game saves preserve it. Accept it when it names a
+				// campaign declared by this mod (or a plain valid id, for mods that manage
+				// campaigns purely in their scripts).
+				var campaignSplit = s.Split(' ');
+				if (campaignSplit.Length == 2 && campaignSplit[0] == Session.Global.CampaignIdOptionId
+					&& (server.ModData.Manifest.Campaigns.Any(c => c.Id == campaignSplit[1])
+						|| CampaignProgressStore.IsValidId(campaignSplit[1])))
+				{
+					if (!server.LobbyInfo.GlobalSettings.LobbyOptions.TryGetValue(Session.Global.CampaignIdOptionId, out var campaignOption))
+					{
+						campaignOption = new Session.LobbyOptionState();
+						server.LobbyInfo.GlobalSettings.LobbyOptions[Session.Global.CampaignIdOptionId] = campaignOption;
+					}
+
+					campaignOption.Value = campaignOption.PreferredValue = campaignSplit[1];
+					server.SyncLobbyGlobalSettings();
 					return true;
 				}
 

@@ -132,9 +132,15 @@ Container@MENU_BACKGROUND:
 							Width: 140
 							Height: 35
 							Text: label-encyclopedia-title
+						Button@CAMPAIGN_BUTTON:
+							X: 600
+							Y: 0
+							Width: 140
+							Height: 35
+							Text: button-singleplayer-menu-campaign
 						Button@BACK_BUTTON:
 							Key: escape
-							X: 600
+							X: 750
 							Y: 0
 							Width: 140
 							Height: 35

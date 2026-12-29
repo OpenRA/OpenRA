@@ -1,6 +1,6 @@
 World:
 	LuaScript:
-		Scripts: campaign.lua, utils.lua, gdi04c.lua
+		Scripts: campaign.lua, utils.lua, campaign-gdi.lua, gdi04c.lua
 	MusicPlaylist:
 		StartingMusic: ind
 	MissionData:
@@ -10,6 +10,8 @@ World:
 		StartVideo: nodsweep.vqa
 		WinVideo: burdet1.vqa
 		LossVideo: gameover.vqa
+		GameOverScreen: MISSION_RESULTS
+		GameOverCallback: CampaignContinue
 	SmudgeLayer@SCORCH:
 		InitialSmudges:
 			58,38: sc5,0
