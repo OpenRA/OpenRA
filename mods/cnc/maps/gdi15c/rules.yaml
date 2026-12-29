@@ -1,0 +1,165 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi15c.lua, gdi15c-AI.lua
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		BriefingVideo: gdi15.vqa
+		StartVideo: visor.vqa
+		WinVideo: bombflee.vqa
+		LossVideo: gdilose.vqa
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+HARV:
+	Harvester:
+		SearchFromProcRadius: 30
+		SearchFromHarvesterRadius: 20
+
+GUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+OBLI:
+	Buildable:
+		Prerequisites: ~disabled
+
+# Engineers capture faction buildings outright (TD behaviour);
+# the base rules only allow sabotage (damage) on ^BaseBuilding.
+^BaseBuilding:
+	Capturable:
+		Types: building, building-sabotage
+
+TMPL:
+	Buildable:
+		Prerequisites: ~disabled
+	# The Temple stays sabotage-only: capturing it must not
+	# replace destroying it (primary objective) or hand over
+	# a ready nuke.
+	Capturable:
+		Types: building-sabotage
+
+# The player may build Chinooks at their own Helipad (user
+# request; the AI gets its scripted drops via triggers, which
+# do not use the build palette). HPAD itself stays buildable
+# with a refinery prerequisite (base rules).
+TRAN:
+	Buildable:
+		Prerequisites: hpad
+
+RMBO:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The player may build additional MCVs at the War Factory
+# (user request; the AI never queues MCVs, its production
+# kinds come from team/standing demand only).
+MCV:
+	Buildable:
+		Prerequisites: fact
+
+# Stealth Tanks are buildable for Nod once the Temple is up, and
+# they count for the original "All Destr." win check (OpenRA removes
+# MustBeDestroyed from STNK by default, so restore it here).
+STNK:
+	Buildable:
+		Prerequisites: tmpl
+	MustBeDestroyed:
+
+HELI:
+	Buildable:
+		Prerequisites: ~disabled
+
+ORCA:
+	Buildable:
+		Prerequisites: hpad, ~techlevel.medium
+
+LTNK:
+	Buildable:
+		Prerequisites: ~afld
+
+ARTY:
+	Buildable:
+		Prerequisites: afld
+
+E4:
+	Buildable:
+		Prerequisites: barracks
+
+FTNK:
+	Buildable:
+		Prerequisites: afld
+
+E5:
+	Buildable:
+		Prerequisites: ~disabled
+
+MLRS:
+	Buildable:
+		Prerequisites: ~disabled
+
+SAM:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The BIO lab must vanish completely when destroyed (no husk;
+# playtest finding, like the village husks in this file).
+BIO:
+	-SpawnActorOnDeath:
+
+# The Comm Center must not grant an airstrike from the start
+# (gdi08a pattern); the player airstrike comes only from the
+# air1 SAM-clearance grant (airstrike.proxy below).
+HQ:
+	-AirstrikePower:
+
+airstrike.proxy:
+	AirstrikePower:
+		SquadSize: 2
+		SquadOffset: -1536, 1024, 0
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
+
+^Bridge:
+	DamageMultiplier@INVULNERABLE:
+		Modifier: 0
+
+BRIDGEHUT:
+	-Targetable:
+
+V01:
+	-SpawnActorOnDeath:
+
+V03:
+	-SpawnActorOnDeath:
+
+V04:
+	-SpawnActorOnDeath:
+
+V05:
+	-SpawnActorOnDeath:
+
+V06:
+	-SpawnActorOnDeath:
+
+V07:
+	-SpawnActorOnDeath:
+
+V08:
+	-SpawnActorOnDeath:
