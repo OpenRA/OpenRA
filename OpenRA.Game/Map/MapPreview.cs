@@ -97,8 +97,9 @@ namespace OpenRA
 			public MiniYaml SequenceDefinitions;
 			public MiniYaml ModelSequenceDefinitions;
 			public MiniYaml FluentMessageDefinitions;
+			public MiniYaml FluentTranslationDefinitions;
 
-			public FluentBundle FluentBundle { get; private set; }
+			public FluentBundleChain FluentBundleChain { get; private set; }
 			public ActorInfo WorldActorInfo { get; private set; }
 			public ActorInfo PlayerActorInfo { get; private set; }
 
@@ -129,30 +130,14 @@ namespace OpenRA
 				SequenceDefinitions = LoadRuleSection(yaml, "Sequences");
 				ModelSequenceDefinitions = LoadRuleSection(yaml, "ModelSequences");
 				FluentMessageDefinitions = LoadRuleSection(yaml, "FluentMessages");
+				FluentTranslationDefinitions = LoadRuleSection(yaml, "FluentTranslations");
 
 				try
 				{
-					if (FluentMessageDefinitions != null)
-					{
-						var files = ImmutableArray<string>.Empty;
-						if (FluentMessageDefinitions.Value != null)
-							files = FieldLoader.GetValue<ImmutableArray<string>>("value", FluentMessageDefinitions.Value);
-
-						string text = null;
-						if (FluentMessageDefinitions.Nodes.Length > 0)
-						{
-							var builder = new StringBuilder();
-							foreach (var node in FluentMessageDefinitions.Nodes)
-								if (node.Key == "base64")
-									builder.Append(Encoding.UTF8.GetString(Convert.FromBase64String(node.Value.Value)));
-
-							text = builder.ToString();
-						}
-
-						FluentBundle = new FluentBundle(modData.Manifest.FluentCulture, files, fileSystem, text);
-					}
-					else
-						FluentBundle = null;
+					// Use exactly the same resolution helper as a running game, so that
+					// browser previews and the loaded map resolve translations identically.
+					FluentBundleChain = FluentProvider.CreateMapBundleChain(modData.Manifest, fileSystem,
+						FluentMessageDefinitions, FluentTranslationDefinitions, Game.Settings?.Player?.Language);
 
 					// PERF: Implement a minimal custom loader for custom world and player actors to minimize loading time
 					// This assumes/enforces that these actor types can only inherit abstract definitions (starting with ^)
@@ -246,6 +231,8 @@ namespace OpenRA
 		public MiniYaml RuleDefinitions => innerData.RuleDefinitions;
 		public MiniYaml WeaponDefinitions => innerData.WeaponDefinitions;
 		public MiniYaml SequenceDefinitions => innerData.SequenceDefinitions;
+		public MiniYaml FluentMessageDefinitions => innerData.FluentMessageDefinitions;
+		public MiniYaml FluentTranslationDefinitions => innerData.FluentTranslationDefinitions;
 
 		public ActorInfo WorldActorInfo => innerData.WorldActorInfo;
 		public ActorInfo PlayerActorInfo => innerData.PlayerActorInfo;
@@ -275,13 +262,18 @@ namespace OpenRA
 		public bool TryGetMessage(string key, out string message, object[] args = null)
 		{
 			// PERF: instead of loading mod level strings per each MapPreview, reuse the already loaded one in FluentProvider.
+			// The mod chain already implements selected-culture then source-culture fallback;
+			// the preview's own chain then tries the map's selected culture before its source culture.
 			if (FluentProvider.TryGetModMessage(key, out message, args))
 				return true;
 
-			if (innerData.FluentBundle == null)
+			if (innerData.FluentBundleChain == null)
+			{
+				message = null;
 				return false;
+			}
 
-			return innerData.FluentBundle.TryGetMessage(key, out message, args);
+			return innerData.FluentBundleChain.TryGetMessage(key, out message, args);
 		}
 
 		Sprite minimap;

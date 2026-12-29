@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using Linguini.Bundle;
 using Linguini.Bundle.Builder;
 using Linguini.Shared.Types.Bundle;
@@ -100,7 +101,11 @@ namespace OpenRA
 		public FluentBundle(string culture, string text, Action<ParseError> onError)
 			: this(culture, default, null, text, onError) { }
 
-		public FluentBundle(string culture, ImmutableArray<string> paths, IReadOnlyFileSystem fileSystem, string text, Action<ParseError> onError)
+		// When optional is true, files that cannot be opened or parsed are logged and skipped
+		// instead of throwing. This is intended for optional translation files, where the
+		// source culture remains available as a fallback.
+		public FluentBundle(string culture, ImmutableArray<string> paths, IReadOnlyFileSystem fileSystem,
+			string text, Action<ParseError> onError, bool optional = false)
 		{
 			bundle = LinguiniBuilder.Builder()
 				.CultureInfo(new CultureInfo(culture))
@@ -113,15 +118,41 @@ namespace OpenRA
 			{
 				foreach (var path in paths)
 				{
-					var stream = fileSystem.Open(path);
-					using (var reader = new StreamReader(stream))
+					Stream stream;
+					try
 					{
-						var parser = new LinguiniParser(reader);
-						var resource = parser.Parse();
-						foreach (var error in resource.Errors)
-							onError(error);
+						stream = fileSystem.Open(path);
+					}
+					catch (Exception e) when (optional)
+					{
+						Log.Write("debug", $"Failed to open optional fluent file `{path}`: {e.Message}");
+						continue;
+					}
 
-						bundle.AddResourceOverriding(resource);
+					if (stream == null)
+					{
+						if (!optional)
+							throw new FileNotFoundException($"File not found: {path}", path);
+
+						Log.Write("debug", $"Failed to open optional fluent file `{path}`: file not found");
+						continue;
+					}
+
+					try
+					{
+						using (var reader = new StreamReader(stream))
+						{
+							var parser = new LinguiniParser(reader);
+							var resource = parser.Parse();
+							foreach (var error in resource.Errors)
+								onError(error);
+
+							bundle.AddResourceOverriding(resource);
+						}
+					}
+					catch (Exception e) when (optional)
+					{
+						Log.Write("debug", $"Failed to parse optional fluent file `{path}`: {e.Message}");
 					}
 				}
 			}
@@ -197,6 +228,47 @@ namespace OpenRA
 		public bool HasMessage(string key)
 		{
 			return bundle.HasAttrMessage(key);
+		}
+	}
+
+	/// <summary>
+	/// An ordered fallback chain of <see cref="FluentBundle"/> instances.
+	/// Each key (and attribute) is resolved against the bundles in order, so a key or attribute
+	/// missing from an earlier bundle falls back to the next one. Bundles keep their own culture,
+	/// so plural forms and argument formatting use the culture of the bundle that matched.
+	/// </summary>
+	public sealed class FluentBundleChain
+	{
+		readonly FluentBundle[] bundles;
+
+		public FluentBundleChain(params FluentBundle[] bundles)
+		{
+			this.bundles = bundles?.Where(b => b != null).ToArray() ?? [];
+		}
+
+		public string GetMessage(string key, object[] args = null)
+		{
+			if (!TryGetMessage(key, out var message, args))
+				message = key;
+
+			return message;
+		}
+
+		public bool TryGetMessage(string key, out string value, object[] args = null)
+		{
+			foreach (var bundle in bundles)
+			{
+				if (bundle.TryGetMessage(key, out value, args))
+					return true;
+			}
+
+			value = null;
+			return false;
+		}
+
+		public bool HasMessage(string key)
+		{
+			return bundles.Any(b => b.HasMessage(key));
 		}
 	}
 }
