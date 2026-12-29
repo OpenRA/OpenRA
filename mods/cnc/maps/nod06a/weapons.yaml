@@ -1,0 +1,6 @@
+# The OpenRA guard tower outranges nothing at 6c0, so the two towers that block
+# the 06a approach cannot be cleared by rocket soldiers. Match the nod07a
+# porting fix: 4c0 lets E3 (Rockets, 6c0) outrange the tower.
+HighV.in:
+	Inherits: HighV
+	Range: 4c0

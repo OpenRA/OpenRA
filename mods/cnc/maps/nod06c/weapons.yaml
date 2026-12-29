@@ -1,0 +1,5 @@
+# Match the nod07a guard-tower porting fix so rocket soldiers (Rockets, 6c0)
+# can outrange the towers that guard the approach.
+HighV.in:
+	Inherits: HighV
+	Range: 4c0
