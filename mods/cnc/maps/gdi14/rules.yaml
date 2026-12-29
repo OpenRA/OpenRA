@@ -1,0 +1,48 @@
+World:
+	ScriptLobbyDropdown@difficulty:
+		ID: difficulty
+		Label: dropdown-difficulty.label
+		Description: dropdown-difficulty.description
+		Values:
+			easy: options-difficulty.easy
+			normal: options-difficulty.normal
+			hard: options-difficulty.hard
+		Default: normal
+		Locked: false
+	MapBuildRadius:
+		BuildRadiusCheckboxEnabled: False
+		BuildRadiusCheckboxVisible: False
+	LuaScript:
+		Scripts: campaign.lua, utils.lua, campaign-ai.lua, gdi14.lua, gdi14-AI.lua
+	MusicPlaylist:
+		VictoryMusic: gdi_win1
+	MissionData:
+		Briefing: briefing
+		BriefingVideo: gdi14.vqa
+		StartVideo: visor.vqa
+		WinVideo: bombflee.vqa
+		LossVideo: gameover.vqa
+
+Player:
+	PlayerResources:
+		DefaultCash: 0
+
+# The original "All Destr." win trigger counts every BadGuy unit, including
+# the Stealth Tanks. OpenRA's STNK removes MustBeDestroyed by default so a
+# cloaked straggler cannot block a skirmish; this mission needs the original
+# win condition, so put it back for the map only (nod-death-squad pattern).
+# GDI cannot build STNKs here (no production buildings), so this only
+# affects the mission's HasNoRequiredUnits win check.
+STNK:
+	MustBeDestroyed:
+
+# The mission's one bridge must not be destroyable: the convoy routes
+# (waypoints 5/6/12/13) cross the river over it, and a dropped bridge
+# sends the pathfinding on huge detours. Make bridges and their huts
+# untargetable/invulnerable like gdi08a/gdi08b/gdi09.
+^Bridge:
+	DamageMultiplier@INVULNERABLE:
+		Modifier: 0
+
+BRIDGEHUT:
+	-Targetable:
