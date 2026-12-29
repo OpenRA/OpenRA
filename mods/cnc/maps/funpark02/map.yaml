@@ -1,0 +1,239 @@
+MapFormat: 12
+
+RequiresMod: cnc
+
+Title: Lost Contact
+
+Author: Westwood Studios
+
+Tileset: DESERT
+
+MapSize: 64,64
+
+Bounds: 10,2,30,59
+
+Visibility: MissionSelector
+
+LockPreview: True
+
+Categories: Campaign
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: gdi
+	PlayerReference@Dinosaur:
+		Name: Dinosaur
+		NonCombatant: True
+		Faction: gdi
+		Color: 8C5033
+		Enemies: Nod
+		Bot: campaign
+	PlayerReference@Nod:
+		Name: Nod
+		Playable: True
+		AllowBots: False
+		Required: True
+		LockFaction: True
+		Faction: nod
+		LockColor: True
+		Color: FE1100
+		LockSpawn: True
+		LockTeam: True
+		Allies: Nod
+		Enemies: Dinosaur
+
+Actors:
+	Actor0: brik
+		Location: 32,60
+		Owner: Neutral
+	Actor1: brik
+		Location: 32,59
+		Owner: Neutral
+	Actor2: brik
+		Location: 32,58
+		Owner: Neutral
+	Actor3: brik
+		Location: 32,57
+		Owner: Neutral
+	Actor4: brik
+		Location: 32,56
+		Owner: Neutral
+	Actor5: brik
+		Location: 31,56
+		Owner: Neutral
+	Actor6: brik
+		Location: 32,54
+		Owner: Neutral
+	Actor7: brik
+		Location: 31,54
+		Owner: Neutral
+	Actor8: brik
+		Location: 39,53
+		Owner: Neutral
+	Actor9: brik
+		Location: 38,53
+		Owner: Neutral
+	Actor10: brik
+		Location: 37,53
+		Owner: Neutral
+	Actor11: brik
+		Location: 36,53
+		Owner: Neutral
+	Actor12: brik
+		Location: 35,53
+		Owner: Neutral
+	Actor13: brik
+		Location: 34,53
+		Owner: Neutral
+	Actor14: brik
+		Location: 33,53
+		Owner: Neutral
+	Actor15: brik
+		Location: 32,53
+		Owner: Neutral
+	Actor16: rock7
+		Location: 16,14
+		Owner: Neutral
+	Actor17: rock5
+		Location: 23,20
+		Owner: Neutral
+	Actor18: rock4
+		Location: 12,19
+		Owner: Neutral
+	Actor19: rock3
+		Location: 11,32
+		Owner: Neutral
+	Actor20: rock2
+		Location: 14,35
+		Owner: Neutral
+	Actor21: split3
+		Location: 21,55
+		Owner: Neutral
+	Actor22: split3
+		Location: 14,5
+		Owner: Neutral
+	Actor23: split3
+		Location: 36,31
+		Owner: Neutral
+	Actor24: t18
+		Location: 20,41
+		Owner: Neutral
+	Actor25: t09
+		Location: 10,50
+		Owner: Neutral
+	Actor26: t09
+		Location: 32,3
+		Owner: Neutral
+	Actor27: t09
+		Location: 17,6
+		Owner: Neutral
+	Actor28: t09
+		Location: 23,27
+		Owner: Neutral
+	Actor29: t09
+		Location: 25,34
+		Owner: Neutral
+	Actor30: t08
+		Location: 31,36
+		Owner: Neutral
+	Actor31: t08
+		Location: 15,55
+		Owner: Neutral
+	Actor32: hpad
+		Location: 34,58
+		Owner: Nod
+	Actor33: hpad
+		Location: 36,58
+		Owner: Nod
+	Actor34: nuk2
+		Location: 38,58
+		Owner: Nod
+	Actor35: pyle
+		Location: 38,55
+		Owner: Nod
+	Actor36: weap
+		Location: 35,55
+		Owner: Nod
+	Actor37: tric
+		Location: 12,3
+		Owner: Dinosaur
+		Health: 7
+		Facing: 640
+	Actor38: trex
+		Location: 36,45
+		Owner: Dinosaur
+		Facing: 256
+	Actor39: rapt
+		Location: 12,52
+		Owner: Dinosaur
+		Facing: 768
+	Actor40: rapt
+		Location: 12,32
+		Owner: Dinosaur
+		Facing: 768
+	Actor41: rapt
+		Location: 11,17
+		Owner: Dinosaur
+		Facing: 896
+	Actor42: rapt
+		Location: 26,14
+		Owner: Dinosaur
+		Facing: 896
+	Actor43: rapt
+		Location: 34,15
+		Owner: Dinosaur
+		Facing: 128
+	Actor44: steg
+		Location: 24,49
+		Owner: Dinosaur
+		Facing: 768
+	Actor45: trex
+		Location: 16,59
+		Owner: Dinosaur
+		Facing: 384
+	Actor46: rmbo
+		Location: 34,4
+		Owner: Nod
+		SubCell: 1
+	Actor47: rmbo
+		Location: 33,4
+		Owner: Nod
+		SubCell: 2
+	Actor48: rmbo
+		Location: 33,3
+		Owner: Nod
+		SubCell: 4
+	Actor49: rmbo
+		Location: 34,3
+		Owner: Nod
+		SubCell: 3
+	DefaultChinookTarget: waypoint
+		Location: 25,32
+		Owner: Neutral
+	DefaultCameraPosition: waypoint
+		Location: 26,2
+		Owner: Neutral
+	DefaultFlareLocation: waypoint
+		Location: 34,54
+		Owner: Neutral
+	waypoint4: waypoint
+		Location: 22,14
+		Owner: Neutral
+	waypoint3: waypoint
+		Location: 36,16
+		Owner: Neutral
+	waypoint2: waypoint
+		Location: 50,12
+		Owner: Neutral
+	waypoint0: waypoint
+		Location: 35,4
+		Owner: Neutral
+
+Rules: cnc|rules/campaign-maprules.yaml, cnc|rules/campaign-tooltips.yaml, cnc|rules/campaign-palettes.yaml, rules.yaml
+
+Weapons: weapons.yaml
+
+FluentMessages: cnc|fluent/lua.ftl, cnc|fluent/campaign.ftl, map.ftl
