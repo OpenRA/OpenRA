@@ -660,7 +660,7 @@ MSAM:
 	RevealsShroud:
 		Range: 6c0
 	Turreted:
-		TurnSpeed: 512
+		TurnSpeed: 20
 		Offset: -256,0,128
 	Armament:
 		Weapon: 227mm
@@ -675,11 +675,14 @@ MSAM:
 		Category: Vehicles
 		Scale: 3
 		PreviewOwner: GDI
-	AttackFrontal:
+	GrantConditionOnMovement:
+		Condition: moving
+	AttackTurreted:
 		TargetFrozenActors: True
 		ForceFireIgnoresActors: True
 		Voice: Attack
-		FacingTolerance: 0
+		OpportunityFire: false
+		PauseOnCondition: moving
 	AttackMove:
 		Voice: Attack
 	WithSpriteTurret:
