@@ -293,6 +293,20 @@ World:
 				TerrainType: Veins
 				AllowedTerrainTypes: Clear, Rough, DirtRoad
 				MaxDensity: 2
+	ResourceGrowth@TIBERIUM:
+		ResourceType: Tiberium
+		GrowthInterval: 250
+		GrowthChance: 50
+		SpreadInterval: 500
+		SpreadChance: 50
+		MinSpreadDensity: 6
+	ResourceGrowth@BLUETIBERIUM:
+		ResourceType: BlueTiberium
+		GrowthInterval: 750
+		GrowthChance: 25
+		SpreadInterval: 1500
+		SpreadChance: 25
+		MinSpreadDensity: 8
 	BridgeLayer:
 	CustomTerrainDebugOverlay:
 	ResourceClaimLayer:

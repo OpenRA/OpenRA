@@ -192,6 +192,20 @@ World:
 				TerrainType: BlueTiberium
 				AllowedTerrainTypes: Clear, Road
 				MaxDensity: 12
+	ResourceGrowth@TIBERIUM:
+		ResourceType: Tiberium
+		GrowthInterval: 250
+		GrowthChance: 50
+		SpreadInterval: 500
+		SpreadChance: 50
+		MinSpreadDensity: 6
+	ResourceGrowth@BLUETIBERIUM:
+		ResourceType: BlueTiberium
+		GrowthInterval: 750
+		GrowthChance: 25
+		SpreadInterval: 1500
+		SpreadChance: 25
+		MinSpreadDensity: 8
 	ResourceClaimLayer:
 	WarheadDebugOverlay:
 	CustomTerrainDebugOverlay:
