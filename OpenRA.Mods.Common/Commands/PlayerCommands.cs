@@ -73,7 +73,7 @@ namespace OpenRA.Mods.Common.Commands
 				{
 					var matches = world.LobbyInfo.Clients
 						.Where(c => !c.IsBot && !string.IsNullOrEmpty(c.Name)
-							&& arg.StartsWith(c.Name, StringComparison.Ordinal)
+							&& arg.StartsWith(c.Name, StringComparison.OrdinalIgnoreCase)
 							&& (arg.Length == c.Name.Length || arg[c.Name.Length] == ' '))
 						.OrderByDescending(c => c.Name.Length)
 						.ToList();
@@ -81,26 +81,26 @@ namespace OpenRA.Mods.Common.Commands
 					var target = matches.FirstOrDefault();
 					if (target == null)
 					{
-						TextNotificationsManager.Debug(FluentProvider.GetMessage(WhisperPlayerNotFound));
+						TextNotificationsManager.AddSystemLine(WhisperPlayerNotFound);
 						break;
 					}
 
-					if (matches.Count(c => c.Name == target.Name) > 1)
+					if (matches.Count(c => string.Equals(c.Name, target.Name, StringComparison.OrdinalIgnoreCase)) > 1)
 					{
-						TextNotificationsManager.Debug(FluentProvider.GetMessage(WhisperAmbiguousPlayer));
+						TextNotificationsManager.AddSystemLine(WhisperAmbiguousPlayer);
 						break;
 					}
 
 					if (target.Index == Game.LocalClientId)
 					{
-						TextNotificationsManager.Debug(FluentProvider.GetMessage(WhisperSelf));
+						TextNotificationsManager.AddSystemLine(WhisperSelf);
 						break;
 					}
 
 					var message = arg[target.Name.Length..].Trim();
 					if (string.IsNullOrEmpty(message))
 					{
-						TextNotificationsManager.Debug(FluentProvider.GetMessage(WhisperEmptyMessage));
+						TextNotificationsManager.AddSystemLine(WhisperEmptyMessage);
 						break;
 					}
 
@@ -109,7 +109,7 @@ namespace OpenRA.Mods.Common.Commands
 					var targetSpectating = target.IsObserver || targetPlayer == null || targetPlayer.Spectating;
 					if (senderSpectating && !targetSpectating)
 					{
-						TextNotificationsManager.Debug(FluentProvider.GetMessage(WhisperSpectator));
+						TextNotificationsManager.AddSystemLine(WhisperSpectator);
 						break;
 					}
 

@@ -752,6 +752,7 @@ description-no-description = no description available.
 description-help-description = provides useful info about various commands.
 
 ## PlayerCommands
+notification-whisper = [Whisper] { $player } -> { $target }
 notification-whisper-player-not-found = No player with that name was found.
 notification-whisper-ambiguous-player = Multiple players match that name.
 notification-whisper-self = You cannot whisper to yourself.

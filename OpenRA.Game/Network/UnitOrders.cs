@@ -36,6 +36,9 @@ namespace OpenRA.Network
 		[FluentReference("player")]
 		const string GameUnpaused = "notification-game-unpaused";
 
+		[FluentReference("player", "target")]
+		const string Whisper = "notification-whisper";
+
 		public static int? KickVoteTarget { get; internal set; }
 
 		static Player FindPlayerByClient(this World world, Session.Client c)
@@ -185,7 +188,7 @@ namespace OpenRA.Network
 						message = message[..ChatMessageMaxLength];
 
 					var target = orderManager.LobbyInfo.ClientWithIndex((int)order.ExtraData);
-					var prefix = $"[Whisper] {client.Name} -> {target?.Name ?? "?"}";
+					var prefix = FluentProvider.GetMessage(Whisper, "player", client.Name, "target", target?.Name ?? "?");
 					TextNotificationsManager.AddChatLine(clientId, prefix, message, client.Color);
 					break;
 				}
