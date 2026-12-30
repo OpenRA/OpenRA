@@ -32,6 +32,7 @@ namespace OpenRA.Mods.Common.Activities
 		readonly IFacing facing;
 		readonly IPositionable positionable;
 		readonly bool forceAttack;
+		readonly bool stopWhenBlockedByTerrain;
 		readonly Color? targetLineColor;
 		readonly MoveCooldownHelper moveCooldownHelper;
 
@@ -46,11 +47,12 @@ namespace OpenRA.Mods.Common.Activities
 		WDist maxRange;
 		AttackStatus attackStatus = AttackStatus.UnableToAttack;
 
-		public Attack(Actor self, in Target target, bool allowMovement, bool forceAttack, Color? targetLineColor = null)
+		public Attack(Actor self, in Target target, bool allowMovement, bool forceAttack, Color? targetLineColor = null, bool stopWhenBlockedByTerrain = false)
 		{
 			this.target = target;
 			this.targetLineColor = targetLineColor;
 			this.forceAttack = forceAttack;
+			this.stopWhenBlockedByTerrain = stopWhenBlockedByTerrain;
 			ChildHasPriority = false;
 
 			attackTraits = self.TraitsImplementing<AttackFrontal>().ToArray().Where(t => !t.IsTraitDisabled);
@@ -191,6 +193,11 @@ namespace OpenRA.Mods.Common.Activities
 			// Drop the target once none of the weapons are effective against it
 			var armaments = attack.ChooseArmamentsForTarget(target, forceAttack).ToList();
 			if (armaments.Count == 0)
+				return AttackStatus.UnableToAttack;
+
+			// Automatic orders should not keep firing after the shot starts hitting terrain short of the target.
+			// A direct order still fires, so the player can choose to shoot a blocked actor.
+			if (stopWhenBlockedByTerrain && !attack.HasClearTrajectory(armaments, target))
 				return AttackStatus.UnableToAttack;
 
 			// Update ranges. Exclude paused armaments except when ALL weapons are paused
