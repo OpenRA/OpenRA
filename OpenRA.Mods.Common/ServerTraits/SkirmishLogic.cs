@@ -122,6 +122,14 @@ namespace OpenRA.Mods.Common.Server
 				SkirmishSlot.DeserializeToClient(playerNode.Value, client);
 				client.Color = LobbyCommands.SanitizePlayerColor(server, client.Color, client.Index);
 				client.Faction = LobbyCommands.SanitizePlayerFaction(server, client.Faction, selectableFactions);
+
+				// Locked factions may be a non-selectable side, such as "allies".
+				// Sanitize turns that into Random, so put the map faction back.
+				if (client.Slot != null
+					&& server.LobbyInfo.Slots.TryGetValue(client.Slot, out var slot)
+					&& slot.LockFaction
+					&& server.Map.Players.Players.TryGetValue(client.Slot, out var player))
+					client.Faction = player.Faction;
 			}
 
 			var botsNode = nodes.NodeWithKeyOrDefault("Bots");
