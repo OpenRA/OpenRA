@@ -90,7 +90,8 @@ namespace OpenRA.Mods.Common.Traits.Render
 			var body = self.TraitOrDefault<BodyOrientation>();
 
 			WVec AnimationOffset() => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self.Orientation)));
-			rs.Add(new AnimationWithOffset(anim, info.Offset == WVec.Zero || body == null ? null : AnimationOffset, () => !isPlayingAnimation));
+			rs.Add(new AnimationWithOffset(anim, info.Offset == WVec.Zero || body == null ? null : AnimationOffset, () => !isPlayingAnimation),
+				info.Palette, info.IsPlayerPalette);
 			base.Created(self);
 		}
 
@@ -106,6 +107,9 @@ namespace OpenRA.Mods.Common.Traits.Render
 
 			// Getting healed.
 			if (e.Damage.Value < 0)
+				return;
+
+			if (!info.DamageTypes.IsEmpty && !e.Damage.DamageTypes.Overlaps(info.DamageTypes))
 				return;
 
 			if (!isPlayingAnimation && delay <= -1)
