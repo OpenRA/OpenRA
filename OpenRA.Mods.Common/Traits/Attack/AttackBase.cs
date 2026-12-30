@@ -15,6 +15,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using OpenRA.Activities;
 using OpenRA.Mods.Common.Activities;
+using OpenRA.Mods.Common.Projectiles;
 using OpenRA.Primitives;
 using OpenRA.Traits;
 
@@ -361,6 +362,31 @@ namespace OpenRA.Mods.Common.Traits
 			return max != WDist.Zero ? max : maxFallback;
 		}
 
+		// True when an armament can reach the target without the projectile exploding on terrain.
+		// Non-bullet projectiles count as able to reach. An empty list cannot.
+		public bool HasClearTrajectory(IEnumerable<Armament> armaments, in Target target)
+		{
+			foreach (var armament in armaments)
+			{
+				if (armament.Weapon.Projectile is not BulletInfo bullet)
+					return true;
+
+				var origin = self.CenterPosition;
+				var aim = target.CenterPosition;
+				if (!armament.Weapon.TargetActorCenter)
+				{
+					var positions = target.Positions;
+					if (positions.Any())
+						aim = positions.ClosestToIgnoringPath(origin);
+				}
+
+				if (!bullet.IsBlockedByTerrain(self.World.Map, origin, aim))
+					return true;
+			}
+
+			return false;
+		}
+
 		// Enumerates all armaments, that this actor possesses, that can be used against Target t
 		public IEnumerable<Armament> ChooseArmamentsForTarget(Target t, bool forceAttack)
 		{
@@ -390,6 +416,11 @@ namespace OpenRA.Mods.Common.Traits
 				return;
 
 			if (!target.IsValidFor(self))
+				return;
+
+			// Checked before the activity replaces the current order. An attack that gives up on the
+			// first tick would still have cancelled whatever the unit was doing.
+			if (source != AttackSource.Default && !HasClearTrajectory(ChooseArmamentsForTarget(target, forceAttack), target))
 				return;
 
 			var activity = GetAttackActivity(self, source, target, allowMove, forceAttack, targetLineColor);

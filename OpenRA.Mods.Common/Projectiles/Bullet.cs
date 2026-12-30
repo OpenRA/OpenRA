@@ -141,6 +141,54 @@ namespace OpenRA.Mods.Common.Projectiles
 		public readonly int ContrailEndColorAlpha = 0;
 
 		public virtual IProjectile Create(ProjectileArgs args) { return new Bullet(this, args); }
+
+		// True when a shot would explode on intervening terrain. Samples the same arc as Bullet.
+		// Bouncing projectiles are never blocked. A launch-angle range is judged by its higher arc.
+		public bool IsBlockedByTerrain(Map map, WPos source, WPos target)
+		{
+			if (BounceCount > 0 || LaunchAngle.IsDefaultOrEmpty || Speed.IsDefaultOrEmpty)
+				return false;
+
+			var speed = int.MaxValue;
+			foreach (var candidate in Speed)
+				if (candidate.Length > 0 && candidate.Length < speed)
+					speed = candidate.Length;
+
+			if (speed == int.MaxValue)
+				return false;
+
+			var aim = target;
+			if (AirburstAltitude > WDist.Zero)
+				aim += new WVec(0, 0, AirburstAltitude.Length);
+
+			var length = Math.Max((aim - source).Length / speed, 1);
+			if (length <= 1)
+				return false;
+
+			// Bullet picks Random.Next(min, max) when two angles are set, so the listed maximum is exclusive.
+			// Blocking on the higher arc rejects only targets that the lofted shot still cannot reach.
+			var angle = LaunchAngle[0];
+			if (LaunchAngle.Length > 1 && LaunchAngle[1].Angle > angle.Angle)
+				angle = LaunchAngle[1];
+
+			// The projectile explodes on arrival even if the last step dips into the target cell.
+			var arrivalDistance = WDist.FromCells(1).LengthSquared;
+			for (var t = 1; t < length; t++)
+			{
+				var pos = WPos.LerpQuadratic(source, aim, angle, t, length);
+				if ((pos - aim).HorizontalLengthSquared <= arrivalDistance)
+					continue;
+
+				var cell = map.CellContaining(pos);
+				if (!map.Contains(cell))
+					continue;
+
+				if (map.DistanceAboveTerrain(pos).Length < 0)
+					return true;
+			}
+
+			return false;
+		}
 	}
 
 	public class Bullet : IProjectile, ISync

@@ -446,10 +446,12 @@ namespace OpenRA.Mods.Common.Traits
 					armaments = armaments.Where(IsInRange(self, target));
 				}
 
-				if (!armaments.Any())
+				if (!allowTurn && !ab.TargetInFiringArc(self, target, ab.Info.FacingTolerance))
 					continue;
 
-				if (!allowTurn && !ab.TargetInFiringArc(self, target, ab.Info.FacingTolerance))
+				// Bullets that hit a cliff or raised terrain explode there and never damage this actor.
+				// Acquiring it anyway makes attack-move sit on the impact cell and fire until given a new order.
+				if (!ab.HasClearTrajectory(armaments, target))
 					continue;
 
 				// Evaluate whether we want to target this actor
