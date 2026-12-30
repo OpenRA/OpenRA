@@ -36,6 +36,9 @@ namespace OpenRA.Network
 		[FluentReference("player")]
 		const string GameUnpaused = "notification-game-unpaused";
 
+		[FluentReference("player", "target")]
+		const string Whisper = "notification-whisper";
+
 		public static int? KickVoteTarget { get; internal set; }
 
 		static Player FindPlayerByClient(this World world, Session.Client c)
@@ -165,6 +168,28 @@ namespace OpenRA.Network
 					if (valid && (isSameTeam || world.IsReplay))
 						TextNotificationsManager.AddChatLine(clientId, "[Team" + (world.IsReplay ? " " + order.ExtraData : "") + "] " + client.Name, message, client.Color);
 
+					break;
+				}
+
+				case "Whisper":
+				{
+					var client = orderManager.LobbyInfo.ClientWithIndex(clientId);
+					if (client == null)
+						break;
+
+					// Only show the whisper to its sender and recipient.
+					if (orderManager.LocalClient != null
+						&& clientId != orderManager.LocalClient.Index
+						&& order.ExtraData != orderManager.LocalClient.Index)
+						break;
+
+					var message = order.TargetString ?? "";
+					if (message.Length > ChatMessageMaxLength)
+						message = message[..ChatMessageMaxLength];
+
+					var target = orderManager.LobbyInfo.ClientWithIndex((int)order.ExtraData);
+					var prefix = FluentProvider.GetMessage(Whisper, "player", client.Name, "target", target?.Name ?? "?");
+					TextNotificationsManager.AddChatLine(clientId, prefix, message, client.Color);
 					break;
 				}
 
