@@ -43,13 +43,13 @@ namespace OpenRA.Mods.Common.Traits
 	}
 
 	public class ProximityExternalCondition : ConditionalTrait<ProximityExternalConditionInfo>,
-		ITick, INotifyAddedToWorld, INotifyRemovedFromWorld, INotifyOtherProduction, INotifyProximityOwnerChanged
+		ITick, INotifyAddedToWorld, INotifyRemovedFromWorld, INotifyOtherProduction, INotifyProximityOwnerChanged, INotifyActorDisposing
 	{
 		readonly Actor self;
 
 		readonly Dictionary<Actor, int> tokens = [];
 
-		int proximityTrigger;
+		int? proximityTrigger = null;
 		WPos cachedPosition;
 		WDist cachedRange;
 		WDist desiredRange;
@@ -72,7 +72,11 @@ namespace OpenRA.Mods.Common.Traits
 
 		void INotifyRemovedFromWorld.RemovedFromWorld(Actor self)
 		{
-			self.World.ActorMap.RemoveProximityTrigger(proximityTrigger);
+			if (proximityTrigger != null)
+			{
+				self.World.ActorMap.RemoveProximityTrigger(proximityTrigger.Value);
+				proximityTrigger = null;
+			}
 		}
 
 		protected override void TraitEnabled(Actor self)
@@ -80,6 +84,8 @@ namespace OpenRA.Mods.Common.Traits
 			Game.Sound.Play(SoundType.World, Info.EnableSound, self.CenterPosition);
 			desiredRange = Info.Range;
 			desiredVRange = Info.MaximumVerticalOffset;
+
+			UpdateTrigger(self);
 		}
 
 		protected override void TraitDisabled(Actor self)
@@ -87,16 +93,24 @@ namespace OpenRA.Mods.Common.Traits
 			Game.Sound.Play(SoundType.World, Info.DisableSound, self.CenterPosition);
 			desiredRange = WDist.Zero;
 			desiredVRange = WDist.Zero;
+
+			UpdateTrigger(self);
 		}
 
 		void ITick.Tick(Actor self)
+		{
+			UpdateTrigger(self);
+		}
+
+		void UpdateTrigger(Actor self)
 		{
 			if (self.CenterPosition != cachedPosition || desiredRange != cachedRange || desiredVRange != cachedVRange)
 			{
 				cachedPosition = self.CenterPosition;
 				cachedRange = desiredRange;
 				cachedVRange = desiredVRange;
-				self.World.ActorMap.UpdateProximityTrigger(proximityTrigger, cachedPosition, cachedRange, cachedVRange);
+				if (self.IsInWorld && proximityTrigger != null)
+					self.World.ActorMap.UpdateProximityTrigger(proximityTrigger.Value, cachedPosition, cachedRange, cachedVRange);
 			}
 		}
 
@@ -189,6 +203,12 @@ namespace OpenRA.Mods.Common.Traits
 							break;
 				}
 			}
+		}
+
+		void INotifyActorDisposing.Disposing(Actor self)
+		{
+			if (proximityTrigger != null)
+				self.World.ActorMap.RemoveProximityTrigger(proximityTrigger.Value);
 		}
 	}
 }
