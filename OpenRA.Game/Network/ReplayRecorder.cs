@@ -119,26 +119,29 @@ namespace OpenRA.Network
 			preStartBuffer?.Dispose();
 			writer.Close();
 
-			if (replayDir != null)
+			var maxReplayCount = Game.Settings.Game.MaxReplayCount;
+			if (replayDir != null && maxReplayCount > 0)
 			{
-				// PERF: Push I/O work to a background.
-				_ = Task.Run(() => PruneOldReplays(replayDir));
+				// PERF: Push I/O work to a background thread.
+				_ = Task.Run(() => PruneOldReplays(replayDir, maxReplayCount));
 			}
 		}
 
-		static void PruneOldReplays(string dir)
+		static void PruneOldReplays(string dir, int maxReplayCount)
 		{
-			var maxReplayCount = Game.Settings.Game.MaxReplayCount;
-			if (maxReplayCount <= 0)
+			FileInfo[] oldReplays;
+			try
+			{
+				oldReplays = new DirectoryInfo(dir).GetFiles("*.orarep")
+					.OrderByDescending(f => f.LastWriteTimeUtc)
+					.Skip(maxReplayCount)
+					.ToArray();
+			}
+			catch (Exception e) when (e is IOException or UnauthorizedAccessException or SecurityException)
+			{
+				Log.Write("debug", $"Failed to list replays in '{dir}': {e.Message}");
 				return;
-
-			var directoryInfo = new DirectoryInfo(dir);
-			if (!directoryInfo.Exists)
-				return;
-
-			var oldReplays = directoryInfo.GetFiles("*.orarep")
-				.OrderByDescending(f => f.LastWriteTimeUtc)
-				.Skip(maxReplayCount);
+			}
 
 			foreach (var replay in oldReplays)
 			{

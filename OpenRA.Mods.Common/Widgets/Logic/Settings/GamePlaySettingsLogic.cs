@@ -61,7 +61,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference]
 		const string MaxReplayCountDisabled = "max-replay-count.disabled";
 
-		[FluentReference]
+		[FluentReference("replays")]
 		const string MaxReplayCountOptions = "max-replay-count.options";
 
 		readonly int[] autoSaveSeconds = [0, 10, 30, 45, 60, 120, 180, 300, 600];
