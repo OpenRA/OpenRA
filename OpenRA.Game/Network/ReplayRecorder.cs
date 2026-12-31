@@ -12,6 +12,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security;
+using System.Threading.Tasks;
 using OpenRA.FileFormats;
 
 namespace OpenRA.Network
@@ -25,6 +27,7 @@ namespace OpenRA.Network
 		BinaryWriter writer;
 		readonly Func<string> chooseFilename;
 		MemoryStream preStartBuffer = new();
+		string replayDir;
 
 		static bool IsGameStart(byte[] data)
 		{
@@ -46,6 +49,7 @@ namespace OpenRA.Network
 			var filename = chooseFilename();
 			var mod = Game.ModData.Manifest;
 			var dir = Path.Combine(Platform.SupportDir, "Replays", mod.Id, mod.Metadata.Version);
+			replayDir = dir;
 
 			if (!Directory.Exists(dir))
 				Directory.CreateDirectory(dir);
@@ -114,6 +118,50 @@ namespace OpenRA.Network
 
 			preStartBuffer?.Dispose();
 			writer.Close();
+
+			var maxReplayCount = Game.Settings.Game.MaxReplayCount;
+			if (replayDir != null && maxReplayCount > 0)
+			{
+				// PERF: Push I/O work to a background thread.
+				_ = Task.Run(() => PruneOldReplays(replayDir, maxReplayCount));
+			}
+		}
+
+		static void PruneOldReplays(string dir, int maxReplayCount)
+		{
+			FileInfo[] oldReplays;
+			try
+			{
+				oldReplays = new DirectoryInfo(dir).GetFiles("*.orarep")
+					.OrderByDescending(f => f.LastWriteTimeUtc)
+					.Skip(maxReplayCount)
+					.ToArray();
+			}
+			catch (Exception e) when (e is IOException or UnauthorizedAccessException or SecurityException)
+			{
+				Log.Write("debug", $"Failed to list replays in '{dir}': {e.Message}");
+				return;
+			}
+
+			foreach (var replay in oldReplays)
+			{
+				try
+				{
+					replay.Delete();
+				}
+				catch (IOException e)
+				{
+					Log.Write("debug", $"File in use or I/O error deleting replay '{replay.Name}': {e.Message}");
+				}
+				catch (UnauthorizedAccessException e)
+				{
+					Log.Write("debug", $"Permission denied deleting replay '{replay.Name}': {e.Message}");
+				}
+				catch (SecurityException e)
+				{
+					Log.Write("debug", $"Security error deleting replay '{replay.Name}': {e.Message}");
+				}
+			}
 		}
 	}
 }
