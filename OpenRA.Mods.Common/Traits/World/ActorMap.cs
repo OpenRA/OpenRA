@@ -161,6 +161,11 @@ namespace OpenRA.Mods.Common.Traits
 				if (onActorExited != null)
 					foreach (var a in currentActors)
 						onActorExited(a);
+
+				// ProxmityTrigger is being disposed, the exit notifications should happen only here and only once.
+				currentActors.Clear();
+				oldActors.Clear();
+				Dirty = false;
 			}
 		}
 
@@ -557,6 +562,9 @@ namespace OpenRA.Mods.Common.Traits
 			foreach (var bin in BinsInBox(t.TopLeft, t.BottomRight))
 				bin.ProximityTriggers.Add(t);
 
+			// Tick the trigger immediately to avoid 1-tick delay
+			t.Tick(this);
+
 			return id;
 		}
 
@@ -569,6 +577,7 @@ namespace OpenRA.Mods.Common.Traits
 				bin.ProximityTriggers.Remove(t);
 
 			t.Dispose();
+			proximityTriggers.Remove(id);
 		}
 
 		public void UpdateProximityTrigger(int id, WPos newPos, WDist newRange, WDist newVRange)
@@ -583,6 +592,9 @@ namespace OpenRA.Mods.Common.Traits
 
 			foreach (var bin in BinsInBox(t.TopLeft, t.BottomRight))
 				bin.ProximityTriggers.Add(t);
+
+			// Tick the trigger immediately to avoid 1-tick delay
+			t.Tick(this);
 		}
 
 		public void AddPosition(Actor a, IOccupySpace ios)
