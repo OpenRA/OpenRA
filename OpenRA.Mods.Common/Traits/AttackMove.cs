@@ -221,10 +221,8 @@ namespace OpenRA.Mods.Common.Traits
 		// attack-move instead of a plain move.
 		//
 		// While the repurposed Move button/hotkey is active (moveButtonActive), we instead need to
-		// win over force-attack-ground, so that Ctrl+click there gives AssaultMove instead - see
-		// CanTarget below. 9 (rather than just above Attack's 6) is intentional headroom: CA's own
-		// IgnoreOutOfRangeAttackOrders trait (used by e.g. NUKC/PTNK while deployed) defaults its
-		// own override priority to 7, and we don't want an exact tie with it.
+		// win over force-attack-ground (priority 6), so that Ctrl+click there gives AssaultMove
+		// instead - see CanTarget below.
 		public int OrderPriority => moveButtonActive ? 9 : 5;
 		public bool IsQueued { get; private set; }
 
@@ -261,8 +259,8 @@ namespace OpenRA.Mods.Common.Traits
 				// targeter, evaluated before this one). If Attack itself declined - e.g. the
 				// weapon can't target terrain at all - don't silently fall back to AttackMove:
 				// that would let us out-compete other legitimate priority-5 terrain+ForceAttack
-				// targeters (e.g. CA's KeepsDistance) instead of yielding to them like we would
-				// with the setting off. Fall through instead.
+				// targeters (e.g. Minelayer's BeginMinefield) instead of yielding to them like we
+				// would with the setting off. Fall through instead.
 				if (modifiers.HasModifier(TargetModifiers.ForceAttack))
 					return false;
 
