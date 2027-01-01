@@ -78,8 +78,8 @@ namespace OpenRA.Widgets
 			var window = Game.ModData.WidgetLoader.LoadWidget(args, parent ?? Root, id);
 			if (WindowList.Count > 0)
 			{
-				// Windows may be parented under a menu instead of Root.
-				// Hiding through Root leaves the widget in place, and restoring it then adds a second copy.
+				// Find the parent of the child and call HideChild from it,
+				// since the parent is not always the root container
 				var previous = WindowList.Peek();
 				previous.Parent.HideChild(previous);
 			}
