@@ -606,7 +606,10 @@ namespace OpenRA
 					// The original games treat the top of cliffs the same way as the bottom
 					// This information isn't stored in the map data, so query the offset from the tileset
 					var temp = inverse.MaxBy(uv => uv.V);
-					return (byte)(Height[temp] - Rules.TerrainInfo.GetTerrainInfo(Tiles[temp]).Height);
+					var offset = Rules.TerrainInfo.GetTerrainInfo(Tiles[temp]).Height;
+
+					// A ramp or cliff tile can be placed below its tileset offset.
+					return (byte)Math.Max(0, Height[temp] - offset);
 				}
 
 				// Try the next cell down if this is a cliff face
