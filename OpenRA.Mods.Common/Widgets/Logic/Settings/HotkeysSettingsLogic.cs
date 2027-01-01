@@ -31,6 +31,20 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		[FluentReference]
 		const string AnyContext = HotkeyDefinition.ContextFluentPrefix + "-any";
 
+		// The "AttackMove" hotkey is repurposed as plain Move while AttackMoveIsDefault is set (see
+		// CommandBarLogic, which does the equivalent swap for the in-game command bar tooltip) - the
+		// Hotkeys settings list needs the same swap so it doesn't keep calling it "Attack Move".
+		[FluentReference]
+		const string AttackMoveAsMoveDescription = "hotkey-description-attackmove-as-move";
+
+		static string DescriptionMessage(HotkeyDefinition hd)
+		{
+			if (hd.Name == "AttackMove" && Game.Settings.Game.AttackMoveIsDefault)
+				return FluentProvider.GetMessage(AttackMoveAsMoveDescription);
+
+			return FluentProvider.GetMessage(hd.Description);
+		}
+
 		public static IEnumerable<(string Key, FluentReferenceAttribute Reference)> DynamicFluentReferences(Dictionary<string, MiniYaml> logicArgs)
 		{
 			if (logicArgs.TryGetValue("HotkeyGroups", out var hotkeyGroupsYaml))
@@ -75,8 +89,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			key.Id = hd.Name;
 			key.IsVisible = () => true;
 
-			var desc = FluentProvider.GetMessage(hd.Description) + ":";
-			key.Get<LabelWidget>("FUNCTION").GetText = () => desc;
+			var desc = new CachedTransform<bool, string>(_ => DescriptionMessage(hd) + ":");
+			key.Get<LabelWidget>("FUNCTION").GetText = () => desc.Update(Game.Settings.Game.AttackMoveIsDefault);
 
 			var remapButton = key.Get<ButtonWidget>("HOTKEY");
 			WidgetUtils.TruncateButtonToTooltip(remapButton, modData.Hotkeys[hd.Name].GetValue().DisplayString());
@@ -231,22 +245,22 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		void InitHotkeyRemapDialog(Widget panel)
 		{
 			var label = panel.Get<LabelWidget>("HOTKEY_LABEL");
-			var labelText = new CachedTransform<HotkeyDefinition, string>(
-				hd => (hd != null ? FluentProvider.GetMessage(hd.Description) : "") + ":");
+			var labelText = new CachedTransform<(HotkeyDefinition Hd, bool AttackMoveIsDefault), string>(
+				x => (x.Hd != null ? DescriptionMessage(x.Hd) : "") + ":");
 			label.IsVisible = () => selectedHotkeyDefinition != null;
-			label.GetText = () => labelText.Update(selectedHotkeyDefinition);
+			label.GetText = () => labelText.Update((selectedHotkeyDefinition, Game.Settings.Game.AttackMoveIsDefault));
 
 			var duplicateNotice = panel.Get<LabelWidget>("DUPLICATE_NOTICE");
 			duplicateNotice.TextColor = ChromeMetrics.Get<Color>("NoticeErrorColor");
 			duplicateNotice.IsVisible = () => !isHotkeyValid;
-			var duplicateNoticeText = new CachedTransform<HotkeyDefinition, string>(hd =>
-				hd != null
+			var duplicateNoticeText = new CachedTransform<(HotkeyDefinition Hd, bool AttackMoveIsDefault), string>(x =>
+				x.Hd != null
 					? FluentProvider.GetMessage(
 						DuplicateNotice,
-						"key", FluentProvider.GetMessage(hd.Description),
-						"context", FluentProvider.GetMessage(hd.Contexts.First(c => selectedHotkeyDefinition.Contexts.Contains(c))))
+						"key", DescriptionMessage(x.Hd),
+						"context", FluentProvider.GetMessage(x.Hd.Contexts.First(c => selectedHotkeyDefinition.Contexts.Contains(c))))
 					: "");
-			duplicateNotice.GetText = () => duplicateNoticeText.Update(duplicateHotkeyDefinition);
+			duplicateNotice.GetText = () => duplicateNoticeText.Update((duplicateHotkeyDefinition, Game.Settings.Game.AttackMoveIsDefault));
 
 			var originalNotice = panel.Get<LabelWidget>("ORIGINAL_NOTICE");
 			originalNotice.TextColor = ChromeMetrics.Get<Color>("NoticeInfoColor");
