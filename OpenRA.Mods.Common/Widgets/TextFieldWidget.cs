@@ -219,7 +219,8 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var isOSX = Platform.CurrentPlatform == PlatformType.OSX;
 
-			switch (e.Key)
+			// Text editing shortcuts follow the letters of the active layout, not the physical key positions
+			switch (e.LogicalKey)
 			{
 				case Keycode.RETURN:
 				case Keycode.KP_ENTER:

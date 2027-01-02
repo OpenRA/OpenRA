@@ -75,7 +75,13 @@ namespace OpenRA
 	public struct KeyInput
 	{
 		public KeyInputEvent Event;
-		public Keycode Key;
+
+		// Physical key position, used by the hotkeys
+		public Scancode Key;
+
+		// Key as labelled by the active keyboard layout, used by the text editing shortcuts
+		public Keycode LogicalKey;
+
 		public Modifiers Modifiers;
 		public int MultiTapCount;
 		public char UnicodeChar;

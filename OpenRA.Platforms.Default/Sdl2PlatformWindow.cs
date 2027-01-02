@@ -168,6 +168,10 @@ namespace OpenRA.Platforms.Default
 				if (SDL.SDL_Init(SDL.SDL_INIT_VIDEO) != 0)
 					Log.Write("graphics", $"SDL initialisation failed: {SDL.SDL_GetError()}");
 
+				// Initialize layout-aware scancode display names
+				ScancodeExts.GetLayoutAwareDisplayName = GetScancodeDisplayName;
+				ScancodeExts.GetScancodeFromKeycode = k => (Scancode)SDL.SDL_GetScancodeFromKey((SDL.SDL_Keycode)k);
+
 				SetSDLAttributes(profile);
 				Console.WriteLine($"Using SDL {GetSDLVersion()} with OpenGL ({profile}) renderer");
 				if (videoDisplay < 0 || videoDisplay >= DisplayCount)
@@ -615,6 +619,16 @@ namespace OpenRA.Platforms.Default
 			var oldScaleModifier = scaleModifier;
 			scaleModifier = scale;
 			OnWindowScaleChanged(windowScale, windowScale * oldScaleModifier, windowScale, windowScale * scaleModifier);
+		}
+
+		// Gets the character that a physical key produces on the current keyboard layout.
+		// Returns null for the other keys (Escape, Left Ctrl, etc.), whose names are translated instead.
+		public static string GetScancodeDisplayName(Scancode scancode)
+		{
+			var keycode = SDL.SDL_GetKeyFromScancode((SDL.SDL_Scancode)scancode);
+			var keyName = SDL.SDL_GetKeyName(keycode);
+
+			return keyName.Length == 1 ? keyName : null;
 		}
 	}
 }
