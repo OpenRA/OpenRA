@@ -149,12 +149,9 @@ namespace OpenRA.Platforms.Default
 						if (e.button.button == SDL.SDL_BUTTON_X1 ||
 							e.button.button == SDL.SDL_BUTTON_X2)
 						{
-							Scancode scanCode;
-
-							if (e.button.button == SDL.SDL_BUTTON_X1)
-								scanCode = Scancode.MOUSE4;
-							else
-								scanCode = Scancode.MOUSE5;
+							var (scanCode, keyCode) = e.button.button == SDL.SDL_BUTTON_X1 ?
+								(Scancode.MOUSE4, Keycode.MOUSE4) :
+								(Scancode.MOUSE5, Keycode.MOUSE5);
 
 							var type = e.type == SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN ?
 								KeyInputEvent.Down : KeyInputEvent.Up;
@@ -167,6 +164,7 @@ namespace OpenRA.Platforms.Default
 							{
 								Event = type,
 								Key = scanCode,
+								LogicalKey = keyCode,
 								Modifiers = mods,
 								UnicodeChar = '?',
 								MultiTapCount = tapCount,
@@ -228,6 +226,7 @@ namespace OpenRA.Platforms.Default
 						{
 							Event = type,
 							Key = scanCode,
+							LogicalKey = (Keycode)e.key.keysym.sym,
 							Modifiers = mods,
 
 							// Keep sym for unicode character (used for text input)

@@ -219,31 +219,32 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var isOSX = Platform.CurrentPlatform == PlatformType.OSX;
 
-			switch (e.Key)
+			// Text editing shortcuts follow the letters of the active layout, not the physical key positions
+			switch (e.LogicalKey)
 			{
-				case Scancode.RETURN:
-				case Scancode.KP_ENTER:
+				case Keycode.RETURN:
+				case Keycode.KP_ENTER:
 					if (OnEnterKey(e))
 						return true;
 					break;
 
-				case Scancode.TAB:
+				case Keycode.TAB:
 					if (OnTabKey(e))
 						return true;
 					break;
 
-				case Scancode.ESCAPE:
+				case Keycode.ESCAPE:
 					ClearSelection();
 					if (OnEscKey(e))
 						return true;
 					break;
 
-				case Scancode.LALT:
+				case Keycode.LALT:
 					if (OnAltKey())
 						return true;
 					break;
 
-				case Scancode.LEFT:
+				case Keycode.LEFT:
 					ResetBlinkCycle();
 					if (CursorPosition > 0)
 					{
@@ -264,7 +265,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.RIGHT:
+				case Keycode.RIGHT:
 					ResetBlinkCycle();
 					if (CursorPosition <= Text.Length - 1)
 					{
@@ -285,17 +286,17 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.UP:
+				case Keycode.UP:
 					if (OnArrowUp(e))
 						return true;
 					break;
 
-				case Scancode.DOWN:
+				case Keycode.DOWN:
 					if (OnArrowDown(e))
 						return true;
 					break;
 
-				case Scancode.HOME:
+				case Keycode.HOME:
 					ResetBlinkCycle();
 					if (e.Modifiers.HasModifier(Modifiers.Shift))
 						HandleSelectionUpdate(CursorPosition, 0);
@@ -305,7 +306,7 @@ namespace OpenRA.Mods.Common.Widgets
 					CursorPosition = 0;
 					break;
 
-				case Scancode.END:
+				case Keycode.END:
 					ResetBlinkCycle();
 
 					if (e.Modifiers.HasModifier(Modifiers.Shift))
@@ -316,7 +317,7 @@ namespace OpenRA.Mods.Common.Widgets
 					CursorPosition = Text.Length;
 					break;
 
-				case Scancode.D:
+				case Keycode.D:
 					if (e.Modifiers.HasModifier(Modifiers.Ctrl) && CursorPosition < Text.Length)
 					{
 						// Write directly to the Text backing field to avoid unnecessary validation
@@ -328,7 +329,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.K:
+				case Keycode.K:
 					// ctrl+k is equivalent to cmd+delete on osx (but also works on osx)
 					ResetBlinkCycle();
 					if (e.Modifiers.HasModifier(Modifiers.Ctrl) && CursorPosition < Text.Length)
@@ -342,7 +343,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.U:
+				case Keycode.U:
 					// ctrl+u is equivalent to cmd+backspace on osx
 					ResetBlinkCycle();
 					if (!isOSX && e.Modifiers.HasModifier(Modifiers.Ctrl) && CursorPosition > 0)
@@ -356,7 +357,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.X:
+				case Keycode.X:
 					ResetBlinkCycle();
 					if (((!isOSX && e.Modifiers.HasModifier(Modifiers.Ctrl)) || (isOSX && e.Modifiers.HasModifier(Modifiers.Meta))) &&
 						!string.IsNullOrEmpty(Text) && selectionStartIndex != -1)
@@ -369,7 +370,7 @@ namespace OpenRA.Mods.Common.Widgets
 					}
 
 					break;
-				case Scancode.C:
+				case Keycode.C:
 					ResetBlinkCycle();
 					if (((!isOSX && e.Modifiers.HasModifier(Modifiers.Ctrl)) || (isOSX && e.Modifiers.HasModifier(Modifiers.Meta)))
 						&& !string.IsNullOrEmpty(Text) && selectionStartIndex != -1)
@@ -381,7 +382,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.DELETE:
+				case Keycode.DELETE:
 					// cmd+delete is equivalent to ctrl+k on non-osx
 					ResetBlinkCycle();
 					if (selectionStartIndex != -1)
@@ -402,7 +403,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.BACKSPACE:
+				case Keycode.BACKSPACE:
 					// cmd+backspace is equivalent to ctrl+u on non-osx
 					ResetBlinkCycle();
 					if (selectionStartIndex != -1)
@@ -432,7 +433,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					break;
 
-				case Scancode.V:
+				case Keycode.V:
 					ResetBlinkCycle();
 
 					if (selectionStartIndex != -1)
@@ -453,7 +454,7 @@ namespace OpenRA.Mods.Common.Widgets
 					}
 
 					break;
-				case Scancode.A:
+				case Keycode.A:
 					// Ctrl+A as Select-All, or Cmd+A on OSX
 					if ((!isOSX && e.Modifiers.HasModifier(Modifiers.Ctrl)) || (isOSX && e.Modifiers.HasModifier(Modifiers.Meta)))
 					{
