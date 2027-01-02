@@ -207,9 +207,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					return true;
 				}
 
-				if (e.Key >= Scancode.NUMBER_0 && e.Key <= Scancode.NUMBER_9)
+				// Scancodes follow the physical number row: NUMBER_1 to NUMBER_9, then NUMBER_0
+				if (e.Key >= Scancode.NUMBER_1 && e.Key <= Scancode.NUMBER_0)
 				{
-					var key = (int)e.Key - (int)Scancode.NUMBER_0;
+					var key = ((int)e.Key - (int)Scancode.NUMBER_1 + 1) % 10;
 					var team = teams.SingleOrDefault(t => t.Key == key)?.ToList();
 					if (team == null || team.Count == 0)
 						return false;
