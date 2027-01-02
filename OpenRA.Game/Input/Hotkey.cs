@@ -33,7 +33,14 @@ namespace OpenRA
 			if (count == 0)
 				return false;
 
-			if (!Enum.TryParse(s[ranges[0]], true, out Scancode key))
+			// Mods may still use the keycode names of these two keys
+			var name = s[ranges[0]];
+			if (name.Equals("QUOTE", StringComparison.OrdinalIgnoreCase))
+				name = nameof(Scancode.APOSTROPHE);
+			else if (name.Equals("BACKQUOTE", StringComparison.OrdinalIgnoreCase))
+				name = nameof(Scancode.GRAVE);
+
+			if (!Enum.TryParse(name, true, out Scancode key))
 				return false;
 
 			var mods = Modifiers.None;
