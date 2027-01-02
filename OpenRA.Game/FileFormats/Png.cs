@@ -381,8 +381,7 @@ namespace OpenRA.FileFormats
 				var pb = Math.Abs(p - b);
 				var pc = Math.Abs(p - c);
 
-				return (pa <= pb && pa <= pc) ? a :
-					(pb <= pc) ? b : c;
+				return (pa <= pb && pa <= pc) ? a : (pb <= pc) ? b : c;
 			}
 		}
 
@@ -515,7 +514,8 @@ namespace OpenRA.FileFormats
 					header.WriteByte(8); // Bit depth
 
 					var colorType = Type == SpriteFrameType.Indexed8 ? PngColorType.Indexed | PngColorType.Color :
-						Type == SpriteFrameType.Rgb24 ? PngColorType.Color : PngColorType.Color | PngColorType.Alpha;
+									Type == SpriteFrameType.Rgb24 ? PngColorType.Color :
+									PngColorType.Color | PngColorType.Alpha;
 					header.WriteByte((byte)colorType);
 
 					header.WriteByte(0); // Compression

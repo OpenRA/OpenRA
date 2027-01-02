@@ -62,9 +62,9 @@ namespace OpenRA
 			Game.InitializeSettings(Arguments.Empty);
 
 			var envModSearchPaths = Environment.GetEnvironmentVariable("MOD_SEARCH_PATHS");
-			var modSearchPaths = !string.IsNullOrWhiteSpace(envModSearchPaths) ?
-				FieldLoader.GetValue<ImmutableArray<string>>("MOD_SEARCH_PATHS", envModSearchPaths) :
-				[Path.Combine(Platform.EngineDir, "mods")];
+			var modSearchPaths = !string.IsNullOrWhiteSpace(envModSearchPaths)
+				? FieldLoader.GetValue<ImmutableArray<string>>("MOD_SEARCH_PATHS", envModSearchPaths)
+				: [Path.Combine(Platform.EngineDir, "mods")];
 
 			if (args.Length == 0)
 			{

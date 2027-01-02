@@ -1183,8 +1183,8 @@ namespace OpenRA.Server
 			var latency = pingHistory.Sum(sample => (long)sample) / pingHistory.Length;
 
 			var quality = latency < 240 ? Session.ConnectionQuality.Good :
-				latency < 360 ? Session.ConnectionQuality.Moderate :
-				Session.ConnectionQuality.Poor;
+						  latency < 360 ? Session.ConnectionQuality.Moderate :
+						  Session.ConnectionQuality.Poor;
 
 			lock (LobbyInfoLock)
 			{

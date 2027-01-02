@@ -335,15 +335,15 @@ namespace OpenRA.Mods.Common.Widgets
 			WidgetUtils.DrawPanel(ScrollbarBackground, scrollbarRect);
 
 			var availableThumbSpace = scrollbarWidth - 2 * ScrollbarHeight;
-			var thumbWidth = maxHorizontalOffset > 0 ?
-				Math.Max(MinimumThumbWidth, Math.Min(availableThumbSpace - MinimumThumbWidth * 2, availableThumbSpace * width / totalDataWidth)) :
-				availableThumbSpace;
+			var thumbWidth = maxHorizontalOffset > 0
+				? Math.Max(MinimumThumbWidth, Math.Min(availableThumbSpace - MinimumThumbWidth * 2, availableThumbSpace * width / totalDataWidth))
+				: availableThumbSpace;
 			var actualthumbWidth = Math.Min(thumbWidth, availableThumbSpace);
 
 			var thumbCalculationOffset = autoScrollEnabled && maxHorizontalOffset > 0 ? -maxHorizontalOffset : horizontalOffset;
-			var thumbPosition = maxHorizontalOffset > 0 ?
-				ScrollbarHeight + (int)((availableThumbSpace - actualthumbWidth) * (-thumbCalculationOffset / maxHorizontalOffset)) :
-				ScrollbarHeight;
+			var thumbPosition = maxHorizontalOffset > 0
+				? ScrollbarHeight + (int)((availableThumbSpace - actualthumbWidth) * (-thumbCalculationOffset / maxHorizontalOffset))
+				: ScrollbarHeight;
 
 			thumbRect = new Rectangle((int)scrollbarX + thumbPosition, scrollbarY, actualthumbWidth, ScrollbarHeight);
 

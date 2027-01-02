@@ -27,10 +27,10 @@ namespace OpenRA
 	[Flags]
 	public enum SystemActors
 	{
-		Player = 0,
-		EditorPlayer = 1,
-		World = 2,
-		EditorWorld = 4
+		Player = 1,
+		EditorPlayer = 2,
+		World = 4,
+		EditorWorld = 8
 	}
 
 	public sealed class Actor : IScriptBindable, IScriptNotifyBind, ILuaTableBinding, ILuaEqualityBinding, ILuaToStringBinding, IEquatable<Actor>, IDisposable

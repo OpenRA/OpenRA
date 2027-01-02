@@ -193,9 +193,9 @@ namespace OpenRA.Mods.Common.Traits
 						return r.Select(a => !a.IsDecoration && a is IModifyableRenderable mr ? mr.WithAlpha(Info.CloakedAlpha) : a);
 
 					case CloakStyle.Color:
-						return r.Select(a => !a.IsDecoration && a is IModifyableRenderable mr ?
-							mr.WithTint(cloakedColor, mr.TintModifiers | TintModifiers.ReplaceColor).WithAlpha(cloakedColorAlpha) :
-							a);
+						return r.Select(a => !a.IsDecoration && a is IModifyableRenderable mr
+							? mr.WithTint(cloakedColor, mr.TintModifiers | TintModifiers.ReplaceColor).WithAlpha(cloakedColorAlpha)
+							: a);
 
 					case CloakStyle.Palette:
 					{

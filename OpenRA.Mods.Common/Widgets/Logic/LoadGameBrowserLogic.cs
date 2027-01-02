@@ -951,9 +951,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			foreach (var teamGroup in slotClientsByTeam)
 			{
 				var team = teamGroup.Key;
-				var label = noTeams ? FluentProvider.GetMessage(Players) : team > 0
-					? FluentProvider.GetMessage(TeamNumber, "team", team)
-					: FluentProvider.GetMessage(NoTeam);
+				var label = noTeams ? FluentProvider.GetMessage(Players) :
+							team > 0 ? FluentProvider.GetMessage(TeamNumber, "team", team) :
+							FluentProvider.GetMessage(NoTeam);
 
 				if (label.Length > 0)
 				{

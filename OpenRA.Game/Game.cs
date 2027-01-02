@@ -390,9 +390,9 @@ namespace OpenRA
 			Nat.Initialize();
 
 			var modSearchArg = args.GetValue("Engine.ModSearchPaths", null);
-			var modSearchPaths = modSearchArg != null ?
-				FieldLoader.GetValue<ImmutableArray<string>>("Engine.ModsPath", modSearchArg) :
-				[Path.Combine(Platform.EngineDir, "mods")];
+			var modSearchPaths = modSearchArg != null
+				? FieldLoader.GetValue<ImmutableArray<string>>("Engine.ModsPath", modSearchArg)
+				: [Path.Combine(Platform.EngineDir, "mods")];
 
 			Mods = new InstalledMods(modSearchPaths, explicitModPaths);
 			Console.WriteLine("Internal mods:");

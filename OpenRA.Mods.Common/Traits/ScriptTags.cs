@@ -37,8 +37,8 @@ namespace OpenRA.Mods.Common.Traits
 				(actor, value) =>
 				{
 					var tags = string.IsNullOrWhiteSpace(value)
-						? [] :
-						value.Split(',').Select(t => t.Trim()).Where(t => !string.IsNullOrWhiteSpace(t)).ToArray();
+						? []
+						: value.Split(',').Select(t => t.Trim()).Where(t => !string.IsNullOrWhiteSpace(t)).ToArray();
 					if (tags.Length == 0)
 						actor.RemoveInit<ScriptTagsInit>(this);
 					else

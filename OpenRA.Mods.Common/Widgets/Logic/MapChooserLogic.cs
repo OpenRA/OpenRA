@@ -101,9 +101,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		{
 			var area = size.Width * size.Height;
 			var label = area >= 120 * 120 ? MapSizeHuge :
-				area >= 90 * 90 ? MapSizeLarge :
-				area >= 60 * 60 ? MapSizeMedium :
-				MapSizeSmall;
+						area >= 90 * 90 ? MapSizeLarge :
+						area >= 60 * 60 ? MapSizeMedium :
+						MapSizeSmall;
 
 			return $"{size.Width}x{size.Height} ({FluentProvider.GetMessage(label)})";
 		}

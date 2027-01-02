@@ -162,9 +162,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			return () =>
 			{
 				hotkeyEntryWidget.Key =
-					selectedHotkeyDefinition != null ?
-					modData.Hotkeys[selectedHotkeyDefinition.Name].GetValue() :
-					Hotkey.Invalid;
+					selectedHotkeyDefinition != null
+						? modData.Hotkeys[selectedHotkeyDefinition.Name].GetValue()
+						: Hotkey.Invalid;
 
 				hotkeyEntryWidget.ForceYieldKeyboardFocus();
 

@@ -235,8 +235,9 @@ namespace OpenRA.Mods.Common.Widgets
 
 		void UpdateTerrainColor(MPos uv)
 		{
-			var (leftColor, rightColor) = playerRadarTerrain != null && playerRadarTerrain.IsInitialized ?
-				playerRadarTerrain[uv] : PlayerRadarTerrain.GetColor(world.Map, radarTerrainLayers, uv);
+			var (leftColor, rightColor) = playerRadarTerrain != null && playerRadarTerrain.IsInitialized
+				? playerRadarTerrain[uv]
+				: PlayerRadarTerrain.GetColor(world.Map, radarTerrainLayers, uv);
 
 			var stride = radarSheet.Size.Width;
 

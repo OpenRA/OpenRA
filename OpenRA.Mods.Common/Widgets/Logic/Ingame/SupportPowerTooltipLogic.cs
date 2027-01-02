@@ -93,7 +93,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			};
 
 			timeLabel.GetColor = () => getTooltipIcon() != null && !getTooltipIcon().Power.Active
-				? Color.Red : Color.White;
+				? Color.Red
+				: Color.White;
 		}
 	}
 }

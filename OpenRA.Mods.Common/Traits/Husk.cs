@@ -138,8 +138,9 @@ namespace OpenRA.Mods.Common.Traits
 			if (check == BlockedByActor.None)
 				return SubCell.FullCell;
 
-			return self.World.ActorMap.GetActorsAt(cell)
-				.All(x => x == ignoreActor) ? SubCell.FullCell : SubCell.Invalid;
+			return self.World.ActorMap.GetActorsAt(cell).All(x => x == ignoreActor)
+				? SubCell.FullCell
+				: SubCell.Invalid;
 		}
 
 		public bool CanEnterCell(CPos a, Actor ignoreActor = null, BlockedByActor check = BlockedByActor.All)
