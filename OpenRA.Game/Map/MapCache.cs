@@ -437,17 +437,18 @@ namespace OpenRA
 
 		public void Dispose()
 		{
+			if (previews != null)
+				foreach (var p in previews.Values)
+					p.Dispose();
+
+			foreach (var t in mapDirectoryTrackers)
+				t.Dispose();
+
 			if (previewLoaderThread == null)
 			{
 				sheetBuilder.Dispose();
 				return;
 			}
-
-			foreach (var p in previews.Values)
-				p.Dispose();
-
-			foreach (var t in mapDirectoryTrackers)
-				t.Dispose();
 
 			// We need to let the loader thread exit before we can dispose our sheet builder.
 			// Ideally we should dispose our resources before returning, but we don't to block waiting on the loader thread to exit.
