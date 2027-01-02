@@ -621,33 +621,14 @@ namespace OpenRA.Platforms.Default
 			OnWindowScaleChanged(windowScale, windowScale * oldScaleModifier, windowScale, windowScale * scaleModifier);
 		}
 
-		// Gets the display name for a scancode based on the current keyboard layout.
-		// This converts the physical key position to the character it produces on the user's keyboard.
+		// Gets the character that a physical key produces on the current keyboard layout.
+		// Returns null for the other keys (Escape, Left Ctrl, etc.), whose names are translated instead.
 		public static string GetScancodeDisplayName(Scancode scancode)
 		{
-			// Handle special cases that don't have SDL keycodes
-			switch (scancode)
-			{
-				case Scancode.MOUSE4:
-					return "Mouse 4";
-				case Scancode.MOUSE5:
-					return "Mouse 5";
-				case Scancode.UNKNOWN:
-					return "Unknown";
-			}
-
-			// Convert scancode to keycode for the current keyboard layout
-			var sdlScancode = (SDL.SDL_Scancode)scancode;
-			var keycode = SDL.SDL_GetKeyFromScancode(sdlScancode);
-
-			// Get the name of the key from SDL
+			var keycode = SDL.SDL_GetKeyFromScancode((SDL.SDL_Scancode)scancode);
 			var keyName = SDL.SDL_GetKeyName(keycode);
 
-			// Return the key name if valid, otherwise return null to use fallback
-			if (!string.IsNullOrEmpty(keyName) && keyName != "Unknown Key")
-				return keyName;
-
-			return null;
+			return keyName.Length == 1 ? keyName : null;
 		}
 	}
 }
