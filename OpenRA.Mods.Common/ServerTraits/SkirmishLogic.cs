@@ -123,13 +123,16 @@ namespace OpenRA.Mods.Common.Server
 				client.Color = LobbyCommands.SanitizePlayerColor(server, client.Color, client.Index);
 				client.Faction = LobbyCommands.SanitizePlayerFaction(server, client.Faction, selectableFactions);
 
-				// Locked factions may be a non-selectable side, such as "allies".
-				// Sanitize turns that into Random, so put the map faction back.
-				if (client.Slot != null
-					&& server.LobbyInfo.Slots.TryGetValue(client.Slot, out var slot)
-					&& slot.LockFaction
-					&& server.Map.Players.Players.TryGetValue(client.Slot, out var player))
-					client.Faction = player.Faction;
+				// Saved settings can overwrite map locks, and sanitize turns a locked
+				// non-selectable faction into Random. Reapply the slot locks.
+				if (client.Slot != null && server.Map.Players.Players.TryGetValue(client.Slot, out var player))
+				{
+					S.SyncClientToPlayerReference(client, player);
+
+					// Sync restores PreferredColor when the slot does not lock color.
+					if (!player.LockColor)
+						client.Color = LobbyCommands.SanitizePlayerColor(server, client.Color, client.Index);
+				}
 			}
 
 			var botsNode = nodes.NodeWithKeyOrDefault("Bots");
