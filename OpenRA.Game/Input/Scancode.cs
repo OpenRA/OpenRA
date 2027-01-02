@@ -314,6 +314,10 @@ namespace OpenRA
 		// For example, on AZERTY, the PERIOD scancode (physical position of "." on QWERTY) would display ":"
 		public static Func<Scancode, string> GetLayoutAwareDisplayName;
 
+		// Delegate to find the physical key producing a keycode on the current layout.
+		// Set by the platform layer, and used to import the hotkeys that were saved as keycodes.
+		public static Func<Keycode, Scancode> GetScancodeFromKeycode;
+
 		// Maps Scancode values to their corresponding Keycode fluent keys.
 		// This allows reusing existing keycode translations for scancode display.
 		static readonly IReadOnlyDictionary<Scancode, string> ScancodeToKeycodeFluentKey = new Dictionary<Scancode, string>()

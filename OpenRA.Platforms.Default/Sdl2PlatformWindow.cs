@@ -170,6 +170,7 @@ namespace OpenRA.Platforms.Default
 
 				// Initialize layout-aware scancode display names
 				ScancodeExts.GetLayoutAwareDisplayName = GetScancodeDisplayName;
+				ScancodeExts.GetScancodeFromKeycode = k => (Scancode)SDL.SDL_GetScancodeFromKey((SDL.SDL_Keycode)k);
 
 				SetSDLAttributes(profile);
 				Console.WriteLine($"Using SDL {GetSDLVersion()} with OpenGL ({profile}) renderer");

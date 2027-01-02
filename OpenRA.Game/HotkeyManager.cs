@@ -17,8 +17,16 @@ namespace OpenRA
 {
 	public sealed class HotkeyManager
 	{
+		[YamlNode("ScancodeKeys", shared: true)]
+		sealed class HotkeySettings : SettingsModule
+		{
+			public bool KeycodeKeysImported = false;
+		}
+
+		// Bindings saved as keycodes by previous releases. This node is only read,
+		// so that those releases keep working with the same settings file.
 		[YamlNode("Keys", shared: true)]
-		sealed class HotkeySettings : SettingsModule { }
+		sealed class KeycodeHotkeySettings : SettingsModule { }
 
 		readonly Dictionary<string, HotkeyDefinition> definitions = [];
 		readonly Dictionary<string, Hotkey> keys = [];
@@ -27,6 +35,14 @@ namespace OpenRA
 		public HotkeyManager(IReadOnlyFileSystem fileSystem, ObjectCreator objectCreator, Manifest manifest)
 		{
 			hotkeySettings = Game.Settings.GetOrCreate<HotkeySettings>(objectCreator, manifest.Id);
+
+			// The conversion needs the keyboard layout, which is unknown without a platform window (e.g. in the utility)
+			if (!hotkeySettings.KeycodeKeysImported && ScancodeExts.GetScancodeFromKeycode != null)
+			{
+				var keycodeSettings = Game.Settings.GetOrCreate<KeycodeHotkeySettings>(objectCreator, manifest.Id);
+				ImportKeycodeHotkeys(keycodeSettings.Yaml, hotkeySettings.Yaml, ScancodeExts.GetScancodeFromKeycode);
+				hotkeySettings.KeycodeKeysImported = true;
+			}
 
 			var keyDefinitions = MiniYaml.Load(fileSystem, manifest.Hotkeys, null);
 			foreach (var kd in keyDefinitions)
@@ -42,6 +58,43 @@ namespace OpenRA
 
 			foreach (var hd in definitions)
 				hd.Value.HasDuplicates = GetFirstDuplicate(hd.Value, this[hd.Value.Name].GetValue()) != null;
+		}
+
+		// Converts each "<Keycode> <Modifiers>" binding to the physical key that produces this keycode.
+		// Bindings that cannot be converted are left out, so that the default applies.
+		static void ImportKeycodeHotkeys(MiniYamlBuilder source, MiniYamlBuilder target, Func<Keycode, Scancode> getScancode)
+		{
+			foreach (var node in source.Nodes)
+			{
+				var value = node.Value.Value;
+				var parts = value?.Split(' ', 2);
+				var modifiers = Modifiers.None;
+				if (parts == null
+					|| !Enum.TryParse(parts[0], true, out Keycode keycode)
+					|| (parts.Length == 2 && !Enum.TryParse(parts[1], true, out modifiers)))
+				{
+					Console.WriteLine($"Cannot import hotkey `{node.Key}: {value}`; using the default");
+					continue;
+				}
+
+				var scancode = keycode switch
+				{
+					Keycode.MOUSE4 => Scancode.MOUSE4,
+					Keycode.MOUSE5 => Scancode.MOUSE5,
+					Keycode.UNKNOWN => Scancode.UNKNOWN,
+					_ => getScancode(keycode)
+				};
+
+				// An UNKNOWN keycode is a hotkey that the player has unbound, and must stay unbound
+				if (scancode == Scancode.UNKNOWN && keycode != Keycode.UNKNOWN)
+				{
+					Console.WriteLine($"No physical key for hotkey `{node.Key}: {value}`; using the default");
+					continue;
+				}
+
+				target.Nodes.RemoveAll(n => n.Key == node.Key);
+				target.Nodes.Add(new MiniYamlNodeBuilder(node.Key, FieldSaver.FormatValue(new Hotkey(scancode, modifiers))));
+			}
 		}
 
 		[System.Diagnostics.CodeAnalysis.SuppressMessage(
