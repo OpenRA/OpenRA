@@ -65,8 +65,6 @@
  */
 #endregion
 
-using System;
-
 namespace OpenRA.Mods.Cnc.FileFormats
 {
 	public static class LZOCompression
@@ -281,7 +279,7 @@ namespace OpenRA.Mods.Cnc.FileFormats
 		{
 			unsafe
 			{
-				fixed (byte* r = src, w = dest, wrkmem = new byte[IntPtr.Size * 16384])
+				fixed (byte* r = src, w = dest, wrkmem = new byte[nint.Size * 16384])
 				{
 					LZO1xDecompress(r + srcOffset, srcLength, w + destOffset, ref destLength, wrkmem);
 				}

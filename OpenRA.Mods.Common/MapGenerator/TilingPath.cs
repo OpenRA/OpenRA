@@ -1067,12 +1067,12 @@ namespace OpenRA.Mods.Common.MapGenerator
 
 			CPos[] Extend(CPos point)
 			{
-				var ox = (point.X == left) ? -1
-					: (point.X == right) ? 1
-					: 0;
-				var oy = (point.Y == top) ? -1
-					: (point.Y == bottom) ? 1
-					: 0;
+				var ox = (point.X == left) ? -1 :
+						 (point.X == right) ? 1 :
+						 0;
+				var oy = (point.Y == top) ? -1 :
+						 (point.Y == bottom) ? 1 :
+						 0;
 				if (ox == oy)
 				{
 					// We're either not on an edge or we're at a corner, so don't extend.

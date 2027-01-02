@@ -62,8 +62,8 @@ namespace OpenRA.Mods.Common.Graphics
 			{
 				// Make it narrower near the end.
 				var rad = i < info.QuantizationCount ? helixRadius / 4 :
-					i < 2 * info.QuantizationCount ? helixRadius / 2 :
-					helixRadius;
+						  i < 2 * info.QuantizationCount ? helixRadius / 2 :
+						  helixRadius;
 
 				// Note: WAngle.Sin(x) = 1024 * Math.Sin(2pi/1024 * x)
 				var u = rad.Length * angle.Cos() * railgun.LeftVector / (1024 * 1024)

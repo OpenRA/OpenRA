@@ -29,8 +29,8 @@ namespace OpenRA.Platforms.Default
 
 			// Generates a buffer with uninitialized memory.
 			OpenGL.glBufferData(OpenGL.GL_ARRAY_BUFFER,
-					new IntPtr(VertexSize * size),
-					IntPtr.Zero,
+					new nint(VertexSize * size),
+					nint.Zero,
 					OpenGL.GL_DYNAMIC_DRAW);
 			OpenGL.CheckGLError();
 
@@ -43,8 +43,8 @@ namespace OpenRA.Platforms.Default
 				{
 					var length = Math.Min(zeroedArrayElementSize, size - offset);
 					OpenGL.glBufferSubData(OpenGL.GL_ARRAY_BUFFER,
-						new IntPtr(VertexSize * offset),
-						new IntPtr(VertexSize * length),
+						new nint(VertexSize * offset),
+						new nint(VertexSize * length),
 						ptr.AddrOfPinnedObject());
 					OpenGL.CheckGLError();
 				}
@@ -65,7 +65,7 @@ namespace OpenRA.Platforms.Default
 			try
 			{
 				OpenGL.glBufferData(OpenGL.GL_ARRAY_BUFFER,
-					new IntPtr(VertexSize * data.Length),
+					new nint(VertexSize * data.Length),
 					ptr.AddrOfPinnedObject(),
 					dynamic ? OpenGL.GL_DYNAMIC_DRAW : OpenGL.GL_STATIC_DRAW);
 			}
@@ -95,8 +95,8 @@ namespace OpenRA.Platforms.Default
 			try
 			{
 				OpenGL.glBufferSubData(OpenGL.GL_ARRAY_BUFFER,
-					new IntPtr(VertexSize * start),
-					new IntPtr(VertexSize * length),
+					new nint(VertexSize * start),
+					new nint(VertexSize * length),
 					ptr.AddrOfPinnedObject() + VertexSize * offset);
 			}
 			finally

@@ -108,8 +108,9 @@ namespace OpenRA.Mods.Cnc.Effects
 			if (actor.World.RenderPlayer == null || !dotStates[actor.World.RenderPlayer].Visible)
 				return SpriteRenderable.None;
 
-			var effectiveOwner = actor.EffectiveOwner != null && actor.EffectiveOwner.Owner != null ?
-				actor.EffectiveOwner.Owner : actor.Owner;
+			var effectiveOwner = actor.EffectiveOwner != null && actor.EffectiveOwner.Owner != null
+				? actor.EffectiveOwner.Owner
+				: actor.Owner;
 
 			var palette = wr.Palette(info.IndicatorPalettePrefix + effectiveOwner.InternalName);
 			var screenPos = wr.Viewport.WorldToViewPx(wr.ScreenPxPosition(actor.CenterPosition));

@@ -80,8 +80,7 @@ namespace OpenRA.Mods.Common.Orders
 
 		protected override string GetCursor(World world, CPos cell, int2 worldPixel, MouseInput mi)
 		{
-			return OrderInner(world, cell, worldPixel, mi).Any()
-				? "repair" : "repair-blocked";
+			return OrderInner(world, cell, worldPixel, mi).Any() ? "repair" : "repair-blocked";
 		}
 	}
 }

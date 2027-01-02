@@ -27,7 +27,7 @@ namespace OpenRA.Platforms.Default
 
 		public IGraphicsContext Context { get; }
 
-		readonly IntPtr window;
+		readonly nint window;
 		bool disposed;
 
 		readonly Lock syncObject = new();
@@ -39,7 +39,7 @@ namespace OpenRA.Platforms.Default
 		readonly GLProfile profile;
 		readonly GLProfile[] supportedProfiles;
 
-		internal IntPtr Window
+		internal nint Window
 		{
 			get
 			{
@@ -125,13 +125,13 @@ namespace OpenRA.Platforms.Default
 		static extern bool SetProcessDPIAware();
 
 		[DllImport("libX11")]
-		static extern IntPtr XInternAtom(IntPtr display, string atom_name, bool only_if_exists);
+		static extern nint XInternAtom(nint display, string atom_name, bool only_if_exists);
 
 		[DllImport("libX11", CharSet = CharSet.Ansi)]
-		static extern int XChangeProperty(IntPtr display, IntPtr window, IntPtr property, IntPtr type, int format, IntPtr mode, string data, int elements);
+		static extern int XChangeProperty(nint display, nint window, nint property, nint type, int format, nint mode, string data, int elements);
 
 		[DllImport("libX11")]
-		static extern IntPtr XFlush(IntPtr display);
+		static extern nint XFlush(nint display);
 
 		public Sdl2PlatformWindow(Size requestEffectiveWindowSize, WindowMode windowMode,
 			float scaleModifier, int vertexBatchSize, int indexBatchSize, int videoDisplay, GLProfile requestProfile)
@@ -253,7 +253,7 @@ namespace OpenRA.Platforms.Default
 							var property = XInternAtom(d, "_KDE_NET_WM_DESKTOP_FILE", false);
 							var type = XInternAtom(d, "UTF8_STRING", false);
 
-							XChangeProperty(d, w, property, type, 8, IntPtr.Zero, desktopFilename, desktopFilename.Length + 1);
+							XChangeProperty(d, w, property, type, 8, nint.Zero, desktopFilename, desktopFilename.Length + 1);
 							XFlush(d);
 						}
 						catch
@@ -399,7 +399,7 @@ namespace OpenRA.Platforms.Default
 				}
 
 				var cursor = new Sdl2HardwareCursor(size, data, hotspot);
-				return cursor.Cursor == IntPtr.Zero ? null : cursor;
+				return cursor.Cursor == nint.Zero ? null : cursor;
 			}
 			catch (Exception ex)
 			{
@@ -475,7 +475,7 @@ namespace OpenRA.Platforms.Default
 
 			Context?.Dispose();
 
-			if (Window != IntPtr.Zero)
+			if (Window != nint.Zero)
 				SDL.SDL_DestroyWindow(Window);
 
 			SDL.SDL_Quit();
@@ -576,7 +576,7 @@ namespace OpenRA.Platforms.Default
 
 			const SDL.SDL_WindowFlags Flags = SDL.SDL_WindowFlags.SDL_WINDOW_HIDDEN | SDL.SDL_WindowFlags.SDL_WINDOW_OPENGL;
 			var window = SDL.SDL_CreateWindow("", 0, 0, 1, 1, Flags);
-			if (window == IntPtr.Zero || !string.IsNullOrEmpty(SDL.SDL_GetError()))
+			if (window == nint.Zero || !string.IsNullOrEmpty(SDL.SDL_GetError()))
 			{
 				errorLog.Add($"{profile}: SDL window creation failed: {SDL.SDL_GetError()}");
 				SDL.SDL_ClearError();
@@ -585,7 +585,7 @@ namespace OpenRA.Platforms.Default
 			}
 
 			var context = SDL.SDL_GL_CreateContext(window);
-			if (context == IntPtr.Zero || SDL.SDL_GL_MakeCurrent(window, context) < 0)
+			if (context == nint.Zero || SDL.SDL_GL_MakeCurrent(window, context) < 0)
 			{
 				errorLog.Add($"{profile}: GL context creation failed: {SDL.SDL_GetError()}");
 				SDL.SDL_ClearError();

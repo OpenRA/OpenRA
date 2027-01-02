@@ -363,18 +363,18 @@ namespace OpenRA.Mods.Common.Traits
 			foreach (var innerType in InnerTypes)
 			{
 				StartTypesByInner[innerType] = SegmentedBrushes
-					.Where(b => b.Segment != null
-						&& b.Segment.Inner != null
-						? b.Segment.Inner.Split('.')[0] == innerType : (b.Segment.Start.Split('.')[0] == innerType || b.Segment.End.Split('.')[0] == innerType))
+					.Where(b => b.Segment != null && b.Segment.Inner != null
+						? b.Segment.Inner.Split('.')[0] == innerType
+						: (b.Segment.Start.Split('.')[0] == innerType || b.Segment.End.Split('.')[0] == innerType))
 					.Select(b => string.Join(".", b.Segment.Start.Split('.').SkipLast(1)))
 					.Distinct()
 					.Order()
 					.ToImmutableArray();
 
 				EndTypesByInner[innerType] = SegmentedBrushes
-					.Where(b => b.Segment != null
-						&& b.Segment.Inner != null
-						? b.Segment.Inner.Split('.')[0] == innerType : (b.Segment.Start.Split('.')[0] == innerType || b.Segment.End.Split('.')[0] == innerType))
+					.Where(b => b.Segment != null && b.Segment.Inner != null
+						? b.Segment.Inner.Split('.')[0] == innerType
+						: (b.Segment.Start.Split('.')[0] == innerType || b.Segment.End.Split('.')[0] == innerType))
 					.Select(b => string.Join(".", b.Segment.End.Split('.').SkipLast(1)))
 					.Distinct()
 					.Order()

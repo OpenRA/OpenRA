@@ -9,7 +9,6 @@
  */
 #endregion
 
-using System;
 using System.IO;
 using OpenRA.Primitives;
 
@@ -18,7 +17,6 @@ namespace OpenRA.Platforms.Default
 	sealed class Texture : ThreadAffine, ITextureInternal
 	{
 		uint texture;
-		TextureScaleFilter scaleFilter;
 
 		public uint ID => texture;
 		public Size Size { get; private set; }
@@ -27,15 +25,15 @@ namespace OpenRA.Platforms.Default
 
 		public TextureScaleFilter ScaleFilter
 		{
-			get => scaleFilter;
+			get;
 
 			set
 			{
 				VerifyThreadAffinity();
-				if (scaleFilter == value)
+				if (field == value)
 					return;
 
-				scaleFilter = value;
+				field = value;
 				PrepareTexture();
 			}
 		}
@@ -52,7 +50,7 @@ namespace OpenRA.Platforms.Default
 			OpenGL.glBindTexture(OpenGL.GL_TEXTURE_2D, texture);
 			OpenGL.CheckGLError();
 
-			var filter = scaleFilter == TextureScaleFilter.Linear ? OpenGL.GL_LINEAR : OpenGL.GL_NEAREST;
+			var filter = ScaleFilter == TextureScaleFilter.Linear ? OpenGL.GL_LINEAR : OpenGL.GL_NEAREST;
 			OpenGL.glTexParameteri(OpenGL.GL_TEXTURE_2D, OpenGL.GL_TEXTURE_MAG_FILTER, filter);
 			OpenGL.CheckGLError();
 			OpenGL.glTexParameteri(OpenGL.GL_TEXTURE_2D, OpenGL.GL_TEXTURE_MIN_FILTER, filter);
@@ -69,7 +67,7 @@ namespace OpenRA.Platforms.Default
 			OpenGL.CheckGLError();
 		}
 
-		void SetData(IntPtr data, int width, int height)
+		void SetData(nint data, int width, int height)
 		{
 			PrepareTexture();
 			var glInternalFormat = OpenGL.Profile == GLProfile.Embedded ? OpenGL.GL_BGRA : OpenGL.GL_RGBA8;
@@ -88,11 +86,11 @@ namespace OpenRA.Platforms.Default
 			unsafe
 			{
 				fixed (byte* ptr = &colors[0])
-					SetData(new IntPtr(ptr), width, height);
+					SetData(new nint(ptr), width, height);
 			}
 		}
 
-		void SetSubData(IntPtr data, int xoffset, int yoffset, int width, int height)
+		void SetSubData(nint data, int xoffset, int yoffset, int width, int height)
 		{
 			PrepareTexture();
 
@@ -116,7 +114,7 @@ namespace OpenRA.Platforms.Default
 			unsafe
 			{
 				fixed (byte* ptr = &colors[0])
-					SetSubData(new IntPtr(ptr), xoffset, yoffset, width, height);
+					SetSubData(new nint(ptr), xoffset, yoffset, width, height);
 			}
 		}
 
@@ -133,7 +131,7 @@ namespace OpenRA.Platforms.Default
 				{
 					PrepareTexture();
 					OpenGL.glTexImage2D(OpenGL.GL_TEXTURE_2D, 0, OpenGL.GL_RGBA16F, width, height,
-						0, OpenGL.GL_RGBA, OpenGL.GL_FLOAT, new IntPtr(ptr));
+						0, OpenGL.GL_RGBA, OpenGL.GL_FLOAT, new nint(ptr));
 					OpenGL.CheckGLError();
 				}
 			}
@@ -176,7 +174,7 @@ namespace OpenRA.Platforms.Default
 				{
 					fixed (byte* ptr = &data[0])
 					{
-						var intPtr = new IntPtr(ptr);
+						var intPtr = new nint(ptr);
 
 						var format = canReadBGRA ? OpenGL.GL_BGRA : OpenGL.GL_RGBA;
 						OpenGL.glReadPixels(0, 0, Size.Width, Size.Height, format, OpenGL.GL_UNSIGNED_BYTE, intPtr);
@@ -204,7 +202,7 @@ namespace OpenRA.Platforms.Default
 				{
 					fixed (byte* ptr = &data[0])
 					{
-						var intPtr = new IntPtr(ptr);
+						var intPtr = new nint(ptr);
 						OpenGL.glGetTexImage(OpenGL.GL_TEXTURE_2D, 0, OpenGL.GL_BGRA,
 							OpenGL.GL_UNSIGNED_BYTE, intPtr);
 					}
@@ -223,7 +221,7 @@ namespace OpenRA.Platforms.Default
 				throw new InvalidDataException($"Non-power-of-two array {width}x{height}");
 
 			Size = new Size(width, height);
-			SetData(IntPtr.Zero, width, height);
+			SetData(nint.Zero, width, height);
 		}
 
 		public void Dispose()

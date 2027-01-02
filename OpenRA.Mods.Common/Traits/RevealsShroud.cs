@@ -36,7 +36,8 @@ namespace OpenRA.Mods.Common.Traits
 			: base(info)
 		{
 			this.info = info;
-			type = info.RevealGeneratedShroud ? Shroud.SourceType.Visibility
+			type = info.RevealGeneratedShroud
+				? Shroud.SourceType.Visibility
 				: Shroud.SourceType.PassiveVisibility;
 		}
 

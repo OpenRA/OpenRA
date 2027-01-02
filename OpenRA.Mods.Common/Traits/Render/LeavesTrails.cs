@@ -134,8 +134,9 @@ namespace OpenRA.Mods.Common.Traits.Render
 
 					var offsetRotation = Info.Offsets[offset].Rotate(body.QuantizeOrientation(self.Orientation));
 					var spawnPosition = Info.SpawnAtLastPosition ? cachedPosition : self.CenterPosition;
-					var pos = Info.Type == TrailType.CenterPosition ? spawnPosition + body.LocalToWorld(offsetRotation) :
-						self.World.Map.CenterOfCell(spawnCell);
+					var pos = Info.Type == TrailType.CenterPosition
+						? spawnPosition + body.LocalToWorld(offsetRotation)
+						: self.World.Map.CenterOfCell(spawnCell);
 
 					self.World.AddFrameEndTask(w => w.Add(new SpriteEffect(pos, spawnFacing, self.World, Info.Image,
 						Info.Sequences.Random(Game.CosmeticRandom), Info.Palette, Info.VisibleThroughFog)));

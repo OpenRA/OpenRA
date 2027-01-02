@@ -21,8 +21,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		public IReadOnlyDictionary<CPos, SubCell> OccupiedCells(ActorInfo info, CPos location, SubCell subCell = SubCell.Any)
 		{
-			return OccupiesSpace ? new Dictionary<CPos, SubCell>() { { location, SubCell.FullCell } } :
-				[];
+			return OccupiesSpace
+				? new Dictionary<CPos, SubCell>() { { location, SubCell.FullCell } }
+				: [];
 		}
 
 		bool IOccupySpaceInfo.SharesCell => false;

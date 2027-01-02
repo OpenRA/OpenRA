@@ -219,10 +219,9 @@ namespace OpenRA.Mods.Common.Traits
 
 			var songs = Game.Settings.Sound.Shuffle ? random : playlist;
 
-			var next = reverse ? songs.Reverse().SkipWhile(m => m != currentSong)
-				.Skip(1).FirstOrDefault() ?? songs.Reverse().FirstOrDefault() :
-				songs.SkipWhile(m => m != currentSong)
-				.Skip(1).FirstOrDefault() ?? songs.FirstOrDefault();
+			var next = reverse
+				? songs.Reverse().SkipWhile(m => m != currentSong).Skip(1).FirstOrDefault() ?? songs.Reverse().FirstOrDefault()
+				: songs.SkipWhile(m => m != currentSong).Skip(1).FirstOrDefault() ?? songs.FirstOrDefault();
 
 			if (SongExists(next))
 				return next;

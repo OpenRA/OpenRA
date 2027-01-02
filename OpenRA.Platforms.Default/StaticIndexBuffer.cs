@@ -30,7 +30,7 @@ namespace OpenRA.Platforms.Default
 			try
 			{
 				OpenGL.glBufferData(OpenGL.GL_ELEMENT_ARRAY_BUFFER,
-					new IntPtr(UintSize * indices.Length),
+					new nint(UintSize * indices.Length),
 					ptr.AddrOfPinnedObject(),
 					OpenGL.GL_STATIC_DRAW);
 			}

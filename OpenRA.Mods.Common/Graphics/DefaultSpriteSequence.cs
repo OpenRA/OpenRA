@@ -293,8 +293,9 @@ namespace OpenRA.Mods.Common.Graphics
 				var facingInner = reverseFacings ? (facings - facing) % facings : facing;
 				for (var frame = 0; frame < length.Value; frame++)
 				{
-					var i = transpose ? frame * facings + facingInner :
-						facingInner * stride + frame;
+					var i = transpose
+						? frame * facings + facingInner
+						: facingInner * stride + frame;
 
 					usedFrames.Add(frames != null ? frames[i] : start + i);
 				}

@@ -240,10 +240,10 @@ namespace OpenRA.Platforms.Default
 		#region GL Delegates
 
 		public delegate void DebugProc(int source, int type, uint id, int severity, int length, StringBuilder message,
-			IntPtr userParam);
+			nint userParam);
 		static DebugProc DebugMessageHandle { get; set; }
 
-		public delegate void DebugMessageCallback(DebugProc callback, IntPtr userParam);
+		public delegate void DebugMessageCallback(DebugProc callback, nint userParam);
 		public static DebugMessageCallback glDebugMessageCallback { get; private set; }
 
 		public delegate void DebugMessageInsert(int source, int type, uint id, int severity, int length, string message);
@@ -264,7 +264,7 @@ namespace OpenRA.Platforms.Default
 		public delegate int GetError();
 		public static GetError glGetError { get; private set; }
 
-		delegate IntPtr GetString(int name);
+		delegate nint GetString(int name);
 		static GetString glGetStringInternal;
 
 		public static string glGetString(int name)
@@ -275,7 +275,7 @@ namespace OpenRA.Platforms.Default
 			}
 		}
 
-		delegate IntPtr GetStringi(int name, uint index);
+		delegate nint GetStringi(int name, uint index);
 		static GetStringi glGetStringiInternal;
 
 		public static string glGetStringi(int name, uint index)
@@ -307,7 +307,7 @@ namespace OpenRA.Platforms.Default
 		public delegate uint CreateShader(int shaderType);
 		public static CreateShader glCreateShader { get; private set; }
 
-		public delegate void ShaderSource(uint shader, int count, string[] str, IntPtr length);
+		public delegate void ShaderSource(uint shader, int count, string[] str, nint length);
 		public static ShaderSource glShaderSource { get; private set; }
 
 		public delegate void CompileShader(uint shader);
@@ -347,19 +347,19 @@ namespace OpenRA.Platforms.Default
 		public delegate void Uniform3f(int location, float v0, float v1, float v2);
 		public static Uniform3f glUniform3f { get; private set; }
 
-		public delegate void Uniform1fv(int location, int count, IntPtr value);
+		public delegate void Uniform1fv(int location, int count, nint value);
 		public static Uniform1fv glUniform1fv { get; private set; }
 
-		public delegate void Uniform2fv(int location, int count, IntPtr value);
+		public delegate void Uniform2fv(int location, int count, nint value);
 		public static Uniform2fv glUniform2fv { get; private set; }
 
-		public delegate void Uniform3fv(int location, int count, IntPtr value);
+		public delegate void Uniform3fv(int location, int count, nint value);
 		public static Uniform3fv glUniform3fv { get; private set; }
 
-		public delegate void Uniform4fv(int location, int count, IntPtr value);
+		public delegate void Uniform4fv(int location, int count, nint value);
 		public static Uniform4fv glUniform4fv { get; private set; }
 
-		public delegate void UniformMatrix4fv(int location, int count, bool transpose, IntPtr value);
+		public delegate void UniformMatrix4fv(int location, int count, bool transpose, nint value);
 		public static UniformMatrix4fv glUniformMatrix4fv { get; private set; }
 
 		public delegate void GenBuffers(int n, out uint buffers);
@@ -374,10 +374,10 @@ namespace OpenRA.Platforms.Default
 		public delegate void BindVertexArray(uint buffer);
 		public static BindVertexArray glBindVertexArray { get; private set; }
 
-		public delegate void BufferData(int target, IntPtr size, IntPtr data, int usage);
+		public delegate void BufferData(int target, nint size, nint data, int usage);
 		public static BufferData glBufferData { get; private set; }
 
-		public delegate void BufferSubData(int target, IntPtr offset, IntPtr size, IntPtr data);
+		public delegate void BufferSubData(int target, nint offset, nint size, nint data);
 		public static BufferSubData glBufferSubData { get; private set; }
 
 		public delegate void DeleteBuffers(int n, ref uint buffers);
@@ -390,11 +390,11 @@ namespace OpenRA.Platforms.Default
 		public static BindFragDataLocation glBindFragDataLocation { get; private set; }
 
 		public delegate void VertexAttribPointer(int index, int size, int type, bool normalized,
-			int stride, IntPtr pointer);
+			int stride, nint pointer);
 		public static VertexAttribPointer glVertexAttribPointer { get; private set; }
 
 		public delegate void VertexAttribIPointer(int index, int size, int type,
-			int stride, IntPtr pointer);
+			int stride, nint pointer);
 		public static VertexAttribIPointer glVertexAttribIPointer { get; private set; }
 
 		public delegate void EnableVertexAttribArray(int index);
@@ -406,7 +406,7 @@ namespace OpenRA.Platforms.Default
 		public delegate void DrawArrays(int mode, int first, int count);
 		public static DrawArrays glDrawArrays { get; private set; }
 
-		public delegate void DrawElements(int mode, int count, int type, IntPtr indices);
+		public delegate void DrawElements(int mode, int count, int type, nint indices);
 		public static DrawElements glDrawElements { get; private set; }
 
 		public delegate void Enable(int cap);
@@ -431,7 +431,7 @@ namespace OpenRA.Platforms.Default
 		public static Scissor glScissor { get; private set; }
 
 		public delegate void ReadPixels(int x, int y, int width, int height,
-			int format, int type, IntPtr data);
+			int format, int type, nint data);
 		public static ReadPixels glReadPixels { get; private set; }
 
 		public delegate void GenTextures(int n, out uint textures);
@@ -450,18 +450,18 @@ namespace OpenRA.Platforms.Default
 		public static ActiveTexture glActiveTexture { get; private set; }
 
 		public delegate void TexImage2D(int target, int level, int internalFormat,
-			int width, int height, int border, int format, int type, IntPtr pixels);
+			int width, int height, int border, int format, int type, nint pixels);
 		public static TexImage2D glTexImage2D { get; private set; }
 
 		public delegate void CopyTexImage2D(int target, int level, int internalFormat,
 			int x, int y, int width, int height, int border);
 		public static CopyTexImage2D glCopyTexImage2D { get; private set; }
 
-		public delegate void TexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int type, IntPtr pixels);
+		public delegate void TexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int type, nint pixels);
 		public static TexSubImage2D glTexSubImage2D { get; private set; }
 
 		public delegate void GetTexImage(int target, int level,
-			int format, int type, IntPtr pixels);
+			int format, int type, nint pixels);
 		public static GetTexImage glGetTexImage { get; private set; }
 
 		public delegate void TexParameteri(int target, int pname, int param);
@@ -563,7 +563,7 @@ namespace OpenRA.Platforms.Default
 
 					// Need to keep a reference to the callback so it doesn't get garbage collected
 					DebugMessageHandle = DebugMessageHandler;
-					glDebugMessageCallback(DebugMessageHandle, IntPtr.Zero);
+					glDebugMessageCallback(DebugMessageHandle, nint.Zero);
 				}
 				catch (Exception e)
 				{
@@ -766,7 +766,7 @@ namespace OpenRA.Platforms.Default
 			throw new InvalidOperationException(exceptionMessage);
 		}
 
-		static void DebugMessageHandler(int source, int type, uint id, int severity, int length, StringBuilder message, IntPtr userparam)
+		static void DebugMessageHandler(int source, int type, uint id, int severity, int length, StringBuilder message, nint userparam)
 		{
 			string error;
 

@@ -65,7 +65,8 @@ namespace OpenRA.Mods.Common.Traits
 				Ui.ResetAll();
 
 			var widget = world.Type == WorldType.Shellmap ? info.ShellmapRoot :
-				world.Type == WorldType.Editor ? info.EditorRoot : info.IngameRoot;
+						 world.Type == WorldType.Editor ? info.EditorRoot :
+						 info.IngameRoot;
 
 			root = Game.LoadWidget(world, widget, Ui.Root, []);
 

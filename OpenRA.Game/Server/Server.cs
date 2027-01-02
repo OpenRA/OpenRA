@@ -1183,8 +1183,8 @@ namespace OpenRA.Server
 			var latency = pingHistory.Sum(sample => (long)sample) / pingHistory.Length;
 
 			var quality = latency < 240 ? Session.ConnectionQuality.Good :
-				latency < 360 ? Session.ConnectionQuality.Moderate :
-				Session.ConnectionQuality.Poor;
+						  latency < 360 ? Session.ConnectionQuality.Moderate :
+						  Session.ConnectionQuality.Poor;
 
 			lock (LobbyInfoLock)
 			{
@@ -1394,8 +1394,7 @@ namespace OpenRA.Server
 					if (p != null)
 						gameInfo.Players.Add(p);
 
-				if (recorder != null)
-					recorder.Metadata = new ReplayMetadata(gameInfo);
+				recorder?.Metadata = new ReplayMetadata(gameInfo);
 
 				SyncLobbyInfo();
 
