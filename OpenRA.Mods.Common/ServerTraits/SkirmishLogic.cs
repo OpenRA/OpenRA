@@ -122,6 +122,17 @@ namespace OpenRA.Mods.Common.Server
 				SkirmishSlot.DeserializeToClient(playerNode.Value, client);
 				client.Color = LobbyCommands.SanitizePlayerColor(server, client.Color, client.Index);
 				client.Faction = LobbyCommands.SanitizePlayerFaction(server, client.Faction, selectableFactions);
+
+				// Saved settings can overwrite map locks, and sanitize turns a locked
+				// non-selectable faction into Random. Reapply the slot locks.
+				if (client.Slot != null && server.Map.Players.Players.TryGetValue(client.Slot, out var player))
+				{
+					S.SyncClientToPlayerReference(client, player);
+
+					// Sync restores PreferredColor when the slot does not lock color.
+					if (!player.LockColor)
+						client.Color = LobbyCommands.SanitizePlayerColor(server, client.Color, client.Index);
+				}
 			}
 
 			var botsNode = nodes.NodeWithKeyOrDefault("Bots");
